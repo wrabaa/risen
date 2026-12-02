@@ -1109,6 +1109,16 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .zpill{min-width:44px;height:44px;padding:0 12px;border-radius:22px;display:grid;place-items:center;background:var(--press);color:var(--text);font:700 20px Oswald,sans-serif}
 .zcard.done .zpill{background:var(--volt);color:var(--bg);box-shadow:0 0 18px var(--volt-glow)}
 .zagain{display:block;margin:6px auto 0;color:var(--muted)}
+/* .159 CUSTOM azkar: add form + a bin on each card */
+.zadd{margin-top:14px}
+.zadd form{display:flex;flex-direction:column;gap:10px}
+.zadd form[hidden],.zadd[hidden]{display:none}
+.zadd form .primary,#zaOpen{margin-top:0}
+.zadd .aznote{margin-bottom:14px}
+.zwrap{position:relative}
+.zwrap .zhead{padding-right:40px}
+.zbin{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.zbin .icon{width:18px;height:18px}
 /* the tasabih sheet */
 .tslist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .tsrow{display:flex;align-items:center;gap:6px;border-radius:14px;border:1px solid var(--line);background:var(--field)}

@@ -5,7 +5,8 @@
 // orange → red from 80 %, red from the target on; hitting the target flashes lime with ✓ DONE. It never resets by itself: only the held reset does.
 // Nothing new in the database: all in settings (so Export / Import / Reset carry it):
 //   tasbihCount  number           tasbihList  [{id, text, target}] (the user's own list; built-in ones can be deleted too; 'free' = Free count, always there)
-//   tasbihPick   id               azkarLog    {date:'YYYY-MM-DD', m:[left per card], e:[left per card]} (a new day starts fresh)
+//   tasbihPick   id               azkarLog    {date:'YYYY-MM-DD', m:[left per card], e:[left per card], c:{id: left}} (a new day starts fresh)
+//   azkarMine    [{id, x, n}]     (.159) his OWN azkar: the third segment CUSTOM on the Azkar page; he types them, each counts down like morning / evening
 const Dhikr = (() => {
   const AZ_M = [
     { t: 'Ayat al-Kursi', n: 1, x: 'أعوذ بالله من الشيطان الرجيم. الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم' },
@@ -115,14 +116,18 @@ const Dhikr = (() => {
     const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
     try { const t = Prayer.times(now, prayerPlace(), prayerOffs()); return m >= t.fajr && m < t.asr ? 'm' : 'e'; } catch (_) { return m >= 240 && m < 900 ? 'm' : 'e'; }
   }
-  const items = p => p === 'm' ? AZ_M : AZ_E;
+  const mine = () => Array.isArray(S.settings.azkarMine) ? S.settings.azkarMine : [];
+  const items = p => p === 'm' ? AZ_M : p === 'e' ? AZ_E : mine().map(a => ({ t: '', n: a.n, x: a.x, id: a.id }));
   function log() {
     let l = S.settings.azkarLog;
     if (!l || l.date !== todayKey() || !Array.isArray(l.m) || l.m.length !== AZ_M.length || !Array.isArray(l.e) || l.e.length !== AZ_E.length)
-      l = S.settings.azkarLog = { date: todayKey(), m: AZ_M.map(a => a.n), e: AZ_E.map(a => a.n) };
+      l = S.settings.azkarLog = { date: todayKey(), m: AZ_M.map(a => a.n), e: AZ_E.map(a => a.n), c: {} };
+    if (!l.c || typeof l.c !== 'object' || Array.isArray(l.c)) l.c = {};
     return l;
   }
-  const doneOf = p => log()[p].filter(v => v === 0).length;
+  // what is left per card of a part, as a list in card order (custom ones are kept by id, so adding / deleting never shifts the others)
+  const leftOf = p => { const l = log(); return p === 'c' ? mine().map(a => (Number.isFinite(l.c[a.id]) ? l.c[a.id] : a.n)) : l[p]; };
+  const doneOf = p => leftOf(p).filter(v => v === 0).length;
 
   // ---- the card ----
   function tileHtml() {
@@ -157,36 +162,61 @@ const Dhikr = (() => {
   // ---- the Azkar page (sub-page #azkarPage) ----
   let shownPart = 'm';
   function drawAzkar() {
-    const l = log(), az = items(shownPart), left = l[shownPart], d = left.filter(v => v === 0).length;
-    $('azkarCount').innerHTML = `${d}<small>/${az.length}</small>`;
+    const az = items(shownPart), left = leftOf(shownPart), d = left.filter(v => v === 0).length, c = shownPart === 'c';
+    paintCount(d, az.length);
     document.querySelectorAll('#azkarSeg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.part === shownPart)));
-    $('azkarBar').style.width = Math.round(d / az.length * 100) + '%';
-    $('azkarList').innerHTML = az.map((a, i) => {
+    $('azkarNote').hidden = c;
+    $('azkarAdd').hidden = !c;
+    if (c) { $('zaForm').hidden = az.length > 0 && !addOpen; $('zaOpen').hidden = !$('zaForm').hidden; }
+    const card = (a, i) => {
       const done = left[i] === 0;
       return `<button type="button" class="zcard${done ? ' done' : ''}" data-z="${i}">
         <span class="zhead"><span>${String(i + 1).padStart(2, '0')}</span><span>${esc(a.t)}</span></span>
-        <span class="ztext" dir="rtl">${esc(a.x)}</span>
+        <span class="ztext" dir="${c ? 'auto' : 'rtl'}">${esc(a.x)}</span>
         <span class="zfoot"><span>${a.n === 1 ? 'Once' : a.n + ' times'}</span><span class="zpill">${done ? '✓' : left[i]}</span></span></button>`;
-    }).join('') + `<button type="button" class="textbtn zagain" id="azkarAgain">Start ${shownPart === 'm' ? 'morning' : 'evening'} again</button>`;
+    };
+    $('azkarList').innerHTML = (c
+      ? az.map((a, i) => `<div class="zwrap">${card(a, i)}<button type="button" class="zbin" data-zdel="${esc(a.id)}" aria-label="Delete">${ICON.bin}</button></div>`).join('')
+      : az.map(card).join(''))
+      + (az.length ? `<button type="button" class="textbtn zagain" id="azkarAgain">Start ${PART_NAME[shownPart]} again</button>` : '');
   }
-  function openAzkar(p) { shownPart = p; drawAzkar(); Pages.open('azkarPage'); }
-  function closeAzkar() { saveLog.flush(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
+  const PART_NAME = { m: 'morning', e: 'evening', c: 'custom' };
+  let addOpen = false;
+  function paintCount(d, n) { $('azkarCount').innerHTML = n ? `${d}<small>/${n}</small>` : ''; $('azkarBar').style.width = (n ? Math.round(d / n * 100) : 0) + '%'; }
+  function openAzkar(p) { shownPart = p; addOpen = false; drawAzkar(); Pages.open('azkarPage'); }
+  function closeAzkar() { saveLog.flush(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
   const page = document.getElementById('azkarPage');
   if (page) {
     $('azkarBack').onclick = closeAzkar;
-    $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { shownPart = b.dataset.part; drawAzkar(); } };
+    $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); shownPart = b.dataset.part; addOpen = false; drawAzkar(); } };
     $('azkarList').onclick = async e => {
       if (e.target.closest('#azkarAgain')) {
-        if (!(await ask({ title: 'Start again?', text: 'Every card of the ' + (shownPart === 'm' ? 'morning' : 'evening') + ' goes back to its full count.', ok: 'START AGAIN' }))) return;
-        const l = log(); l[shownPart] = items(shownPart).map(a => a.n); saveLog(); drawAzkar(); return;
+        if (!(await ask({ title: 'Start again?', text: 'Every card of the ' + PART_NAME[shownPart] + ' goes back to its full count.', ok: 'START AGAIN' }))) return;
+        const l = log(); if (shownPart === 'c') l.c = {}; else l[shownPart] = items(shownPart).map(a => a.n); saveLog(); drawAzkar(); return;
+      }
+      const del = e.target.closest('[data-zdel]');
+      if (del) {                                                 // .159 delete one of his own azkar (asks first)
+        if (!(await ask({ title: 'Delete this dhikr?', text: 'It leaves your custom azkar.', ok: 'DELETE', danger: true }))) return;
+        const id = del.dataset.zdel, l = log(); delete l.c[id]; saveLog();
+        await set('azkarMine', mine().filter(a => a.id !== id)); drawAzkar(); return;
       }
       const c = e.target.closest('[data-z]'); if (!c) return;
-      const i = +c.dataset.z, l = log(); if (!(l[shownPart][i] > 0)) return;
-      l[shownPart][i] -= 1; saveLog();
-      const v = l[shownPart][i], pill = c.querySelector('.zpill');
-      if (v === 0) { c.classList.add('done'); pill.textContent = '✓'; Motion.pop(pill); const az = items(shownPart), d = l[shownPart].filter(x => x === 0).length;
-        $('azkarCount').innerHTML = `${d}<small>/${az.length}</small>`; $('azkarBar').style.width = Math.round(d / az.length * 100) + '%'; }
+      const i = +c.dataset.z, l = log();
+      if (shownPart === 'c') { const a = mine()[i]; if (!a) return; const now = leftOf('c')[i]; if (!(now > 0)) return; l.c[a.id] = now - 1; }
+      else { if (!(l[shownPart][i] > 0)) return; l[shownPart][i] -= 1; }
+      saveLog();
+      const v = leftOf(shownPart)[i], pill = c.querySelector('.zpill');
+      if (v === 0) { c.classList.add('done'); pill.textContent = '✓'; Motion.pop(pill); paintCount(doneOf(shownPart), items(shownPart).length); }
       else pill.textContent = v;
+    };
+    // .159 + ADD: his own dhikr (text + how many times), added at the end of CUSTOM
+    $('zaOpen').onclick = () => { addOpen = true; drawAzkar(); $('zaText').focus(); };
+    $('zaForm').onsubmit = async e => {
+      e.preventDefault(); const x = $('zaText').value.trim(), n = Math.max(1, Math.min(9999, Math.round(Number($('zaTimes').value) || 1)));
+      if (!x) { toast('Write the dhikr first'); return; }
+      document.activeElement.blur();
+      await set('azkarMine', [...mine(), { id: 'z' + Date.now().toString(36), x, n }]);
+      $('zaText').value = ''; $('zaTimes').value = ''; addOpen = false; drawAzkar(); toast('Added');
     };
   }
 

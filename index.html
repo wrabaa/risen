@@ -122,9 +122,18 @@
     <section class="subpage" id="azkarPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" id="azkarBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Azkar</h1><span class="azcount" id="azkarCount"></span></div>
       <div class="azbody">
-        <div class="segs azseg" id="azkarSeg" role="tablist"><button type="button" role="tab" data-part="m">MORNING</button><button type="button" role="tab" data-part="e">EVENING</button></div>
+        <div class="segs azseg" id="azkarSeg" role="tablist"><button type="button" role="tab" data-part="m">MORNING</button><button type="button" role="tab" data-part="e">EVENING</button><button type="button" role="tab" data-part="c">CUSTOM</button></div>
         <div class="azbar"><i id="azkarBar"></i></div>
-        <p class="aznote">Tap a card each time you say it: it counts down and turns lime when done. Source: Hisn al-Muslim (Saeed al-Qahtani).</p>
+        <p class="aznote" id="azkarNote">Tap a card each time you say it: it counts down and turns lime when done. Source: Hisn al-Muslim (Saeed al-Qahtani).</p>
+        <div class="zadd" id="azkarAdd" hidden>
+          <button class="primary" type="button" id="zaOpen">+ ADD DHIKR</button>
+          <form id="zaForm" autocomplete="off">
+            <textarea class="field" id="zaText" rows="3" maxlength="600" dir="auto" placeholder="Write your dhikr"></textarea>
+            <input class="field" id="zaTimes" type="text" inputmode="numeric" maxlength="4" placeholder="How many times (e.g. 3)" enterkeyhint="done">
+            <button class="primary" type="submit">+ ADD</button>
+          </form>
+          <p class="aznote">Your own azkar. Tap a card each time you say it; they start full again every day. The bin deletes one.</p>
+        </div>
         <div id="azkarList"></div>
       </div>
     </section>
