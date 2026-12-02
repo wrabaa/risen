@@ -207,6 +207,29 @@ const Dhikr = (() => {
         const id = del.dataset.tsdel; await set('tasbihList', list().filter(x => x.id !== id)); if (S.settings.tasbihPick === id) await set('tasbihPick', (list()[0] || FREE).id); drawList(); return; }
       const p = e.target.closest('[data-ts]'); if (p) { await set('tasbihPick', p.dataset.ts); drawList(); savedFlash('tsSaved'); }
     };
+    // swipe RIGHT on the sheet closes it (it follows the finger; past 40 % of the width or a quick flick = close, else it springs back)
+    (() => {
+      const card = $('tsCard'); let st = null;
+      card.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1 || e.target.closest('input,textarea,select') || document.activeElement.matches('input')) return;
+        const t = e.touches[0]; st = { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, lock: null };
+      }, { passive: true });
+      card.addEventListener('touchmove', e => {
+        if (!st) return; const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
+        if (st.lock === null) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; st.lock = dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2; if (st.lock) card.classList.add('dragging'); }
+        if (!st.lock) { st = null; return; }
+        if (e.cancelable) e.preventDefault();
+        st.dx = Math.max(0, dx); card.style.transform = `translate3d(${st.dx}px,0,0)`; card.style.opacity = String(1 - Math.min(.6, st.dx / innerWidth));
+      }, { passive: false });
+      const end = e => {
+        if (!st) return; const s2 = st; st = null; if (!s2.lock) return;
+        card.classList.remove('dragging'); card.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1),opacity .25s ease';
+        const v = s2.dx / Math.max(1, e.timeStamp - s2.t), go = e.type === 'touchend' && (s2.dx > innerWidth * 0.4 || (s2.dx > innerWidth * 0.2 && v > 0.3));
+        if (go) { card.style.transform = 'translate3d(100%,0,0)'; card.style.opacity = '0'; setTimeout(() => { closeList(); card.style.transition = card.style.transform = card.style.opacity = ''; }, 240); }
+        else { card.style.transform = ''; card.style.opacity = ''; setTimeout(() => { card.style.transition = ''; }, 260); }
+      };
+      card.addEventListener('touchend', end, { passive: true }); card.addEventListener('touchcancel', end, { passive: true });
+    })();
     $('tsForm').onsubmit = async e => {
       e.preventDefault(); const text = $('tsText').value.trim(), target = Math.max(1, Math.min(9999, Math.round(Number($('tsTarget').value) || 100)));
       if (!text) { toast('Write the dhikr first'); return; }

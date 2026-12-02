@@ -327,17 +327,16 @@
   <!-- Home (me.html only) > MUSIC card: the songs on this phone -->
   <!-- .144 Home > DHIKR card: the tasabih list (the list button on the card) -->
   <div class="sheet-wrap" id="tasbihSheet" hidden>
-    <div class="sheet">
+    <div class="sheet" id="tsCard">
       <h2>Tasbih</h2><span class="saved" id="tsSaved" aria-live="polite">✓ Saved</span>
       <button class="prtopdone" type="button" id="tsDone">DONE</button>
-      <p>Tap one to count it on Home. The number on the right is its target.</p>
-      <div class="tslist" id="tsList"></div>
       <form id="tsForm" autocomplete="off">
-        <div class="label" style="margin-top:14px">Add your own</div>
-        <input class="field" id="tsText" type="text" maxlength="80" dir="auto" placeholder="Dhikr" enterkeyhint="next">
+        <input class="field" id="tsText" type="text" maxlength="80" dir="auto" placeholder="New dhikr" enterkeyhint="next">
         <input class="field" id="tsTarget" type="text" inputmode="numeric" maxlength="4" placeholder="Target (e.g. 100)" enterkeyhint="done">
         <button class="primary nogl" type="submit">+ ADD</button>
       </form>
+      <p class="tshint">Tap one to count it on Home. The number on the right is its target. Swipe right to close.</p>
+      <div class="tslist" id="tsList"></div>
     </div>
   </div>
   <div class="sheet-wrap" id="musicSheet" hidden>

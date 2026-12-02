@@ -1123,4 +1123,8 @@ body.usersopen #app>.subpage{pointer-events:auto}
 #tasbihSheet{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px}
 #tasbihSheet .sheet{max-height:calc(100vh - env(safe-area-inset-top) - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:20px}
 #tasbihSheet .saved{display:block;position:absolute;top:62px;right:20px;margin:0;font-size:12px}
-#tasbihSheet .primary{margin-top:14px}
+#tasbihSheet .primary{margin-top:12px;min-height:48px}
+#tasbihSheet form{margin-top:6px}
+.tshint{margin-top:16px}
+#tsCard{touch-action:pan-y}
+#tsCard.dragging{transition:none}
