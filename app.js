@@ -160,6 +160,7 @@
       const n=(w.exercises||[]).length;
       return `<div>${day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
+    {title:'Ramadan', only:'me', cls:'ramadan', html(){ return typeof Ramadan!=='undefined'?Ramadan.tileHtml():''; }},       // .154 (Siza's Home only): days to Ramadan / day N and days left (ramadan.js)
     {title:'Prayer', only:'me', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
       const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
       const cols=Prayer.NAMES.map(n=>`<div class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${n==='sunrise'?' sun':''}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b></div>`).join('');
@@ -288,6 +289,7 @@
         return {html:e(wTitle(w).split(' · ').slice(0,3).join(' · '))};
       }
       if(t.title==='Prayer'&&typeof Prayer!=='undefined'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
+      if(t.title==='Ramadan'&&typeof Ramadan!=='undefined'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }   // .154 one number in the middle
       if(t.title==='Dhikr'&&typeof Dhikr!=='undefined') return {html:e(Dhikr.peek())};
       if(t.title==='Quran'&&typeof Quran!=='undefined') return {html:e(Quran.peek())};
       if(t.title==='Supplements'&&typeof Meds!=='undefined'){ const s=Meds.homeInfo(); if(!s.hasMeds||!s.total) return null; return s.pick?{html:e(s.pick.m.name)}:{html:'All done ✓'}; }
@@ -299,7 +301,7 @@
   }
   function tileHtml(t,i){                            // one tile; a picture tile has the image flush left over the tile's full height, the head and the text to its right
     const min=collapsed(t), chev=`<button type="button" class="tchev" data-chev="${t.title}" aria-label="${min?'Show':'Minimize'} ${t.title}" aria-expanded="${!min}">${CHEV}</button>`;
-    if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}">${pk.html}</span>`;       // .117: one short peek on a minimized card (same font, size and place on every card)
+    if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}${pk.center?' center':''}">${pk.html}</span>`;       // .117: one short peek on a minimized card (same font, size and place on every card)
        if(t.title==='Music'&&typeof Music!=='undefined'){ const m=Music.state(); if(m.count) mini=`<div class="mmini"><button type="button" class="mbtn s" data-music="prev" aria-label="Previous song">${MI.prev}</button><button type="button" class="mbtn s big" data-music="play" aria-label="${m.playing?'Pause':'Play'}">${m.playing?MI.pause:MI.play}</button><button type="button" class="mbtn s" data-music="next" aria-label="Next song">${MI.next}</button></div>`; }       // .116: a minimized MUSIC card keeps back / play / next
       const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
     const h=t.html(), pic=h&&h.__pic, head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${pic&&h.tag||''}${chev}</div>`;
@@ -332,7 +334,7 @@
   }
   // The minute timer: only the tiles that depend on the clock (SUPPLEMENTS, CLASSES, WATER) are looked at, and one is redrawn only when what it says has really
   // changed. A new day redraws the greeting and the tiles. It never touches the top bar or the profile photo.
-  const CLOCK_TILES=['Supplements','Classes','Water','Prayer','Dhikr','Quran'];
+  const CLOCK_TILES=['Supplements','Classes','Water','Prayer','Dhikr','Quran','Ramadan'];
   function tickHome(){
     if(dayKey(new Date())!==homeDay) return drawHome();
     for(const name of CLOCK_TILES){

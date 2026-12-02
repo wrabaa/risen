@@ -10,7 +10,8 @@
     --danger:#FF6B6B;     /* delete / reset */
     --clock-red:#E5252A;
     --tasbih-orange:#FF9F1C;  /* .144 the tasbih ring from 65 % of its target (DHIKR card, Siza's Home) */
-    --tasbih-red:#FF3B30;     /* .144 the tasbih ring at its target (it turns from orange to this from 80 %) */  /* the minutes-to-go number on the PRAYER card (.109) */
+    --tasbih-red:#FF3B30;
+    --ramadan-red:#FF3B30;    /* .154 the Ramadan count in its last 30 days */     /* .144 the tasbih ring at its target (it turns from orange to this from 80 %) */  /* the minutes-to-go number on the PRAYER card (.109) */
     --live:#E5252A;       /* the LIVE tag on Home's CLASSES tile only (.88) */
     --field:#0F0F0F;      /* inputs and inset boxes */
     --press:#202020;      /* a card while it is pressed */
@@ -1147,3 +1148,27 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .qplus .icon{width:18px;height:18px}
 .qplus:active{transform:scale(.96)}
 .qwhere{margin:8px 0 0;font:600 17px "SF Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;color:var(--muted)}
+
+/* .154 RAMADAN card (Siza's Home, ramadan.js): ring + big number; red in the last 30 days before Ramadan; during Ramadan a strip of the month's days */
+.tile.ramadan .tile-body{display:block}
+.rmd{display:flex;align-items:center;gap:18px}
+.rring{position:relative;flex:none;width:96px;height:96px;display:grid;place-items:center}
+.rring svg{position:absolute;inset:0;width:96px;height:96px;transform:rotate(-90deg)}
+.rarc{fill:none;stroke:var(--volt);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .3s var(--ease)}
+.rin{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
+.rin b{font:700 34px/1 Oswald,sans-serif}
+.rin small{font:500 11px Oswald,sans-serif;letter-spacing:.16em;color:var(--muted);margin:2px 0}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.rhead{font:600 26px/1.05 Oswald,sans-serif;text-transform:uppercase;color:var(--volt)}
+.rbig{font:700 44px/1 Oswald,sans-serif}
+.rbig small{font-size:20px;font-weight:500;color:var(--muted)}
+.rline{font-size:13px;color:var(--muted)}
+.rmd.red .rarc{stroke:var(--ramadan-red)}
+.rmd.red .rin b,.rmd.red .rhead{color:var(--ramadan-red)}
+.rstrip{display:grid;gap:3px;margin-top:16px}
+.rstrip i{height:8px;border-radius:2px;background:var(--line)}
+.rstrip i.on{background:var(--volt)}
+.rstrip i.now{background:none;outline:1px solid var(--volt);outline-offset:1px}
+.tpeek.center{margin:0 auto;padding-right:26px;max-width:none;font-size:24px;font-weight:700;line-height:1;text-align:center;pointer-events:none}
+.tpeek.center small{font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--muted);margin:0 0 0 6px}
+.tpeek.center.red{color:var(--ramadan-red);font-size:24px}
