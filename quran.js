@@ -1,0 +1,78 @@
+// .151 page → surah / juz table of the standard Madinah Mushaf (Hafs, 604 pages), generated from the quran-meta package (MIT, Tanzil-based data).
+const QPAGE_SURAH=[1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 31, 31, 31, 31, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 34, 34, 34, 34, 34, 34, 34, 35, 35, 35, 35, 35, 35, 36, 36, 36, 36, 36, 37, 37, 37, 37, 37, 37, 37, 38, 38, 38, 38, 38, 38, 39, 39, 39, 39, 39, 39, 39, 39, 39, 40, 40, 40, 40, 40, 40, 40, 40, 40, 41, 41, 41, 41, 41, 41, 42, 42, 42, 42, 42, 42, 42, 43, 43, 43, 43, 43, 43, 44, 44, 44, 45, 45, 45, 45, 46, 46, 46, 46, 47, 47, 47, 47, 48, 48, 48, 48, 48, 49, 49, 50, 50, 50, 51, 51, 51, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 57, 58, 58, 58, 58, 59, 59, 59, 60, 60, 60, 61, 62, 62, 63, 64, 64, 65, 65, 66, 66, 67, 67, 67, 68, 68, 69, 69, 70, 70, 71, 72, 72, 73, 73, 74, 74, 75, 76, 76, 77, 78, 78, 79, 80, 81, 82, 83, 83, 85, 86, 87, 89, 89, 91, 92, 95, 97, 98, 100, 103, 106, 109, 112];
+const QPAGE_JUZ=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];
+const QSURAH_NAMES=["الفَاتِحة", "البَقَرَة", "آل عِمران", "النِّسَاء", "المَائدة", "الأنعَام", "الأعرَاف", "الأنفَال", "التوبَة", "يُونس", "هُود", "يُوسُف", "الرَّعد", "إبراهِيم", "الحِجر", "النَّحل", "الإسرَاء", "الكَهف", "مَريَم", "طه", "الأنبيَاء", "الحج", "المؤمنُون", "النور", "الفُرقَان", "الشعراء", "النَّمل", "القَصَص", "العَنكبُوت", "الرُّوم", "لُقمَان", "السَّجدة", "الأحزَاب", "سَبإ", "فَاطِر", "يسٓ", "الصَّافَات", "صٓ", "الزُّمَر", "غَافِر", "فُصِّلَت", "الشُّورى", "الزُّخرُف", "الدُّخان", "الجاثِية", "الأحقَاف", "مُحمد", "الفَتح", "الحُجُرَات", "قٓ", "الذَّاريَات", "الطُّور", "النَّجم", "القَمَر", "الرَّحمٰن", "الوَاقِعة", "الحدِيد", "المُجَادلة", "الحَشر", "المُمتَحنَة", "الصَّف", "الجُمعَة", "المُنَافِقُونَ", "التغَابُن", "الطَّلَاق", "التَّحرِيم", "المُلك", "القَلَم", "الحَاقة", "المَعَارج", "نُوح", "الجِن", "المُزمل", "المُدثر", "القِيَامة", "الإنسَان", "المُرسَلات", "النَّبَإ", "النَّازعَات", "عَبَسَ", "التَّكوير", "الانفِطَار", "المُطَففين", "الانشِقَاق", "البُرُوج", "الطَّارق", "الأعلى", "الغَاشِية", "الفَجر", "البَلَد", "الشَّمس", "اللَّيل", "الضُّحى", "الشَّرح", "التِّين", "العَلَق", "القَدر", "البَينَة", "الزَّلزَلة", "العَاديَات", "القَارعَة", "التَّكاثُر", "العَصر", "الهُمَزة", "الفِيل", "قُرَيش", "المَاعُون", "الكَوثر", "الكافِرون", "النَّصر", "المَسَد", "الإخلَاص", "الفَلَق", "النَّاس"];
+// QURAN card (.151, Siza's Home only: tile {title:'Quran', only:'me'} under DHIKR in app.js; #quranSheet in index.html). Where he stopped reading, by PAGE of
+// the Madinah Mushaf (1–604); the surah and juz come from the table above. +1 PAGE (hold = +5), − one back, the pencil (or the ring) opens the sheet: type a page,
+// set a daily goal (pages, 0 = none). No Quran text in the app. Settings: quranPage (1–604), quranGoal, quranDay {date, from} (the page the day started on),
+// quranKhatmas (finished khatmas). Past 604 it asks to start a new khatma.
+const Quran = (() => {
+  const LAST = 604, C = 2 * Math.PI * 42;
+  const set = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const page = () => Math.max(1, Math.min(LAST, Math.round(Number(S.settings.quranPage) || 1)));
+  const goal = () => Math.max(0, Math.min(60, Math.round(Number(S.settings.quranGoal) || 0)));
+  const surah = p => QSURAH_NAMES[QPAGE_SURAH[p - 1] - 1] || '';
+  const juz = p => QPAGE_JUZ[p - 1] || 1;
+  function day() { let d = S.settings.quranDay; if (!d || d.date !== todayKey()) d = { date: todayKey(), from: page() }; return d; }
+  const readToday = () => Math.max(0, page() - day().from);
+  const ICON = {
+    pen: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+    book: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>'
+  };
+  function tileHtml() {
+    const p = page(), pct = Math.round(p / LAST * 100), g = goal(), t = readToday(), off = C - C * p / LAST;
+    const today = g ? `Today ${t} / ${g} pages${t >= g ? ' ✓' : ''}` : `Today ${t} page${t === 1 ? '' : 's'}`;
+    const left = g ? Math.ceil((LAST - p) / g) : 0, k = Number(S.settings.quranKhatmas) || 0;
+    return `<div class="qr"><button type="button" class="qring" data-quran="set" aria-label="Change page">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><circle class="dktrack" cx="48" cy="48" r="42"/><circle class="qarc" cx="48" cy="48" r="42" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${off.toFixed(1)}"/></svg>
+        <span class="qpct">${pct}<small>%</small></span></button>
+      <div class="qtx"><span class="qsura" dir="rtl">${esc(surah(p))}</span>
+        <span class="qline">Page <b>${p}</b> of ${LAST} · Juz ${juz(p)}</span>
+        <span class="qline${g && t >= g ? ' ok' : ''}">${today}</span>
+        ${g && p < LAST ? `<span class="qline">Finish in ${left} day${left === 1 ? '' : 's'}${k ? ' · Khatma ' + (k + 1) : ''}</span>` : (k ? `<span class="qline">Khatma ${k + 1}</span>` : '')}</div></div>
+      <div class="dktools qtools">
+        <button type="button" class="wminus" data-quran="minus" aria-label="One page back"${p > 1 ? '' : ' disabled'}>&minus;</button>
+        <button type="button" class="qplus" data-quran="plus" aria-label="One page read (hold for 5)">${ICON.book}+1 PAGE</button>
+        <button type="button" class="dkbtn" data-quran="set" aria-label="Go to a page">${ICON.pen}</button></div>`;
+  }
+  const peek = () => `p.${page()} · ${surah(page())}`;
+  async function go(p) {                                       // move to page p (keeps today's starting page)
+    const d = day(); if (S.settings.quranDay !== d) await set('quranDay', d);
+    if (p > LAST) {
+      if (!(await ask({ title: 'Khatma complete', text: 'You reached the end of the Quran. Start a new khatma from page 1?', ok: 'START AGAIN' }))) return;
+      await set('quranKhatmas', (Number(S.settings.quranKhatmas) || 0) + 1); await set('quranDay', { date: todayKey(), from: 1 }); p = 1;
+    }
+    await set('quranPage', Math.max(1, Math.min(LAST, p)));
+    if (typeof renderHome === 'function') renderHome();
+  }
+  let holdT = null, held = false;
+  function click(b) {
+    const a = b.dataset.quran;
+    if (a === 'plus') { if (held) { held = false; return; } go(page() + 1); }
+    else if (a === 'minus') go(page() - 1);
+    else if (a === 'set') openSheet();
+  }
+  const tiles = document.getElementById('tiles');
+  if (tiles) {
+    tiles.addEventListener('pointerdown', e => { const b = e.target.closest('[data-quran="plus"]'); if (!b) return; held = false; clearTimeout(holdT);
+      holdT = setTimeout(() => { held = true; Motion.pop(b); go(page() + 5); toast('+5 pages'); }, 600); });
+    ['pointerup', 'pointercancel'].forEach(ev => tiles.addEventListener(ev, () => clearTimeout(holdT), true));
+  }
+  // the sheet: type the page, set the daily goal
+  function openSheet() { $('qPage').value = page(); $('qGoal').value = goal() || ''; paintSheet(); $('quranSheet').hidden = false; }
+  function paintSheet() { const p = Math.max(1, Math.min(LAST, Math.round(Number($('qPage').value) || page()))); $('qWhere').textContent = surah(p) + ' · Juz ' + juz(p); }
+  async function closeSheet() {
+    const p = Math.round(Number($('qPage').value)), g = Math.max(0, Math.min(60, Math.round(Number($('qGoal').value) || 0)));
+    document.activeElement.blur(); $('quranSheet').hidden = true;
+    if (g !== goal()) await set('quranGoal', g);
+    if (p >= 1 && p <= LAST && p !== page()) { await set('quranDay', { date: todayKey(), from: p }); await set('quranPage', p); }      // typing a page = "I am here", not pages read: today counts from it
+    if (typeof renderHome === 'function') renderHome();
+  }
+  if (document.getElementById('quranSheet')) {
+    $('qPage').addEventListener('input', paintSheet);
+    $('qDone').onclick = closeSheet;
+    $('quranSheet').addEventListener('click', e => { if (e.target === $('quranSheet')) closeSheet(); });
+  }
+  return { tileHtml, peek, click };
+})();

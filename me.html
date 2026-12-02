@@ -339,6 +339,18 @@
       <div class="tslist" id="tsList"></div>
     </div>
   </div>
+  <!-- .151 Home > QURAN card: go to a page, daily goal -->
+  <div class="sheet-wrap" id="quranSheet" hidden>
+    <div class="sheet">
+      <h2>Quran</h2>
+      <button class="prtopdone" type="button" id="qDone">DONE</button>
+      <div class="label" style="margin-top:14px">Page (1–604, Madinah Mushaf)</div>
+      <input class="field" id="qPage" type="text" inputmode="numeric" maxlength="3" enterkeyhint="done">
+      <p class="qwhere" id="qWhere" dir="rtl"></p>
+      <div class="label" style="margin-top:14px">Daily goal (pages, empty = none)</div>
+      <input class="field" id="qGoal" type="text" inputmode="numeric" maxlength="2" placeholder="e.g. 5" enterkeyhint="done">
+    </div>
+  </div>
   <div class="sheet-wrap" id="musicSheet" hidden>
     <div class="sheet">
       <h2>My songs</h2>
@@ -391,6 +403,7 @@
 <script src="music.js"></script>
 <script src="app.js"></script>
 <script src="dhikr.js"></script>
+<script src="quran.js"></script>
 <script src="library.js"></script>
 <script src="repofolder.js"></script>
 <script src="media.js"></script>
