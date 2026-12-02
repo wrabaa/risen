@@ -75,7 +75,7 @@ const Dhikr = (() => {
   // ---- tasbih ----
   const count = () => Math.max(0, Number(S.settings.tasbihCount) || 0);
   const list = () => Array.isArray(S.settings.tasbihList) ? S.settings.tasbihList : DEF_LIST;
-  const pick = () => { const id = S.settings.tasbihPick; return id === 'free' ? FREE : (list().find(x => x.id === id) || list()[0] || FREE); };
+  const pick = () => { const id = S.settings.tasbihPick; return (!id || id === 'free') ? FREE : (list().find(x => x.id === id) || FREE); };   // .156 nothing picked = Free count (no name under the ring)
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const rgbOf = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   let pulse = false, pulseT = null;
@@ -135,7 +135,7 @@ const Dhikr = (() => {
           <span class="dkbar"><i style="width:${Math.round(d / az.length * 100)}%"></i></span>
         </button>
 </div>
-      <button type="button" class="dktap" data-dhikr="count" aria-label="Count one">${ringHtml()}<span class="dkname" dir="auto">${esc(tp.text)}</span></button>
+      <button type="button" class="dktap" data-dhikr="count" aria-label="Count one">${ringHtml()}${tp.id === 'free' ? '' : `<span class="dkname" dir="auto">${esc(tp.text)}</span>`}</button>
         <div class="dktools">
           <button type="button" class="wminus" data-dhikr="undo" aria-label="Take one back"${n ? '' : ' disabled'}>&minus;</button>
           <button type="button" class="dkbtn" data-dhikr="reset" aria-label="Hold to reset the counter">${ICON.reset}</button>
@@ -204,7 +204,7 @@ const Dhikr = (() => {
     $('tsList').onclick = async e => {
       const del = e.target.closest('[data-tsdel]');
       if (del) { if (!(await ask({ title: 'Delete this dhikr?', ok: 'DELETE', danger: true }))) return;
-        const id = del.dataset.tsdel; await set('tasbihList', list().filter(x => x.id !== id)); if (S.settings.tasbihPick === id) await set('tasbihPick', (list()[0] || FREE).id); drawList(); return; }
+        const id = del.dataset.tsdel; await set('tasbihList', list().filter(x => x.id !== id)); if (S.settings.tasbihPick === id) await set('tasbihPick', 'free'); drawList(); return; }
       const p = e.target.closest('[data-ts]'); if (p) { await set('tasbihPick', p.dataset.ts); drawList(); savedFlash('tsSaved'); }
     };
     // swipe RIGHT on the sheet closes it (it follows the finger; past 40 % of the width or a quick flick = close, else it springs back)
