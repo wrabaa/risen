@@ -1,5 +1,14 @@
 // RepoFolder (`.138`): the engine that keeps a repo folder's files on the phone (moved here from media.js, unchanged, so baking.html can use it
 // without the Gym / Meals / intro parts of media.js). How it works: see the top of media.js.
+// .155 the BACKUP list of a repo folder (`<dir>/list.json`, written by make-lists.sh with each file's real git sha and size): used when GitHub's list
+// service does not answer (60 asks an hour per network), so pictures / clips still arrive; a fallback list never deletes what is on the phone.
+function listFallback(dir) {
+  return async function () {
+    const r = await fetch(dir + '/list.json?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return null;
+    const j = await r.json(); if (!j || !Array.isArray(j.files)) return null;
+    return j.files.filter(f => f && typeof f.path === 'string' && typeof f.sha === 'string').map(f => ({ type: 'file', path: f.path, name: f.path.slice(f.path.lastIndexOf('/') + 1), sha: f.sha, size: Number(f.size) || 0 }));
+  };
+}
 function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) {
   const API = 'https://api.github.com/repos/wrabaa/risen/contents/' + dir, DIR = dir + '/';
   const TREE = 'https://api.github.com/repos/wrabaa/risen/git/trees/main?recursive=1';      // deep folders (.105): ONE ask lists the folder AND its subfolders
@@ -136,11 +145,7 @@ function BakingPics() {
   const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
   // .152 backup list: when GitHub's list service does not answer (60 asks an hour per network), the phone reads assets/baking/list.json from the app's own
   // site (made by make-baking-list.sh, with the real git sha of each picture, so the downloaded bytes are still checked)
-  return RepoFolder({ dir: 'assets/baking', cache: 'risen.baking', deep: true, async fallback() {
-    const r = await fetch('assets/baking/list.json?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return null;
-    const j = await r.json(); if (!j || !Array.isArray(j.files)) return null;
-    return j.files.filter(f => f && typeof f.path === 'string' && typeof f.sha === 'string').map(f => ({ type: 'file', path: f.path, name: f.path.slice(f.path.lastIndexOf('/') + 1), sha: f.sha, size: Number(f.size) || 0 }));
-  }, pick(rows) {
+  return RepoFolder({ dir: 'assets/baking', cache: 'risen.baking', deep: true, fallback: listFallback('assets/baking'), pick(rows) {
     const want = {};
     for (const r of rows) {
       const m = /^([a-z0-9-]+)\/([a-z0-9_-]+)\.(jpg|jpeg|png|webp)$/i.exec(r.path || '');

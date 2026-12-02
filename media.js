@@ -19,7 +19,7 @@ const ExMedia = (() => {
   // .105: the clips sit in body-part folders (assets/exercises/chest/…, back/, shoulders/, legs/, glutes/, biceps/, triceps/, core/, cardio/, flexibility/, rest/).
   // A clip is found by its FILE NAME wherever it sits (a clip in the wrong folder, or loose in assets/exercises/, still works). Day Off may have
   // several clips: day-off, day-off-2, day-off-3 … (one is picked at random each time the app opens, `dayOff()`).
-  const F = RepoFolder({ dir: 'assets/exercises', cache: 'risen.exmedia', deep: true, pick(rows) {
+  const F = RepoFolder({ dir: 'assets/exercises', cache: 'risen.exmedia', deep: true, fallback: listFallback('assets/exercises'), pick(rows) {
     const known = new Set(LIBRARY.list.map(e => e.file)), want = {};
     for (const r of rows.sort((a, b) => rank(a.name) - rank(b.name))) {
       const n = mediaName(r.name), type = n && MEDIA_TYPES[n.ext];
@@ -128,7 +128,7 @@ const RecipePack = (() => {
 //   and it plays for that whole opening. Clips in assets/intro/ come by themselves like the exercise clips (no release; over 8 MB is skipped).
 //   With no internet, or before they were downloaded, only bg.mp4 is in the draw. The video starts on assets/bg.mp4 straight from index.html (`.123`); this only swaps the src when an extra clip is picked.
 const IntroMedia = (() => {
-  const F = RepoFolder({ dir: 'assets/intro', cache: 'risen.intro', pick(rows) {
+  const F = RepoFolder({ dir: 'assets/intro', cache: 'risen.intro', fallback: listFallback('assets/intro'), pick(rows) {
     const want = {};
     for (const r of rows) { const n = mediaName(r.name); if (!n || (n.ext !== 'mp4' && n.ext !== 'mov') || r.size > 8 * 1024 * 1024 || want[n.base]) continue; want[n.base] = { name: r.name, path: r.name, sha: r.sha, type: MEDIA_TYPES[n.ext] }; }
     return want;
