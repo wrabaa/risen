@@ -86,6 +86,7 @@ function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) 
           const flat = res.ok ? await res.json() : null;
           if (Array.isArray(flat)) rows = flat.filter(r => r && r.type === 'file').map(r => ({ type: 'file', name: r.name, path: r.name, sha: r.sha, size: r.size }));
         } catch (e) {}
+        if (rows && deep) fromFallback = true;                        // .158 (review 9): a deep folder seen only from its top level (no subfolders) never deletes what is on the phone
         // .126 GitHub's list is limited to 60 asks an hour per network (a shared Lebanese connection can use that up): when it does not answer, the folder may
         // bring its own list from the app's own site (the RISEN recipes do: recipes.json + one picture per recipe id).
         if (!rows && fallback) { try { rows = await fallback({ gitSha }); if (rows) fromFallback = true; } catch (e) {} }

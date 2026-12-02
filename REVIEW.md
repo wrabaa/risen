@@ -3,7 +3,7 @@
 Review-only passes over the commits. No code is changed by a review; findings are listed here and fixed
 (or not) on Siza's go. Each review starts from the "last reviewed" commit below.
 
-**Last reviewed: release 2026-11-24.29 (`b3ce669`); its fixes are release `.134` (2026-11-24.30)**
+**Last reviewed: release 2026-12-02.15 (`4c81407`, review 9 by Claude in chat); its fix is release `.158` (2026-12-02.16)**
 
 ## Review 8 — 24 Nov 2026 — releases `.123` → `.133` (`8e1e338` … `b3ce669`, fixed in `.134`)
 Method: read the full diff of the day (leg / glute clips and stills, Users = coach.js + store `students` (DB 10), swipe to delete, recipe fallback list, Student / Instructor card, Send),
