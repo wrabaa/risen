@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-02.4)
+## Status (release 2026-12-02.5)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -362,6 +362,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `.145` DHIKR card (Siza): the row − · reset · list moved back to the RIGHT half, under the ring (`.dkr` = tap zone + `.dktools`); the left half is only Azkar now. The ring's tap zone stays its own button, so the three never count. iPhone test pending.
 - `.146` TASBIH sheet (Siza): the add form (new dhikr, target, + ADD) is at the TOP under DONE, the list below it; its + ADD is a little thinner (48 px instead of 54). SWIPE RIGHT on the sheet closes it (follows the finger, past 40 % of the width or a quick flick past 20 % = close, else springs back; never from a text field; `#tsCard` in `dhikr.js`). iPhone test pending.
 - `.147` DHIKR card (Siza): the right half moved UP: both halves now start at the top (the ring right under the title line, Azkar level with it; no more centring / 190 px minimum on the tap zone), so the card is shorter. iPhone test pending.
+- `.148` DHIKR card (Siza): no empty space under Azkar any more: the left half fills the card's height (`.dkgap` spacer), MORNING + the Arabic title sit level with the top of the ring, the 0/25 + Open + bar sit at the bottom, level with the − · reset · list row. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41) is written at the bottom of `assets/exercises/README.md` ("PLANNED: more free-weight exercises"); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## To-do (in this order — do ONLY what Siza / the planner sends, one step at a time)

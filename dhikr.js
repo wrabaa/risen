@@ -130,7 +130,7 @@ const Dhikr = (() => {
     return `<div class="dk"><div class="dkl">
         <button type="button" class="dkaz" data-dhikr="azkar" aria-label="Open ${p === 'm' ? 'morning' : 'evening'} azkar">
           <span class="dkpart">${p === 'm' ? ICON.sun : ICON.moon}${p === 'm' ? 'Morning' : 'Evening'}</span>
-          <span class="dkar" dir="rtl">${p === 'm' ? 'أذكار الصباح' : 'أذكار المساء'}</span>
+          <span class="dkar" dir="rtl">${p === 'm' ? 'أذكار الصباح' : 'أذكار المساء'}</span><span class="dkgap"></span>
           <span class="dkrow"><span class="dkn">${d}<small>/${az.length}</small></span><span class="dkopen">Open ›</span></span>
           <span class="dkbar"><i style="width:${Math.round(d / az.length * 100)}%"></i></span>
         </button>
