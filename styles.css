@@ -1075,7 +1075,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .dkgap{flex:1;min-height:6px}
 .dkbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .dkbar i{display:block;height:100%;border-radius:3px;background:var(--volt)}
-.dktools{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.dktools{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
 .dktools .wminus,.dkbtn{width:44px;height:44px}
 .dkbtn{flex:none;border-radius:50%;border:1px solid var(--line);background:var(--press);color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;transition:border-color 1s linear}
 .dkbtn .icon{width:18px;height:18px}
