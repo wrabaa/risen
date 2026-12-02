@@ -96,3 +96,21 @@ main{touch-action:pan-y;padding:0 16px calc(40px + var(--safe-b));max-width:560p
 .bkdanger{background:transparent;border:1.5px solid var(--danger);color:var(--danger)}
 .bktoast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 16px;font-size:14px;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.cat:active,.rc:active,.primary:active{transform:scale(.97)}.cat,.rc,.primary{transition:transform .15s}}
+
+/* .153 pull down to refresh: the same chip and steps as RISEN's tab pages (styles.css .ptr), under the sticky bar */
+.ptr{position:fixed;z-index:6;top:calc(var(--safe-t) + 60px);left:50%;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:999px;
+  background:var(--card);border:1px solid var(--hairline);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.45);color:var(--muted);pointer-events:none;white-space:nowrap;
+  transform:translate(-50%,calc(var(--py,0px) - 52px));opacity:var(--po,0)}
+.ptr.snap{transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .3s cubic-bezier(.32,.72,0,1)}
+.ptr .ptrt{font:600 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ptr .ptra,.ptr .ptrs{flex:none}
+.ptr .ptra{transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.ptr .ptrs{display:none}
+.ptr[data-s="arm"]{color:var(--volt)}
+.ptr[data-s="arm"] .ptra{transform:rotate(180deg)}
+.ptr[data-s="busy"] .ptra,.ptr[data-s="done"] .ptra,.ptr[data-s="off"] .ptra{display:none}
+.ptr[data-s="busy"] .ptrs{display:block;animation:ptrspin .8s linear infinite}
+.ptr[data-s="busy"]{color:var(--text)}
+.ptr[data-s="done"]{color:var(--volt)}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .ptr .ptra{transition:none} .ptr[data-s="busy"] .ptrs{animation:none} .ptr.snap{transition:opacity .2s ease} }

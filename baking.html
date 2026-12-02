@@ -20,6 +20,12 @@
   <!-- RISEN BAKING (`.138`): Siza's private Magnolia baking book. The recipe TEXT is loaded once from his own file (magnolia-recipes.json, never on GitHub)
        and kept on the phone; the pictures come from the repo folder assets/baking/<category>/<recipe id>.jpg by themselves (repofolder.js). All drawn by baking.js. -->
   <main id="bk" aria-live="polite"></main>
+  <!-- .153 pull down to refresh, the same chip as RISEN's tab pages (baking.js `Pull`) -->
+  <div class="ptr" id="ptr" data-s="pull" aria-live="polite">
+    <svg class="ptra" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    <svg class="ptrs" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+    <span class="ptrt">Pull to refresh</span>
+  </div>
   <input type="file" id="bkFile" accept=".json,application/json" hidden>
   <input type="file" id="bkPhoto" accept="image/*" hidden>
   <div class="bksheet" id="bkSheet" hidden><div class="bkcard" role="dialog" aria-modal="true" aria-labelledby="bkSheetT"><h2 id="bkSheetT"></h2><p id="bkSheetP"></p><div class="bkrow"><button type="button" class="bkghost" id="bkNo">CANCEL</button><button type="button" class="bkdanger" id="bkYes">DELETE</button></div></div></div>

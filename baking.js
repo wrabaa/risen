@@ -302,6 +302,51 @@
     main.addEventListener('touchend', end); main.addEventListener('touchcancel', () => { if (on) { on = false; reset(true); } });
   })();
 
+  // .153 PULL DOWN TO REFRESH on every Baking screen (menu, category, favourites, recipe): same steps and chip as RISEN's tab pages (app.js `Pull`):
+  // at the very top, pull down past 90 px and let go = ask GitHub (or the backup list) for new / changed pictures now, look for a new release, redraw.
+  (() => {
+    const LOCK = 8, ARM = 90, MAXY = 64, HOLD = 44, el = $('ptr'); if (!el) return;
+    const txt = el.querySelector('.ptrt'), SAY = { pull: 'Pull to refresh', arm: 'Release to refresh', busy: 'Updating', done: '\u2713 Updated', off: 'No internet' };
+    let st = null, busy = false, timer = 0;
+    const put = s => { el.dataset.s = s; txt.textContent = SAY[s]; };
+    const place = (y, o) => { el.style.setProperty('--py', y + 'px'); el.style.setProperty('--po', o); };
+    const hide = () => { el.classList.add('snap'); place(0, 0); clearTimeout(timer); timer = setTimeout(() => { el.classList.remove('snap'); if (!busy) put('pull'); }, 320); };
+    const blocked = e => !!(e.target.closest('input,textarea,select,[contenteditable]') || !$('bkSheet').hidden || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)));
+    document.addEventListener('touchstart', e => {
+      st = null; if (busy || e.touches.length !== 1 || window.scrollY > 0 || blocked(e)) return;
+      st = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, locked: false, dy: 0 };
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!st) return;
+      if (e.touches.length !== 1 || window.scrollY > 0) { st = null; hide(); return; }
+      const t = e.touches[0], dx = t.clientX - st.x0, dy = t.clientY - st.y0;
+      if (!st.locked) {
+        if (dy < -LOCK || (Math.abs(dx) > LOCK && Math.abs(dx) > Math.abs(dy))) { st = null; return; }      // up, or sideways (swipe back): not ours
+        if (dy > LOCK && dy > Math.abs(dx) * 1.5) { st.locked = true; el.classList.remove('snap'); clearTimeout(timer); } else return;
+      }
+      if (e.cancelable) e.preventDefault();
+      st.dy = Math.max(0, dy); const y = Math.min(MAXY, st.dy * .5);
+      place(y, Math.min(1, y / 24)); put(st.dy >= ARM ? 'arm' : 'pull');
+    }, { passive: false });
+    const end = async e => {
+      if (!st) return; const s = st; st = null; if (!s.locked) return;
+      if (e.type !== 'touchend' || s.dy < ARM) { hide(); return; }
+      busy = true; el.classList.add('snap'); place(HOLD, 1); put('busy');
+      const t0 = Date.now(); let ok = navigator.onLine;
+      if (ok) {
+        const jobs = [Pics.sync([], true)];
+        if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(r => r && r.update()));
+        await Promise.race([Promise.allSettled(jobs), new Promise(r => setTimeout(r, 12000))]);
+        try { (await Pics.keys()).forEach(x => aiKeys.add(x)); } catch (_) {}
+        fillPics();
+      }
+      await new Promise(r => setTimeout(r, Math.max(0, 700 - (Date.now() - t0))));
+      put(ok ? 'done' : 'off'); await new Promise(r => setTimeout(r, 900));
+      busy = false; hide();
+    };
+    document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', end, { passive: true });
+  })();
+
   // the RISEN "are you sure?" sheet (never the system confirm)
   function ask(title, text) {
     return new Promise(done => {
