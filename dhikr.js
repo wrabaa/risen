@@ -69,7 +69,7 @@ const Dhikr = (() => {
   const set = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
   const saveCount = debounce(() => set('tasbihCount', count()), 350);
   const saveLog = debounce(() => set('azkarLog', S.settings.azkarLog), 350);
-  const flush = () => { saveCount.flush(); saveLog.flush(); };
+  const flush = () => { saveCount.flush(); saveLog.flush(); saveMine.flush(); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   addEventListener('pagehide', flush);
 
@@ -173,22 +173,43 @@ const Dhikr = (() => {
       return `<button type="button" class="zcard${done ? ' done' : ''}" data-z="${i}">
         <span class="zhead"><span>${String(i + 1).padStart(2, '0')}</span><span>${esc(a.t)}</span></span>
         <span class="ztext" dir="${c ? 'auto' : 'rtl'}">${esc(a.x)}</span>
-        <span class="zfoot"><span>${a.n === 1 ? 'Once' : a.n + ' times'}</span><span class="zpill">${done ? '✓' : left[i]}</span></span></button>`;
+        <span class="zfoot"><span>${c ? '' : (a.n === 1 ? 'Once' : a.n + ' times')}</span><span class="zpill">${done ? '✓' : left[i]}</span></span></button>`;
     };
     $('azkarList').innerHTML = (c
-      ? az.map((a, i) => `<div class="zwrap">${card(a, i)}<button type="button" class="zbin" data-zdel="${esc(a.id)}" aria-label="Delete">${ICON.bin}</button></div>`).join('')
+      ? az.map((a, i) => `<div class="zwrap" data-zid="${esc(a.id)}">${card(a, i)}<button type="button" class="zbin" data-zdel="${esc(a.id)}" aria-label="Delete">${ICON.bin}</button>`
+        + `<span class="ztimes"><button type="button" class="wminus" data-zstep="-1" aria-label="One time less">&minus;</button><span class="zn">${timesText(a.n)}</span><button type="button" class="wminus" data-zstep="1" aria-label="One time more">+</button></span></div>`).join('')
       : az.map(card).join(''))
       + (az.length ? `<button type="button" class="textbtn zagain" id="azkarAgain">Start ${PART_NAME[shownPart]} again</button>` : '');
   }
   const PART_NAME = { m: 'morning', e: 'evening', c: 'custom' };
+  const timesText = n => n === 1 ? 'Once' : n + ' times';
+  // .160 − / + on a custom card changes how many times (1–9999; holding repeats). What is left moves by the same step, never above the new count.
+  const saveMine = debounce(() => set('azkarMine', S.settings.azkarMine), 400);
+  function stepTimes(b) {
+    const w = b.closest('.zwrap'), id = w && w.dataset.zid, arr = mine(), a = arr.find(x => x.id === id); if (!a) return;
+    const n = Math.max(1, Math.min(9999, a.n + Number(b.dataset.zstep))); if (n === a.n) return;
+    const l = log(), was = Number.isFinite(l.c[id]) ? l.c[id] : a.n;
+    l.c[id] = Math.max(0, Math.min(n, was + (n - a.n))); a.n = n; S.settings.azkarMine = arr.slice(); saveMine(); saveLog();
+    w.querySelector('.zn').textContent = timesText(n);
+    const v = l.c[id], card = w.querySelector('.zcard'); card.classList.toggle('done', v === 0); w.querySelector('.zpill').textContent = v === 0 ? '✓' : v;
+    paintCount(doneOf('c'), mine().length);
+  }
   let addOpen = false;
   function paintCount(d, n) { $('azkarCount').innerHTML = n ? `${d}<small>/${n}</small>` : ''; $('azkarBar').style.width = (n ? Math.round(d / n * 100) : 0) + '%'; }
   function openAzkar(p) { shownPart = p; addOpen = false; drawAzkar(); Pages.open('azkarPage'); }
-  function closeAzkar() { saveLog.flush(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
+  function closeAzkar() { saveLog.flush(); saveMine.flush(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
   const page = document.getElementById('azkarPage');
   if (page) {
     $('azkarBack').onclick = closeAzkar;
     $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); shownPart = b.dataset.part; addOpen = false; drawAzkar(); } };
+    { let t1 = null, t2 = null; const L = $('azkarList'); let held = false;               // .160 hold − / + = repeat
+      const stop = () => { clearTimeout(t1); clearInterval(t2); t1 = t2 = null; };
+      L.addEventListener('pointerdown', e => { const b = e.target.closest('[data-zstep]'); if (!b) return; held = false; stop();
+        t1 = setTimeout(() => { held = true; stepTimes(b); t2 = setInterval(() => stepTimes(b), 110); }, 450); });
+      for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) L.addEventListener(ev, e => { if (ev === 'pointerleave' && !e.target.closest('[data-zstep]')) return; stop(); });
+      L.addEventListener('click', e => { const b = e.target.closest('[data-zstep]'); if (!b) return; e.stopImmediatePropagation(); if (held) { held = false; return; } stepTimes(b); }, true);
+      L.addEventListener('contextmenu', e => { if (e.target.closest('[data-zstep]')) e.preventDefault(); });
+    }
     $('azkarList').onclick = async e => {
       if (e.target.closest('#azkarAgain')) {
         if (!(await ask({ title: 'Start again?', text: 'Every card of the ' + PART_NAME[shownPart] + ' goes back to its full count.', ok: 'START AGAIN' }))) return;
