@@ -1062,10 +1062,9 @@ body.usersopen #app>.subpage{pointer-events:auto}
 
 /* .144 DHIKR card (Siza's Home, dhikr.js): azkar on the left, a big invisible tap zone with the tasbih ring on the right */
 .tile.dhikr .tile-body{display:block}
-.dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dkl{display:flex;flex-direction:column;justify-content:flex-start;padding-top:6px;padding-right:12px;border-right:1px solid var(--line);min-width:0}
-.dkr{display:flex;flex-direction:column;gap:8px;min-width:0}
-.dkaz{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 0 19px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;touch-action:manipulation}
+.dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:12px}
+.dkl{display:flex;flex-direction:column;justify-content:flex-start;padding-top:2px;padding-right:12px;border-right:1px solid var(--line);min-width:0}
+.dkaz{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 0 4px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;touch-action:manipulation}
 .dkpart{display:flex;align-items:center;gap:6px;font:600 20px/1 Oswald,sans-serif;text-transform:uppercase;color:var(--volt)}
 .dkpart .icon{width:18px;height:18px;stroke:var(--volt)}
 .dkar{font:600 19px/1.3 "SF Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;text-align:right}
@@ -1076,19 +1075,19 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .dkgap{flex:1;min-height:6px}
 .dkbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .dkbar i{display:block;height:100%;border-radius:3px;background:var(--volt)}
-.dktools{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.dktools{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
 .dktools .wminus,.dkbtn{width:44px;height:44px}
 .dkbtn{flex:none;border-radius:50%;border:1px solid var(--line);background:var(--press);color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;transition:border-color 1s linear}
 .dkbtn .icon{width:18px;height:18px}
 .dkbtn.holding{border-color:var(--danger)}
-.dktap{min-width:0;padding:0 4px 4px;border:0;border-radius:16px;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+.dktap{min-width:0;padding:0 4px;border:0;border-radius:16px;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
 .dktap:active .dkring{transform:scale(.96)}
-.dkring{position:relative;flex:none;width:128px;height:128px;border-radius:50%;display:grid;place-items:center;transition:box-shadow .3s ease,transform .18s var(--spring)}
-.dkring svg{position:absolute;inset:0;width:128px;height:128px;transform:rotate(-90deg)}
+.dkring{position:relative;flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;transition:box-shadow .3s ease,transform .18s var(--spring)}
+.dkring svg{position:absolute;inset:0;width:112px;height:112px;transform:rotate(-90deg)}
 .dktrack{fill:none;stroke:var(--line);stroke-width:8}
 .dkarc{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke .3s ease,stroke-dashoffset .25s var(--ease)}
 .dknum{position:relative;display:flex;flex-direction:column;align-items:center}
-.dknum b{font:700 44px/1 Oswald,sans-serif}
+.dknum b{font:700 40px/1 Oswald,sans-serif}
 .dknum small{font:500 14px Oswald,sans-serif;letter-spacing:.06em;color:var(--muted)}
 .dknum em{font:600 14px Oswald,sans-serif;font-style:normal;letter-spacing:.06em;color:var(--volt)}
 .dkname{max-width:100%;font:600 15px/1.3 "SF Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

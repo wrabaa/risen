@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-02.5)
+## Status (release 2026-12-02.6)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -363,6 +363,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `.146` TASBIH sheet (Siza): the add form (new dhikr, target, + ADD) is at the TOP under DONE, the list below it; its + ADD is a little thinner (48 px instead of 54). SWIPE RIGHT on the sheet closes it (follows the finger, past 40 % of the width or a quick flick past 20 % = close, else springs back; never from a text field; `#tsCard` in `dhikr.js`). iPhone test pending.
 - `.147` DHIKR card (Siza): the right half moved UP: both halves now start at the top (the ring right under the title line, Azkar level with it; no more centring / 190 px minimum on the tap zone), so the card is shorter. iPhone test pending.
 - `.148` DHIKR card (Siza): no empty space under Azkar any more: the left half fills the card's height (`.dkgap` spacer), MORNING + the Arabic title sit level with the top of the ring, the 0/25 + Open + bar sit at the bottom, level with the − · reset · list row. iPhone test pending.
+- `.149` DHIKR card COMPACT (Siza): the ring is 112 px (was 128, number 40 px) right under the title, the dhikr name tight under it; the − · reset · list row runs along the BOTTOM of the whole card under a line, buttons on the right (`.dktools` spans both columns; `.dkr` is gone). Left half still fills its height (top level with the ring, 0/25 + bar level with the dhikr name). Card ~283 px high at 375 wide (was ~330). iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41) is written at the bottom of `assets/exercises/README.md` ("PLANNED: more free-weight exercises"); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## To-do (in this order — do ONLY what Siza / the planner sends, one step at a time)

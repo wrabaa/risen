@@ -1,7 +1,7 @@
 // DHIKR card (.144, Siza's Home only: tile {title:'Dhikr', only:'me'} under PRAYER in app.js; #azkarPage and #tasbihSheet in index.html).
 // Left half = AZKAR (morning from Fajr to Asr, evening from Asr to Fajr; texts and counts from Hisn al-Muslim, Saeed al-Qahtani; Siza checks the wording),
 // tap = the Azkar page, where each card counts down by tap.
-// Right half = the TASBIH counter: one big invisible tap zone with a ring in it, and under it one row (.145, moved back from the left): − (one back) · reset (HOLD 1 s, a quick tap only says so) · list (the tasabih sheet). The ring is lime, orange from 65 % of the target, then
+// Right half = the TASBIH counter: one big invisible tap zone with a ring in it. Under the whole card one row, buttons on the right (.149, compact): − (one back) · reset (HOLD 1 s, a quick tap only says so) · list (the tasabih sheet). The ring is lime, orange from 65 % of the target, then
 // orange → red from 80 %, red from the target on; hitting the target flashes lime with ✓ DONE. It never resets by itself: only the held reset does.
 // Nothing new in the database: all in settings (so Export / Import / Reset carry it):
 //   tasbihCount  number           tasbihList  [{id, text, target}] (the user's own list; built-in ones can be deleted too; 'free' = Free count, always there)
@@ -135,11 +135,11 @@ const Dhikr = (() => {
           <span class="dkbar"><i style="width:${Math.round(d / az.length * 100)}%"></i></span>
         </button>
 </div>
-      <div class="dkr"><button type="button" class="dktap" data-dhikr="count" aria-label="Count one">${ringHtml()}<span class="dkname" dir="auto">${esc(tp.text)}</span></button>
+      <button type="button" class="dktap" data-dhikr="count" aria-label="Count one">${ringHtml()}<span class="dkname" dir="auto">${esc(tp.text)}</span></button>
         <div class="dktools">
           <button type="button" class="wminus" data-dhikr="undo" aria-label="Take one back"${n ? '' : ' disabled'}>&minus;</button>
           <button type="button" class="dkbtn" data-dhikr="reset" aria-label="Hold to reset the counter">${ICON.reset}</button>
-          <button type="button" class="dkbtn" data-dhikr="list" aria-label="Tasabih list">${ICON.list}</button></div></div></div>`;
+          <button type="button" class="dkbtn" data-dhikr="list" aria-label="Tasabih list">${ICON.list}</button></div></div>`;
   }
   const peek = () => { const p = part(); return `${count()}/${pick().target} · Azkar ${doneOf(p)}/${items(p).length}`; };
   function click(b) {                                          // a tap on one of the card's controls (app.js passes [data-dhikr] here)
