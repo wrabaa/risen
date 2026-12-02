@@ -1172,3 +1172,6 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .tpeek.center{margin:0 auto;padding-right:26px;max-width:none;font-size:24px;font-weight:700;line-height:1;text-align:center;pointer-events:none}
 .tpeek.center small{font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--muted);margin:0 0 0 6px}
 .tpeek.center.red{color:var(--ramadan-red);font-size:24px}
+
+/* .157 the pull-to-refresh chip on an INNER page: above the sub-pages, under their "<" bar */
+.ptr.sub{position:fixed;z-index:40;top:calc(env(safe-area-inset-top) + 58px)}

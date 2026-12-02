@@ -488,9 +488,15 @@
     const hide=()=>{ el.classList.add('snap'); place(0,0); clearTimeout(timer); timer=setTimeout(()=>{ el.classList.remove('snap'); if(!busy) put('pull'); },320); };
     function start(e){
       st=null; if(busy||e.touches.length!==1||app.classList.contains('hidden')) return;
-      const view=e.currentTarget;
-      if(view.hidden||view.scrollTop>0||e.target.closest(BLOCK)||typing()||overlay()) return;
-      if(view.id==='view-gym'&&!$('gymLog').hidden) return;                                   // a running workout is never disturbed
+      const view=e.currentTarget, sub=view.classList.contains('subpage');
+      if(sub){                                                                                // .157 an inner page (not the Azkar page, not a coach's user pages)
+        if(!view.classList.contains('open')||view.id==='azkarPage'||document.body.classList.contains('usersopen')||!$('gymLog').hidden) return;
+        if(view.scrollTop>0||e.target.closest(BLOCK)||typing()||document.querySelector('.sheet-wrap:not([hidden]),.pviewer.open')) return;
+      } else {
+        if(view.hidden||view.scrollTop>0||e.target.closest(BLOCK)||typing()||overlay()) return;
+        if(view.id==='view-gym'&&!$('gymLog').hidden) return;                                   // a running workout is never disturbed
+      }
+      el.classList.toggle('sub',sub);
       st={view,x0:e.touches[0].clientX,y0:e.touches[0].clientY,locked:false,dy:0};
     }
     function move(e){
@@ -526,7 +532,7 @@
       if(!$('view-home').hidden) drawHome();
       return true;
     }
-    document.querySelectorAll('.view').forEach(v=>{
+    document.querySelectorAll('.view,.subpage:not(#azkarPage)').forEach(v=>{
       v.addEventListener('touchstart',start,{passive:true}); v.addEventListener('touchmove',move,{passive:false});
       v.addEventListener('touchend',end,{passive:true}); v.addEventListener('touchcancel',end,{passive:true});
     });
