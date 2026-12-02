@@ -118,6 +118,16 @@
       <div id="medBody"></div>
     </section>
     <!-- Instructor (.124): a USER's own pages. Nothing here ever reads or writes the owner's own program, supplements or history. -->
+    <!-- .144 Home > DHIKR card (Siza's Home): the Azkar page (dhikr.js) -->
+    <section class="subpage" id="azkarPage" aria-hidden="true">
+      <div class="subtop"><button class="iconbtn" id="azkarBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Azkar</h1><span class="azcount" id="azkarCount"></span></div>
+      <div class="azbody">
+        <div class="segs azseg" id="azkarSeg" role="tablist"><button type="button" role="tab" data-part="m">MORNING</button><button type="button" role="tab" data-part="e">EVENING</button></div>
+        <div class="azbar"><i id="azkarBar"></i></div>
+        <p class="aznote">Tap a card each time you say it: it counts down and turns lime when done. Source: Hisn al-Muslim (Saeed al-Qahtani).</p>
+        <div id="azkarList"></div>
+      </div>
+    </section>
     <section class="subpage" id="userPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" id="uBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="uTitle">User</h1></div>
       <div id="userBody"></div>
@@ -315,6 +325,21 @@
     </div>
   </div>
   <!-- Home (me.html only) > MUSIC card: the songs on this phone -->
+  <!-- .144 Home > DHIKR card: the tasabih list (the list button on the card) -->
+  <div class="sheet-wrap" id="tasbihSheet" hidden>
+    <div class="sheet">
+      <h2>Tasbih</h2><span class="saved" id="tsSaved" aria-live="polite">✓ Saved</span>
+      <button class="prtopdone" type="button" id="tsDone">DONE</button>
+      <p>Tap one to count it on Home. The number on the right is its target.</p>
+      <div class="tslist" id="tsList"></div>
+      <form id="tsForm" autocomplete="off">
+        <div class="label" style="margin-top:14px">Add your own</div>
+        <input class="field" id="tsText" type="text" maxlength="80" dir="auto" placeholder="Dhikr" enterkeyhint="next">
+        <input class="field" id="tsTarget" type="text" inputmode="numeric" maxlength="4" placeholder="Target (e.g. 100)" enterkeyhint="done">
+        <button class="primary nogl" type="submit">+ ADD</button>
+      </form>
+    </div>
+  </div>
   <div class="sheet-wrap" id="musicSheet" hidden>
     <div class="sheet">
       <h2>My songs</h2>
@@ -366,6 +391,7 @@
 <script src="prayer.js"></script>
 <script src="music.js"></script>
 <script src="app.js"></script>
+<script src="dhikr.js"></script>
 <script src="library.js"></script>
 <script src="repofolder.js"></script>
 <script src="media.js"></script>

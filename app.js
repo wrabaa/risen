@@ -167,6 +167,7 @@
         <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
         <div class="prow">${cols}</div>${hj?`<div class="phij">${esc(hj)}</div>`:''}</div>`;
     }},
+    {title:'Dhikr', only:'me', cls:'dhikr', html(){ return typeof Dhikr!=='undefined'?Dhikr.tileHtml():''; }},       // .144 (Siza's Home only): azkar on the left, the tasbih counter on the right (dhikr.js)
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
       const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
@@ -286,6 +287,7 @@
         return {html:e(wTitle(w).split(' · ').slice(0,3).join(' · '))};
       }
       if(t.title==='Prayer'&&typeof Prayer!=='undefined'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
+      if(t.title==='Dhikr'&&typeof Dhikr!=='undefined') return {html:e(Dhikr.peek())};
       if(t.title==='Supplements'&&typeof Meds!=='undefined'){ const s=Meds.homeInfo(); if(!s.hasMeds||!s.total) return null; return s.pick?{html:e(s.pick.m.name)}:{html:'All done ✓'}; }
       if(t.title==='Water'){ const g=waterToday(), goal=waterGoal(); return g>=goal?{html:'Done ✓'}:{html:(goal-g)+' to go'}; }
       if(t.title==='Coffee'){ const total=coffeeMonth().reduce((n,c)=>n+(Number(c.price)||0),0); return {html:'$'+total.toFixed(2)}; }
@@ -328,7 +330,7 @@
   }
   // The minute timer: only the tiles that depend on the clock (SUPPLEMENTS, CLASSES, WATER) are looked at, and one is redrawn only when what it says has really
   // changed. A new day redraws the greeting and the tiles. It never touches the top bar or the profile photo.
-  const CLOCK_TILES=['Supplements','Classes','Water','Prayer'];
+  const CLOCK_TILES=['Supplements','Classes','Water','Prayer','Dhikr'];
   function tickHome(){
     if(dayKey(new Date())!==homeDay) return drawHome();
     for(const name of CLOCK_TILES){
@@ -531,6 +533,7 @@
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
     if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev(); else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }        // a tap anywhere on a minimized card shows it again (never presses its buttons)
+    const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }          // .144 the DHIKR card (dhikr.js)
     if(e.target.closest('[data-prayer]')){ openPrayer(); return; }                      // the gear on the PRAYER card
     const w=e.target.closest('[data-water]');                                        // the − and the gear never add a glass
     if(w){ if(w.dataset.water==='minus'&&waterToday()>0){ setWaterToday(waterToday()-1); renderHome(); Motion.count(document.querySelector('.tile.water'),380); } else if(w.dataset.water==='goal') openWaterGoal(); return; }

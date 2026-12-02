@@ -1,0 +1,219 @@
+// DHIKR card (.144, Siza's Home only: tile {title:'Dhikr', only:'me'} under PRAYER in app.js; #azkarPage and #tasbihSheet in index.html).
+// Left half = AZKAR (morning from Fajr to Asr, evening from Asr to Fajr; texts and counts from Hisn al-Muslim, Saeed al-Qahtani; Siza checks the wording),
+// tap = the Azkar page, where each card counts down by tap. Under it, one row: − (one back) · reset (HOLD 1 s, a quick tap only says so) · list (the tasabih sheet).
+// Right half = the TASBIH counter: the whole half is one big invisible tap zone with a ring in it. The ring is lime, orange from 65 % of the target, then
+// orange → red from 80 %, red from the target on; hitting the target flashes lime with ✓ DONE. It never resets by itself: only the held reset does.
+// Nothing new in the database: all in settings (so Export / Import / Reset carry it):
+//   tasbihCount  number           tasbihList  [{id, text, target}] (the user's own list; built-in ones can be deleted too; 'free' = Free count, always there)
+//   tasbihPick   id               azkarLog    {date:'YYYY-MM-DD', m:[left per card], e:[left per card]} (a new day starts fresh)
+const Dhikr = (() => {
+  const AZ_M = [
+    { t: 'Ayat al-Kursi', n: 1, x: 'أعوذ بالله من الشيطان الرجيم. الله لا إله إلا هو الحي القيوم، لا تأخذه سنة ولا نوم، له ما في السماوات وما في الأرض، من ذا الذي يشفع عنده إلا بإذنه، يعلم ما بين أيديهم وما خلفهم، ولا يحيطون بشيء من علمه إلا بما شاء، وسع كرسيه السماوات والأرض، ولا يؤوده حفظهما، وهو العلي العظيم' },
+    { t: 'Al-Ikhlas', n: 3, x: 'بسم الله الرحمن الرحيم. قل هو الله أحد، الله الصمد، لم يلد ولم يولد، ولم يكن له كفوا أحد' },
+    { t: 'Al-Falaq', n: 3, x: 'بسم الله الرحمن الرحيم. قل أعوذ برب الفلق، من شر ما خلق، ومن شر غاسق إذا وقب، ومن شر النفاثات في العقد، ومن شر حاسد إذا حسد' },
+    { t: 'An-Nas', n: 3, x: 'بسم الله الرحمن الرحيم. قل أعوذ برب الناس، ملك الناس، إله الناس، من شر الوسواس الخناس، الذي يوسوس في صدور الناس، من الجنة والناس' },
+    { t: '', n: 1, x: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر' },
+    { t: '', n: 1, x: 'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور' },
+    { t: 'Sayyid al-Istighfar', n: 1, x: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت' },
+    { t: '', n: 4, x: 'اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدا عبدك ورسولك' },
+    { t: '', n: 1, x: 'اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر' },
+    { t: '', n: 3, x: 'اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت' },
+    { t: '', n: 7, x: 'حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم' },
+    { t: '', n: 1, x: 'اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي' },
+    { t: '', n: 1, x: 'اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءا أو أجره إلى مسلم' },
+    { t: '', n: 3, x: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء، وهو السميع العليم' },
+    { t: '', n: 3, x: 'رضيت بالله ربا، وبالإسلام دينا، وبمحمد صلى الله عليه وسلم نبيا' },
+    { t: '', n: 1, x: 'يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين' },
+    { t: '', n: 1, x: 'أصبحنا وأصبح الملك لله رب العالمين، اللهم إني أسألك خير هذا اليوم: فتحه، ونصره، ونوره، وبركته، وهداه، وأعوذ بك من شر ما فيه وشر ما بعده' },
+    { t: '', n: 1, x: 'أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفا مسلما وما كان من المشركين' },
+    { t: '', n: 100, x: 'سبحان الله وبحمده' },
+    { t: '', n: 10, x: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير' },
+    { t: 'Once a day, morning', n: 100, x: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير' },
+    { t: '', n: 3, x: 'سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته' },
+    { t: '', n: 1, x: 'اللهم إني أسألك علما نافعا، ورزقا طيبا، وعملا متقبلا' },
+    { t: '', n: 100, x: 'أستغفر الله وأتوب إليه' },
+    { t: '', n: 10, x: 'اللهم صل وسلم على نبينا محمد' }
+  ];
+  const AZ_E = [
+    AZ_M[0], AZ_M[1], AZ_M[2], AZ_M[3],
+    { t: '', n: 1, x: 'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر' },
+    { t: '', n: 1, x: 'اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير' },
+    AZ_M[6],
+    { t: '', n: 4, x: 'اللهم إني أمسيت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدا عبدك ورسولك' },
+    { t: '', n: 1, x: 'اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر' },
+    AZ_M[9], AZ_M[10], AZ_M[11], AZ_M[12], AZ_M[13], AZ_M[14], AZ_M[15],
+    { t: '', n: 1, x: 'أمسينا وأمسى الملك لله رب العالمين، اللهم إني أسألك خير هذه الليلة: فتحها، ونصرها، ونورها، وبركتها، وهداها، وأعوذ بك من شر ما فيها وشر ما بعدها' },
+    { t: '', n: 1, x: 'أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفا مسلما وما كان من المشركين' },
+    AZ_M[18], AZ_M[19],
+    { t: '', n: 3, x: 'أعوذ بكلمات الله التامات من شر ما خلق' },
+    AZ_M[24]
+  ];
+  const FREE = { id: 'free', text: 'Free count', target: 100 };
+  const DEF_LIST = [
+    { id: 't1', text: 'سبحان الله وبحمده', target: 100 },
+    { id: 't2', text: 'أستغفر الله', target: 100 },
+    { id: 't3', text: 'لا إله إلا الله', target: 100 },
+    { id: 't4', text: 'سبحان الله', target: 33 },
+    { id: 't5', text: 'الحمد لله', target: 33 },
+    { id: 't6', text: 'الله أكبر', target: 34 }
+  ];
+  const C = 2 * Math.PI * 56;                                  // the ring's length (r 56 in a 128 box)
+  const ICON = {
+    sun: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+    moon: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    reset: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+    list: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+    bin: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+  };
+  const set = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
+  const saveCount = debounce(() => set('tasbihCount', count()), 350);
+  const saveLog = debounce(() => set('azkarLog', S.settings.azkarLog), 350);
+  const flush = () => { saveCount.flush(); saveLog.flush(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  addEventListener('pagehide', flush);
+
+  // ---- tasbih ----
+  const count = () => Math.max(0, Number(S.settings.tasbihCount) || 0);
+  const list = () => Array.isArray(S.settings.tasbihList) ? S.settings.tasbihList : DEF_LIST;
+  const pick = () => { const id = S.settings.tasbihPick; return id === 'free' ? FREE : (list().find(x => x.id === id) || list()[0] || FREE); };
+  const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const rgbOf = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  let pulse = false, pulseT = null;
+  function look(n, target) {                                   // ring colour + glow for this count (named colours from styles.css)
+    const lime = rgbOf(cssVar('--volt') || '#CCFF00'), orange = rgbOf(cssVar('--tasbih-orange') || '#FF9F1C'), red = rgbOf(cssVar('--tasbih-red') || '#FF3B30');
+    const f = n / Math.max(1, target);
+    let c = lime, a = 0.22;
+    if (pulse) { c = lime; a = 0.55; }
+    else if (f >= 0.8) { const k = Math.min(1, (f - 0.8) / 0.2); c = orange.map((v, i) => Math.round(v + (red[i] - v) * k)); a = 0.24 + 0.16 * k; }
+    else if (f >= 0.65) c = orange;
+    return { stroke: `rgb(${c.join(',')})`, glow: `0 0 28px rgba(${c.join(',')},${a})` };
+  }
+  function ringHtml() {
+    const n = count(), p = pick(), lk = look(n, p.target), off = C - C * Math.min(n, p.target) / p.target;
+    return `<span class="dkring" style="box-shadow:${lk.glow}"><svg viewBox="0 0 128 128" aria-hidden="true"><circle class="dktrack" cx="64" cy="64" r="56"/><circle class="dkarc" cx="64" cy="64" r="56" style="stroke:${lk.stroke};stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${off.toFixed(1)}"/></svg>`
+      + `<span class="dknum"><b>${n}</b>${pulse ? '<em>✓ DONE</em>' : `<small>/${p.target}</small>`}</span></span>`;
+  }
+  function paint() {                                           // redraw only the ring (fast: a tap never redraws the whole card)
+    const z = document.querySelector('#tiles .dktap'); if (!z) return;
+    z.querySelector('.dkring').outerHTML = ringHtml();
+    const m = document.querySelector('#tiles .dktools [data-dhikr="undo"]'); if (m) m.disabled = count() === 0;
+  }
+  function tap() {
+    const n = count() + 1, t = pick().target; S.settings.tasbihCount = n; saveCount();
+    if (n === t) { pulse = true; clearTimeout(pulseT); pulseT = setTimeout(() => { pulse = false; paint(); }, 1200); }
+    paint();
+  }
+  function undo() { if (!count()) return; pulse = false; S.settings.tasbihCount = count() - 1; saveCount(); paint(); }
+  // HOLD to reset: 1 s on the button (its edge turns red while held); a quick tap only says how
+  let holdT = null, held = false;
+  function holdStart(b) { held = false; b.classList.add('holding'); clearTimeout(holdT); holdT = setTimeout(() => { held = true; b.classList.remove('holding'); pulse = false; S.settings.tasbihCount = 0; saveCount(); saveCount.flush(); paint(); Motion.pop(b); }, 1000); }
+  function holdEnd(b, quick) { clearTimeout(holdT); b.classList.remove('holding'); if (quick && !held) toast('Hold to reset'); held = false; }
+
+  // ---- azkar ----
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function part() {                                            // 'm' from Fajr to Asr, else 'e' (the phone's own prayer times; a fallback by the clock)
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+    try { const t = Prayer.times(now, prayerPlace(), prayerOffs()); return m >= t.fajr && m < t.asr ? 'm' : 'e'; } catch (_) { return m >= 240 && m < 900 ? 'm' : 'e'; }
+  }
+  const items = p => p === 'm' ? AZ_M : AZ_E;
+  function log() {
+    let l = S.settings.azkarLog;
+    if (!l || l.date !== todayKey() || !Array.isArray(l.m) || l.m.length !== AZ_M.length || !Array.isArray(l.e) || l.e.length !== AZ_E.length)
+      l = S.settings.azkarLog = { date: todayKey(), m: AZ_M.map(a => a.n), e: AZ_E.map(a => a.n) };
+    return l;
+  }
+  const doneOf = p => log()[p].filter(v => v === 0).length;
+
+  // ---- the card ----
+  function tileHtml() {
+    const p = part(), az = items(p), d = doneOf(p), n = count(), tp = pick();
+    return `<div class="dk"><div class="dkl">
+        <button type="button" class="dkaz" data-dhikr="azkar" aria-label="Open ${p === 'm' ? 'morning' : 'evening'} azkar">
+          <span class="dkpart">${p === 'm' ? ICON.sun : ICON.moon}${p === 'm' ? 'Morning' : 'Evening'}</span>
+          <span class="dkar" dir="rtl">${p === 'm' ? 'أذكار الصباح' : 'أذكار المساء'}</span>
+          <span class="dkrow"><span class="dkn">${d}<small>/${az.length}</small></span><span class="dkopen">Open ›</span></span>
+          <span class="dkbar"><i style="width:${Math.round(d / az.length * 100)}%"></i></span>
+        </button>
+        <div class="dktools">
+          <button type="button" class="wminus" data-dhikr="undo" aria-label="Take one back"${n ? '' : ' disabled'}>&minus;</button>
+          <button type="button" class="dkbtn" data-dhikr="reset" aria-label="Hold to reset the counter">${ICON.reset}</button>
+          <button type="button" class="dkbtn" data-dhikr="list" aria-label="Tasabih list">${ICON.list}</button>
+        </div></div>
+      <button type="button" class="dktap" data-dhikr="count" aria-label="Count one">${ringHtml()}<span class="dkname" dir="auto">${esc(tp.text)}</span></button></div>`;
+  }
+  const peek = () => { const p = part(); return `${count()}/${pick().target} · Azkar ${doneOf(p)}/${items(p).length}`; };
+  function click(b) {                                          // a tap on one of the card's controls (app.js passes [data-dhikr] here)
+    const a = b.dataset.dhikr;
+    if (a === 'count') tap(); else if (a === 'undo') undo(); else if (a === 'list') openList(); else if (a === 'azkar') openAzkar(part());
+  }
+  // the reset button is pressed and HELD (pointer events on the Home tiles)
+  const tiles = document.getElementById('tiles');
+  if (tiles) {
+    tiles.addEventListener('pointerdown', e => { const b = e.target.closest('[data-dhikr="reset"]'); if (b) holdStart(b); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => tiles.addEventListener(ev, e => { const b = document.querySelector('#tiles [data-dhikr="reset"].holding'); if (b && (ev !== 'pointerleave' || e.target.closest('[data-dhikr="reset"]'))) holdEnd(b, ev === 'pointerup'); }, true));
+    tiles.addEventListener('contextmenu', e => { if (e.target.closest('[data-dhikr]')) e.preventDefault(); });
+  }
+
+  // ---- the Azkar page (sub-page #azkarPage) ----
+  let shownPart = 'm';
+  function drawAzkar() {
+    const l = log(), az = items(shownPart), left = l[shownPart], d = left.filter(v => v === 0).length;
+    $('azkarCount').innerHTML = `${d}<small>/${az.length}</small>`;
+    document.querySelectorAll('#azkarSeg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.part === shownPart)));
+    $('azkarBar').style.width = Math.round(d / az.length * 100) + '%';
+    $('azkarList').innerHTML = az.map((a, i) => {
+      const done = left[i] === 0;
+      return `<button type="button" class="zcard${done ? ' done' : ''}" data-z="${i}">
+        <span class="zhead"><span>${String(i + 1).padStart(2, '0')}</span><span>${esc(a.t)}</span></span>
+        <span class="ztext" dir="rtl">${esc(a.x)}</span>
+        <span class="zfoot"><span>${a.n === 1 ? 'Once' : a.n + ' times'}</span><span class="zpill">${done ? '✓' : left[i]}</span></span></button>`;
+    }).join('') + `<button type="button" class="textbtn zagain" id="azkarAgain">Start ${shownPart === 'm' ? 'morning' : 'evening'} again</button>`;
+  }
+  function openAzkar(p) { shownPart = p; drawAzkar(); Pages.open('azkarPage'); }
+  function closeAzkar() { saveLog.flush(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
+  const page = document.getElementById('azkarPage');
+  if (page) {
+    $('azkarBack').onclick = closeAzkar;
+    $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { shownPart = b.dataset.part; drawAzkar(); } };
+    $('azkarList').onclick = async e => {
+      if (e.target.closest('#azkarAgain')) {
+        if (!(await ask({ title: 'Start again?', text: 'Every card of the ' + (shownPart === 'm' ? 'morning' : 'evening') + ' goes back to its full count.', ok: 'START AGAIN' }))) return;
+        const l = log(); l[shownPart] = items(shownPart).map(a => a.n); saveLog(); drawAzkar(); return;
+      }
+      const c = e.target.closest('[data-z]'); if (!c) return;
+      const i = +c.dataset.z, l = log(); if (!(l[shownPart][i] > 0)) return;
+      l[shownPart][i] -= 1; saveLog();
+      const v = l[shownPart][i], pill = c.querySelector('.zpill');
+      if (v === 0) { c.classList.add('done'); pill.textContent = '✓'; Motion.pop(pill); const az = items(shownPart), d = l[shownPart].filter(x => x === 0).length;
+        $('azkarCount').innerHTML = `${d}<small>/${az.length}</small>`; $('azkarBar').style.width = Math.round(d / az.length * 100) + '%'; }
+      else pill.textContent = v;
+    };
+  }
+
+  // ---- the tasabih list (sheet #tasbihSheet): pick the one the counter shows, add your own, delete ----
+  function drawList() {
+    const cur = pick().id, rows = [FREE, ...list()];
+    $('tsList').innerHTML = rows.map(x => `<div class="tsrow${x.id === cur ? ' on' : ''}"><button type="button" class="tspick" data-ts="${esc(x.id)}"><span class="tstext" dir="auto">${esc(x.text)}</span><span class="tstarget">${x.target}</span></button>`
+      + (x.id === 'free' ? '<span class="tsbinph"></span>' : `<button type="button" class="tsbin" data-tsdel="${esc(x.id)}" aria-label="Delete">${ICON.bin}</button>`) + '</div>').join('');
+  }
+  function openList() { drawList(); $('tsText').value = ''; $('tsTarget').value = '100'; $('tasbihSheet').hidden = false; }
+  function closeList() { $('tasbihSheet').hidden = true; if (typeof renderHome === 'function') renderHome(); }
+  if (document.getElementById('tasbihSheet')) {
+    $('tsDone').onclick = closeList;
+    $('tasbihSheet').addEventListener('click', e => { if (e.target === $('tasbihSheet')) closeList(); });
+    $('tsList').onclick = async e => {
+      const del = e.target.closest('[data-tsdel]');
+      if (del) { if (!(await ask({ title: 'Delete this dhikr?', ok: 'DELETE', danger: true }))) return;
+        const id = del.dataset.tsdel; await set('tasbihList', list().filter(x => x.id !== id)); if (S.settings.tasbihPick === id) await set('tasbihPick', (list()[0] || FREE).id); drawList(); return; }
+      const p = e.target.closest('[data-ts]'); if (p) { await set('tasbihPick', p.dataset.ts); drawList(); savedFlash('tsSaved'); }
+    };
+    $('tsForm').onsubmit = async e => {
+      e.preventDefault(); const text = $('tsText').value.trim(), target = Math.max(1, Math.min(9999, Math.round(Number($('tsTarget').value) || 100)));
+      if (!text) { toast('Write the dhikr first'); return; }
+      const item = { id: 'u' + Date.now().toString(36), text, target };
+      document.activeElement.blur();
+      await set('tasbihList', [...list(), item]); await set('tasbihPick', item.id); $('tsText').value = ''; drawList(); savedFlash('tsSaved');
+    };
+  }
+  return { tileHtml, peek, click, flush };
+})();
