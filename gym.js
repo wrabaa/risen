@@ -677,5 +677,19 @@ const Gym = (() => {
   }
   ready.then(() => followLibrary());
 
-  return { open, openToday, start, reset, flush, followLibrary, openLibrary };
+  // .164 a coach's program file fills the days it has (each such day's exercises are REPLACED; other days, history and the running workout's logic stay as they are)
+  async function loadDays(days) {
+    for (const [k, list] of Object.entries(days)) {
+      const d = Number(k); if (!(d >= 1 && d <= 7) || !Array.isArray(list)) continue;
+      const rec = await ensureDay(d);
+      rec.exercises = list.filter(x => x && x.exerciseId).map(x => isCardio(x.exerciseId)
+        ? { exerciseId: x.exerciseId, min: x.min ?? null, speed: x.speed ?? null, incline: x.incline ?? null }
+        : { exerciseId: x.exerciseId, sets: Math.max(1, Math.min(20, Math.round(Number(x.sets) || 3))), kg: Number(x.kg) || 0, reps: Math.max(0, Math.round(Number(x.reps) || 0)) });
+      rec.name = workoutTitle(rec);
+      if (!rec.exercises.length) delete rec.since; else if (!rec.since) rec.since = dayKey(new Date());
+      await RisenDB.saveWorkout(rec);
+    }
+    syncDraft();
+  }
+  return { open, openToday, start, reset, flush, followLibrary, openLibrary, loadDays };
 })();

@@ -328,5 +328,50 @@ const Coach = (() => {
   $('ueBack').onclick = () => Pages.close('userSuppEdit');
   $('ueDone').onclick = () => Pages.close('userSuppEdit');
 
+  // ---- .164 LOAD A COACH FILE (every phone): the file SEND makes. Customs first (so the days can use them), then the days, then the supplements. ----
+  const DAYNAME = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  async function loadFile(file) {
+    let data = null;
+    try { data = JSON.parse(await file.text()); } catch (e) {}
+    if (!data || data.app !== 'risen-coach' || typeof data.days !== 'object' || !data.days) return toast('That is not a RISEN coach file');
+    if (data.version > 1) return toast('This file is from a newer RISEN. Update the app first (pull down on Home).');
+    const days = Object.keys(data.days).filter(k => Array.isArray(data.days[k]) && data.days[k].length).map(Number).filter(d => d >= 1 && d <= 7).sort();
+    const supps = Array.isArray(data.supps) ? data.supps.filter(s => s && s.name && Array.isArray(s.times) && s.times.length) : [];
+    const nEx = days.reduce((n, d) => n + data.days[d].length, 0);
+    if (!nEx && !supps.length) return toast('This file is empty');
+    const coach = String(data.coach || 'your coach');
+    const lines = [];
+    if (nEx) lines.push(`${nEx} exercise${nEx === 1 ? '' : 's'} on ${days.map(d => DAYNAME[d]).join(', ')}. Those days in your program are replaced; your other days and your history stay.`);
+    if (supps.length) lines.push(`${supps.length} supplement${supps.length === 1 ? '' : 's'}: ${supps.map(s => s.name).join(', ')}. Added to your own (loading a newer file from ${coach} updates them, no doubles).`);
+    if (!(await ask({ title: 'Load program from ' + coach + '?', text: lines.join('\n\n'), ok: 'LOAD' }))) return;
+    try {
+      for (const c of (Array.isArray(data.customs) ? data.customs : [])) {               // the coach's own exercises, same id, so his days point at them
+        if (!c || !c.id || !c.name) continue;
+        const have = S.exercises.find(x => x.id === c.id);
+        if (have) { if (have.custom) { have.name = c.name; have.muscle = c.muscle || have.muscle; await RisenDB.saveExercise(have); } continue; }
+        const ex = await RisenDB.saveExercise({ id: c.id, name: c.name, muscle: c.muscle || 'Custom', notes: c.notes || '', custom: true }); S.exercises.push(ex);
+      }
+      const known = new Set([...(typeof LIBRARY !== 'undefined' ? LIBRARY.map(x => x.id) : []), ...S.exercises.map(x => x.id)]);
+      const clean = {}; let skipped = 0;
+      for (const d of days) clean[d] = data.days[d].filter(x => { const ok = x && x.exerciseId && (known.size < 2 || known.has(x.exerciseId) || String(x.exerciseId).startsWith('lib-')); if (!ok) skipped++; return ok; });
+      if (nEx) await Gym.loadDays(clean);
+      for (const s of supps) {                                                         // id 'coach-<id>': a newer file from the same coach updates the same supplement
+        const id = 'coach-' + String(s.id || s.name), old = S.meds.find(m => m.id === id);
+        const rec = { id, name: String(s.name).trim(), dose: String(s.dose || '').trim(), times: [...new Set(s.times.filter(t => /^\d\d:\d\d$/.test(t)))].sort(),
+          freq: s.freq === 'weekly' || s.freq === 'days' ? s.freq : 'daily', days: s.freq === 'daily' ? [] : (Array.isArray(s.days) ? s.days.filter(n => n >= 1 && n <= 7) : []),
+          food: s.food || 'any', notes: String(s.notes || '').trim(), paused: old ? !!old.paused : false, created: old ? old.created : new Date().toISOString() };
+        if (!rec.times.length) continue;
+        if (rec.freq !== 'daily' && !rec.days.length) rec.freq = 'daily';
+        await RisenDB.saveMed(rec);
+        const i = S.meds.findIndex(m => m.id === id); if (i >= 0) S.meds[i] = rec; else S.meds.push(rec);
+      }
+      if (typeof renderHome === 'function') renderHome();
+      toast(skipped ? `Loaded (${skipped} unknown exercise${skipped === 1 ? '' : 's'} left out)` : 'Program loaded ✓');
+    } catch (e) { toast('Could not load: ' + e.message); }
+  }
+  if ($('loadCoachBtn')) {
+    $('loadCoachBtn').onclick = () => { $('coachFile').value = ''; $('coachFile').click(); };
+    $('coachFile').onchange = () => { const f = $('coachFile').files[0]; if (f) loadFile(f); };
+  }
   return { refresh };
 })();

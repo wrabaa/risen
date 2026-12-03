@@ -204,10 +204,13 @@
       </div>
     </div>
 
-    <div id="roleGroup" hidden>
-      <div class="group-label">I am</div>
-      <div class="group"><button class="row" id="roleBtn"><span id="roleVal">Student</span> <svg class="icon chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <div class="group-label">Coach</div>
+    <div class="group">
+      <button class="row" id="loadCoachBtn">Load program from coach <svg class="icon chev" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      <button class="row" id="roleBtn" hidden><span>Instructor mode</span><span id="roleVal" style="float:right;color:var(--muted)">Off</span></button>
     </div>
+    <input type="file" id="coachFile" accept="application/json,.json" hidden>
+    <p class="note" id="coachNote">Got a program file from your coach (WhatsApp, AirDrop, Files)? Load it here. It fills the days it has and adds its supplements; your history stays.</p>
 
     <div id="coachGroup" hidden>
       <div class="group-label">Users</div>
@@ -273,15 +276,6 @@
   </div>
 
   <!-- Install pop-up: only in a browser, never in the home-screen app (see "Install pop-up" in app.js) -->
-  <!-- Role (.127): public app only, asked once: Student or Instructor -->
-  <div class="rolewrap" id="roleSheet" hidden>
-    <div class="rolecard" role="dialog" aria-label="Who are you?">
-      <h2>WHO ARE YOU?</h2>
-      <p>Instructors can change this later in Settings.</p>
-      <button class="rolebtn" type="button" data-role="instructor"><b>INSTRUCTOR</b><span>I also build programs for others</span></button>
-      <button class="rolebtn" type="button" data-role="student"><b>STUDENT</b><span>I train with my own program</span></button>
-    </div>
-  </div>
   <div class="sheet-wrap" id="installSheet" hidden><div class="sheet install" id="installBody"></div></div>
 
   <!-- Shown instead of the app when the phone's storage can't be opened -->
