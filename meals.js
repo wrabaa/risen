@@ -62,14 +62,22 @@ const Meals = (() => {
   const flashSaved = () => savedFlash('recipeSaved');
 
   // ================= LEVEL 1: MEALS =================
+  // .162 BAKING card at the top of Meals (Siza's me.html only; it used to be a Home card): one baking picture per opening (window.BakeCard, filled by app.js), opens baking.html
+  const BAKE_ICON = icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8M12 5.5v.01"/>');
+  function bakeHtml() {
+    const c = window.BakeCard; if ((window.RISEN_HOME || 'friends') !== 'me' || !c) return '';
+    return `<button class="mcat bake${c.url ? ' ph' : ''}" data-bake${c.url ? ` style="background-image:url('${esc(c.url)}')"` : ''}>
+        <div><div class="mt">Baking</div><div class="mn">${c.count ? c.count + ' recipes · ' : ''}Magnolia</div></div>${c.url ? '' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
+  }
+  const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
-    $('mealCats').innerHTML = `<div class="gstack">${CATS.map(c => {
+    $('mealCats').innerHTML = `<div class="gstack">${bakeHtml()}${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <div><div class="mt">${c.label}</div><div class="mn">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'No recipes yet'}</div></div>${u ? '' : `<span class="micon">${c.icon}</span>`}</button>`;
     }).join('')}</div>`;
   }
-  $('mealCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
+  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
   function open() {
     closeAll(); clearUrls(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });
@@ -296,5 +304,5 @@ const Meals = (() => {
 
   function reset() { closeAll(); closeSheet(); curCat = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
 
-  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry };
+  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged };
 })();

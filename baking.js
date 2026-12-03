@@ -61,8 +61,8 @@
     if (depth > 0) { depth--; history.back(); }
     else location.replace(parent);
   }
-  function leave() {                                          // back to his RISEN Home, straight onto Home (no intro again)
-    try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (e) {}
+  function leave() {                                          // back to RISEN, straight onto the Meals tab (no intro again; .162 the Baking card lives there now)
+    try { sessionStorage.setItem('risen.skipIntro', '1'); sessionStorage.setItem('risen.toMeals', '1'); } catch (e) {}
     location.href = 'me.html';
   }
   window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });

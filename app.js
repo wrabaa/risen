@@ -146,7 +146,7 @@
 
   // ---- Tiles: add a new tile by adding an entry here ----
   const PLAY=ICONS.play;
-  const bakeCard={url:null,name:'',count:0,key:null};      // .141 the BAKING card's picture of this opening (filled further down, me.html only)
+  const bakeCard=window.BakeCard={url:null,name:'',count:0,key:null};      // .141 the BAKING card's picture of this opening (filled further down, me.html only); since .162 the card sits at the TOP of the Meals tab (meals.js reads window.BakeCard), not on Home
   const TILES=[
     {title:'Training', tap:'today', html(){          // the whole tile opens today's day in Gym
       const today=new Date(), day=`<div class="wname">${today.toLocaleDateString('en-GB',{weekday:'long'})}</div>`, go=`<span class="play" aria-hidden="true">${PLAY}</span>`;
@@ -212,10 +212,6 @@
     {title:'Try today', tap:'try', cls:'tryit', show(){ return typeof Meals!=='undefined'&&!!Meals.tryInfo(); }, html(){      // one recipe with a picture, picked when the app opens; the whole card opens it (meals.js: tryInfo / openTry)
       const t=Meals.tryInfo(); if(!t) return '';
       return `<img class="tryimg" alt="" decoding="sync" src="${esc(t.url)}"><div class="trytxt"><div class="trynm">${esc(t.name)}</div><div class="sub">${esc(t.cat)}${t.kcal?' · '+t.kcal+' kcal':''}</div></div><span class="trygo">TRY IT</span>`;
-    }},
-    {title:'Baking', only:'me', tap:'baking', cls:'tryit bake', html(){       // .138/.141 (Siza's Home only): a big picture card like TRY TODAY; one baking picture per opening (bakeCard); the whole card opens baking.html
-      const c=bakeCard;
-      return `${c.url?`<img class="tryimg" alt="" decoding="sync" src="${esc(c.url)}">`:''}<div class="trytxt"><div class="trynm">${esc(c.name||'Magnolia')}</div><div class="sub">${c.count?c.count+' recipes · ':''}Your baking book</div></div><span class="trygo">OPEN</span>`;
     }},
     {title:'Classes', tap:'classes', html(){        // the whole tile opens today's classes
       if(typeof Classes==='undefined') return '';
@@ -369,11 +365,11 @@
           const [cat,id]=k.split('/'), rec=book&&book.recipes&&book.recipes.find(r=>r.id===id), ct=book&&book.categories&&book.categories.find(c=>c.id===(cat==='main'?id:cat));
           bakeCard.name=rec?rec.name:(ct?ct.name:''); }
       }
-      if(!$('view-home').hidden&&!app.classList.contains('hidden')) drawHome();
+      if(typeof Meals!=='undefined') Meals.bakeChanged();
     };
     BP.onChange=()=>{ if(!bakeCard.url) bakePrep(); };
     setTimeout(()=>{ bakePrep(); BP.sync().catch(()=>{}); },2500);
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ BP.sync().catch(()=>{}); bookOf().then(b=>{ const n=b&&b.recipes?b.recipes.length:0; if(n!==bakeCard.count){ bakeCard.count=n; if(!$('view-home').hidden) drawHome(); } }); } });
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ BP.sync().catch(()=>{}); bookOf().then(b=>{ const n=b&&b.recipes?b.recipes.length:0; if(n!==bakeCard.count){ bakeCard.count=n; if(typeof Meals!=='undefined') Meals.bakeChanged(); } }); } });
   } },0);
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)
@@ -554,7 +550,6 @@
     if(e.target.closest('[data-tap="water"]')){ setWaterToday(waterToday()+1); renderHome(); Motion.count(document.querySelector('.tile.water'),380); return; }
     const m=e.target.closest('[data-tab]'); if(m) return Meds.open();
     if(e.target.closest('[data-tap="try"]')) return Meals.openTry();
-    if(e.target.closest('[data-tap="baking"]')){ location.href='baking.html'; return; }
     if(e.target.closest('[data-tap="today"]')) Gym.openToday();
     if(e.target.closest('[data-tap="classes"]')) Classes.openToday();
     if(e.target.closest('[data-tap="meds"]')) Meds.open();
@@ -597,7 +592,9 @@
   // .135: after an update the app reloads straight onto Home (no second intro): the flag lives for this one reload only
   const SKIP_INTRO='risen.skipIntro';
   let skipIntro=false; try{ skipIntro=sessionStorage.getItem(SKIP_INTRO)==='1'; sessionStorage.removeItem(SKIP_INTRO); }catch(e){}
-  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); show('home'); }); }
+  // .162 coming back from Baking (its "<" on the menu) lands on the Meals tab, where the Baking card lives
+  let toMeals=false; try{ toMeals=sessionStorage.getItem('risen.toMeals')==='1'; sessionStorage.removeItem('risen.toMeals'); }catch(e){}
+  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); if(toMeals) Meals.open(); else show('home'); }); }
   intro.onclick=async()=>{
     if(updateWaiting){ reloadToHome(); return; }          // .135: a new release is waiting: the tap to enter loads it and lands on Home
     if(entering) return; entering=true;
