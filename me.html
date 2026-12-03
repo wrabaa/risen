@@ -130,9 +130,10 @@
           <form id="zaForm" autocomplete="off">
             <textarea class="field" id="zaText" rows="3" maxlength="600" dir="auto" placeholder="Write your dhikr"></textarea>
             <input class="field" id="zaTimes" type="text" inputmode="numeric" maxlength="4" placeholder="How many times (e.g. 3)" enterkeyhint="done">
-            <button class="primary" type="submit">+ ADD</button>
+            <button class="primary" type="submit" id="zaSubmit">+ ADD</button>
+            <button class="textbtn" type="button" id="zaCancel" hidden>Cancel</button>
           </form>
-          <p class="aznote">Your own azkar. Tap a card each time you say it; they start full again every day. The bin deletes one.</p>
+          <p class="aznote">Your own azkar. Tap a card each time you say it; they start full again every day. The pencil edits one, the bin deletes one.</p>
         </div>
         <div id="azkarList"></div>
       </div>

@@ -64,19 +64,23 @@ const Dhikr = (() => {
   ];
   const FREE = { id: 'free', text: 'Free count', target: 100 };
   const DEF_LIST = [
-    { id: 't1', text: 'سبحان الله وبحمده', target: 100 },
-    { id: 't2', text: 'أستغفر الله', target: 100 },
-    { id: 't3', text: 'لا إله إلا الله', target: 100 },
-    { id: 't4', text: 'سبحان الله', target: 33 },
-    { id: 't5', text: 'الحمد لله', target: 33 },
-    { id: 't6', text: 'الله أكبر', target: 34 }
+    { id: 't1', text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', target: 100 },
+    { id: 't2', text: 'أَسْتَغْفِرُ اللَّهَ', target: 100 },
+    { id: 't3', text: 'لَا إِلَهَ إِلَّا اللَّهُ', target: 100 },
+    { id: 't4', text: 'سُبْحَانَ اللَّهِ', target: 33 },
+    { id: 't5', text: 'الْحَمْدُ لِلَّهِ', target: 33 },
+    { id: 't6', text: 'اللَّهُ أَكْبَرُ', target: 34 }
   ];
+  // .163 a list saved before the tashkeel keeps the built-in ones as plain text: those six (same id, same untouched text) are shown with tashkeel
+  const OLD_PLAIN = { t1: 'سبحان الله وبحمده', t2: 'أستغفر الله', t3: 'لا إله إلا الله', t4: 'سبحان الله', t5: 'الحمد لله', t6: 'الله أكبر' };
+  const withMarks = x => (OLD_PLAIN[x.id] && x.text === OLD_PLAIN[x.id]) ? { ...x, text: DEF_LIST.find(d => d.id === x.id).text } : x;
   const C = 2 * Math.PI * 56;                                  // the ring's length (r 56 in a 128 box)
   const ICON = {
     sun: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
     moon: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
     reset: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
     list: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+    pen: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>',
     bin: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
   };
   const set = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
@@ -88,7 +92,7 @@ const Dhikr = (() => {
 
   // ---- tasbih ----
   const count = () => Math.max(0, Number(S.settings.tasbihCount) || 0);
-  const list = () => Array.isArray(S.settings.tasbihList) ? S.settings.tasbihList : DEF_LIST;
+  const list = () => Array.isArray(S.settings.tasbihList) ? S.settings.tasbihList.map(withMarks) : DEF_LIST;
   const pick = () => { const id = S.settings.tasbihPick; return (!id || id === 'free') ? FREE : (list().find(x => x.id === id) || FREE); };   // .156 nothing picked = Free count (no name under the ring)
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const rgbOf = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -181,7 +185,8 @@ const Dhikr = (() => {
     document.querySelectorAll('#azkarSeg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.part === shownPart)));
     $('azkarNote').hidden = c;
     $('azkarAdd').hidden = !c;
-    if (c) { $('zaForm').hidden = az.length > 0 && !addOpen; $('zaOpen').hidden = !$('zaForm').hidden; }
+    if (c) { $('zaForm').hidden = az.length > 0 && !addOpen; $('zaOpen').hidden = !$('zaForm').hidden;
+      $('zaSubmit').textContent = editId ? 'SAVE' : '+ ADD'; $('zaCancel').hidden = !editId; }
     const card = (a, i) => {
       const done = left[i] === 0;
       return `<button type="button" class="zcard${done ? ' done' : ''}" data-z="${i}">
@@ -190,7 +195,7 @@ const Dhikr = (() => {
         <span class="zfoot"><span>${c ? '' : (a.n === 1 ? 'Once' : a.n + ' times')}</span><span class="zpill">${done ? '✓' : left[i]}</span></span></button>`;
     };
     $('azkarList').innerHTML = (c
-      ? az.map((a, i) => `<div class="zwrap" data-zid="${esc(a.id)}">${card(a, i)}<button type="button" class="zbin" data-zdel="${esc(a.id)}" aria-label="Delete">${ICON.bin}</button>`
+      ? az.map((a, i) => `<div class="zwrap" data-zid="${esc(a.id)}">${card(a, i)}<button type="button" class="zbin zedit" data-zedit="${esc(a.id)}" aria-label="Edit">${ICON.pen}</button><button type="button" class="zbin" data-zdel="${esc(a.id)}" aria-label="Delete">${ICON.bin}</button>`
         + `<span class="ztimes"><button type="button" class="wminus" data-zstep="-1" aria-label="One time less">&minus;</button><span class="zn">${timesText(a.n)}</span><button type="button" class="wminus" data-zstep="1" aria-label="One time more">+</button></span></div>`).join('')
       : az.map(card).join(''))
       + (az.length ? `<button type="button" class="textbtn zagain" id="azkarAgain">Start ${PART_NAME[shownPart]} again</button>` : '');
@@ -208,14 +213,14 @@ const Dhikr = (() => {
     const v = l.c[id], card = w.querySelector('.zcard'); card.classList.toggle('done', v === 0); w.querySelector('.zpill').textContent = v === 0 ? '✓' : v;
     paintCount(doneOf('c'), mine().length);
   }
-  let addOpen = false;
+  let addOpen = false, editId = null;          // .163 editId = the custom dhikr being edited in the form (null = the form adds a new one)
   function paintCount(d, n) { $('azkarCount').innerHTML = n ? `${d}<small>/${n}</small>` : ''; $('azkarBar').style.width = (n ? Math.round(d / n * 100) : 0) + '%'; }
-  function openAzkar(p) { shownPart = p; addOpen = false; drawAzkar(); Pages.open('azkarPage'); }
+  function openAzkar(p) { shownPart = p; addOpen = false; editId = null; drawAzkar(); Pages.open('azkarPage'); }
   function closeAzkar() { saveLog.flush(); saveMine.flush(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); Pages.close('azkarPage'); if (typeof renderHome === 'function') renderHome(); }
   const page = document.getElementById('azkarPage');
   if (page) {
     $('azkarBack').onclick = closeAzkar;
-    $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); shownPart = b.dataset.part; addOpen = false; drawAzkar(); } };
+    $('azkarSeg').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); shownPart = b.dataset.part; addOpen = false; editId = null; drawAzkar(); } };
     { let t1 = null, t2 = null; const L = $('azkarList'); let held = false;               // .160 hold − / + = repeat
       const stop = () => { clearTimeout(t1); clearInterval(t2); t1 = t2 = null; };
       L.addEventListener('pointerdown', e => { const b = e.target.closest('[data-zstep]'); if (!b) return; held = false; stop();
@@ -229,10 +234,16 @@ const Dhikr = (() => {
         if (!(await ask({ title: 'Start again?', text: 'Every card of the ' + PART_NAME[shownPart] + ' goes back to its full count.', ok: 'START AGAIN' }))) return;
         const l = log(); if (shownPart === 'c') l.c = {}; else l[shownPart] = items(shownPart).map(a => a.n); saveLog(); drawAzkar(); return;
       }
+      const ed = e.target.closest('[data-zedit]');
+      if (ed) {                                                  // .163 pencil: the form at the top fills with this dhikr, SAVE writes it back
+        const a = mine().find(x => x.id === ed.dataset.zedit); if (!a) return;
+        editId = a.id; addOpen = true; drawAzkar(); $('zaText').value = a.x; $('zaTimes').value = String(a.n);
+        $('zaText').focus(); $('zaText').scrollIntoView({ block: 'center', behavior: 'smooth' }); return;
+      }
       const del = e.target.closest('[data-zdel]');
       if (del) {                                                 // .159 delete one of his own azkar (asks first)
         if (!(await ask({ title: 'Delete this dhikr?', text: 'It leaves your custom azkar.', ok: 'DELETE', danger: true }))) return;
-        const id = del.dataset.zdel, l = log(); delete l.c[id]; saveLog();
+        const id = del.dataset.zdel, l = log(); delete l.c[id]; saveLog(); if (editId === id) { editId = null; addOpen = false; $('zaText').value = ''; $('zaTimes').value = ''; }
         await set('azkarMine', mine().filter(a => a.id !== id)); drawAzkar(); return;
       }
       const c = e.target.closest('[data-z]'); if (!c) return;
@@ -250,9 +261,15 @@ const Dhikr = (() => {
       e.preventDefault(); const x = $('zaText').value.trim(), n = Math.max(1, Math.min(9999, Math.round(Number($('zaTimes').value) || 1)));
       if (!x) { toast('Write the dhikr first'); return; }
       document.activeElement.blur();
+      if (editId) {                                              // .163 save the edit: the text changes, today's count keeps its progress (moves by the change in times, never above the new count)
+        const arr = mine().map(a => ({ ...a })), a = arr.find(z => z.id === editId);
+        if (a) { const l = log(), was = Number.isFinite(l.c[a.id]) ? l.c[a.id] : a.n; l.c[a.id] = Math.max(0, Math.min(n, was + (n - a.n))); a.x = x; a.n = n; saveLog(); await set('azkarMine', arr); }
+        editId = null; $('zaText').value = ''; $('zaTimes').value = ''; addOpen = false; drawAzkar(); toast('Saved'); return;
+      }
       await set('azkarMine', [...mine(), { id: 'z' + Date.now().toString(36), x, n }]);
       $('zaText').value = ''; $('zaTimes').value = ''; addOpen = false; drawAzkar(); toast('Added');
     };
+    $('zaCancel').onclick = () => { editId = null; $('zaText').value = ''; $('zaTimes').value = ''; addOpen = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); drawAzkar(); };
   }
 
   // ---- the tasabih list (sheet #tasbihSheet): pick the one the counter shows, add your own, delete ----
