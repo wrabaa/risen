@@ -296,6 +296,48 @@ const RisenDB = (() => {
   const toB64 = buf => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
   const fromB64 = str => { const s = atob(str), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer; };
 
+  // ---- .165 the BAKING book (its own database `risen-baking`: kv `book` + `favs`, `photos` = his own photo per recipe id) rides in the same backup file ----
+  // Top-level key "baking": {kv:{book, favs}, photos:[{id, type, data(base64)}]}; left out when the phone has no baking data. A backup WITHOUT it leaves the
+  // phone's baking alone on import (older backups); a backup WITH it replaces the phone's baking. Reset all data empties it too.
+  const Bake = (() => {
+    let p = null;
+    const open = () => p || (p = new Promise((res, rej) => {
+      const r = indexedDB.open('risen-baking', 1);
+      r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos'); };
+      r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); p = null; }; res(d); }; r.onerror = () => { p = null; rej(r.error); };
+    }));
+    const run = (stores, mode, fn) => open().then(d => new Promise((res, rej) => {
+      const t = d.transaction(stores, mode), out = fn(t); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
+    }));
+    const one = (st, fn) => run(st, 'readonly', t => fn(t.objectStore(st)));
+    async function read() {                                  // null = nothing to back up
+      const [book, favs, keys] = await Promise.all([one('kv', s => s.get('book')), one('kv', s => s.get('favs')), one('photos', s => s.getAllKeys())]);
+      if (!book && !(favs && favs.length) && !keys.length) return null;
+      return { book: book || null, favs: favs || null, keys };
+    }
+    const photo = id => one('photos', s => s.get(id));
+    function write(b) {                                      // replaces everything in the baking database with b (already checked)
+      return run(['kv', 'photos'], 'readwrite', t => {
+        const kv = t.objectStore('kv'), ph = t.objectStore('photos'); kv.clear(); ph.clear();
+        if (b.kv.book) kv.put(b.kv.book, 'book'); if (b.kv.favs) kv.put(b.kv.favs, 'favs');
+        for (const x of b.photos) ph.put(x.blob, x.id);
+      });
+    }
+    const clear = () => run(['kv', 'photos'], 'readwrite', t => { t.objectStore('kv').clear(); t.objectStore('photos').clear(); });
+    return { read, photo, write, clear };
+  })();
+  async function bakePart() {                               // the "baking" part of the backup as text pieces (one photo at a time), or [] when there is none
+    let r = null; try { r = await Bake.read(); } catch (e) { return []; }
+    if (!r) return [];
+    const parts = [',"baking":{"kv":' + JSON.stringify({ book: r.book, favs: r.favs }) + ',"photos":['];
+    let n = 0;
+    for (const id of r.keys) {
+      const b = await Bake.photo(id); if (!(b instanceof Blob)) continue;
+      parts.push(new Blob([(n++ ? ',' : '') + JSON.stringify({ id, type: b.type || 'image/jpeg', data: toB64(await b.arrayBuffer()) })]));
+    }
+    parts.push(']}'); return parts;
+  }
+
   // ---- Backup: everything in one file (photos as base64 text) ----
   async function exportAll() {
     const stores = {};
@@ -319,7 +361,9 @@ const RisenDB = (() => {
       } else parts.push((await all(s)).map(r => JSON.stringify(r)).join(','));
       parts.push(']');
     }
-    parts.push('}}');
+    parts.push('}');
+    parts.push(...(await bakePart()));                       // .165 the baking book + his own baking photos
+    parts.push('}');
     return new Blob(parts, { type: 'application/json' });
   }
   // Import is all-or-nothing: the file is checked first, and if anything goes wrong while writing, every change is undone.
@@ -345,11 +389,19 @@ const RisenDB = (() => {
       stores[s] = rows;
     }
     try { stores.photos = stores.photos.map(p => ({ ...p, data: fromB64(p.data) })); } catch (e) { throw new Error(DAMAGED); }
+    let bake = null;                                         // .165 checked before anything is written, like the rest
+    if (b.baking != null) {
+      const k = b.baking.kv || {}, ph = b.baking.photos;
+      if (typeof b.baking !== 'object' || !Array.isArray(ph)) throw new Error(DAMAGED);
+      try { bake = { kv: { book: k.book || null, favs: Array.isArray(k.favs) ? k.favs : null }, photos: ph.map(x => { if (!x || typeof x.id !== 'string') throw 0; return { id: x.id, blob: new Blob([fromB64(x.data)], { type: x.type || 'image/jpeg' }) }; }) }; }
+      catch (e) { throw new Error(DAMAGED); }
+    }
     const db = await open(), t = db.transaction(STORES, 'readwrite'), finished = done(t);
     try {
       for (const s of STORES) { const st = t.objectStore(s); st.clear(); for (const row of stores[s]) st.put(row); }
     } catch (e) { try { t.abort(); } catch (x) {} await finished.catch(() => {}); throw new Error(DAMAGED); }
     try { await finished; } catch (e) { throw new Error('Could not restore the backup. Nothing was changed.'); }
+    if (bake) { try { await Bake.write(bake); } catch (e) { throw new Error('Your data was restored, but the baking book could not be. Try the import again.'); } }
     await migrateWeekdays();                 // a backup made before the week flow gets converted too
     await stampSince();
     return { settingsOnly: false };
@@ -534,6 +586,7 @@ const RisenDB = (() => {
     const db = await open(), t = db.transaction(STORES.concat(EXTRA), 'readwrite');
     for (const s of STORES.concat(EXTRA)) t.objectStore(s).clear();
     await done(t);
+    try { await Bake.clear(); } catch (e) {}                 // .165 the baking book and its photos go too
   }
 
   async function init() {

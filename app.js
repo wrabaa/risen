@@ -731,7 +731,7 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
   // Say what is in the file before anything is replaced
   const st=b.stores||{}, cnt=k=>Array.isArray(st[k])?st[k].length:0, plural=(n,w)=>n+' '+w+(n===1?'':w.endsWith('s')?'es':'s');
   const old=b.format===1;
-  const inside=old?'':[[cnt('workouts'),'gym day'],[cnt('sessions'),'workout'],[cnt('meds'),'med'],[cnt('classes'),'class'],[cnt('recipes'),'recipe'],[cnt('body'),'body value'],[cnt('waterlogs'),'water day'],[cnt('coffeelogs'),'drink'],[cnt('students'),'user'],[cnt('photos'),'photo']]
+  const inside=old?'':[[cnt('workouts'),'gym day'],[cnt('sessions'),'workout'],[cnt('meds'),'med'],[cnt('classes'),'class'],[cnt('recipes'),'recipe'],[cnt('body'),'body value'],[cnt('waterlogs'),'water day'],[cnt('coffeelogs'),'drink'],[cnt('students'),'user'],[cnt('photos'),'photo'],[b.baking&&Array.isArray(b.baking.photos)?b.baking.photos.length:0,'baking photo']]
     .filter(x=>x[0]).map(x=>plural(x[0],x[1])).join(', ');
   // One RISEN sheet: what is in the file, and a way to save what is on the phone first
   if(old){
