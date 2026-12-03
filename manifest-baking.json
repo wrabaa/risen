@@ -2,7 +2,7 @@
   "id": "baking.html",
   "name": "RISEN Baking",
   "short_name": "Baking",
-  "description": "Magnolia baking book",
+  "description": "Baking book",
   "start_url": "baking.html",
   "scope": "./",
   "display": "standalone",

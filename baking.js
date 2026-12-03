@@ -81,7 +81,7 @@
 
   function renderLoad() {
     main.innerHTML = `${bar('Baking', 'home', 'Back to Home')}<div class="load">${ICON.replace('class="ico"', 'class="ico" style="width:64px;height:64px;color:#4A4A4A"')}
-      <h2>Your baking book</h2><p>Load your recipe file once (magnolia-recipes.json, from Files). It stays on this phone and works offline.</p>
+      <h2>Your baking book</h2><p>Load your recipe file once (the .json file, from Files). It stays on this phone and works offline.</p>
       <button type="button" class="primary" data-act="load">LOAD RECIPE FILE</button></div>`;
   }
 
@@ -173,7 +173,7 @@
         <div class="ings">${ings}</div>
         <div class="sec"><h3>How to</h3></div>
         <div class="steps">${steps}</div>
-        <div class="src">From: The Magnolia Bakery ${esc(r.source === 'Handbook' ? 'Handbook' : r.source === 'Complete' ? 'Complete Cookbook' : '· At Home with Magnolia')}${k !== 1 ? ' · the steps are written for 1×' : ''}</div>
+        ${k !== 1 ? '<div class="src">The steps are written for 1×</div>' : ''}
       </div></div>`;
     fillPics();
   }

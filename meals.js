@@ -67,7 +67,7 @@ const Meals = (() => {
   function bakeHtml() {
     const c = window.BakeCard; if ((window.RISEN_HOME || 'friends') !== 'me' || !c) return '';
     return `<button class="mcat bake${c.url ? ' ph' : ''}" data-bake${c.url ? ` style="background-image:url('${esc(c.url)}')"` : ''}>
-        <div><div class="mt">Baking</div><div class="mn">${c.count ? c.count + ' recipes · ' : ''}Magnolia</div></div>${c.url ? '' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
+        <div><div class="mt">Baking</div><div class="mn">${c.count ? c.count + ' recipes' : 'Your baking book'}</div></div>${c.url ? '' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
   }
   const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
