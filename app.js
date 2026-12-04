@@ -326,8 +326,8 @@
     renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
-    if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-3.jpg','assets/hero-4.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one (all three framed alike: face on the right)
-      const C=L.filter(x=>x!==last), pick=C[Math.floor(Math.random()*C.length)]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; try{localStorage.setItem('risen.hero',pick);}catch(_){} }
+    if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-3.jpg','assets/hero-4.jpg','assets/hero-w1.jpg','assets/hero-w2.jpg','assets/hero-w3.jpg','assets/hero-w4.jpg','assets/hero-w5.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one (all three framed alike: face on the right)
+      const C=L.filter(x=>x!==last), pick=C[Math.floor(Math.random()*C.length)]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; $('hero').classList.toggle('c',/hero-w[12]\./.test(pick)); try{localStorage.setItem('risen.hero',pick);}catch(_){} }
     $('hero').hidden=HOME_VARIANT!=='me'; $('greet').classList.toggle('withhero',HOME_VARIANT==='me');        // the portrait is Siza's: only on his Home
     $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
     homeDay=dayKey(new Date());
