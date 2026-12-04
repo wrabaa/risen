@@ -1,0 +1,36 @@
+// RISEN · Deen page (Siza's me.html, crescent in the tab bar). It runs QIYAM's OWN code from /noor/ (same site, wrabaa.github.io),
+// so every QIYAM release reaches RISEN by itself, with RISEN's look (risen-theme.css) and RISEN's database (../db.js):
+// his tasbih, Quran page, azkar, prayer settings and ticks live in RISEN and are in RISEN's backup.
+// How: read /noor/index.html, take its body (no scripts), then run its scripts IN ORDER as inline scripts (one go, so the Home never draws
+// before the last card file exists), swapping QIYAM's db.js for RISEN's db.js + a small key map.
+(async () => {
+  const NOOR = '/noor/', boot = document.getElementById('rqBoot');
+  const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
+  try {
+    const doc = new DOMParser().parseFromString(await get(NOOR + 'index.html'), 'text/html');
+    const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
+    doc.querySelectorAll('script').forEach(s => s.remove());
+    const files = srcs.map(s => s === 'db.js' ? '../db.js' : NOOR + s);
+    const code = await Promise.all(files.map(get));
+    // the page: QIYAM's markup, RISEN's top bar touches
+    document.body.innerHTML = doc.body.innerHTML;
+    const tbar = document.getElementById('tbar');
+    if (tbar) tbar.insertAdjacentHTML('afterbegin', '<button class="iconbtn rqback" id="rqBack" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>');
+    const hideWithLabel = el => { if (!el) return; el.classList.add('rq-off'); const p = el.previousElementSibling; if (p && p.classList.contains('label')) p.classList.add('rq-off'); };
+    hideWithLabel(document.getElementById('langSeg'));
+    const bk = document.getElementById('bkExport'); if (bk) { const box = bk.closest('.bkbtns'); hideWithLabel(box); if (box && box.previousElementSibling) { box.previousElementSibling.classList.add('rq-off'); const l = box.previousElementSibling.previousElementSibling; if (l && l.classList.contains('label')) l.classList.add('rq-off'); } }
+    // run the code in order; after RISEN's db.js, rename the three keys that RISEN's own Home also uses
+    const SHIM = `(()=>{const M={homeOrder:'qHomeOrder',homeCollapsed:'qHomeCollapsed',lang:'qLang'},g=RisenDB.getSettings,s=RisenDB.setSetting;
+      RisenDB.getSettings=async()=>{const o=await g(),r={...o};for(const[k,q] of Object.entries(M)){delete r[k];delete r[q];if(q in o) r[k]=o[q];}return r;};
+      RisenDB.setSetting=(k,v)=>s(M[k]||k,v);})();`;
+    files.forEach((f, i) => {
+      const el = document.createElement('script');
+      el.textContent = code[i] + (f === '../db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;
+      document.body.appendChild(el);
+    });
+    const back = () => { try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (_) {} location.href = '../me.html'; };
+    document.getElementById('rqBack').onclick = back;
+  } catch (e) {
+    if (boot) { boot.classList.add('err'); boot.innerHTML = 'Could not open this page.<br>Check the internet the first time, then it works offline.<br><br><a href="../me.html" style="color:var(--volt)">‹ BACK</a>'; }
+  }
+})();

@@ -81,6 +81,7 @@
     padding:var(--topb) 20px var(--tabspace);
     -webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--topb) - 12px),#000 calc(var(--topb) + 4px));mask-image:linear-gradient(to bottom,transparent calc(var(--topb) - 12px),#000 calc(var(--topb) + 4px))}   /* content that scrolls up fades out under the top bar */
   .view[hidden]{display:none}
+  .tab[hidden]{display:none}
   .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
   /* Home header */
@@ -136,7 +137,7 @@
     -webkit-backdrop-filter:blur(28px) saturate(120%);backdrop-filter:blur(28px) saturate(120%);      /* low saturation: the blur must not boost colours behind it */
     box-shadow:inset 0 1px 0 var(--hilite),0 12px 32px var(--shadow),0 2px 8px rgba(0,0,0,.35);
     transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .2s ease}
-  .tabpill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:999px;background:var(--glass-hi);
+  .tabpill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / var(--tabn,5));border-radius:999px;background:var(--glass-hi);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transform:translateX(calc(var(--i, 0) * 100%));
     transition:transform .4s cubic-bezier(.32,.72,0,1)}
   .tab{position:relative;flex:1;min-width:0;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:999px;cursor:pointer;

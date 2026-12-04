@@ -160,16 +160,16 @@
       const n=(w.exercises||[]).length;
       return `<div>${day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
-    {title:'Ramadan', only:'me', cls:'ramadan', html(){ return typeof Ramadan!=='undefined'?Ramadan.tileHtml():''; }},       // .154 (Siza's Home only): days to Ramadan / day N and days left (ramadan.js)
-    {title:'Prayer', only:'me', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
+    {title:'Ramadan', only:'deen', cls:'ramadan', html(){ return typeof Ramadan!=='undefined'?Ramadan.tileHtml():''; }},       // .154 (Siza's Home only): days to Ramadan / day N and days left (ramadan.js)
+    {title:'Prayer', only:'deen', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
       const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
       const cols=Prayer.NAMES.map(n=>`<div class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${n==='sunrise'?' sun':''}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b></div>`).join('');
       return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
         <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
         <div class="prow">${cols}</div>${hj?`<div class="phij">${esc(hj)}</div>`:''}</div>`;
     }},
-    {title:'Dhikr', only:'me', cls:'dhikr', html(){ return typeof Dhikr!=='undefined'?Dhikr.tileHtml():''; }},       // .144 (Siza's Home only): azkar on the left, the tasbih counter on the right (dhikr.js)
-    {title:'Quran', only:'me', cls:'quran', html(){ return typeof Quran!=='undefined'?Quran.tileHtml():''; }},       // .151 (Siza's Home only): where he stopped reading, by Mushaf page (quran.js)
+    {title:'Dhikr', only:'deen', cls:'dhikr', html(){ return typeof Dhikr!=='undefined'?Dhikr.tileHtml():''; }},       // .144 (Siza's Home only): azkar on the left, the tasbih counter on the right (dhikr.js)
+    {title:'Quran', only:'deen', cls:'quran', html(){ return typeof Quran!=='undefined'?Quran.tileHtml():''; }},       // .151 (Siza's Home only): where he stopped reading, by Mushaf page (quran.js)
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
       const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
@@ -392,7 +392,9 @@
     const tabs=[...document.querySelectorAll('.tab')]; tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.view===view));
     $('tabbar').style.setProperty('--i',Math.max(0,tabs.findIndex(t=>t.dataset.view===view)));          // the glass pill slides to the active tab
   }
-  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
+  // 2026-12-04.1 DEEN: the crescent tab (me.html only) opens the Deen page qiyam/ (QIYAM's own code in RISEN's look and database)
+  if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
+  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ location.href='qiyam/'; return; } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
   // The floating tab bar steps aside while a text field is focused (keyboard up), and comes back as soon as none is.
   // The state is never trusted to "focus lost" alone: a field that is redrawn away while still focused (iPhone: tapping a button
   // does not leave the field) sends no such event. So it is simply re-checked on every focus change, tap and redraw.

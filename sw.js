@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-03.6';
+const VERSION = '2026-12-04.1';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'manifest-me.json', 'styles.css', 'shared.js', 'prayer.js', 'music.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles.css', 'shared.js', 'prayer.js', 'music.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.
@@ -76,11 +76,23 @@ async function syncAssets() {
   await cache.put(INDEX, new Response(JSON.stringify(idx), { headers: { 'content-type': 'application/json' } }));
 }
 
+// DEEN page (qiyam/, `2026-12-04.1`): it runs QIYAM's own files from /noor/ (same site). They live in their OWN cache, kept across RISEN
+// releases: NETWORK FIRST (so every QIYAM release reaches RISEN by itself when online), the cached copy when offline. Filled at install too.
+const NOOR_CACHE = 'risen.noor', NOOR = location.origin + '/noor/';
+async function cacheNoor() {
+  const c = await caches.open(NOOR_CACHE), res = await fetch(NOOR + 'index.html', { cache: 'no-cache' });
+  if (!res.ok) return;
+  const html = await res.clone().text(); await c.put(NOOR + 'index.html', res);
+  const files = [...html.matchAll(/(?:src|href)="([^":]+\.(?:js|css))"/g)].map(m => m[1]).filter(f => !f.includes('/'));
+  await Promise.allSettled(files.map(f => fetch(NOOR + f, { cache: 'no-cache' }).then(r => r.ok && c.put(NOOR + f, r))));
+}
+
 self.addEventListener('install', e => {
   // cache:'reload' skips the browser's HTTP cache, so a new version never stores stale files
   e.waitUntil(Promise.all([
     caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))),
     syncAssets().catch(() => {}),              // images never block an update
+    cacheNoor().catch(() => {}),               // the Deen page's QIYAM files never block an update either
   ]).then(() => self.skipWaiting()));
 });
 
@@ -101,6 +113,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.url.startsWith(NOOR)) {                // QIYAM's files for the Deen page: newest when online, kept copy when offline
+    const key = req.url.split(/[?#]/)[0];
+    const kept = () => caches.open(NOOR_CACHE).then(c => c.match(key));
+    const net = fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(NOOR_CACHE).then(c => c.put(key, copy)); } return res; });
+    // slow mountain internet: after 3 s use the kept copy (the download still finishes and is kept for next time)
+    e.respondWith(new Promise(done => {
+      let over = false; const finish = r => { if (!over) { over = true; done(r); } };
+      const t = setTimeout(() => kept().then(hit => hit && finish(hit)), 3000);
+      net.then(r => { clearTimeout(t); finish(r); }).catch(() => { clearTimeout(t); kept().then(hit => finish(hit || Response.error())); });
+    }));
+    return;
+  }
   const rel = req.url.split(/[?#]/)[0].slice(SCOPE.length);
   if (rel.startsWith('assets/exercises/') || rel.startsWith('assets/recipes/') || rel.startsWith('assets/intro/') || rel.startsWith('assets/baking/')) return;      // exercise pictures / clips and the recipe pack: media.js downloads and keeps them itself (caches `risen.exmedia`, `risen.recipes`), never a second copy here
   if (ASSETS[rel] != null) {

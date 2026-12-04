@@ -1,0 +1,15 @@
+/* RISEN look for the QIYAM cards (qiyam/ page of RISEN, Siza's me.html). The card layout comes from /noor/components.css,
+   which uses only these variables; here they get RISEN's named colours (lime accent, black, Oswald). No pictures. */
+:root{--acc:var(--volt);--acc2:var(--volt);--ink:var(--text);--on-acc:var(--bg);--track:var(--line);--dim2:var(--dim);--dim3:var(--mid);
+  --faint2:var(--faint);--well:var(--field);--acc-rgb:204,255,0;--acc2-rgb:204,255,0;--acc-grad:var(--volt);--lift:var(--shadow)}
+.rqboot{position:fixed;inset:0;display:grid;place-items:center;font:600 14px Oswald,sans-serif;letter-spacing:.2em;color:var(--muted)}
+.rqboot.err{padding:30px;text-align:center;letter-spacing:.04em;line-height:1.5}
+/* top bar: back arrow instead of QIYAM's moon */
+.tbar .rqback{pointer-events:auto;margin-left:-10px}
+.tbar .nmark{display:none}
+/* the prayer row: next prayer in lime like RISEN's own Prayer card; its ✓ in lime too */
+.pcol.next .pck{color:var(--volt)}
+.pcol.next{background:none;box-shadow:none}
+.wkp.full{color:var(--bg)}
+/* Settings: no language switch and no QIYAM backup here (RISEN's own Export / Import backs this page up) */
+.rq-off{display:none!important}
