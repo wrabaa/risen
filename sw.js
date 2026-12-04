@@ -35,7 +35,7 @@ const ASSETS = {
   'assets/gym/gym-pull-1.jpg': 1,
   'assets/gym/gym-pull-2.jpg': 1,
   'assets/gym/gym-pull-3.jpg': 1,
-  'assets/gym/gym-pull-4.jpg': 2,
+  'assets/gym/gym-pull-4.jpg': 3,
   'assets/gym/gym-pull-5.jpg': 1,
   'assets/gym/gym-rest-1.jpg': 1,
   'assets/instructors/bader.jpg': 2,
