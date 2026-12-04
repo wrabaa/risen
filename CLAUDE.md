@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.39)
+## Status (release 2026-12-04.40)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -417,6 +417,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.37` CLASSES photos = 8 (`assets/pages/classes-1…8.jpg`: group class, yoga, spinning, dance, box jump, barbell class, boxing, belly dance), shuffled on the Classes hero; each also in the Home shuffle as `hero-w14…w20.jpg` (28). iPhone test pending.
 - `2026-12-04.38` (Siza) HOME PORTRAIT starts at the far RIGHT edge: the intro's old `.hero` rule (left:28px) also hit `#hero`, so the photo stopped ~55 px short; `.greet .hero{left:auto;right:0}`. DAY OFF is now B&W + lime: the 4 colour clips `rest/day-off*.mp4` and the 3 colour `still/day-off*.jpg` are DELETED; `rest/day-off.jpg`, `-2`, `-3` (Siza's tall 941×1672 pictures, B&W with the lime R) shuffle per opening as before (`ExMedia.dayOff()`; phones drop the old clips by themselves); `make-lists.sh` run. The same 3 are in the Home shuffle as `hero-d1…d3.jpg` (31). Animated versions can come later as `day-off*.mp4` (a clip of the same name wins over the picture). iPhone test pending.
 - `2026-12-04.39` (Siza) the lime slash on Home sits ON TOP of the portrait again, a bit see-through (`opacity:.55`, z-index 1; the greeting text stays above it). iPhone test pending.
+- `2026-12-04.40` (Siza) the Home lime slash starts under the top bar (`top:-90px; height:320px`), so its cut top end never shows. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## NEXT: INTRO VIDEOS in the A style (Siza, 4 Dec, he makes them in OpenArt when he has credit)

@@ -1351,3 +1351,4 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .greet.withhero .gtxt{z-index:2}
 /* `.39` (Siza) the lime slash stays ON TOP of the Home photo, a bit see-through */
 .greet.withhero::after{z-index:1;opacity:.55}
+.greet.withhero::after{top:-90px;height:320px}           /* `.40` (Siza) the slash starts under the top bar, so its cut top end never shows */
