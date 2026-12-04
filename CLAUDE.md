@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.4)
+## Status (release 2026-12-04.5)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -385,6 +385,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.2` DEEN page (Siza): the NEXT prayer in the times row sits in a LIME BOX again (rounded 10 px, dark text and ✓ on it; `.pcol.next` in `qiyam/risen-theme.css`). The page keeps QIYAM's name at the top (Siza: keep "QIYAM"). iPhone test pending.
 - `2026-12-04.3` DEEN page (Siza): NO Qibla compass in RISEN (hidden by `qiyam/risen-theme.css`; QIYAM keeps it). RISEN's floating MENU shows on the Deen page too (`loader.js` copies `#tabbar` from `../me.html`, crescent active, `.rqtabs` fixed); a tab there = me.html straight onto that tab (sessionStorage `risen.toTab` + `risen.skipIntro`, read in `app.js` next to `risen.toMeals`). Tested at 375 / 390 (6 icons, Gym tap lands on Gym, last card clears the menu). iPhone test pending.
 - `2026-12-04.4` FIX Load program from coach (Siza's iPhone: "LIBRARY.map is not a function"): `coach.js` reads the built-in ids from `LIBRARY.list` (LIBRARY is an object, not a list). Nothing was changed on the phone by the failed load. iPhone test pending.
+- `2026-12-04.5` PROFILE PHOTO MOVE AND SCALE (Siza; both Homes): choosing a profile photo opens a full-screen frame (`cropOpen()` in `photo.js`, `.cropper` in `styles.css`): one finger moves, two fingers pinch, a zoom slider (1–4×) for one hand, a round lime mask like the profile button; SAVE stores ONLY the square inside the frame as a JPEG (max 800 px, never blown up past the photo's own pixels), CANCEL stores nothing. A stored profile photo has an "Adjust" pill (bottom right) that opens the frame on it again. Only the profile slot uses it (`PhotoSlot.mount(..., {crop:true})` in `profile.js`); GIF / WebP stay as they are. The profile slot shows the photo as a 200 px circle. Tested at 375 and 390 (pick, drag, zoom, save, adjust, cancel keeps the old one, no errors). iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)

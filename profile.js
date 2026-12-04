@@ -76,7 +76,7 @@ const Profile = (() => {
       <button class="primary nogl" type="button" id="addMeas" style="margin:0 0 14px">+ ADD MEASUREMENT</button>
       <div class="group">${MEASURES.map(([k, l]) => rowHtml(k, l, 'cm')).join('')}${custom.map(k => rowHtml(k, labelOf(k), 'cm')).join('')}</div>
       <p class="note">Each new value is saved with today's date. Tap a name to see its history.</p>`;
-    PhotoSlot.mount($('profPhoto'), 'profile', { editable: true, onChange: avatars });
+    PhotoSlot.mount($('profPhoto'), 'profile', { editable: true, crop: true, onChange: avatars });
   }
   function showPane(which) {
     const info = which === 'info';

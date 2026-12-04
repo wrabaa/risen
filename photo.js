@@ -95,27 +95,108 @@ const PhotoSlot = (() => {
     requestAnimationFrame(() => viewer.classList.add('open'));
   }
 
+
+  // ---- CROP (`2026-12-04.5`, profile photo): after a photo is chosen, a full-screen frame lets the user MOVE it (one finger) and SCALE it
+  // (two fingers, or the slider), inside a round mask like the profile button. SAVE = a square JPEG of what is inside the frame (OUT px);
+  // CANCEL = nothing is stored. "Adjust" on a stored photo opens the same frame on it again. Resolves {blob, width, height} or null.
+  function cropOpen(file, OUT = 800) {
+    return new Promise(done => {
+      const src = URL.createObjectURL(file), img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(src); toast('Could not read that photo'); done(null); };
+      img.onload = () => {
+        const W = img.naturalWidth, H = img.naturalHeight;
+        const ov = document.createElement('div');
+        ov.className = 'cropper'; ov.setAttribute('data-noswipe', '');
+        ov.innerHTML = `<div class="crtop">MOVE AND SCALE</div>
+          <div class="crstage"><img alt="" draggable="false"><div class="crmask"></div></div>
+          <div class="crzoom"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5"/></svg>
+            <input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg></div>
+          <div class="crbtns"><button type="button" class="ghost" data-cr="no">CANCEL</button><button type="button" class="primary" data-cr="ok">SAVE</button></div>`;
+        document.body.appendChild(ov);
+        const stage = ov.querySelector('.crstage'), pic = stage.querySelector('img'), range = ov.querySelector('input');
+        pic.src = src;
+        let side = 0, base = 1, z = 1, x = 0, y = 0;            // side: the frame in px; base: the scale that just covers it; z: the user's zoom (1–4); x, y: the picture's top-left in the frame
+        const sc = () => base * z;
+        const clamp = () => { const s = sc(); x = Math.min(0, Math.max(side - W * s, x)); y = Math.min(0, Math.max(side - H * s, y)); };
+        const draw = () => { clamp(); pic.style.transform = `translate(${x}px,${y}px) scale(${sc()})`; };
+        const zoomAt = (nz, cx, cy) => {                          // zoom around a point of the frame, so what is under the fingers stays there
+          nz = Math.min(4, Math.max(1, nz)); const s0 = sc(); z = nz; const s1 = sc();
+          x = cx - (cx - x) * s1 / s0; y = cy - (cy - y) * s1 / s0; range.value = z; draw();
+        };
+        const layout = () => {
+          const old = side; side = stage.getBoundingClientRect().width; base = side / Math.min(W, H);
+          if (!old) { x = (side - W * base) / 2; y = (side - H * base) / 2; }          // first time: centred
+          else { const k = side / old; x *= k; y *= k; }
+          draw();
+        };
+        requestAnimationFrame(() => { layout(); requestAnimationFrame(() => ov.classList.add('open')); });
+        addEventListener('resize', layout);
+        const pts = new Map(); let last = null;
+        const state = () => { const a = [...pts.values()], r = stage.getBoundingClientRect();
+          if (a.length === 1) return { cx: a[0].x - r.left, cy: a[0].y - r.top, d: 0 };
+          return { cx: (a[0].x + a[1].x) / 2 - r.left, cy: (a[0].y + a[1].y) / 2 - r.top, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; };
+        stage.addEventListener('pointerdown', e => { e.preventDefault(); stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = state(); });
+        stage.addEventListener('pointermove', e => {
+          if (!pts.has(e.pointerId)) return;
+          pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const now = state();
+          if (pts.size >= 2 && last.d && now.d) zoomAt(z * now.d / last.d, now.cx, now.cy);
+          x += now.cx - last.cx; y += now.cy - last.cy; draw(); last = now;
+        });
+        const up = e => { pts.delete(e.pointerId); last = pts.size ? state() : null; };
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        stage.addEventListener('wheel', e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(z * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+        range.oninput = () => zoomAt(+range.value, side / 2, side / 2);
+        ['touchstart', 'touchmove'].forEach(t => ov.addEventListener(t, e => e.stopPropagation(), { passive: true }));      // no swipe back / pull to refresh under the frame
+        const close = val => {
+          removeEventListener('resize', layout); ov.classList.remove('open');
+          setTimeout(() => { ov.remove(); URL.revokeObjectURL(src); }, 260); done(val);
+        };
+        ov.querySelector('[data-cr="no"]').onclick = () => close(null);
+        ov.querySelector('[data-cr="ok"]').onclick = () => {
+          const s = sc(), n = Math.min(OUT, Math.round(side / s)) || OUT;            // never blow a small photo up past its own pixels
+          const c = document.createElement('canvas'); c.width = c.height = n;
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+          g.drawImage(img, -x / s, -y / s, side / s, side / s, 0, 0, n, n);
+          c.toBlob(b => b ? close({ blob: b, width: n, height: n }) : (toast('Could not save that photo'), close(null)), 'image/jpeg', QUALITY);
+        };
+      };
+      img.src = src;
+    });
+  }
+
   const TRASH = ICONS.trash;
+  const ADJ = '<svg class="icon" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg>';
   const CAMERA = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
-  async function mount(el, exerciseId, { editable = false, onChange, video = false, swap = false, builtIn = null, still = null } = {}) {          // builtIn: async () => ({url, type}) | null = the app's own picture for this slot (exercise clip, pack recipe), shown when the user has none          // video:true (exercises) = a short clip may be chosen instead of a photo
+  async function mount(el, exerciseId, { editable = false, onChange, video = false, swap = false, builtIn = null, still = null, crop = false } = {}) {          // builtIn: async () => ({url, type}) | null = the app's own picture for this slot (exercise clip, pack recipe), shown when the user has none          // video:true (exercises) = a short clip may be chosen instead of a photo
     const p = await RisenDB.getPhoto(exerciseId);
     let built = null, st = null;
     if (!p && builtIn) [built, st] = await Promise.all([builtIn(), still ? still() : null]);          // `.123` still: async () => ({url, type}) | null = the built-in still, drawn at once under a clip that is still starting
-    const again = () => mount(el, exerciseId, { editable, onChange, video, swap, builtIn, still });
+    const again = () => mount(el, exerciseId, { editable, onChange, video, swap, builtIn, still, crop });          // crop:true (profile photo) = a chosen photo goes through the MOVE AND SCALE frame first
     async function pick(e) {                          // a file was chosen: store it, then draw the slot again
       const f = e.target.files[0]; if (!f) return;
       const s = el.querySelector('span'); if (s) s.textContent = 'Saving…';
-      try { const r = await prepare(f, { video }); await RisenDB.setPhoto(exerciseId, r.blob, r.width, r.height); }
+      try {
+        const cut = crop && !isVideo(f.type) && !KEEP.includes(f.type);          // an animated picture is kept as it is (a crop would flatten it)
+        const r = cut ? await cropOpen(f) : await prepare(f, { video });
+        if (!r) { e.target.value = ''; return again(); }                           // CANCEL: nothing stored
+        await RisenDB.setPhoto(exerciseId, r.blob, r.width, r.height);
+      }
       catch (err) { toast(err.message || 'Could not read that photo'); }
       await again(); if (onChange) onChange();
     }
     el.classList.add('pslot');
     if (p) {
       el.innerHTML = `<button class="pslot-img${video ? ' fix' : ''}" aria-label="${isVideo(p.type) ? 'View video' : 'View photo'}">${media(urlFor(exerciseId, p.blob), p.type)}</button>` +
-        (editable ? `<span class="pslot-size" aria-label="Stored size">${kindText(p.type)} · ${sizeText(p.blob.size)}</span><button class="pslot-del" aria-label="Delete photo">${TRASH}</button>` : '');       // what this photo costs
+        (editable ? `<span class="pslot-size" aria-label="Stored size">${kindText(p.type)} · ${sizeText(p.blob.size)}</span><button class="pslot-del" aria-label="Delete photo">${TRASH}</button>` : '') +
+        (editable && crop && !isVideo(p.type) && !KEEP.includes(p.type) ? `<button class="pslot-adj" type="button">${ADJ}<span>Adjust</span></button>` : '');       // what this photo costs
       kick(el);
       el.querySelector('.pslot-img').onclick = () => openViewer(urls.get(exerciseId), p.type);
+      const adj = el.querySelector('.pslot-adj');
+      if (adj) adj.onclick = async () => {                    // the stored photo in the frame again (move / zoom in further)
+        const r = await cropOpen(p.blob); if (!r) return;
+        await RisenDB.setPhoto(exerciseId, r.blob, r.width, r.height); await again(); if (onChange) onChange();
+      };
       if (editable) el.querySelector('.pslot-del').onclick = async () => {
         if (!(await ask({ title: 'Delete this photo?', ok: 'DELETE', danger: true }))) return;
         await RisenDB.deletePhoto(exerciseId); await again(); if (onChange) onChange();
