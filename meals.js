@@ -165,8 +165,9 @@ const Meals = (() => {
   function renderCat() {
     const c = cat(curCat), list = inCat(curCat).sort((a, b) => a.name.localeCompare(b.name));
     $('mealPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>` + (list.length
-      ? `<div class="gstack" style="margin-top:18px">${list.map(r => `<button class="rcard" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : c.icon}</div>
-          <div class="rname">${esc(r.name)}</div></button>`).join('')}</div>`
+      ? `<div class="gstack" style="margin-top:18px">${list.map(r => `<button class="rcard rcov${urls.get(r.id) ? ' ph' : ''}" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : c.icon}</div>
+          <div class="rtxt"><div class="rtag">${esc(c.label)}</div><div class="rname">${esc(r.name)}</div>
+          <div class="rmeta">${r.kcal ? `<span class="rkcal">${r.kcal} kcal</span>` : ''}${r.serves ? `<span>Serves ${r.serves}</span>` : ''}<span class="rgo">›</span></div></div></button>`).join('')}</div>`
       : `<div class="card empty" style="margin-top:18px"><div class="wname">No ${c.one} recipes yet</div><div class="sub">Add your first one with the button above.</div></div>`);
   }
   $('mealPageBody').addEventListener('click', e => {

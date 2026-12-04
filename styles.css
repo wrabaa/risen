@@ -1352,3 +1352,15 @@ body.usersopen #app>.subpage{pointer-events:auto}
 /* `.39` (Siza) the lime slash stays ON TOP of the Home photo, a bit see-through */
 .greet.withhero::after{z-index:1;opacity:.55}
 .greet.withhero::after{top:-90px;height:320px}           /* `.40` (Siza) the slash starts under the top bar, so its cut top end never shows */
+
+/* `2026-12-04.42` RECIPE CARDS like Siza's mockup: the photo fills the card, a dark fade at the bottom, lime category tag, the name in normal case on the photo, kcal pill · serves · › */
+.rcard.rcov{position:relative}
+.rcov .rimg{aspect-ratio:4/3}
+.rcov.ph .rimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0) 30%,rgba(11,11,11,.7) 58%,rgba(11,11,11,.95) 100%)}
+.rcov.ph .rtxt{position:absolute;left:0;right:0;bottom:0}
+.rtxt{padding:14px 16px 14px}
+.rtag{font:600 11px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--volt);margin-bottom:6px}
+.rcov .rname{padding:0;font:600 21px/1.2 Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--text);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.rmeta{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--soft)}
+.rkcal{padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--hairline);color:var(--text);font-weight:600}
+.rgo{margin-left:auto;font-size:24px;line-height:1;color:var(--soft)}
