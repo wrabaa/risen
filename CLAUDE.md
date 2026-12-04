@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.26)
+## Status (release 2026-12-04.27)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -404,6 +404,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.24` FIX (Siza: the last line of the big titles was covered): a day with NO name showed "LEGS · CHEST · SHOULDERS · TRICEPS" at 64 px, cut inside words and running under the facts strip. Now a long title (over 10 letters, `nameCls()` in `gym.js`; over 12 in `pageHero`) is 44 px (40 on the page heroes), one muscle group per line, never cut inside a word, and the day hero keeps 34 px free under its text for the strip. A day with no name also gets a photo: `picKind(w)` falls back on the muscles (chest / shoulders / triceps = push, back / biceps = pull). Week rows without a name: 22 px. Tested at 375 and 390 with an unnamed program. iPhone test pending.
 - `2026-12-04.25` `gym-pull-5.jpg` (a woman on the seated cable row, B&W) in `GYM_PICS.pull` and `ASSETS`; pull days rotate 5 photos. Siza will send more photos of women. iPhone test pending.
 - `2026-12-04.26` `gym-pull-4.jpg` REPLACED by Siza's new version (same scene, subject already on the right, no mirror); its `ASSETS` number raised to 3. iPhone test pending.
+- `2026-12-04.27` `gym-rest-2.jpg` (a woman resting on a bench, B&W) in `GYM_PICS.rest` and `ASSETS`; rest days rotate 2 photos. (`.24`–`.25` went out with VERSION still `.23`; fixed in `.26`: always check line 3 of sw.js after a bump.) iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
