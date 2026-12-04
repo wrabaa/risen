@@ -351,7 +351,7 @@ const Coach = (() => {
         if (have) { if (have.custom) { have.name = c.name; have.muscle = c.muscle || have.muscle; await RisenDB.saveExercise(have); } continue; }
         const ex = await RisenDB.saveExercise({ id: c.id, name: c.name, muscle: c.muscle || 'Custom', notes: c.notes || '', custom: true }); S.exercises.push(ex);
       }
-      const known = new Set([...(typeof LIBRARY !== 'undefined' ? LIBRARY.map(x => x.id) : []), ...S.exercises.map(x => x.id)]);
+      const known = new Set([...(typeof LIBRARY !== 'undefined' ? LIBRARY.list.map(x => x.id) : []), ...S.exercises.map(x => x.id)]);
       const clean = {}; let skipped = 0;
       for (const d of days) clean[d] = data.days[d].filter(x => { const ok = x && x.exerciseId && (known.size < 2 || known.has(x.exerciseId) || String(x.exerciseId).startsWith('lib-')); if (!ok) skipped++; return ok; });
       if (nEx) await Gym.loadDays(clean);
