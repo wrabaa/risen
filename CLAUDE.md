@@ -431,6 +431,13 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - Small fine-tunes noted: Supplements hero "0/2 TAKEN" wraps to 2 lines (make it smaller); Glute Machine has no picture; more PUSH photos wanted; optional supps still-life photos (prompts given).
 - Then: intro video B&W (step 1 offered) and new intro clips; Day Off animations (OpenArt); open list B–G below.
 
+## NEXT SESSION: MEALS SECTION (Siza, 4 Dec evening — start here)
+- Siza wants to work on the WHOLE Meals section next: organizing, design and combining (bring Meals, Try today, Baking and the recipe pack together as one clean section).
+- Done so far: `.42` recipe cards in the mockup style (photo fills the card, lime tag, name on the photo, kcal pill). Nothing else changed.
+- His reference: a mockup with a MEALS page = segments Today · Plan · Recipes · Favorites, a calorie ring (e.g. 1,850 of 2,100 kcal) with three thin macro bars (Protein / Carbs / Fat, grams + %), meal cards (LUNCH / SNACK tag, name, kcal · P · C · F, ›).
+- Gap: the recipes have kcal only. P / C / F per recipe must be added (pack `recipes.json` + recipe editor) before macro rows or a ring can show.
+- Plan WITH Siza first (one step at a time): 1) how the section is organized (tabs / segments, where Baking and Try today sit), 2) design, 3) macros data, 4) day ring / calories (To-do 6).
+
 ## NEXT: INTRO VIDEOS in the A style (Siza, 4 Dec, he makes them in OpenArt when he has credit)
 - Why: the intro `assets/bg.mp4` is the only COLOUR screen left (warm orange lights); everything else is B&W + lime.
 - Step 1 (can be done any time, offered to Siza): make a B&W version of the current bg.mp4 that keeps only the lime (wall R, shirt logo, shoes), same treatment as `hero.jpg`; also regenerate `bg.jpg` (first frame) and raise both numbers in `ASSETS`.
