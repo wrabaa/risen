@@ -1349,3 +1349,5 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .greet .hero.c{left:auto;right:-150px}
 .greet.withhero .hero{z-index:1}                         /* the photo sits over the lime slash, the greeting text over both */
 .greet.withhero .gtxt{z-index:2}
+/* `.39` (Siza) the lime slash stays ON TOP of the Home photo, a bit see-through */
+.greet.withhero::after{z-index:1;opacity:.55}
