@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-04.36';
+const VERSION = '2026-12-04.37';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -42,7 +42,21 @@ const ASSETS = {
   'assets/hero-w11.jpg': 1,
   'assets/hero-w12.jpg': 1,
   'assets/hero-w13.jpg': 1,
+  'assets/hero-w14.jpg': 1,
+  'assets/hero-w15.jpg': 1,
+  'assets/hero-w16.jpg': 1,
+  'assets/hero-w17.jpg': 1,
+  'assets/hero-w18.jpg': 1,
+  'assets/hero-w19.jpg': 1,
+  'assets/hero-w20.jpg': 1,
   'assets/pages/classes-1.jpg': 1,
+  'assets/pages/classes-2.jpg': 1,
+  'assets/pages/classes-3.jpg': 1,
+  'assets/pages/classes-4.jpg': 1,
+  'assets/pages/classes-5.jpg': 1,
+  'assets/pages/classes-6.jpg': 1,
+  'assets/pages/classes-7.jpg': 1,
+  'assets/pages/classes-8.jpg': 1,
   'assets/hero-m1.jpg': 1,
   'assets/hero-m2.jpg': 1,
   'assets/hero-m3.jpg': 1,

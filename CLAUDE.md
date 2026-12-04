@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.36)
+## Status (release 2026-12-04.37)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -414,7 +414,15 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.34` `gym-rest-7.jpg` (locker room) and `gym-rest-8.jpg` (resting on a machine, RISEN shaker) in `GYM_PICS.rest` and `hero-w11/12.jpg` in the Home shuffle (20). Note: Gym and Supplements photos show on BOTH Homes (friends too); the Home portrait shuffle is me.html only. iPhone test pending.
 - `2026-12-04.35` CLASSES page photo: `assets/pages/classes-1.jpg` (a group class, B&W) in `PAGE_PICS.classes` (`shared.js`); the Classes hero uses the instructor's photo, and this one (shuffled with any added later) when the instructor has none (Hassan, Hanin, Cesar, TBA). Also `hero-w13.jpg` in the Home shuffle (21). iPhone test pending.
 - `2026-12-04.36` (Siza) the Classes hero ALWAYS shows the class photo(s) (`PAGE_PICS.classes`), never the instructor's face; the instructor's photo is used only if no class photo exists. The instructor's name stays in the line under the title. iPhone test pending.
+- `2026-12-04.37` CLASSES photos = 8 (`assets/pages/classes-1…8.jpg`: group class, yoga, spinning, dance, box jump, barbell class, boxing, belly dance), shuffled on the Classes hero; each also in the Home shuffle as `hero-w14…w20.jpg` (28). iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
+
+## NEXT: INTRO VIDEOS in the A style (Siza, 4 Dec, he makes them in OpenArt when he has credit)
+- Why: the intro `assets/bg.mp4` is the only COLOUR screen left (warm orange lights); everything else is B&W + lime.
+- Step 1 (can be done any time, offered to Siza): make a B&W version of the current bg.mp4 that keeps only the lime (wall R, shirt logo, shoes), same treatment as `hero.jpg`; also regenerate `bg.jpg` (first frame) and raise both numbers in `ASSETS`.
+- Step 2: Siza makes 2–3 NEW intro clips; they go in `assets/intro/` (no release needed; run `./make-lists.sh` and commit `assets/intro/list.json`) and shuffle with bg.mp4.
+- Clip spec: vertical 9:16 (e.g. 1080×1920, at least 480×852), 4–5 s, loops cleanly (last frame ≈ first), silent (audio removed), MP4 H.264, under 8 MB. B&W with ONLY the lime R logo kept in colour. The BOTTOM THIRD dark and empty (STRONGER EVERY DAY + tagline sit there); the RISEN character (Siza) centred / upper part. No text, no logos baked in except the R on the shirt / wall.
+- Ideas: battle ropes (B&W remake), slow walk toward the camera, chalking hands with chalk dust, rope jump, a women's version for friends.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
 - 🆕 4 Dec: DEEN page done (`2026-12-04.1`/`.2`): Siza tests it on the iPhone. The Islamic cards now live in QIYAM (repo wrabaa/noor) and RISEN shows them through `qiyam/`: change them THERE, not in RISEN's old prayer.js / dhikr.js / quran.js / ramadan.js (those stay for the hidden tiles only). Later: a Raspberry Pi sync server so RISEN and the QIYAM icon share taps (plan with Siza first).
