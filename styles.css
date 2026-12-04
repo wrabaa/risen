@@ -1344,3 +1344,8 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .dhtxt{padding-bottom:34px}
 .whero .dhname.long{font-size:40px}
 .dayrow .wdm .m:not(.lbl){font-size:22px;line-height:1.05}
+/* `.38` the Home portrait starts at the far RIGHT edge (the intro's `.hero` rule gave it left:28px, so it stopped ~55 px short; Siza) */
+.greet .hero{left:auto;right:0}
+.greet .hero.c{left:auto;right:-150px}
+.greet.withhero .hero{z-index:1}                         /* the photo sits over the lime slash, the greeting text over both */
+.greet.withhero .gtxt{z-index:2}
