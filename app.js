@@ -157,8 +157,8 @@
       const w=list.find(x=>!ids.has(x.id)&&!sk.has(x.id));
       if(!w){ const doneL=list.filter(x=>ids.has(x.id));
         return `<div>${day}<div class="sub">${doneL.length?'Done today ✓ · '+doneL.map(x=>esc(wTitle(x))).join(' · '):'Skipped today'}</div></div>`; }
-      const n=(w.exercises||[]).length;
-      return `<div>${day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
+      const n=(w.exercises||[]).length, lb=typeof dayLabel==='function'?dayLabel(w):'';          // `2026-12-04.6` a named day shows its name big ("PUSH A") instead of the weekday
+      return `<div>${lb?`<div class="wname">${esc(lb)}</div>`:day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
     {title:'Ramadan', only:'deen', cls:'ramadan', html(){ return typeof Ramadan!=='undefined'?Ramadan.tileHtml():''; }},       // .154 (Siza's Home only): days to Ramadan / day N and days left (ramadan.js)
     {title:'Prayer', only:'deen', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
@@ -282,6 +282,7 @@
         const today=new Date(), list=plannedOn(today); if(!list.length) return {html:'Rest'};
         const ids=doneIds(today), sk=skippedIds(today), w=list.find(x=>!ids.has(x.id)&&!sk.has(x.id));
         if(!w) return {html:'Done ✓'};
+        const lb=typeof dayLabel==='function'?dayLabel(w):''; if(lb) return {html:e(lb)};
         return {html:e(wTitle(w).split(' · ').slice(0,3).join(' · '))};
       }
       if(t.title==='Prayer'&&typeof Prayer!=='undefined'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }

@@ -354,7 +354,7 @@ const Coach = (() => {
       const known = new Set([...(typeof LIBRARY !== 'undefined' ? LIBRARY.list.map(x => x.id) : []), ...S.exercises.map(x => x.id)]);
       const clean = {}; let skipped = 0;
       for (const d of days) clean[d] = data.days[d].filter(x => { const ok = x && x.exerciseId && (known.size < 2 || known.has(x.exerciseId) || String(x.exerciseId).startsWith('lib-')); if (!ok) skipped++; return ok; });
-      if (nEx) await Gym.loadDays(clean);
+      if (nEx) await Gym.loadDays(clean, data.labels && typeof data.labels === 'object' ? data.labels : {});          // `2026-12-04.6` optional day names
       for (const s of supps) {                                                         // id 'coach-<id>': a newer file from the same coach updates the same supplement
         const id = 'coach-' + String(s.id || s.name), old = S.meds.find(m => m.id === id);
         const rec = { id, name: String(s.name).trim(), dose: String(s.dose || '').trim(), times: [...new Set(s.times.filter(t => /^\d\d:\d\d$/.test(t)))].sort(),

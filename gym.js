@@ -15,7 +15,11 @@ function workoutTitle(w) {          // "Chest · Triceps": the muscle groups of 
   const seen = [];
   for (const it of w.exercises || []) { const m = exerciseInfo(it.exerciseId).muscle; if (m && m !== 'Custom' && !seen.includes(m)) seen.push(m); }
   if (onlyDayOff(w)) return 'Day off';
-  return seen.length ? seen.join(' · ') : ((w.exercises || []).length ? 'Workout' : (w.name || ''));
+  const real = seen.filter(m => m !== 'Cardio' && m !== 'Rest');          // `2026-12-04.6` cardio (the treadmill at the end of every day) says nothing: left out when there is real training
+  return real.length ? real.join(' · ') : seen.length ? seen.join(' · ') : ((w.exercises || []).length ? 'Workout' : (w.name || ''));
+}
+function dayLabel(w) {               // `2026-12-04.6` the day's own name ("PUSH A"), set by the user on the day page; '' = none (the muscle groups are the title as before)
+  return w && !onlyDayOff(w) && (w.exercises || []).length ? String(w.label || '').trim() : '';
 }
 
 const Gym = (() => {
@@ -133,7 +137,7 @@ const Gym = (() => {
       let stat = '';
       if (isToday && n && !onlyDayOff(w)) { if (ids.has(w.id)) stat = '<span class="status ok">DONE ✓</span>'; else if (sk.has(w.id)) stat = '<span class="status">SKIPPED</span>'; else pending = true; }
       h += `<button class="card dayrow${isToday ? ' today' : ''}" data-day="${d}"><div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
-        <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${n} exercise${n === 1 ? '' : 's'}</div>` : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
+        <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? (dayLabel(w) ? `<div class="m lbl">${esc(dayLabel(w))}</div><div class="s">${esc(workoutTitle(w))} · ${n} ex</div>` : `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${n} exercise${n === 1 ? '' : 's'}</div>`) : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
     }
     h += '</div>';
     const extras = S.sessions.filter(x => x.date === dayKey(today) && x.extra && x.finishedAt);
@@ -202,14 +206,15 @@ const Gym = (() => {
   };
 
   function openDay(d) {
-    curDay = d; clearThumbs(); $('gymPage').classList.add('editing'); $('gymPageTitle').textContent = DAYNAMES[d - 1];
+    curDay = d; clearThumbs(); $('gymPage').classList.add('editing');
     renderDay(); openPage('gymPage');
     onClose.gymPage = async () => { await flush(); curDay = null; renderWeek(); renderHome(); };
   }
   function renderDay() {
     const d = curDay, w = dayRec(d), list = w ? w.exercises : [], n = list.length;
     const canStart = d === isoDay(new Date()) && n && !onlyDayOff(w) && !doneIds(new Date()).has(w.id) && !skippedIds(new Date()).has(w.id);   // START WORKOUT is the main button then
-    $('gymPageCount').textContent = n && onlyDayOff(w) ? 'Day off' : n ? `${n} exercise${n === 1 ? '' : 's'}` : 'Rest day';       // the count lives on the day title's line (no big muscle-group heading any more)
+    $('gymPageTitle').textContent = dayLabel(w) || DAYNAMES[d - 1];          // a named day shows its name; the weekday moves to the count line
+    $('gymPageCount').textContent = (dayLabel(w) ? DAYS[d - 1] + ' · ' : '') + (n && onlyDayOff(w) ? 'Day off' : n ? `${n} exercise${n === 1 ? '' : 's'}` : 'Rest day');       // the count lives on the day title's line (no big muscle-group heading any more)
     // with a workout to start: the two buttons sit side by side (ADD on the left, START, the main glowing one, on the right); otherwise ADD alone, full width
     let h = canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div>`
       : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`;
@@ -230,7 +235,7 @@ const Gym = (() => {
         <button data-mv="${i}" data-dir="1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>${I.down}</button>
         <button data-del="${i}" aria-label="Delete">${I.trash}</button></div></div>`;
     }).join('')}</div>`;
-    if (n) h += `<button class="ghost" data-act="copy" style="width:100%;margin-top:18px">COPY TO…</button>`;
+    if (n) h += `<div class="daytools">${onlyDayOff(w) ? '' : `<button class="ghost" data-act="name">${dayLabel(w) ? 'RENAME DAY' : 'NAME THIS DAY'}</button>`}<button class="ghost" data-act="copy">COPY TO…</button></div>`;
     $('gymPageBody').innerHTML = h;
     loadThumbs();
   }
@@ -254,7 +259,22 @@ const Gym = (() => {
       });
       case 'startw': return start(w.id);
       case 'copy': return copySheet();
+      case 'name': return nameSheet();
     }
+  });
+  // `2026-12-04.6` NAME A DAY: his own short name for the day ("PUSH A"), shown big on the week list, the day page, Home and the finished workout. Empty = the muscle groups again.
+  const DAY_NAMES = ['PUSH A', 'PULL A', 'PUSH B', 'PULL B', 'PUSH', 'PULL', 'LEGS', 'UPPER', 'LOWER', 'FULL BODY'];
+  function nameSheet() {
+    const w = dayRec(curDay);
+    openSheet(`<h2>Name ${DAYNAMES[curDay - 1]}</h2><p>A short name, shown big instead of the muscle groups. Leave it empty to show the muscle groups again.</p>
+      <input class="field" id="dayLabel" type="text" maxlength="16" placeholder="e.g. PUSH A" value="${esc(dayLabel(w))}" autocapitalize="characters" enterkeyhint="done">
+      <div class="chips">${DAY_NAMES.map(x => `<button type="button" data-dlab="${x}" aria-pressed="${dayLabel(w).toUpperCase() === x}">${x}</button>`).join('')}</div>
+      <button class="primary" data-sheet="dayname">SAVE</button><button class="textbtn" data-sheet="cancel">Cancel</button>`);
+  }
+  $('gymSheetBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-dlab]'); if (!b) return;
+    $('dayLabel').value = b.dataset.dlab;
+    $('gymSheetBody').querySelectorAll('[data-dlab]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   });
   function copySheet() {
     const w = dayRec(curDay), n = w.exercises.length;
@@ -347,7 +367,7 @@ const Gym = (() => {
     const exercises = [];
     for (const t of (w ? w.exercises : [])) exercises.push(await newEntry(t.exerciseId, t));
     S.settings.activeSession = { id: RisenDB.uid(), workoutId: w ? w.id : null, routineId: w ? w.routineId : ((activeRoutine() || {}).id || null),
-      name: w ? (workoutTitle(w) || w.name || 'Workout') : 'Extra workout', extra, date: dayKey(new Date()), startedAt: new Date().toISOString(), exercises };
+      name: w ? (dayLabel(w) || workoutTitle(w) || w.name || 'Workout') : 'Extra workout', extra, date: dayKey(new Date()), startedAt: new Date().toISOString(), exercises };
     await saveDraft(); open();
   }
 
@@ -538,6 +558,13 @@ const Gym = (() => {
         if (t.dataset.mode === 'rename') await RisenDB.renameRoutine(activeRoutine().id, name); else await RisenDB.createRoutine(name);
         closeSheet(); await load(); renderWeek(); renderHome(); return;
       }
+      case 'dayname': {
+        const w = dayRec(curDay); if (!w) return closeSheet();
+        const v = $('dayLabel').value.trim().toUpperCase().slice(0, 16);
+        if (v) w.label = v; else delete w.label;
+        await persistDay(curDay); closeSheet(); renderDay(); renderWeek(); if (typeof renderHome === 'function') renderHome();
+        return toast(v ? 'Named ' + v : 'Name removed');
+      }
       case 'docopy': {
         const days = [...$('gymSheetBody').querySelectorAll('[data-cday][aria-pressed="true"]')].map(b => +b.dataset.cday);
         if (!days.length) return toast('Pick a day');
@@ -678,10 +705,12 @@ const Gym = (() => {
   ready.then(() => followLibrary());
 
   // .164 a coach's program file fills the days it has (each such day's exercises are REPLACED; other days, history and the running workout's logic stay as they are)
-  async function loadDays(days) {
+  async function loadDays(days, labels = {}) {          // labels (optional, `2026-12-04.6`): {day: 'PUSH A'}; a day the file names gets that name, any other loaded day loses its old one
     for (const [k, list] of Object.entries(days)) {
       const d = Number(k); if (!(d >= 1 && d <= 7) || !Array.isArray(list)) continue;
       const rec = await ensureDay(d);
+      const lb = labels && typeof labels[k] === 'string' ? labels[k].trim().toUpperCase().slice(0, 16) : '';
+      if (lb) rec.label = lb; else delete rec.label;
       rec.exercises = list.filter(x => x && x.exerciseId).map(x => isCardio(x.exerciseId)
         ? { exerciseId: x.exerciseId, min: x.min ?? null, speed: x.speed ?? null, incline: x.incline ?? null }
         : { exerciseId: x.exerciseId, sets: Math.max(1, Math.min(20, Math.round(Number(x.sets) || 3))), kg: Number(x.kg) || 0, reps: Math.max(0, Math.round(Number(x.reps) || 0)) });
