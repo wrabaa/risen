@@ -38,7 +38,7 @@ const Gym = (() => {
   const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): MIN · SPEED (km/h) · INCLINE (%) instead of sets · kg · reps. Blank fields are fine.
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
-  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg', 'assets/gym/gym-push-3.jpg'], pull: ['assets/gym/gym-pull-1.jpg', 'assets/gym/gym-pull-2.jpg'], rest: ['assets/gym/gym-rest-1.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
+  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg', 'assets/gym/gym-push-3.jpg'], pull: ['assets/gym/gym-pull-1.jpg', 'assets/gym/gym-pull-2.jpg', 'assets/gym/gym-pull-3.jpg', 'assets/gym/gym-pull-4.jpg'], rest: ['assets/gym/gym-rest-1.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
   const pos = v => { const n = num(v); return n != null && n > 0 ? n : null; };       // a blank or 0 field counts as "left empty"
   const cardioText = o => [pos(o.min) != null ? `${fmtN(pos(o.min))} min` : '', pos(o.speed) != null ? `${pos(o.speed).toFixed(1)} km/h` : '', pos(o.incline) != null ? `${fmtN(pos(o.incline))}%` : ''].filter(Boolean).join(' · ');
   const cardioLastOf = hs => hs.find(h => pos(h.min) != null);                          // newest history entry that has minutes
