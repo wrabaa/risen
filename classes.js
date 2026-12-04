@@ -131,7 +131,7 @@ const Classes = (() => {
     let h = `<div class="subline"><span class="meta">${meta}</span><button type="button" class="ghost sm" data-act="week">WEEK</button></div>`;
     if (isToday && S.classes.length) {          // `2026-12-04.20` the page hero: the class running now / next (the instructor's photo, in B&W like the rest of the app)
       const n = next(), dn = n.dayOffset ? (n.dayOffset === 1 ? 'Tomorrow' : DAYNAMES[n.day - 1]) : '';
-      if (!n.none) h += pageHero({ pic: photoSrc(n.i) || pagePic('classes'), mono: true, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
+      if (!n.none) h += pageHero({ pic: pagePic('classes') || photoSrc(n.i) || '', mono: true, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
         sub: `${esc(n.c.time)}${n.i ? ' · ' + esc(n.i.name) : ''}` });
     }
     h += chipsHtml();

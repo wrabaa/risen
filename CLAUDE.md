@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.35)
+## Status (release 2026-12-04.36)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -413,6 +413,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.33` `gym-rest-6.jpg` (a woman leaving the gym with her bag) in `GYM_PICS.rest` and `hero-w10.jpg` in the Home shuffle (18). iPhone test pending.
 - `2026-12-04.34` `gym-rest-7.jpg` (locker room) and `gym-rest-8.jpg` (resting on a machine, RISEN shaker) in `GYM_PICS.rest` and `hero-w11/12.jpg` in the Home shuffle (20). Note: Gym and Supplements photos show on BOTH Homes (friends too); the Home portrait shuffle is me.html only. iPhone test pending.
 - `2026-12-04.35` CLASSES page photo: `assets/pages/classes-1.jpg` (a group class, B&W) in `PAGE_PICS.classes` (`shared.js`); the Classes hero uses the instructor's photo, and this one (shuffled with any added later) when the instructor has none (Hassan, Hanin, Cesar, TBA). Also `hero-w13.jpg` in the Home shuffle (21). iPhone test pending.
+- `2026-12-04.36` (Siza) the Classes hero ALWAYS shows the class photo(s) (`PAGE_PICS.classes`), never the instructor's face; the instructor's photo is used only if no class photo exists. The instructor's name stays in the line under the title. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
