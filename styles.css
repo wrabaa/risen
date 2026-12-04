@@ -1271,3 +1271,6 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .wsum .ring3{width:112px;height:112px}
 .wsum .ring3 .rtrack,.wsum .ring3 .rfill{stroke-width:5}
 .wsum .rn{font:italic 800 34px/1 var(--ital)}
+/* `2026-12-04.9` the portrait (pushed past the right edge for a face-in-the-middle photo) and the lime slash must never make Home scroll sideways */
+.greet.withhero{overflow-x:clip}
+#view-home{overflow-x:hidden}
