@@ -13,3 +13,8 @@
 .wkp.full{color:var(--bg)}
 /* Settings: no language switch and no QIYAM backup here (RISEN's own Export / Import backs this page up) */
 .rq-off{display:none!important}
+
+/* 2026-12-04.3 (Siza): no Qibla compass in RISEN; RISEN's floating menu stays on this page */
+#tiles [data-tile="Qibla"]{display:none!important}
+.tabbar.rqtabs{position:fixed}
+body{padding-bottom:var(--tabspace)}

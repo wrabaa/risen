@@ -596,7 +596,10 @@
   let skipIntro=false; try{ skipIntro=sessionStorage.getItem(SKIP_INTRO)==='1'; sessionStorage.removeItem(SKIP_INTRO); }catch(e){}
   // .162 coming back from Baking (its "<" on the menu) lands on the Meals tab, where the Baking card lives
   let toMeals=false; try{ toMeals=sessionStorage.getItem('risen.toMeals')==='1'; sessionStorage.removeItem('risen.toMeals'); }catch(e){}
-  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); if(toMeals) Meals.open(); else show('home'); }); }
+  // 2026-12-04.3 a tab tapped in the Deen page's menu (qiyam/) lands on that tab
+  let toTab=null; try{ toTab=sessionStorage.getItem('risen.toTab'); sessionStorage.removeItem('risen.toTab'); }catch(e){}
+  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); const tb=toTab&&document.querySelector('.tab[data-view="'+toTab+'"]');
+    if(toMeals) Meals.open(); else if(tb&&toTab!=='home') tb.click(); else show('home'); }); }
   intro.onclick=async()=>{
     if(updateWaiting){ reloadToHome(); return; }          // .135: a new release is waiting: the tap to enter loads it and lands on Home
     if(entering) return; entering=true;

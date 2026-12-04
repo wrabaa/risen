@@ -30,6 +30,19 @@
     });
     const back = () => { try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (_) {} location.href = '../me.html'; };
     document.getElementById('rqBack').onclick = back;
+    // RISEN's floating menu on this page too (Siza, 4 Dec): taken from RISEN's own page, crescent active; a tab = me.html on that tab
+    try {
+      const me = new DOMParser().parseFromString(await get('../me.html'), 'text/html'), nav = me.getElementById('tabbar');
+      if (nav) {
+        nav.querySelectorAll('[hidden]').forEach(t => t.hidden = false);
+        nav.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.go === 'deen'));
+        nav.classList.add('rqtabs'); nav.style.setProperty('--tabn', 6); nav.style.setProperty('--i', 5);
+        document.body.appendChild(nav);
+        nav.onclick = e => { const t = e.target.closest('.tab'); if (!t || t.dataset.go === 'deen') return;
+          try { sessionStorage.setItem('risen.skipIntro', '1'); sessionStorage.setItem('risen.toTab', t.dataset.view); } catch (_) {}
+          location.href = '../me.html'; };
+      }
+    } catch (_) {}
   } catch (e) {
     if (boot) { boot.classList.add('err'); boot.innerHTML = 'Could not open this page.<br>Check the internet the first time, then it works offline.<br><br><a href="../me.html" style="color:var(--volt)">‹ BACK</a>'; }
   }
