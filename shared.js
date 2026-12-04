@@ -184,5 +184,5 @@ const pagePic = page => {
 function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', mono = false }) {
   const tagEl = act ? 'button' : 'div';
   return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}${mono ? ' mono' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}<div class="whtxt">
-    ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
+    ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
 }

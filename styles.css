@@ -1338,3 +1338,9 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .dayrow.rest .wdm .s{font-family:var(--ital);font-style:italic;font-weight:700;font-size:22px;text-transform:uppercase;color:var(--soft)}
 .dayrow.today.rest .wdm .s{color:var(--bg)}
 .dayrow .status{position:relative}
+/* `.24` heroes never let the title run under the strip / into the next card (Siza: the last line was covered) */
+.dhname{overflow-wrap:normal;word-break:normal;hyphens:none}
+.dhname.long{font-size:44px;line-height:.92}
+.dhtxt{padding-bottom:34px}
+.whero .dhname.long{font-size:40px}
+.dayrow .wdm .m:not(.lbl){font-size:22px;line-height:1.05}

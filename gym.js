@@ -129,14 +129,19 @@ const Gym = (() => {
   // `2026-12-04.19` THE GYM PAGE'S OWN HERO (Siza): today, big, on top of the week list: the day's B&W photo (push / pull; a rest day = the rest photo), "TODAY",
   // the day's name in italic, the muscle groups and N exercises; the whole card opens today's day page (data-day).
   function pickPic(kind, d) { const p = GYM_PICS[kind] || []; return p.length ? p[(d + new Date().getDate()) % p.length] : ''; }
-  const picKind = w => { const n = w ? w.exercises.length : 0; if (!n || onlyDayOff(w)) return 'rest'; const lb = dayLabel(w) || ''; return /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : ''; };
+  // `.24` a day's photo kind: by its name (PUSH… / PULL…), else by its muscles (chest / shoulders / triceps = push, back / biceps = pull), so a day with no name gets a photo too
+  const picKind = w => { const n = w ? w.exercises.length : 0; if (!n || onlyDayOff(w)) return 'rest'; const lb = dayLabel(w) || '';
+    if (/PULL/.test(lb)) return 'pull'; if (/PUSH/.test(lb)) return 'push';
+    let ps = 0, pl = 0; for (const it of w.exercises) { const m = exerciseInfo(it.exerciseId).muscle; if (/Chest|Shoulders|Triceps/.test(m)) ps++; else if (/Back|Biceps/.test(m)) pl++; }
+    return ps > pl ? 'push' : pl > ps ? 'pull' : ps ? 'push' : ''; };
+  const nameCls = t => t.length > 10 ? ' long' : '';      // `.24` a long name (the muscle groups when the day has no name) in a smaller size, one group per line, never cut inside a word
   function weekHero(d) {
     const w = dayRec(d), n = w ? w.exercises.length : 0, rest = !n || onlyDayOff(w);
-    const lb = rest ? '' : dayLabel(w), kind = rest ? 'rest' : /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '';
+    const lb = rest ? '' : dayLabel(w), kind = picKind(w);
     const pic = pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
     const sub = rest ? 'Recover · recharge · come back stronger' : `${lb ? esc(workoutTitle(w)) + ' · ' : ''}${n} exercise${n === 1 ? '' : 's'}`;
     return `<button type="button" class="whero${pic ? ' withpic' : ''}" data-day="${d}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="whtxt">
-      <div class="whtag">Today</div><div class="dhname">${esc(name)}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
+      <div class="whtag">Today</div><div class="dhname${nameCls(name)}">${esc(name).split(' · ').join('<br>')}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
   }
   // ================= LEVEL 1: THE WEEK =================
   function renderWeek() {
@@ -233,11 +238,11 @@ const Gym = (() => {
     // the muscle groups, and three facts (exercises · about N min · type). The minutes are an estimate: 2.5 min per strength set + the cardio minutes.
     let hero = '';
     if (n && !onlyDayOff(w)) {
-      const lb = dayLabel(w), kind = /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '';
+      const lb = dayLabel(w), kind = picKind(w);
       const pic = pickPic(kind, d);
       const mins = Math.round(list.reduce((m, it) => m + (isCardio(it.exerciseId) ? (num(it.min) || 0) : 2.5 * (it.sets ?? 3)), 0) / 5) * 5;
       const strength = list.some(it => !isCardio(it.exerciseId) && exerciseInfo(it.exerciseId).muscle !== 'Rest');
-      hero = `<div class="dhero${pic ? ' withpic' : ''}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="dhtxt"><div class="dhname">${esc(lb || workoutTitle(w))}</div>${lb ? `<div class="dhgroups">${esc(workoutTitle(w)).split(' · ').join('<br>')}</div>` : ''}</div></div>
+      hero = `<div class="dhero${pic ? ' withpic' : ''}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="dhtxt"><div class="dhname${nameCls(lb || workoutTitle(w))}">${esc(lb || workoutTitle(w)).split(' · ').join('<br>')}</div>${lb ? `<div class="dhgroups">${esc(workoutTitle(w)).split(' · ').join('<br>')}</div>` : ''}</div></div>
         <div class="dhfacts"><div><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><b>${n}</b><span>Exercises</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><b>~${mins}</b><span>Minutes</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>${strength ? 'Strength' : 'Cardio'}</b><span>Type</span></div></div>`;
