@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.10)
+## Status (release 2026-12-04.11)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -391,6 +391,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.8` (Siza) WEEKLY PROGRESS has NO streak box any more (two boxes: minutes this week, exercises today); WEEK SUMMARY rings are BIG, two over two (`.wsum` 2-column grid, 112 px rings, italic numbers, 12 px labels). Tested at 375 and 390. iPhone test pending.
 - `2026-12-04.9` FIX (Siza: Home scrolled sideways): the portrait pushed past the right edge (`.hero.c`) and the lime slash made Home 39 px wider than the screen. `.greet.withhero{overflow-x:clip}` + `#view-home{overflow-x:hidden}`; checked: page width = screen width at 375 and 390 with both portraits. iPhone test pending.
 - `2026-12-04.10` HOME PORTRAITS: 4 photos shuffle, one per opening, never the same twice in a row (`hero.jpg`, `hero-2.jpg` looking up, `hero-3.jpg` arms crossed, `hero-4.jpg` looking aside). hero-2 and hero-3 are MIRRORED (Siza asked, so the greeting covers less of the face) with the shirt's R logo pasted back the right way round; they are in `MID` (face in the middle: `.hero.c`, now right:-150px / 92%). FIX: the pick could never choose the last photo of the list (random over length-1). iPhone test pending.
+- `2026-12-04.11` HOME PORTRAITS = 3, all framed the same (Siza): `hero-2.jpg` deleted (file + `ASSETS` line); `hero-3.jpg` (arms crossed, mirrored) re-framed in the file itself (moved 190 px right, soft black on the left) so its face sits on the right like `hero.jpg` / `hero-4.jpg`; no `.c` shift any more (the CSS rule is unused). Shuffle unchanged. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
