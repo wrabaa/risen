@@ -1285,3 +1285,6 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .tile.music .mhead:not(:has(.mart)){padding-right:44px}
 .tile.music .mart{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
 .tile.music .mart+.mtxt .mname{font-size:34px}
+/* `2026-12-04.14` DELETE ALL SONGS in the Music sheet: a red outline button (deletes = red, CLAUDE.md) */
+.mudelall{display:block;width:100%;margin-top:12px;border-color:var(--danger);color:var(--danger)}
+.mudelall[hidden]{display:none}

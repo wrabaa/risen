@@ -99,6 +99,7 @@
   Music.init({shuffle:()=>S.settings.musicShuffle!==false,setShuffle:v=>{ S.settings.musicShuffle=v; RisenDB.setSetting('musicShuffle',v).catch(()=>{}); }});
   function paintSongs(){
     const l=Music.state().list;
+    $('muDelAll').hidden=l.length<2;          // `2026-12-04.14` only worth it with two songs or more
     $('muList').innerHTML=l.length?l.map(s=>`<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${(s.size/1048576).toFixed(1)} MB</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join(''):'<p>No songs yet.</p>';
   }
   const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
@@ -111,6 +112,11 @@
     toast('Adding '+files.length+' song'+(files.length===1?'':'s')+'…');
     const r=await Music.add(files); paintSongs();
     toast(r.added+' added'+(r.skipped?' · '+r.skipped+' skipped (audio files under 30 MB only)':'')+(r.failed?' · '+r.failed+' could not be saved (is the phone storage full?)':''));
+  };
+  $('muDelAll').onclick=async()=>{
+    const n=Music.state().list.length; if(!n) return;
+    if(!(await ask({title:'Delete all '+n+' songs?',text:'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.',ok:'DELETE ALL',danger:true}))) return;
+    await Music.removeAll(); paintSongs(); toast('All songs deleted');
   };
   $('muList').onclick=async e=>{
     const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Music.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;

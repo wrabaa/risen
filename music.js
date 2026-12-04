@@ -121,11 +121,17 @@ const Music=(()=>{
     if(wasCur){ order=[]; idx=-1; } else if(c){ build(c.id); }
     emit();
   }
+  async function removeAll(){                                  // `2026-12-04.14` DELETE ALL SONGS (the Music sheet): stop, delete every song from this phone
+    startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
+    for(const s of list.slice()){ try{ await RisenDB.deleteSong(s.id); }catch(e){} }
+    for(const u of covers.values()) if(u) URL.revokeObjectURL(u); covers.clear();
+    order=[]; idx=-1; await load(); emit();
+  }
   audio.addEventListener('play',emit); audio.addEventListener('pause',emit);
   audio.addEventListener('ended',()=>next());
   audio.addEventListener('timeupdate',()=>tickSubs.forEach(f=>{ try{f();}catch(e){} }));
   return {
-    init(c){ cfg=c; }, load, reset, toggle, next, prev, setShuffle, add, remove,
+    init(c){ cfg=c; }, load, reset, toggle, next, prev, setShuffle, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
     state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
