@@ -1280,3 +1280,8 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .mart{flex:none;width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--field);box-shadow:var(--shadow);animation:fade .4s ease both}
 .mtxt{min-width:0;flex:1}
 .mname{font:italic 800 28px/1.02 var(--ital)}
+/* `2026-12-04.13` (Siza) the song's cover BIG on top of the Music card: full card width, square, the name under it */
+.tile.music .mhead{flex-direction:column;align-items:stretch;gap:14px;padding-right:0}
+.tile.music .mhead:not(:has(.mart)){padding-right:44px}
+.tile.music .mart{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
+.tile.music .mart+.mtxt .mname{font-size:34px}
