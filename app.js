@@ -191,8 +191,8 @@
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
-      return gear+`<div class="mbody"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
-        <div class="msub">${m.count} song${m.count===1?'':'s'} · Shuffle ${m.shuffle?'on':'off'}</div>
+      return gear+`<div class="mbody"><div class="mhead">${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
+        <div class="msub">${m.count} song${m.count===1?'':'s'} · Shuffle ${m.shuffle?'on':'off'}</div></div></div>
         <div class="mctl"><button type="button" class="mbtn sh${m.shuffle?' on':''}" data-music="shuffle" aria-label="Shuffle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
           <button type="button" class="mbtn" data-music="prev" aria-label="Previous song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg></button>
           <button type="button" class="mbtn big" data-music="play" aria-label="${m.playing?'Pause':'Play'}">${m.playing?'<svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>':'<svg class="icon" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>'}</button>

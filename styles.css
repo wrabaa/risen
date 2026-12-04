@@ -1274,3 +1274,9 @@ body.usersopen #app>.subpage{pointer-events:auto}
 /* `2026-12-04.9` the portrait (pushed past the right edge for a face-in-the-middle photo) and the lime slash must never make Home scroll sideways */
 .greet.withhero{overflow-x:clip}
 #view-home{overflow-x:hidden}
+
+/* `2026-12-04.12` MUSIC: the song's own cover picture (read from the file) beside its name; names in the new italic */
+.mhead{display:flex;align-items:center;gap:14px;padding-right:44px}
+.mart{flex:none;width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--field);box-shadow:var(--shadow);animation:fade .4s ease both}
+.mtxt{min-width:0;flex:1}
+.mname{font:italic 800 28px/1.02 var(--ital)}

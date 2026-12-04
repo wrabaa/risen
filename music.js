@@ -27,7 +27,50 @@ const Music=(()=>{
   }
   function playUrl(s,u){                                       // everything here runs at once (no waiting): the phone only lets a locked screen go on with the next song if play() is called straight away
     if(url) URL.revokeObjectURL(url); url=u; audio.src=u; audio.play().catch(()=>{});
-    media(s); emit(); prefetch();
+    media(s); emit(); prefetch(); loadArt(s,u);
+  }
+  // `2026-12-04.12` COVER ART: the picture saved INSIDE the song file (Mac Music app: Get Info → Artwork; MP3 = an ID3 "APIC" frame, M4A = a "covr" atom). Read after the song
+  // has started (never delays play()), kept per song for this opening (covers: id → object URL, or null = the file has none), shown on the card and the lock screen.
+  const covers=new Map();
+  const ss=(a,i)=>(a[i]&127)<<21|(a[i+1]&127)<<14|(a[i+2]&127)<<7|(a[i+3]&127), be=(a,i)=>(a[i]<<24|a[i+1]<<16|a[i+2]<<8|a[i+3])>>>0;
+  const imgType=m=>{ m=String(m||'').toLowerCase(); return m.includes('/')?m:m.includes('png')?'image/png':'image/jpeg'; };
+  async function coverOf(blob){
+    try{
+      const h=new Uint8Array(await blob.slice(0,10).arrayBuffer());
+      if(h[0]===0x49&&h[1]===0x44&&h[2]===0x33){                // ID3v2 at the start of an MP3
+        const ver=h[3], b=new Uint8Array(await blob.slice(10,10+ss(h,6)).arrayBuffer()); let p=0;
+        if(h[5]&0x40) p=ver===4?ss(b,0):be(b,0)+4;            // skip an extended header
+        while(p+10<b.length){
+          let id, sz, q;
+          if(ver===2){ id=String.fromCharCode(b[p],b[p+1],b[p+2]); sz=b[p+3]<<16|b[p+4]<<8|b[p+5]; q=p+6; }
+          else { id=String.fromCharCode(b[p],b[p+1],b[p+2],b[p+3]); sz=ver===4?ss(b,p+4):be(b,p+4); q=p+10; }
+          if(!/^[A-Z0-9]{3,4}$/.test(id)||!sz) break;
+          const end=Math.min(b.length,q+sz);
+          if(id==='APIC'||id==='PIC'){
+            const enc=b[q++]; let mime='';
+            if(id==='PIC'){ mime='image/'+String.fromCharCode(b[q],b[q+1],b[q+2]); q+=3; } else { while(q<end&&b[q]) mime+=String.fromCharCode(b[q++]); q++; }
+            q++;                                                  // picture type
+            if(enc===1||enc===2){ while(q+1<end&&!(b[q]===0&&b[q+1]===0)) q+=2; q+=2; } else { while(q<end&&b[q]) q++; q++; }      // the description
+            if(end-q>100) return new Blob([b.slice(q,end)],{type:imgType(mime)});
+          }
+          p=end;
+        }
+        return null;
+      }
+      const a=new Uint8Array(await blob.arrayBuffer());          // M4A / MP4: find the "covr" atom, then its "data" atom
+      for(let i=4;i<a.length-24;i++){
+        if(a[i]===0x63&&a[i+1]===0x6f&&a[i+2]===0x76&&a[i+3]===0x72&&a[i+8]===0x64&&a[i+9]===0x61&&a[i+10]===0x74&&a[i+11]===0x61){
+          const len=be(a,i+4), t=a[i+15]; const st=i+20, en=Math.min(a.length,i+4+len);
+          if(en-st>100) return new Blob([a.slice(st,en)],{type:t===14?'image/png':'image/jpeg'});
+        }
+      }
+    }catch(e){}
+    return null;
+  }
+  async function loadArt(s,u){
+    if(!s||covers.has(s.id)){ media(s); return; }
+    let art=null; try{ const blob=await (await fetch(u)).blob(); const c=await coverOf(blob); if(c) art=URL.createObjectURL(c); }catch(e){}
+    covers.set(s.id,art); if(cur()&&cur().id===s.id){ media(s); emit(); }
   }
   const nextIdx=()=>order.length?(idx+1)%order.length:-1;
   function dropPre(){ if(pre){ URL.revokeObjectURL(pre.url); pre=null; } }
@@ -44,7 +87,7 @@ const Music=(()=>{
   }
   function media(s){                                           // the lock-screen / control-centre card (where the phone allows it)
     if(!('mediaSession' in navigator)) return;
-    try{ navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:'RISEN'});
+    try{ const art=covers.get(s.id); navigator.mediaSession.metadata=new MediaMetadata(Object.assign({title:s.name,artist:'RISEN'},art?{artwork:[{src:art,sizes:'512x512'}]}:{}));
       navigator.mediaSession.setActionHandler('play',()=>toggle()); navigator.mediaSession.setActionHandler('pause',()=>toggle());
       navigator.mediaSession.setActionHandler('nexttrack',()=>next()); navigator.mediaSession.setActionHandler('previoustrack',()=>prev()); }catch(e){}
   }
@@ -74,7 +117,7 @@ const Music=(()=>{
   async function remove(id){
     const c=cur(), wasCur=c&&c.id===id;
     dropPre(); if(wasCur){ audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; } }
-    await RisenDB.deleteSong(id); await load();
+    await RisenDB.deleteSong(id); if(covers.get(id)) URL.revokeObjectURL(covers.get(id)); covers.delete(id); await load();
     if(wasCur){ order=[]; idx=-1; } else if(c){ build(c.id); }
     emit();
   }
@@ -84,6 +127,6 @@ const Music=(()=>{
   return {
     init(c){ cfg=c; }, load, reset, toggle, next, prev, setShuffle, add, remove,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0})
+    state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
 })();
