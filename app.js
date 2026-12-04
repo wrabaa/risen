@@ -181,10 +181,10 @@
       }).join('');
       const a=dayKey(days[0]), b=dayKey(days[6]);
       const mins=Math.round(S.sessions.filter(x=>x.finishedAt&&x.startedAt&&x.date>=a&&x.date<=b).reduce((n,x)=>n+Math.max(0,Math.min(240,(new Date(x.finishedAt)-new Date(x.startedAt))/6e4)),0));
-      const tl=plannedOn(new Date()).find(w=>!(typeof onlyDayOff==='function'&&onlyDayOff(w))), nEx=tl?(tl.exercises||[]).filter(it=>exerciseInfo(it.exerciseId).muscle!=='Rest').length:0, st=streak();
+      const tl=plannedOn(new Date()).find(w=>!(typeof onlyDayOff==='function'&&onlyDayOff(w))), nEx=tl?(tl.exercises||[]).filter(it=>exerciseInfo(it.exerciseId).muscle!=='Rest').length:0;
       const box=(ic,n,l)=>`<div class="wstat">${ic}<b data-count="${n}">${n}</b><span>${l}</span></div>`;
       return `<div class="wkcount"><b data-count="${doneN}">${doneN}</b>/${plannedN}</div><div class="wkdays">${cells}</div>
-        <div class="wstats">${box(ICONS.clock||'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3-1-3 0-6 0-8z"/></svg>',st,'Streak')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
+        <div class="wstats">${box(ICONS.clock||'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
     }},
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
       const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
