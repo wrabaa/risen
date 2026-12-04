@@ -129,7 +129,9 @@ const Gym = (() => {
 
   // `2026-12-04.19` THE GYM PAGE'S OWN HERO (Siza): today, big, on top of the week list: the day's B&W photo (push / pull; a rest day = the rest photo), "TODAY",
   // the day's name in italic, the muscle groups and N exercises; the whole card opens today's day page (data-day).
-  function pickPic(kind, d) { const p = GYM_PICS[kind] || []; return p.length ? p[(d + new Date().getDate()) % p.length] : ''; }
+  // `.41` (Siza: the Gym photos did not rotate) every app opening moves every Gym photo one step on (`risen.gympic`), so each opening shows a different one, like Home
+  const PIC_STEP = (() => { let n = 0; try { n = (parseInt(localStorage.getItem('risen.gympic'), 10) || 0) + 1; localStorage.setItem('risen.gympic', String(n % 1000)); } catch (e) { n = Math.floor(Math.random() * 1000); } return n; })();
+  function pickPic(kind, d) { const p = GYM_PICS[kind] || []; return p.length ? p[(d + PIC_STEP) % p.length] : ''; }
   // `.24` a day's photo kind: by its name (PUSH… / PULL…), else by its muscles (chest / shoulders / triceps = push, back / biceps = pull), so a day with no name gets a photo too
   const picKind = w => { const n = w ? w.exercises.length : 0; if (!n || onlyDayOff(w)) return 'rest'; const lb = dayLabel(w) || '';
     if (/PULL/.test(lb)) return 'pull'; if (/PUSH/.test(lb)) return 'push';
