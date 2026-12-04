@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.14)
+## Status (release 2026-12-04.15)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -395,6 +395,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.12` MUSIC COVER ART (Siza): the picture saved INSIDE a song file (Mac Music app → Get Info → Artwork) shows as a 92 px rounded square left of the song name on the Music card and on the lock screen (`artwork` in Media Session). `coverOf()` in `music.js` reads an MP3's ID3v2.2/2.3/2.4 APIC / PIC frame or an M4A's `covr` atom, AFTER `play()` (never delays it), from the playing object URL; kept per song for the opening (`covers`, freed when the song is deleted); a song without one shows no picture. Song names are in the new italic. Nothing stored. Tested with generated MP3 + M4A with and without a cover (no errors). Songs added to RISEN BEFORE the artwork was set on the Mac carry no picture: delete and add them again. iPhone test pending.
 - `2026-12-04.13` (Siza) the Music card's cover is BIG on top: full card width, square (`aspect-ratio:1/1`, 16 px corners), the song name (34 px italic) and the buttons under it; a song without a cover keeps the old compact card. iPhone test pending.
 - `2026-12-04.14` DELETE ALL SONGS (Siza): a red outline button in the Music sheet under + ADD SONGS (`#muDelAll`, shown with 2 songs or more), asks first ("Delete all N songs?", says songs are not in the backup), then `Music.removeAll()` stops the player and deletes every song and its cover. Tested at 375 (3 songs → 0, button hides, no errors). iPhone test pending.
+- `2026-12-04.15` HOME FINISHED in the A style: every card's big number and name (`#tiles .big`, `.wname`, `.trynm`) in the italic headline font (Supplements, Water, Coffee, Try today, Classes…); picture cards' names 28 px, Try today 34 px. Next page: GYM (waiting for Siza's 3 B&W heroes: push / pull / rest). iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)

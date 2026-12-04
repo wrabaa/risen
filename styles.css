@@ -1288,3 +1288,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 /* `2026-12-04.14` DELETE ALL SONGS in the Music sheet: a red outline button (deletes = red, CLAUDE.md) */
 .mudelall{display:block;width:100%;margin-top:12px;border-color:var(--danger);color:var(--danger)}
 .mudelall[hidden]{display:none}
+/* `2026-12-04.15` the whole Home in the A style: every card's big number and name in the italic headline font */
+#tiles .big,#tiles .wname,#tiles .trynm{font-family:var(--ital);font-style:italic;font-weight:800;letter-spacing:0}
+#tiles .tile.pic .wname{font-size:28px;line-height:1}
+#tiles .trynm{font-size:34px;line-height:.95}
