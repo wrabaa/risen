@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.31)
+## Status (release 2026-12-04.32)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -409,6 +409,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.29` HOME PORTRAITS = 13: `hero-m1`…`hero-m5.jpg` (675×900, the right part of gym-push-1/2/3 and gym-pull-1/2: his character lifting) join the shuffle (Siza: all of them). gym-rest-1 (no person) is not in it. iPhone test pending.
 - `2026-12-04.30` `gym-push-4.jpg` (a woman at the rope pushdown) in `GYM_PICS.push` and as `hero-w6.jpg` in the Home shuffle (14). Rule from Siza: EVERY new person photo goes in both places (Gym by its kind + Home portrait crop). iPhone test pending.
 - `2026-12-04.31` three REST photos (a woman: shower, bench with towel, sauna): `gym-rest-3/4/5.jpg` in `GYM_PICS.rest` and `hero-w7/8/9.jpg` in the Home shuffle (17). Rest days rotate 5. iPhone test pending.
+- `2026-12-04.32` (Siza: every photo is for everywhere, shuffling) the SUPPLEMENTS hero now shuffles the WHOLE gym photo set (`PAGE_PICS.supps` = push + pull + rest, set in `gym.js` right under `GYM_PICS`; one per opening, never the last one). Gym keeps picking by the day's kind; Home shuffles all person photos; Meals (food) and Classes (instructor) keep their own pictures. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
