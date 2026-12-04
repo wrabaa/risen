@@ -129,6 +129,7 @@ const Gym = (() => {
   // `2026-12-04.19` THE GYM PAGE'S OWN HERO (Siza): today, big, on top of the week list: the day's B&W photo (push / pull; a rest day = the rest photo), "TODAY",
   // the day's name in italic, the muscle groups and N exercises; the whole card opens today's day page (data-day).
   function pickPic(kind, d) { const p = GYM_PICS[kind] || []; return p.length ? p[(d + new Date().getDate()) % p.length] : ''; }
+  const picKind = w => { const n = w ? w.exercises.length : 0; if (!n || onlyDayOff(w)) return 'rest'; const lb = dayLabel(w) || ''; return /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : ''; };
   function weekHero(d) {
     const w = dayRec(d), n = w ? w.exercises.length : 0, rest = !n || onlyDayOff(w);
     const lb = rest ? '' : dayLabel(w), kind = rest ? 'rest' : /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '';
@@ -148,7 +149,8 @@ const Gym = (() => {
       const w = dayRec(d), n = w ? w.exercises.length : 0, isToday = d === tIso;
       let stat = '';
       if (isToday && n && !onlyDayOff(w)) { if (ids.has(w.id)) stat = '<span class="status ok">DONE ✓</span>'; else if (sk.has(w.id)) stat = '<span class="status">SKIPPED</span>'; else pending = true; }
-      h += `<button class="card dayrow${isToday ? ' today' : ''}" data-day="${d}"><div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
+      const rp = isToday ? "" : pickPic(picKind(w), d + 3);        // `2026-12-04.21` each day row carries its kind's B&W photo on the right (a different one than the TODAY card when there are several)
+      h += `<button class="card dayrow${isToday ? ' today' : ''}${rp ? ' pic' : ''}${!n || onlyDayOff(w) ? ' rest' : ''}" data-day="${d}">${rp ? `<img class="drimg" alt="" src="${rp}" loading="lazy">` : ''}<div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
         <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? (dayLabel(w) ? `<div class="m lbl">${esc(dayLabel(w))}</div><div class="s">${esc(workoutTitle(w))} · ${n} ex</div>` : `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${n} exercise${n === 1 ? '' : 's'}</div>`) : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
     }
     h += '</div>';
