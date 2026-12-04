@@ -7,9 +7,9 @@
 /* top bar: back arrow instead of QIYAM's moon */
 .tbar .rqback{pointer-events:auto;margin-left:-10px}
 .tbar .nmark{display:none}
-/* the prayer row: next prayer in lime like RISEN's own Prayer card; its ✓ in lime too */
-.pcol.next .pck{color:var(--volt)}
-.pcol.next{background:none;box-shadow:none}
+/* the prayer row: the next prayer sits in a lime box (Siza, 4 Dec), dark text on it, its ✓ dark too */
+.pcol.next{background:var(--volt);box-shadow:none;border-radius:10px}
+.pcol.next span,.pcol.next b,.pcol.next .pck{color:var(--bg)}
 .wkp.full{color:var(--bg)}
 /* Settings: no language switch and no QIYAM backup here (RISEN's own Export / Import backs this page up) */
 .rq-off{display:none!important}
