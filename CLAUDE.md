@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.28)
+## Status (release 2026-12-04.29)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -406,6 +406,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.26` `gym-pull-4.jpg` REPLACED by Siza's new version (same scene, subject already on the right, no mirror); its `ASSETS` number raised to 3. iPhone test pending.
 - `2026-12-04.27` `gym-rest-2.jpg` (a woman resting on a bench, B&W) in `GYM_PICS.rest` and `ASSETS`; rest days rotate 2 photos. (`.24`–`.25` went out with VERSION still `.23`; fixed in `.26`: always check line 3 of sw.js after a bump.) iPhone test pending.
 - `2026-12-04.28` HOME PORTRAITS = 8 on Siza's Home (he asked to mix in the women photos): `hero-w1`…`hero-w5.jpg` (825×1100 B&W, right part of his gym photos) join hero / hero-3 / hero-4 in the shuffle (`app.js`); w1 and w2 get `.hero.c` (moved right, face clear of the greeting). Also `gym-pull-6.jpg` (dumbbell curl) in `GYM_PICS.pull`. iPhone test pending.
+- `2026-12-04.29` HOME PORTRAITS = 13: `hero-m1`…`hero-m5.jpg` (675×900, the right part of gym-push-1/2/3 and gym-pull-1/2: his character lifting) join the shuffle (Siza: all of them). gym-rest-1 (no person) is not in it. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
