@@ -71,13 +71,16 @@ const Meals = (() => {
   }
   const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
-    $('mealCats').innerHTML = `<div class="gstack">${bakeHtml()}${CATS.map(c => {
+    const t = tryInfo(), nR = S.recipes.length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
+    const hero = t ? pageHero({ pic: t.url, tag: "Today's pick", name: esc(t.name), sub: esc(t.cat) + (t.kcal ? ' · ' + t.kcal + ' kcal' : ''), go: 'TRY IT ›', act: 'try' })
+      : pageHero({ tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 5 categories' : 'Add your recipes, or load the RISEN pack in Settings' });
+    $('mealCats').innerHTML = hero + `<div class="gstack">${bakeHtml()}${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <div><div class="mt">${c.label}</div><div class="mn">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'No recipes yet'}</div></div>${u ? '' : `<span class="micon">${c.icon}</span>`}</button>`;
     }).join('')}</div>`;
   }
-  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
+  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
   function open() {
     closeAll(); clearUrls(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });

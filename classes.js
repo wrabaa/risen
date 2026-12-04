@@ -129,6 +129,11 @@ const Classes = (() => {
     const d = viewDay, tIso = isoDay(new Date()), isToday = d === tIso, date = weekDays()[d - 1];
     const meta = (isToday ? 'Today · ' : '') + date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
     let h = `<div class="subline"><span class="meta">${meta}</span><button type="button" class="ghost sm" data-act="week">WEEK</button></div>`;
+    if (isToday && S.classes.length) {          // `2026-12-04.20` the page hero: the class running now / next (the instructor's photo, in B&W like the rest of the app)
+      const n = next(), dn = n.dayOffset ? (n.dayOffset === 1 ? 'Tomorrow' : DAYNAMES[n.day - 1]) : '';
+      if (!n.none) h += pageHero({ pic: photoSrc(n.i) || '', mono: true, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
+        sub: `${esc(n.c.time)}${n.i ? ' · ' + esc(n.i.name) : ''}` });
+    }
     h += chipsHtml();
     h += `<div class="dstrip">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" class="dsd${n === d ? ' sel' : ''}${n === tIso ? ' tod' : ''}" data-goday="${n}" aria-label="${DAYNAMES[n - 1]}"${n === d ? ' aria-current="true"' : ''}>${'MTWTFSS'[n - 1]}</button>`).join('')}</div>`;
     const list = classesOn(d), att = attMap(), k = dayKey(new Date()), nowM = nowMinutes();

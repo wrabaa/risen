@@ -168,3 +168,21 @@ const Motion = (() => {
   }
   return { reduced, pop, count };
 })();
+
+// `2026-12-04.20` ONE PAGE HERO for every tab (Siza: every page must feel like one app): a photo on the right (optional, fades into the black), a lime tag,
+// the title big in italic, a sub line, an optional pill. Same look as the Gym page's TODAY card (`.whero` in styles.css). `act` = data-act on the card (tap), or none.
+// PAGE_PICS: the B&W photos per page (files in assets/pages/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
+const PAGE_PICS = { supps: [] };
+const pagePic = page => {
+  const L = PAGE_PICS[page] || []; if (!L.length) return '';
+  pagePic.c = pagePic.c || {}; if (pagePic.c[page]) return pagePic.c[page];
+  let last = null; try { last = localStorage.getItem('risen.pp.' + page); } catch (e) {}
+  const C = L.filter(x => x !== last), p = C[Math.floor(Math.random() * C.length)] || L[0];
+  try { localStorage.setItem('risen.pp.' + page, p); } catch (e) {}
+  return (pagePic.c[page] = p);
+};
+function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', mono = false }) {
+  const tagEl = act ? 'button' : 'div';
+  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}${mono ? ' mono' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}<div class="whtxt">
+    ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
+}

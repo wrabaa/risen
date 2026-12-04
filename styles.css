@@ -1317,3 +1317,10 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .whsub{margin-top:10px;font-size:13px;line-height:1.4;color:var(--soft)}
 .whgo{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--volt);background:var(--chip);color:var(--volt);font:600 12px Oswald,sans-serif;letter-spacing:.14em}
 .whero:active .whgo{background:var(--volt);color:var(--bg)}
+/* `2026-12-04.20` the ONE page hero on Supplements, Meals, Classes (shared.js pageHero; same parts as the Gym page's TODAY card) */
+.whero.ph{min-height:180px}
+.whero.ph.withpic{min-height:250px}
+.whero .dhname small{font-size:.5em;color:var(--muted);margin-left:2px}
+.whero.mono .dhimg{filter:grayscale(1) contrast(1.08)}
+.whero.ph .dhimg{object-position:center 25%}
+.mcat .mt{font-family:var(--ital);font-style:italic;font-weight:800;letter-spacing:0;font-size:34px;line-height:1}
