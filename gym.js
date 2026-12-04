@@ -38,7 +38,7 @@ const Gym = (() => {
   const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): MIN · SPEED (km/h) · INCLINE (%) instead of sets · kg · reps. Blank fields are fine.
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
-  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg'], pull: ['assets/gym/gym-pull-1.jpg'], rest: ['assets/gym/gym-rest-1.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
+  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg'], pull: ['assets/gym/gym-pull-1.jpg', 'assets/gym/gym-pull-2.jpg'], rest: ['assets/gym/gym-rest-1.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
   const pos = v => { const n = num(v); return n != null && n > 0 ? n : null; };       // a blank or 0 field counts as "left empty"
   const cardioText = o => [pos(o.min) != null ? `${fmtN(pos(o.min))} min` : '', pos(o.speed) != null ? `${pos(o.speed).toFixed(1)} km/h` : '', pos(o.incline) != null ? `${fmtN(pos(o.incline))}%` : ''].filter(Boolean).join(' · ');
   const cardioLastOf = hs => hs.find(h => pos(h.min) != null);                          // newest history entry that has minutes
@@ -126,12 +126,23 @@ const Gym = (() => {
     x.notes = text; dirtyNotes.add(id); saveNotes();
   }
 
+  // `2026-12-04.19` THE GYM PAGE'S OWN HERO (Siza): today, big, on top of the week list: the day's B&W photo (push / pull; a rest day = the rest photo), "TODAY",
+  // the day's name in italic, the muscle groups and N exercises; the whole card opens today's day page (data-day).
+  function pickPic(kind, d) { const p = GYM_PICS[kind] || []; return p.length ? p[(d + new Date().getDate()) % p.length] : ''; }
+  function weekHero(d) {
+    const w = dayRec(d), n = w ? w.exercises.length : 0, rest = !n || onlyDayOff(w);
+    const lb = rest ? '' : dayLabel(w), kind = rest ? 'rest' : /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '';
+    const pic = pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
+    const sub = rest ? 'Recover · recharge · come back stronger' : `${lb ? esc(workoutTitle(w)) + ' · ' : ''}${n} exercise${n === 1 ? '' : 's'}`;
+    return `<button type="button" class="whero${pic ? ' withpic' : ''}" data-day="${d}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="whtxt">
+      <div class="whtag">Today</div><div class="dhname">${esc(name)}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
+  }
   // ================= LEVEL 1: THE WEEK =================
   function renderWeek() {
     lastDay = dayKey(new Date());
     const el = $('gymWeek'), r = activeRoutine(), tIso = isoDay(new Date()), today = new Date(), wk = weekDays();
     const ids = doneIds(today), sk = skippedIds(today), fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = `<div class="subline"><span class="meta">${fm(wk[0])} – ${fm(wk[6])}</span></div><div class="gstack">`;
+    let h = `<div class="subline"><span class="meta">${fm(wk[0])} – ${fm(wk[6])}</span></div>` + weekHero(tIso) + `<div class="gstack">`;
     let pending = false;
     for (let d = 1; d <= 7; d++) {
       const w = dayRec(d), n = w ? w.exercises.length : 0, isToday = d === tIso;
@@ -220,8 +231,8 @@ const Gym = (() => {
     // the muscle groups, and three facts (exercises · about N min · type). The minutes are an estimate: 2.5 min per strength set + the cardio minutes.
     let hero = '';
     if (n && !onlyDayOff(w)) {
-      const lb = dayLabel(w), kind = /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '', pics = GYM_PICS[kind] || [];
-      const pic = pics.length ? pics[(d + new Date().getDate()) % pics.length] : '';
+      const lb = dayLabel(w), kind = /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '';
+      const pic = pickPic(kind, d);
       const mins = Math.round(list.reduce((m, it) => m + (isCardio(it.exerciseId) ? (num(it.min) || 0) : 2.5 * (it.sets ?? 3)), 0) / 5) * 5;
       const strength = list.some(it => !isCardio(it.exerciseId) && exerciseInfo(it.exerciseId).muscle !== 'Rest');
       hero = `<div class="dhero${pic ? ' withpic' : ''}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="dhtxt"><div class="dhname">${esc(lb || workoutTitle(w))}</div>${lb ? `<div class="dhgroups">${esc(workoutTitle(w)).split(' · ').join('<br>')}</div>` : ''}</div></div>
