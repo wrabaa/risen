@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-04.24)
+## Status (release 2026-12-04.25)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -402,6 +402,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-04.21` GYM WEEK LIST in the A style (Siza): every day row is a photo card (`.dayrow.pic`, `.drimg`): its kind's B&W photo on the right fading into the card (push / pull by the day's name, rest = Day off or empty day, dimmer; `picKind(w)` + `pickPic(kind, d+3)` in `gym.js`, so it is often a different photo than the TODAY card), weekday and day name in big italic (30 px), a rest day says DAY OFF / REST AND ENJOY IT in italic. Today's row stays the lime row, with no photo (the TODAY card above already has it). Tested at 375 and 390 with his push/pull program (no errors). iPhone test pending.
 - `2026-12-04.22` two more PULL photos (Siza's, made by him, his decision to add): `gym-pull-3.jpg` and `gym-pull-4.jpg` (a woman at a barbell, B&W, 1170×900), in `GYM_PICS.pull` and `ASSETS`; pull days now rotate 4 photos. `.23`: gym-pull-4 mirrored so her head sits on the right, away from the title. iPhone test pending.
 - `2026-12-04.24` FIX (Siza: the last line of the big titles was covered): a day with NO name showed "LEGS · CHEST · SHOULDERS · TRICEPS" at 64 px, cut inside words and running under the facts strip. Now a long title (over 10 letters, `nameCls()` in `gym.js`; over 12 in `pageHero`) is 44 px (40 on the page heroes), one muscle group per line, never cut inside a word, and the day hero keeps 34 px free under its text for the strip. A day with no name also gets a photo: `picKind(w)` falls back on the muscles (chest / shoulders / triceps = push, back / biceps = pull). Week rows without a name: 22 px. Tested at 375 and 390 with an unnamed program. iPhone test pending.
+- `2026-12-04.25` `gym-pull-5.jpg` (a woman on the seated cable row, B&W) in `GYM_PICS.pull` and `ASSETS`; pull days rotate 5 photos. Siza will send more photos of women. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## Open list (Siza, 3 Dec 2026 — one section at a time, finish it before the next)
