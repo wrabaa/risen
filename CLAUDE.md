@@ -421,6 +421,14 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - (no release needed) Day Off pictures 4 and 5: `rest/day-off-4.jpg` (Siza, a woman and the Doberman at the beach at sunset) and `rest/day-off-5.jpg` (beach nap with the dog, Siza calling HELP in the sea: Siza's joke, the text is baked in on purpose). 5 Day Off pictures shuffle. `make-lists.sh` run.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
+## WHERE WE STOPPED (4 Dec 2026, evening — Siza: "almost done, small fine-tunes left, not today")
+- New look (design A, B&W + lime + italic) is on EVERY page: Home, Gym (week + day), Supplements, Meals, Classes, Day Off. Live = `2026-12-04.40` + Day Off pictures 4–5.
+- Photo counts: Home shuffle 31 · Gym push 4 / pull 6 / rest 8 · Classes 8 · Day Off 5 (tall B&W) · Supplements top = all gym photos.
+- Siza adds his supplement BOX photos himself on the phone (cropped in chat). They are PRIVATE: never put box photos or medicine names in the repo (it is public).
+- Waiting for Siza's answer: exercise pictures + instructor photos in the Classes list are still COLOUR → all B&W / only instructors / leave them.
+- Small fine-tunes noted: Supplements hero "0/2 TAKEN" wraps to 2 lines (make it smaller); Glute Machine has no picture; more PUSH photos wanted; optional supps still-life photos (prompts given).
+- Then: intro video B&W (step 1 offered) and new intro clips; Day Off animations (OpenArt); open list B–G below.
+
 ## NEXT: INTRO VIDEOS in the A style (Siza, 4 Dec, he makes them in OpenArt when he has credit)
 - Why: the intro `assets/bg.mp4` is the only COLOUR screen left (warm orange lights); everything else is B&W + lime.
 - Step 1 (can be done any time, offered to Siza): make a B&W version of the current bg.mp4 that keeps only the lime (wall R, shirt logo, shoes), same treatment as `hero.jpg`; also regenerate `bg.jpg` (first frame) and raise both numbers in `ASSETS`.
