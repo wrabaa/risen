@@ -1215,3 +1215,50 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .wdm .m.lbl{font-family:Oswald,sans-serif;font-weight:600;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
 .daytools{display:flex;gap:10px;margin-top:18px}
 .daytools .ghost{flex:1}
+
+/* ================= `2026-12-04.7` HOME, A STYLE (Nike athletic): italic condensed headlines, B&W hero portrait, weekly check row ================= */
+@font-face{font-family:BarlowC;font-style:italic;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-cond-700i.woff2) format("woff2")}
+@font-face{font-family:BarlowC;font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/barlow-cond-800i.woff2) format("woff2")}
+:root{--ital:BarlowC,Oswald,sans-serif}
+.greet{position:relative}
+.greet .gtxt{position:relative;z-index:1}
+.greet .gm{margin-top:10px;font:italic 800 30px/0.95 var(--ital);text-transform:uppercase;letter-spacing:.01em;color:var(--text)}
+.greet h1{font:italic 800 64px/0.9 var(--ital);letter-spacing:0;margin-top:6px}
+.greet .gm:not([hidden])+h1{color:var(--volt);margin-top:2px}
+.greet .gtag{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+/* his Home: the portrait on the right, fading into the black on the left and at the bottom; the first card rides over its bottom */
+.greet.withhero{min-height:330px;margin:-8px -20px -46px;padding:20px 20px 0}
+.greet .hero{position:absolute;z-index:0;top:-20px;right:0;width:78%;height:400px;object-fit:cover;object-position:62% 10%;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 62% 36%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 62% 36%,#000 52%,transparent 100%);animation:fade .6s ease both}
+.greet .hero.c{right:-100px;width:86%}                     /* a portrait with the face in the middle of the picture: moved right, clear of the greeting */
+.greet.withhero::after{content:"";position:absolute;z-index:0;right:-8px;top:40px;width:46px;height:190px;background:var(--volt);transform:skewX(-18deg);opacity:.9;
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+.greet.withhero .gtxt{max-width:52%;padding-top:34px}
+.greet.withhero .date{display:none}
+.greet.withhero .gtag{max-width:150px;line-height:1.5}
+/* TODAY'S WORKOUT */
+.tile.train .tile-head{color:var(--volt);letter-spacing:.16em}
+.tile.train .tile-head b{color:var(--volt);opacity:.6}
+.tile.train .wname{font:italic 800 44px/0.92 var(--ital);letter-spacing:0;margin-bottom:2px}
+.tile.train{overflow:hidden}
+.tile.train::after{content:"";position:absolute;right:56px;top:-30px;width:26px;height:200%;background:linear-gradient(180deg,var(--volt-tint),transparent);transform:rotate(24deg);pointer-events:none}
+/* WEEKLY PROGRESS */
+.tile.weekp .tile-head{position:relative}
+.tile.weekp .tile-body.stack{display:block;margin-top:12px}
+.wkcount{position:absolute;right:58px;top:15px;font:italic 800 24px/1 var(--ital);color:var(--muted)}
+.wkcount b{color:var(--volt);font-weight:800}
+.wkdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px}
+.wkd{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wkd span{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.wkd.today span{color:var(--volt)}
+.wkd i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mid);display:grid;place-items:center}
+.wkd.rest i{border-color:var(--off);border-style:dashed}
+.wkd.now i{border-color:var(--volt)}
+.wkd.miss i{border-color:var(--dim)}
+.wkd.done i{background:var(--volt);border-color:var(--volt)}
+.wkd.done svg{width:16px;height:16px;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.wstat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 12px;border-radius:14px;background:var(--field);border:1px solid var(--hairline)}
+.wstat .icon{width:20px;height:20px;color:var(--volt)}
+.wstat b{font:italic 800 30px/1 var(--ital);color:var(--text)}
+.wstat span{font-size:11px;color:var(--muted);text-align:center}

@@ -148,7 +148,7 @@
   const PLAY=ICONS.play;
   const bakeCard=window.BakeCard={url:null,name:'',count:0,key:null};      // .141 the BAKING card's picture of this opening (filled further down, me.html only); since .162 the card sits at the TOP of the Meals tab (meals.js reads window.BakeCard), not on Home
   const TILES=[
-    {title:'Training', tap:'today', html(){          // the whole tile opens today's day in Gym
+    {title:'Training', label:"Today's workout", tap:'today', html(){          // the whole tile opens today's day in Gym
       const today=new Date(), day=`<div class="wname">${today.toLocaleDateString('en-GB',{weekday:'long'})}</div>`, go=`<span class="play" aria-hidden="true">${PLAY}</span>`;
       if(S.settings.activeSession) return `<div>${day}<div class="sub">Workout in progress</div></div>${go}`;
       if(!activeRoutine()) return `<div>${day}<div class="sub">No program yet · tap to build it</div></div>`;
@@ -170,6 +170,22 @@
     }},
     {title:'Dhikr', only:'deen', cls:'dhikr', html(){ return typeof Dhikr!=='undefined'?Dhikr.tileHtml():''; }},       // .144 (Siza's Home only): azkar on the left, the tasbih counter on the right (dhikr.js)
     {title:'Quran', only:'deen', cls:'quran', html(){ return typeof Quran!=='undefined'?Quran.tileHtml():''; }},       // .151 (Siza's Home only): where he stopped reading, by Mushaf page (quran.js)
+    {title:'This week', label:'Weekly progress', cls:'weekp', stack:true, html(){          // `2026-12-04.7` (A style): one check circle per day + three real numbers (minutes trained this week, streak, today's exercises)
+      const days=weekDays(), today=dayKey(new Date()); let plannedN=0, doneN=0;
+      const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
+      const cells=days.map(d=>{
+        const k=dayKey(d), sk=skippedIds(d), list=plannedOn(d).filter(w=>!sk.has(w.id)), ids=doneIds(d), kept=keptDone(list,ids), dn=list.filter(w=>ids.has(w.id)).length+kept, all=list.length+kept;
+        plannedN+=all; doneN+=dn;
+        const st=!all?'rest':dn===all?'done':k<today?'miss':k===today?'now':'plan';
+        return `<div class="wkd ${st}${k===today?' today':''}"><span>${DAYS[isoDay(d)-1].toUpperCase()}</span><i>${st==='done'?CK:''}</i></div>`;
+      }).join('');
+      const a=dayKey(days[0]), b=dayKey(days[6]);
+      const mins=Math.round(S.sessions.filter(x=>x.finishedAt&&x.startedAt&&x.date>=a&&x.date<=b).reduce((n,x)=>n+Math.max(0,Math.min(240,(new Date(x.finishedAt)-new Date(x.startedAt))/6e4)),0));
+      const tl=plannedOn(new Date()).find(w=>!(typeof onlyDayOff==='function'&&onlyDayOff(w))), nEx=tl?(tl.exercises||[]).filter(it=>exerciseInfo(it.exerciseId).muscle!=='Rest').length:0, st=streak();
+      const box=(ic,n,l)=>`<div class="wstat">${ic}<b data-count="${n}">${n}</b><span>${l}</span></div>`;
+      return `<div class="wkcount"><b data-count="${doneN}">${doneN}</b>/${plannedN}</div><div class="wkdays">${cells}</div>
+        <div class="wstats">${box(ICONS.clock||'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3-1-3 0-6 0-8z"/></svg>',st,'Streak')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
+    }},
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
       const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
@@ -226,21 +242,6 @@
       }
       // a class running now: a red LIVE tag at the right end of the tile's head line (not on the photo) and the name alone (no "Now:"); otherwise "Next: NAME"
       return picRow(`<div class="tpic">${Classes.avatar(n.i)}</div>`,`<div class="wname">${star}${n.now?'':'Next: '}${esc(n.c.name)}</div><div class="sub">${esc(n.c.time)} · ${who}</div>`,'','',n.now?'<span class="livetag">LIVE</span>':'');
-    }},
-    {title:'This week', stack:true, html(){
-      const days=weekDays(), today=dayKey(new Date());
-      let plannedN=0, doneN=0;
-      const dots=days.map(d=>{
-        const sk=skippedIds(d), list=plannedOn(d).filter(w=>!sk.has(w.id)), ids=doneIds(d), kept=keptDone(list,ids), dn=list.filter(w=>ids.has(w.id)).length+kept, all=list.length+kept;
-        plannedN+=all; doneN+=dn;
-        const cls=[all?'plan':'', all&&dn===all?'done':'', dayKey(d)===today?'today':''].join(' ');
-        return `<span class="${cls}">${'MTWTFSS'[isoDay(d)-1]}</span>`;
-      }).join('');
-      return `<div><div class="big"><span data-count="${doneN}">${doneN}</span><small>/${plannedN}</small></div><div class="sub">Workouts done</div></div><div class="days">${dots}</div>`;
-    }},
-    {title:'Streak', html(){
-      const n=streak();
-      return `<div><div class="big"><span data-count="${n}">${n}</span></div><div class="sub">Planned workout${n===1?'':'s'} in a row</div></div>`;
     }},
     {title:'Week summary', stack:true, html(){ // this week (Mon–Sun) at a glance: three small rings, one per section
       const wk=weekDays(), a=dayKey(wk[0]), b=dayKey(wk[6]), inWeek=k=>k>=a&&k<=b;
@@ -300,8 +301,8 @@
     const min=collapsed(t), chev=`<button type="button" class="tchev" data-chev="${t.title}" aria-label="${min?'Show':'Minimize'} ${t.title}" aria-expanded="${!min}">${CHEV}</button>`;
     if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}${pk.center?' center':''}">${pk.html}</span>`;       // .117: one short peek on a minimized card (same font, size and place on every card)
        if(t.title==='Music'&&typeof Music!=='undefined'){ const m=Music.state(); if(m.count) mini=`<div class="mmini"><button type="button" class="mbtn s" data-music="prev" aria-label="Previous song">${MI.prev}</button><button type="button" class="mbtn s big" data-music="play" aria-label="${m.playing?'Pause':'Play'}">${m.playing?MI.pause:MI.play}</button><button type="button" class="mbtn s" data-music="next" aria-label="Next song">${MI.next}</button></div>`; }       // .116: a minimized MUSIC card keeps back / play / next
-      const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
-    const h=t.html(), pic=h&&h.__pic, head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${pic&&h.tag||''}${chev}</div>`;
+      const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
+    const h=t.html(), pic=h&&h.__pic, head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${pic&&h.tag||''}${chev}</div>`;
     const cls=`tile${pic?' pic':''}${t.title==='Training'?' train':''}${t.cls?' '+t.cls:''}`, attrs=`data-tile="${t.title}"${t.tap?` data-tap="${t.tap}" role="button" tabindex="0"`:''}`;
     const html=pic?`<article class="${cls}" ${attrs}>${h.pic}<div class="tcol">${head}<div class="tile-body"><div class="ttxt">${h.text}</div>${h.extra||''}</div></div>${h.tools||''}</article>`
       :`<article class="${cls}" ${attrs}>${head}<div class="tile-body${t.stack?' stack':''}">${h}</div></article>`;
@@ -317,7 +318,11 @@
   }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
     renderBackupLine();
-    $('hello').textContent=S.settings.name?'Hello '+S.settings.name:'Hello';
+    const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
+    $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
+    if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-2.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one
+      const pick=L.filter(x=>x!==last)[Math.floor(Math.random()*(L.length-1))]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; $('hero').classList.toggle('c',pick.includes('hero-2')); try{localStorage.setItem('risen.hero',pick);}catch(_){} }
+    $('hero').hidden=HOME_VARIANT!=='me'; $('greet').classList.toggle('withhero',HOME_VARIANT==='me');        // the portrait is Siza's: only on his Home
     $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
     homeDay=dayKey(new Date());
     if(!Music.state().ready) Music.load();                                 // (the songs, both Homes)

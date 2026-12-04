@@ -14,6 +14,7 @@
 <link rel="icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-cond-800i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,9 +44,14 @@
     </div>
     <!-- HOME -->
     <div class="view" id="view-home">
-      <div class="greet">
-        <div class="date" id="today"></div>
-        <h1 id="hello">Hello Siza</h1>
+      <div class="greet" id="greet">
+        <img class="hero" id="hero" alt="" decoding="async" hidden>
+        <div class="gtxt">
+          <div class="date" id="today"></div>
+          <div class="gm" id="gm" hidden>Good morning</div>
+          <h1 id="hello">Hello Siza</h1>
+          <div class="gtag">Never too late.</div>
+        </div>
       </div>
       <div class="tiles" id="tiles"></div>
       <button class="backup-line" id="backupLine" hidden></button>
