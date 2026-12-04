@@ -38,6 +38,7 @@ const Gym = (() => {
   const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): MIN · SPEED (km/h) · INCLINE (%) instead of sets · kg · reps. Blank fields are fine.
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
+  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg'], pull: [], rest: [] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
   const pos = v => { const n = num(v); return n != null && n > 0 ? n : null; };       // a blank or 0 field counts as "left empty"
   const cardioText = o => [pos(o.min) != null ? `${fmtN(pos(o.min))} min` : '', pos(o.speed) != null ? `${pos(o.speed).toFixed(1)} km/h` : '', pos(o.incline) != null ? `${fmtN(pos(o.incline))}%` : ''].filter(Boolean).join(' · ');
   const cardioLastOf = hs => hs.find(h => pos(h.min) != null);                          // newest history entry that has minutes
@@ -215,9 +216,23 @@ const Gym = (() => {
     const canStart = d === isoDay(new Date()) && n && !onlyDayOff(w) && !doneIds(new Date()).has(w.id) && !skippedIds(new Date()).has(w.id);   // START WORKOUT is the main button then
     $('gymPageTitle').textContent = dayLabel(w) || DAYNAMES[d - 1];          // a named day shows its name; the weekday moves to the count line
     $('gymPageCount').textContent = (dayLabel(w) ? DAYS[d - 1] + ' · ' : '') + (n && onlyDayOff(w) ? 'Day off' : n ? `${n} exercise${n === 1 ? '' : 's'}` : 'Rest day');       // the count lives on the day title's line (no big muscle-group heading any more)
+    // `2026-12-04.16` A-STYLE DAY HERO (new look, Gym step 1): a B&W photo on the right (by the day's name: PUSH… / PULL…; none yet = no photo), the day name big in italic,
+    // the muscle groups, and three facts (exercises · about N min · type). The minutes are an estimate: 2.5 min per strength set + the cardio minutes.
+    let hero = '';
+    if (n && !onlyDayOff(w)) {
+      const lb = dayLabel(w), kind = /PULL/.test(lb) ? 'pull' : /PUSH/.test(lb) ? 'push' : '', pics = GYM_PICS[kind] || [];
+      const pic = pics.length ? pics[(d + new Date().getDate()) % pics.length] : '';
+      const mins = Math.round(list.reduce((m, it) => m + (isCardio(it.exerciseId) ? (num(it.min) || 0) : 2.5 * (it.sets ?? 3)), 0) / 5) * 5;
+      const strength = list.some(it => !isCardio(it.exerciseId) && exerciseInfo(it.exerciseId).muscle !== 'Rest');
+      hero = `<div class="dhero${pic ? ' withpic' : ''}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="dhtxt"><div class="dhname">${esc(lb || workoutTitle(w))}</div>${lb ? `<div class="dhgroups">${esc(workoutTitle(w)).split(' · ').join('<br>')}</div>` : ''}</div></div>
+        <div class="dhfacts"><div><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><b>${n}</b><span>Exercises</span></div>
+        <div><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><b>~${mins}</b><span>Minutes</span></div>
+        <div><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>${strength ? 'Strength' : 'Cardio'}</b><span>Type</span></div></div>`;
+    }
     // with a workout to start: the two buttons sit side by side (ADD on the left, START, the main glowing one, on the right); otherwise ADD alone, full width
-    let h = canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div>`
-      : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`;
+    if (hero) { $('gymPageTitle').textContent = DAYNAMES[d - 1]; $('gymPageCount').textContent = ''; }          // the hero carries the day's name: the top bar keeps the weekday
+    let h = hero + (canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div>`
+      : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`);
     if (d === isoDay(new Date()) && n) {              // starting is only possible on today's day
       const today = new Date();
       if (doneIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:14px"><div class="wrow"><div><div class="t">Workout done</div></div><span class="status ok">DONE ✓</span></div></div>`;
