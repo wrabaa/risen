@@ -81,7 +81,7 @@ const Meals = (() => {
   function renderCats() {
     const t = tryInfo(), nR = S.recipes.filter(live).length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
     const hero = t ? pageHero({ pic: t.url, tag: "Today's pick", name: esc(t.name), sub: esc(t.cat) + (t.kcal ? ' · ' + t.kcal + ' kcal' : ''), go: 'TRY IT ›', act: 'try' })
-      : pageHero({ tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
+      : pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
     $('mealCats').innerHTML = hero + `<div class="gstack">${bakeHtml()}${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>

@@ -172,7 +172,7 @@ const Motion = (() => {
 // `2026-12-04.20` ONE PAGE HERO for every tab (Siza: every page must feel like one app): a photo on the right (optional, fades into the black), a lime tag,
 // the title big in italic, a sub line, an optional pill. Same look as the Gym page's TODAY card (`.whero` in styles.css). `act` = data-act on the card (tap), or none.
 // PAGE_PICS: the B&W photos per page (files in assets/pages/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
-const PAGE_PICS = { supps: [], classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
+const PAGE_PICS = { supps: [], meals: [1,2,3,4,5,6,7,8].map(n => 'assets/pages/meals-' + n + '.jpg'), classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
 const pagePic = page => {
   const L = PAGE_PICS[page] || []; if (!L.length) return '';
   pagePic.c = pagePic.c || {}; if (pagePic.c[page]) return pagePic.c[page];
