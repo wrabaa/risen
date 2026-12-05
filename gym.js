@@ -138,20 +138,20 @@ const Gym = (() => {
     let ps = 0, pl = 0; for (const it of w.exercises) { const m = exerciseInfo(it.exerciseId).muscle; if (/Chest|Shoulders|Triceps/.test(m)) ps++; else if (/Back|Biceps/.test(m)) pl++; }
     return ps > pl ? 'push' : pl > ps ? 'pull' : ps ? 'push' : ''; };
   const nameCls = t => t.length > 10 ? ' long' : '';      // `.24` a long name (the muscle groups when the day has no name) in a smaller size, one group per line, never cut inside a word
-  function weekHero(d) {
+  function weekHero(d, range = '') {
     const w = dayRec(d), n = w ? w.exercises.length : 0, rest = !n || onlyDayOff(w);
     const lb = rest ? '' : dayLabel(w), kind = picKind(w);
     const pic = pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
     const sub = rest ? 'Recover · recharge · come back stronger' : `${lb ? esc(workoutTitle(w)) + ' · ' : ''}${n} exercise${n === 1 ? '' : 's'}`;
     return `<button type="button" class="whero${pic ? ' withpic' : ''}" data-day="${d}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="whtxt">
-      <div class="whtag">Today</div><div class="dhname${nameCls(name)}">${esc(name).split(' · ').join('<br>')}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
+      ${range ? `<div class="whdate">${range}</div>` : ''}<div class="whtag">Today</div><div class="dhname${nameCls(name)}">${esc(name).split(' · ').join('<br>')}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
   }
   // ================= LEVEL 1: THE WEEK =================
   function renderWeek() {
     lastDay = dayKey(new Date());
     const el = $('gymWeek'), r = activeRoutine(), tIso = isoDay(new Date()), today = new Date(), wk = weekDays();
     const ids = doneIds(today), sk = skippedIds(today), fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = `<div class="subline"><span class="meta">${fm(wk[0])} – ${fm(wk[6])}</span></div>` + weekHero(tIso) + `<div class="gstack">`;
+    let h = weekHero(tIso, `${fm(wk[0])} – ${fm(wk[6])}`) + `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
     let pending = false;
     for (let d = 1; d <= 7; d++) {
       const w = dayRec(d), n = w ? w.exercises.length : 0, isToday = d === tIso;
