@@ -1376,3 +1376,13 @@ body.usersopen #app>.subpage{pointer-events:auto}
 /* `2026-12-05.2` MEALS RESTART: the 7 category cards before they have photos = text cards in the same style (dark card, a soft lime glow in the corner, lime "01 · COMING SOON", the name big in normal case, ›) */
 .mcat:not(.ph){min-height:128px;padding:20px;background:radial-gradient(120% 90% at 100% 0%,var(--volt-tint),transparent 60%),var(--card)}
 .mcat:not(.ph) .mt{font-size:28px}
+/* `2026-12-05.5` MEALS CATEGORY CARDS bigger, in the app's A style (Siza: more in harmony with the rest): taller card, the name in the big italic headline font
+   like the Gym day rows, a huge faint outlined number (01…07) on the right, a lime tag above the name, › in a small round glass chip */
+.mcat{min-height:176px;padding:22px 22px 20px;overflow:hidden}
+.mcat:not(.ph){min-height:176px;padding:22px 22px 20px;background:radial-gradient(130% 100% at 100% 0%,var(--volt-tint),transparent 58%),var(--card)}
+.mcat .mt,.mcat:not(.ph) .mt{font:italic 800 44px/.92 var(--ital);text-transform:uppercase;letter-spacing:0;color:var(--text)}
+.mcat .mtxt{position:relative;z-index:1;max-width:78%}
+.mcat .mtxt .rtag{margin-bottom:10px}
+.mcat .mno{position:absolute;z-index:0;top:-14px;right:10px;font:italic 800 132px/1 var(--ital);color:transparent;-webkit-text-stroke:1.5px var(--volt-edge);opacity:.9;pointer-events:none}
+.mcat.ph .mno{display:none}
+.mcat .rgo{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);border:1px solid var(--hairline);font-size:22px;color:var(--text);padding:0;margin-left:auto;align-self:flex-end}
