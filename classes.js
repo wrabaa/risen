@@ -130,13 +130,16 @@ const Classes = (() => {
     const meta = todayText(date);      // `2026-12-06.3` the app's one date format
     const weekBtn = `<button type="button" class="ghost sm" data-act="week">WEEK</button>`;
     const n = isToday && S.classes.length ? next() : { none: true };
-    // `2026-12-06.2` with a hero the date and WEEK sit ON the photo (no line above it); without one the old line stays
-    let h = n.none ? `<div class="subline"><span class="meta">${meta}</span>${weekBtn}</div>` : '';
+    let h = '';
     if (!n.none) {          // `2026-12-04.20` the page hero: the class running now / next (class photos, B&W like the rest of the app)
       const dn = n.dayOffset ? (n.dayOffset === 1 ? 'Tomorrow' : DAYNAMES[n.day - 1]) : '';
-      h += pageHero({ pic: pagePic('classes') || photoSrc(n.i) || '', mono: true, corner: weekBtn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
+      h += pageHero({ pic: pagePic('classes') || photoSrc(n.i) || '', mono: true, date: meta, corner: weekBtn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
         sub: `${esc(n.c.time)}${n.i ? ' · ' + esc(n.i.name) : ''}` });
-    }
+    } else if (S.classes.length) {   // `2026-12-06.6` (Siza) every day keeps the photo: another day (or today with nothing left) shows that day's FIRST class, or "No classes"
+      const first = S.classes.filter(c => c.day === d).sort(byTime)[0], fi = first ? inst(first.instructorId) : null;
+      h += pageHero({ pic: pagePic('classes') || '', mono: true, date: meta, corner: weekBtn, tag: isToday ? 'Today' : DAYNAMES[d - 1], name: first ? esc(first.name) : 'No classes',
+        sub: first ? `First class ${esc(first.time)}${fi ? ' · ' + esc(fi.name) : ''}` : 'Rest · recharge · come back stronger' });
+    } else h += `<div class="subline"><span class="meta">${meta}</span>${weekBtn}</div>`;      // no schedule loaded at all: the plain line
     h += chipsHtml();
     h += `<div class="dstrip">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" class="dsd${n === d ? ' sel' : ''}${n === tIso ? ' tod' : ''}" data-goday="${n}" aria-label="${DAYNAMES[n - 1]}"${n === d ? ' aria-current="true"' : ''}>${'MTWTFSS'[n - 1]}</button>`).join('')}</div>`;
     const list = classesOn(d), att = attMap(), k = dayKey(new Date()), nowM = nowMinutes();
