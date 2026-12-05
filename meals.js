@@ -70,7 +70,9 @@ const Meals = (() => {
   // ================= LEVEL 1: MEALS =================
   // .162 BAKING card at the top of Meals (Siza's me.html only; it used to be a Home card): one baking picture per opening (window.BakeCard, filled by app.js), opens baking.html
   const BAKE_ICON = icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8M12 5.5v.01"/>');
+  const BAKE_PARKED = true;
   function bakeHtml() {
+    if (BAKE_PARKED) return '';                    // `2026-12-05.3` parked with the old meals (Siza): baking.html is a separate page, so going there and back reloaded the whole app and stopped the music
     const c = window.BakeCard; if ((window.RISEN_HOME || 'friends') !== 'me' || !c) return '';
     return `<button class="mcat bake${c.url ? ' ph' : ''}" data-bake${c.url ? ` style="background-image:url('${esc(c.url)}')"` : ''}>
         <div class="mtxt"><div class="rtag">${c.count ? c.count + ' recipes' : 'Your baking book'}</div><div class="mt">Baking</div></div>${c.url ? '<span class="rgo">›</span>' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
