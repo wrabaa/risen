@@ -67,7 +67,7 @@ const Meals = (() => {
   function bakeHtml() {
     const c = window.BakeCard; if ((window.RISEN_HOME || 'friends') !== 'me' || !c) return '';
     return `<button class="mcat bake${c.url ? ' ph' : ''}" data-bake${c.url ? ` style="background-image:url('${esc(c.url)}')"` : ''}>
-        <div><div class="mt">Baking</div><div class="mn">${c.count ? c.count + ' recipes' : 'Your baking book'}</div></div>${c.url ? '' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
+        <div class="mtxt"><div class="rtag">${c.count ? c.count + ' recipes' : 'Your baking book'}</div><div class="mt">Baking</div></div>${c.url ? '<span class="rgo">›</span>' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
   }
   const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
@@ -77,7 +77,7 @@ const Meals = (() => {
     $('mealCats').innerHTML = hero + `<div class="gstack">${bakeHtml()}${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
-        <div><div class="mt">${c.label}</div><div class="mn">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'No recipes yet'}</div></div>${u ? '' : `<span class="micon">${c.icon}</span>`}</button>`;
+        <div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'No recipes yet'}</div><div class="mt">${c.label}</div></div>${u ? '<span class="rgo">›</span>' : `<span class="micon">${c.icon}</span>`}</button>`;
     }).join('')}</div>`;
   }
   $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });

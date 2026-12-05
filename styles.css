@@ -1364,3 +1364,12 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .rmeta{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--soft)}
 .rkcal{padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--hairline);color:var(--text);font-weight:600}
 .rgo{margin-left:auto;font-size:24px;line-height:1;color:var(--soft)}
+/* `2026-12-04.43` MEALS CATEGORY CARDS (and Baking) match the recipe cards (Siza): a big photo card (4:3), dark fade at the bottom, lime count tag, the name in normal case (Inter 600), › on the right */
+.mcat.ph{aspect-ratio:4/3;min-height:0;padding:16px}
+.mcat.ph::before{background:linear-gradient(180deg,rgba(11,11,11,0) 30%,rgba(11,11,11,.7) 62%,rgba(11,11,11,.95) 100%)}
+.mcat{align-items:flex-end}
+.mcat .mtxt{min-width:0}
+.mcat .mtxt .rtag{margin-bottom:6px}
+.mcat .mt{font:600 26px/1.15 Inter,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;color:var(--text)}
+.mcat.ph .mt{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.mcat .rgo{margin-left:auto;align-self:flex-end;padding-bottom:2px}
