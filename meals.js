@@ -90,7 +90,7 @@ const Meals = (() => {
   }
   $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
   function open() {
-    closeAll(); clearUrls(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;
+    closeAll(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;      // `2026-12-05.4`: the pictures already shown are KEPT (no clearUrls): coming back to Meals shows them at once, nothing loads again
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });
     offerPack();
   }
