@@ -1401,3 +1401,8 @@ body.usersopen #app>.subpage{pointer-events:auto}
 #view-deen{padding:0;overflow:hidden;-webkit-mask-image:none;mask-image:none}
 .deenframe{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:var(--bg)}
 body.deenon #tbar{display:none}
+/* `2026-12-06.5` (Siza) on EVERY page the text sits at the BOTTOM of the photo; only the date stays at the top-left */
+.whero .whtxt{margin-top:auto;padding-top:46px}
+.greet.withhero{display:flex;flex-direction:column}
+.greet.withhero .gtxt{flex:1;display:flex;flex-direction:column;padding-top:4px;padding-bottom:66px}
+.greet.withhero .gtxt>.date{margin-bottom:auto}
