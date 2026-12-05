@@ -173,8 +173,9 @@ const Motion = (() => {
 // the title big in italic, a sub line, an optional pill. Same look as the Gym page's TODAY card (`.whero` in styles.css). `act` = data-act on the card (tap), or none.
 // PAGE_PICS: the B&W photos per page (files in assets/pages/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
 const PAGE_PICS = { supps: [], meals: [1,2,3,4,5,6,7,8].map(n => 'assets/pages/meals-' + n + '.jpg'), classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
-const pagePic = page => {
+const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo of the same shuffle (Classes: one per weekday, all different)
   const L = PAGE_PICS[page] || []; if (!L.length) return '';
+  if (step) { const b = L.indexOf(pagePic(page)); return L[(b + step) % L.length]; }
   pagePic.c = pagePic.c || {}; if (pagePic.c[page]) return pagePic.c[page];
   let last = null; try { last = localStorage.getItem('risen.pp.' + page); } catch (e) {}
   const C = L.filter(x => x !== last), p = C[Math.floor(Math.random() * C.length)] || L[0];
