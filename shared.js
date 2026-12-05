@@ -181,8 +181,8 @@ const pagePic = page => {
   try { localStorage.setItem('risen.pp.' + page, p); } catch (e) {}
   return (pagePic.c[page] = p);
 };
-function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', mono = false }) {
+function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', mono = false, date = '', corner = '' }) {      // `2026-12-06.2` date = small line ON the photo above the tag; corner = a small button in the top-right corner (only on a hero without act)
   const tagEl = act ? 'button' : 'div';
-  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}${mono ? ' mono' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}<div class="whtxt">
-    ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
+  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}${mono ? ' mono' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
+    ${date ? `<div class="whdate">${date}</div>` : ''}${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
 }

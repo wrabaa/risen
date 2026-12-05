@@ -1387,3 +1387,5 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .mcat.ph .mno{display:none}
 .mcat .rgo{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);border:1px solid var(--hairline);font-size:22px;color:var(--text);padding:0;margin-left:auto;align-self:flex-end}
 .whdate{font-size:12px;letter-spacing:.08em;color:var(--soft);margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.7)}      /* `2026-12-06.1` the Gym week's dates on the TODAY photo */
+.whcorner{position:absolute;top:16px;right:16px;z-index:2}
+.whcorner .ghost.sm{background:var(--chip)}      /* `2026-12-06.2` WEEK on the Classes photo */
