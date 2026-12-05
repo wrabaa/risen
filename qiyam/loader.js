@@ -5,6 +5,11 @@
 // before the last card file exists), swapping QIYAM's db.js for RISEN's db.js + a small key map.
 (async () => {
   const NOOR = '/noor/', boot = document.getElementById('rqBoot');
+  // `2026-12-06.4` inside RISEN (a frame on me.html): no back arrow, no second menu (RISEN's own tab bar is right there)
+  const EMBED = window.top !== window;
+  if (EMBED) document.documentElement.classList.add('rq-embed');
+  // QIYAM's own update code (its service worker + "reload when a new version takes over") must not run here: RISEN's releases made this page RESTART by itself
+  try { const sw = navigator.serviceWorker; if (sw) { const add = sw.addEventListener.bind(sw); sw.addEventListener = (t, f, o) => { if (t !== 'controllerchange') add(t, f, o); }; sw.register = () => Promise.reject(new Error('RISEN runs QIYAM')); } } catch (_) {}
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
   try {
     const doc = new DOMParser().parseFromString(await get(NOOR + 'index.html'), 'text/html');
@@ -15,7 +20,7 @@
     // the page: QIYAM's markup, RISEN's top bar touches
     document.body.innerHTML = doc.body.innerHTML;
     const tbar = document.getElementById('tbar');
-    if (tbar) tbar.insertAdjacentHTML('afterbegin', '<button class="iconbtn rqback" id="rqBack" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>');
+    if (tbar && !EMBED) tbar.insertAdjacentHTML('afterbegin', '<button class="iconbtn rqback" id="rqBack" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>');
     const hideWithLabel = el => { if (!el) return; el.classList.add('rq-off'); const p = el.previousElementSibling; if (p && p.classList.contains('label')) p.classList.add('rq-off'); };
     hideWithLabel(document.getElementById('langSeg'));
     const bk = document.getElementById('bkExport'); if (bk) { const box = bk.closest('.bkbtns'); hideWithLabel(box); if (box && box.previousElementSibling) { box.previousElementSibling.classList.add('rq-off'); const l = box.previousElementSibling.previousElementSibling; if (l && l.classList.contains('label')) l.classList.add('rq-off'); } }
@@ -29,7 +34,8 @@
       document.body.appendChild(el);
     });
     const back = () => { try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (_) {} location.href = '../me.html'; };
-    document.getElementById('rqBack').onclick = back;
+    if (!EMBED) document.getElementById('rqBack').onclick = back;
+    if (EMBED) return;                     // the rest = RISEN's menu for the page opened on its own
     // RISEN's floating menu on this page too (Siza, 4 Dec): taken from RISEN's own page, crescent active; a tab = me.html on that tab
     try {
       const me = new DOMParser().parseFromString(await get('../me.html'), 'text/html'), nav = me.getElementById('tabbar');

@@ -1397,3 +1397,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .greet.withhero .gtxt{padding-top:4px}                 /* the date sits at the same height as on every other page; the greeting under it keeps its place below (date + gap) */
 .greet .date{margin-bottom:42px}
 .whero{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}      /* a hero that is a BUTTON (Gym, Meals pick) no longer centres its text: every page's text starts at the same height */
+/* `2026-12-06.4` QIYAM inside the app: one frame, kept for the whole opening; it has its own top bar (RISEN's is hidden on this tab) */
+#view-deen{padding:0;overflow:hidden;-webkit-mask-image:none;mask-image:none}
+.deenframe{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:var(--bg)}
+body.deenon #tbar{display:none}

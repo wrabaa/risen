@@ -391,7 +391,7 @@
   setInterval(()=>{ if(loaded&&!app.classList.contains('hidden')&&!$('view-home').hidden&&!document.querySelector('.sheet-wrap:not([hidden])')) tickHome(); },60000);
 
   // ---- Tabs ----
-  const TAB_TITLES={home:'Home',gym:'Gym',meals:'Meals',meds:'Supplements',classes:'Classes'};
+  const TAB_TITLES={home:'Home',gym:'Gym',meals:'Meals',meds:'Supplements',classes:'Classes',deen:'Qiyam'};
   let tabSlide=false;                      // true while a tab swipe changes the page (it slides the pages itself, so show() adds no fade)
   function show(view){
     const wasHome=!$('view-home').hidden, changed=!!document.querySelector('.view:not([hidden]):not(#view-'+view+')');
@@ -401,12 +401,20 @@
     if(view==='home'&&!wasHome){ renderHome(); Motion.count($('tiles')); if(loaded) tryStart(); }       // the numbers count up when Home opens (TRY TODAY: only picks when there is no card, e.g. its recipe was just deleted)
     if(view==='home') applyUpdate(); // (.135: only does something while the app is in the background; see applyUpdate)
     $('tbTitle').textContent=TAB_TITLES[view]||'';                                                  // the shared top bar shows the page title
-    const tabs=[...document.querySelectorAll('.tab')]; tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.view===view));
-    $('tabbar').style.setProperty('--i',Math.max(0,tabs.findIndex(t=>t.dataset.view===view)));          // the glass pill slides to the active tab
+    const tv=t=>t.dataset.view||t.dataset.go, tabs=[...document.querySelectorAll('.tab')].filter(t=>!t.hidden); tabs.forEach(t=>t.setAttribute('aria-selected',tv(t)===view));
+    $('tabbar').style.setProperty('--i',Math.max(0,tabs.findIndex(t=>tv(t)===view)));
+    document.body.classList.toggle('deenon',view==='deen');          // `2026-12-06.4` QIYAM brings its own top bar          // the glass pill slides to the active tab
   }
   // 2026-12-04.1 DEEN: the crescent tab (me.html only) opens the Deen page qiyam/ (QIYAM's own code in RISEN's look and database)
+  // `2026-12-06.4` (Siza: Qiyam loaded again at every tap and sometimes flickered) the Deen page now opens INSIDE the app, in a frame that is made at the
+  // first tap and then KEPT for the whole opening: switching tabs never reloads it, the music keeps playing, nothing restarts.
+  let deenFrame=null;
+  function openDeen(){
+    if(!deenFrame){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen'; $('view-deen').appendChild(deenFrame); }
+    show('deen');
+  }
   if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
-  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ location.href='qiyam/'; return; } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
+  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ openDeen(); return; } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
   // The floating tab bar steps aside while a text field is focused (keyboard up), and comes back as soon as none is.
   // The state is never trusted to "focus lost" alone: a field that is redrawn away while still focused (iPhone: tapping a button
   // does not leave the field) sends no such event. So it is simply re-checked on every focus change, tap and redraw.

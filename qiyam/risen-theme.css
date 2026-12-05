@@ -18,3 +18,6 @@
 #tiles [data-tile="Qibla"]{display:none!important}
 .tabbar.rqtabs{position:fixed}
 body{padding-bottom:var(--tabspace)}
+/* `2026-12-06.4` inside RISEN (frame): QIYAM's moon stays, room under the content for RISEN's floating menu (the frame has no safe-area inset of its own) */
+.rq-embed .tbar .nmark{display:block}
+.rq-embed body{padding-bottom:calc(var(--tabspace) + 40px)}
