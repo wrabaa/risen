@@ -120,7 +120,9 @@ const RecipePack = (() => {
     const t = async (label, url) => { try { const r = await fetch(url, { cache: 'no-store' }); return label + ': ' + r.status; } catch (e) { return label + ': no answer'; } };
     return [await t('GitHub list', 'https://api.github.com/repos/wrabaa/risen/contents/assets/recipes'), await t('Recipe file', 'assets/recipes/recipes.json?v=' + Date.now()), 'Online: ' + (navigator.onLine ? 'yes' : 'no')].join('\n');
   }
-  return { list, image, imageBlob, images, diag, sync: force => F.sync([], force), set onChange(fn) { F.onChange = fn; } };
+  // `2026-12-05.2` MEALS RESTART (Siza): the old pack is parked in assets/_parked/recipes-old/, so the phones stop asking for it (what is already on a phone stays, unused)
+  const PARKED = true;
+  return { list, image, imageBlob, images, diag, sync: force => PARKED ? Promise.resolve() : F.sync([], force), set onChange(fn) { F.onChange = fn; } };
 })();
 
 // ---------- Intro clips: assets/bg.mp4 (built in) + assets/intro/<any name>.mp4 ----------

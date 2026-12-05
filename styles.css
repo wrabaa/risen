@@ -1373,3 +1373,6 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .mcat .mt{font:600 26px/1.15 Inter,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;color:var(--text)}
 .mcat.ph .mt{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .mcat .rgo{margin-left:auto;align-self:flex-end;padding-bottom:2px}
+/* `2026-12-05.2` MEALS RESTART: the 7 category cards before they have photos = text cards in the same style (dark card, a soft lime glow in the corner, lime "01 · COMING SOON", the name big in normal case, ›) */
+.mcat:not(.ph){min-height:128px;padding:20px;background:radial-gradient(120% 90% at 100% 0%,var(--volt-tint),transparent 60%),var(--card)}
+.mcat:not(.ph) .mt{font-size:28px}

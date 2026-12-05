@@ -2,18 +2,24 @@
 // Uses the shared helpers from index.html (S, load, show, toast, esc) and PhotoSlot (photo.js) for the recipe photo.
 const Meals = (() => {
   const icon = p => `<svg class="icon" viewBox="0 0 24 24">${p}</svg>`;
+  // `2026-12-05.2` MEALS RESTART (Siza): 7 new categories, starting EMPTY. Old recipes (the parked pack, and anything made before the restart)
+  // stay in the phone's data untouched but are not shown (`live()`); the pack is no longer loaded (media.js RecipePack PARKED).
+  const PARKED_BEFORE = '2026-12-05T21:00:00.000Z';
   const CATS = [
-    { id: 'shakes', label: 'Shakes', one: 'shake', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
-    { id: 'breakfast', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
-    { id: 'lunch', label: 'Lunch', one: 'lunch', icon: icon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>') },
-    { id: 'snacks', label: 'Snacks', one: 'snack', icon: icon('<path d="M12 7C11 5.6 9 5.2 7.5 6 5.3 7.2 4.6 9.7 5.4 12c.8 2.5 2.3 4.7 4.1 5.5 1 .4 1.6.1 2.5-.2.9.3 1.5.6 2.5.2 1.8-.8 3.3-3 4.1-5.5.8-2.3.1-4.8-2.1-6-1.5-.8-3.5-.4-4.5 1z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/>') },
-    { id: 'dinner', label: 'Dinner', one: 'dinner', icon: icon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>') },
+    { id: 'breakfast', no: '01', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
+    { id: 'lunch', no: '02', label: 'Lunch', one: 'lunch', icon: icon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>') },
+    { id: 'dinner', no: '03', label: 'Dinner', one: 'dinner', icon: icon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>') },
+    { id: 'salads', no: '04', label: 'Salads & Soups', one: 'salad or soup', icon: icon('<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 2-5 4-5s4 2 4 5"/>') },
+    { id: 'snacks', no: '05', label: 'Snacks', one: 'snack', icon: icon('<path d="M12 7C11 5.6 9 5.2 7.5 6 5.3 7.2 4.6 9.7 5.4 12c.8 2.5 2.3 4.7 4.1 5.5 1 .4 1.6.1 2.5-.2.9.3 1.5.6 2.5.2 1.8-.8 3.3-3 4.1-5.5.8-2.3.1-4.8-2.1-6-1.5-.8-3.5-.4-4.5 1z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/>') },
+    { id: 'desserts', no: '06', label: 'Desserts', one: 'dessert', icon: icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8"/>') },
+    { id: 'drinks', no: '07', label: 'Drinks', one: 'drink', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
   ];
+  const live = r => !r.pack && (r.created || '') >= PARKED_BEFORE && CATS.some(c => c.id === r.category);
   const cat = id => CATS.find(c => c.id === id) || CATS[0];
   let curCat = null;
 
   // ================= Data selectors =================
-  const inCat = id => S.recipes.filter(r => r.category === id);
+  const inCat = id => S.recipes.filter(r => live(r) && r.category === id);
   const lines = r => (r.ingredients || []).map(i => i.text).join('\n');
   // Ingredients are objects ({text}, later also grams / calories). Keep the object of any line that stays the same.
   function ingredientsFrom(text, old) {
@@ -71,13 +77,13 @@ const Meals = (() => {
   }
   const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
-    const t = tryInfo(), nR = S.recipes.length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
+    const t = tryInfo(), nR = S.recipes.filter(live).length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
     const hero = t ? pageHero({ pic: t.url, tag: "Today's pick", name: esc(t.name), sub: esc(t.cat) + (t.kcal ? ' · ' + t.kcal + ' kcal' : ''), go: 'TRY IT ›', act: 'try' })
-      : pageHero({ tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 5 categories' : 'Add your recipes, or load the RISEN pack in Settings' });
+      : pageHero({ tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
     $('mealCats').innerHTML = hero + `<div class="gstack">${bakeHtml()}${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
-        <div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'No recipes yet'}</div><div class="mt">${c.label}</div></div>${u ? '<span class="rgo">›</span>' : `<span class="micon">${c.icon}</span>`}</button>`;
+        <div class="mtxt"><div class="rtag">${c.no} · ${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}</div>`;
   }
   $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
@@ -96,7 +102,7 @@ const Meals = (() => {
   const setting = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
   let applying = false;
   async function applyPack() {
-    if (applying || S.settings.recipePack !== 'yes') return;
+    if (PARKED_BEFORE || applying || S.settings.recipePack !== 'yes') return;   // parked (.05.2): the old pack is never applied
     applying = true;
     try {
       const pack = await RecipePack.list(); if (!pack) return;
@@ -134,6 +140,7 @@ const Meals = (() => {
   }
   let offering = false;
   async function offerPack() {                     // opening Meals: asked once, and only when there really are recipes to load
+    if (PARKED_BEFORE) return;                     // parked (.05.2): no question about the old pack
     if (offering || S.settings.recipePack !== undefined) return applyPack();
     const pack = await RecipePack.list(); if (!pack || !pack.length || $('view-meals').hidden) return;
     offering = true;
@@ -290,7 +297,7 @@ const Meals = (() => {
     if (tryBusy || tryInfo()) return false; tryBusy = true;
     try {
       await refreshKeys();
-      const pool = S.recipes.filter(r => (r.name || '').trim() && pictured(r)), fresh = pool.filter(r => r.id !== S.settings.tryLast), list = fresh.length ? fresh : pool;
+      const pool = S.recipes.filter(r => live(r) && (r.name || '').trim() && pictured(r)), fresh = pool.filter(r => r.id !== S.settings.tryLast), list = fresh.length ? fresh : pool;
       if (!list.length) return false;
       const r = list[Math.floor(Math.random() * list.length)], pic = await tryPicture(r);
       if (!pic) return false;
@@ -308,5 +315,5 @@ const Meals = (() => {
 
   function reset() { closeAll(); closeSheet(); curCat = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
 
-  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged };
+  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged, parked: !!PARKED_BEFORE };
 })();
