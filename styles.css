@@ -1386,6 +1386,14 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .mcat .mno{position:absolute;z-index:0;top:-14px;right:10px;font:italic 800 132px/1 var(--ital);color:transparent;-webkit-text-stroke:1.5px var(--volt-edge);opacity:.9;pointer-events:none}
 .mcat.ph .mno{display:none}
 .mcat .rgo{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);border:1px solid var(--hairline);font-size:22px;color:var(--text);padding:0;margin-left:auto;align-self:flex-end}
-.whdate{font-size:12px;letter-spacing:.08em;color:var(--soft);margin-bottom:10px;text-shadow:0 1px 6px rgba(0,0,0,.7)}      /* `2026-12-06.1` the Gym week's dates on the TODAY photo */
 .whcorner{position:absolute;top:16px;right:16px;z-index:2}
 .whcorner .ghost.sm{background:var(--chip)}      /* `2026-12-06.2` WEEK on the Classes photo */
+/* `2026-12-06.3` ONE DATE everywhere (Siza): "Sunday 6 Dec" in the TOP-LEFT corner of each page's photo (Gym, Meals, Supplements, Classes) and of the Home greeting; the WEEK button (Classes) on the same line, right */
+.whdate,.greet .date,.greet.withhero .date{display:block;font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:none;color:var(--soft);text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.whero>.whdate{position:absolute;z-index:2;top:20px;left:20px}
+.whero .whtxt{padding-top:34px}
+.whcorner{top:10px}
+.greet .date{position:relative;z-index:3;margin-bottom:12px}
+.greet.withhero .gtxt{padding-top:4px}                 /* the date sits at the same height as on every other page; the greeting under it keeps its place below (date + gap) */
+.greet .date{margin-bottom:42px}
+.whero{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}      /* a hero that is a BUTTON (Gym, Meals pick) no longer centres its text: every page's text starts at the same height */

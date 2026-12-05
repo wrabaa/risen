@@ -130,7 +130,7 @@ const Meds = (() => {
   function render() {
     const el = $('medsBody'); lastDay = dayKey(new Date()); lastMin = new Date().getHours() * 60 + new Date().getMinutes();
     const now = new Date(), lm = logMap(), doses = dosesOn(now), total = doses.length, taken = doses.filter(d => lm.has(d.id)).length;
-    const dateTxt = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+    const dateTxt = todayText(now);
     let h = S.meds.length ? '' : `<div class="subline"><span class="meta">${dateTxt}</span></div>`;      // `2026-12-06.2` with supplements the date sits ON the hero photo
     if (S.meds.length) {                    // `2026-12-04.20` the page hero (shared.js pageHero): today's doses taken / due and the next one
       const hi = homeInfo(), pk = hi.pick, when = !pk ? '' : hi.kind === 'due' ? 'Time to take' : hi.kind === 'tomorrow' ? 'Tomorrow ' + pk.t : hi.kind === 'earlier' ? 'Earlier today' : 'Next at ' + pk.t;
