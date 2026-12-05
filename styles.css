@@ -873,6 +873,7 @@
   .rfacts{margin-top:14px;padding:12px 14px;border:1px solid var(--hairline);border-radius:14px;background:var(--card);color:var(--muted);font:500 14px Inter,sans-serif}
   .rfacts b{color:var(--volt);font-weight:600}
   .rfacts p{margin:6px 0 0;color:var(--soft);line-height:1.45}
+  .rmac{margin-top:6px;color:var(--muted)} .rmac b{color:var(--text);font-weight:600}      /* `2026-12-06.8` protein · carbs · fat per serving (RISEN pack recipes) */
   /* Pull down to refresh (.97): a small card-coloured chip under the top bar (no blur: the tab bar and one sheet already are the two blurred layers) */
   .ptr{position:absolute;z-index:5;top:calc(var(--topb) + 4px);left:50%;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:999px;
     background:var(--card);border:1px solid var(--hairline);box-shadow:var(--card-depth);color:var(--muted);pointer-events:none;white-space:nowrap;

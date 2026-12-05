@@ -1,10 +1,10 @@
 #!/bin/sh
-# .152 / .155 Writes list.json in assets/baking/, assets/exercises/ and assets/intro/ = every picture / clip in that folder (and its subfolders) with its git
+# .152 / .155 / 2026-12-06.8 Writes list.json in assets/baking/, assets/exercises/, assets/intro/ and assets/RISEN-Meals/ = every picture / clip in that folder (and its subfolders) with its git
 # sha and size. It is the BACKUP list the phones use when GitHub's list service does not answer (60 asks an hour per network): then RepoFolder (repofolder.js)
 # reads <folder>/list.json from the app's own site instead, and still checks every downloaded file against its sha.
 # RUN IT after adding / replacing / deleting any baking picture, exercise clip / still or intro clip, and commit the list.json files.
 cd "$(dirname "$0")" || exit 1
-for dir in assets/baking assets/exercises assets/intro; do
+for dir in assets/baking assets/exercises assets/intro assets/RISEN-Meals; do
   [ -d "$dir" ] || continue
   git add -A "$dir" >/dev/null 2>&1
   git ls-files -s "$dir" | while read -r mode sha stage path; do

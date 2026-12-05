@@ -1,0 +1,1953 @@
+{
+ "recipes": [
+  {
+   "id": "mushroom-spinach-omelet",
+   "category": "breakfast",
+   "name": "Mushroom, Spinach & Avocado Omelet",
+   "serves": 1,
+   "kcal": 466,
+   "macros": {
+    "p": 30.7,
+    "c": 10.5,
+    "f": 34.2
+   },
+   "health": "Per serving: 466 kcal · 30.7 g protein · 10.5 g carbs (3.3 g sugar, 4.9 g fibre) · 34.2 g fat (11.9 g saturated) · 509 mg sodium · 920 mg potassium · 373 mg calcium · 4.2 mg iron · 74 mg magnesium · 15 mg vitamin C · 3.2 µg vitamin D · 1.6 µg vitamin B12. Recipe after Mushroom, Spinach & Avocado Omelet in Cooking with Avocados (Elizabeth Nyland), p. 13. Changed: Brie (1 oz) replaced by mozzarella, as agreed. Greens = spinach (the book allows arugula, spinach, chard or kale). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tsp butter (5 g)",
+    "1 cup chopped mushrooms (70 g)",
+    "1 cup chopped spinach (30 g)",
+    "3 large eggs (150 g)",
+    "28 g mozzarella (1 oz), sliced",
+    "2 tsp basil pesto (10 g)",
+    "¼–½ small avocado, sliced (50 g)",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Melt the butter in a small non-stick pan on medium heat. Cook the mushrooms until soft, add the spinach and cook about 5 minutes until wilted. Season, tip into a bowl; keep the pan.\n2. Beat the eggs with a little salt and pepper until fluffy.\n3. Put the pan back on medium-low, pour in the eggs and cook about 4 minutes, until set but still a little wet on top.\n4. Lay the cheese on one half, then the mushrooms and spinach, then the pesto. Fold the empty half over and cook 2 more minutes until the cheese melts.\n5. Top with the avocado slices and serve.",
+   "nutrition": {
+    "kcal": 466,
+    "protein_g": 30.7,
+    "carbs_g": 10.5,
+    "fat_g": 34.2,
+    "sat_fat_g": 11.9,
+    "fiber_g": 4.9,
+    "sugar_g": 3.3,
+    "sodium_mg": 509,
+    "potassium_mg": 920,
+    "cholesterol_mg": 587,
+    "calcium_mg": 373,
+    "iron_mg": 4.2,
+    "magnesium_mg": 74,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 3.2,
+    "vitamin_b12_ug": 1.6
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "13"
+   }
+  },
+  {
+   "id": "salsa-scrambled-egg-sandwich",
+   "category": "breakfast",
+   "name": "Salsa & Scrambled Egg Sandwiches",
+   "serves": 4,
+   "kcal": 464,
+   "macros": {
+    "p": 24.8,
+    "c": 37.9,
+    "f": 25.3
+   },
+   "health": "Per serving: 464 kcal · 24.8 g protein · 37.9 g carbs (9.6 g sugar, 9 g fibre) · 25.3 g fat (8.4 g saturated) · 1282 mg sodium · 751 mg potassium · 379 mg calcium · 4 mg iron · 88 mg magnesium · 7 mg vitamin C · 2.1 µg vitamin D · 1.2 µg vitamin B12. Recipe after Salsa & Scrambled Egg Sandwiches in The Ultimate Avocado Cookbook (Christina Tosch), \"Salsa and Scrambled Egg Sandwiches\". Changed: Sour cream \"to serve\" is optional and not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "8 large eggs",
+    "½ tsp salt (3 g)",
+    "1 cup tomato salsa, from a jar (260 g), divided",
+    "½ cup grated cheddar (56 g)",
+    "4 whole-wheat English muffins, split and toasted (264 g)",
+    "¼ cup light cream cheese (60 g)",
+    "1 avocado, cubed (200 g)",
+    "Juice of ½ small lime (15 g)",
+    "Black pepper; a little oil spray; sour cream to serve (optional)"
+   ],
+   "method": "1. Whisk the eggs with the salt and pepper.\n2. Spray a large non-stick pan and set it on medium-high. Pour in the eggs and cook, stirring gently, until thick and no liquid egg is left.\n3. Stir in ½ cup of the salsa and the cheddar until the cheese melts.\n4. Spread the cut sides of the muffins with the cream cheese and the rest of the salsa.\n5. Pile on the eggs and the avocado, squeeze the lime over and serve.",
+   "nutrition": {
+    "kcal": 464,
+    "protein_g": 24.8,
+    "carbs_g": 37.9,
+    "fat_g": 25.3,
+    "sat_fat_g": 8.4,
+    "fiber_g": 9.0,
+    "sugar_g": 9.6,
+    "sodium_mg": 1282,
+    "potassium_mg": 751,
+    "cholesterol_mg": 394,
+    "calcium_mg": 379,
+    "iron_mg": 4.0,
+    "magnesium_mg": 88,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 2.1,
+    "vitamin_b12_ug": 1.2
+   },
+   "time": "20 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Salsa and Scrambled Egg Sandwiches\""
+   }
+  },
+  {
+   "id": "blueberry-oatmeal",
+   "category": "breakfast",
+   "name": "Blueberry Oatmeal",
+   "serves": 2,
+   "kcal": 215,
+   "macros": {
+    "p": 7.6,
+    "c": 28.2,
+    "f": 9.2
+   },
+   "health": "Per serving: 215 kcal · 7.6 g protein · 28.2 g carbs (10.1 g sugar, 3.9 g fibre) · 9.2 g fat (1.5 g saturated) · 29 mg sodium · 263 mg potassium · 95 mg calcium · 2.3 mg iron · 117 mg magnesium · 4 mg vitamin C · 0.3 µg vitamin D · 0 µg vitamin B12. Recipe after Blueberry Oatmeal in Super Seeds (Kim Lutz), \"Blueberry Oatmeal\". Changed: Hemp seeds replaced by pumpkin seeds (hemp is hard to find in Lebanon; similar protein). Book: \"a drizzle\" of maple syrup and milk \"to taste\"; counted as 1 tbsp syrup and ¼ cup milk for the pot. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ cup shelled pumpkin seeds (30 g)",
+    "½ cup rolled oats (40 g)",
+    "1 cup water",
+    "½ cup blueberries (74 g)",
+    "1 tbsp maple syrup (20 g)",
+    "¼ cup unsweetened almond milk (65 g)"
+   ],
+   "method": "1. Toast the pumpkin seeds in a dry pan on medium heat for 1–2 minutes until golden.\n2. Bring the oats and 1 cup water to a boil in a small pot.\n3. Lower the heat and simmer 3–5 minutes until thick enough for you.\n4. Top with the seeds and blueberries, drizzle the maple syrup and add a splash of milk.",
+   "nutrition": {
+    "kcal": 215,
+    "protein_g": 7.6,
+    "carbs_g": 28.2,
+    "fat_g": 9.2,
+    "sat_fat_g": 1.5,
+    "fiber_g": 3.9,
+    "sugar_g": 10.1,
+    "sodium_mg": 29,
+    "potassium_mg": 263,
+    "cholesterol_mg": 0,
+    "calcium_mg": 95,
+    "iron_mg": 2.3,
+    "magnesium_mg": 117,
+    "vitamin_c_mg": 4,
+    "vitamin_d_ug": 0.3,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Blueberry Oatmeal\""
+   }
+  },
+  {
+   "id": "apricot-quinoa-porridge",
+   "category": "breakfast",
+   "name": "Apricot Quinoa Porridge",
+   "serves": 2,
+   "kcal": 251,
+   "macros": {
+    "p": 7.7,
+    "c": 45.3,
+    "f": 4.8
+   },
+   "health": "Per serving: 251 kcal · 7.7 g protein · 45.3 g carbs (14.7 g sugar, 4.2 g fibre) · 4.8 g fat (0.3 g saturated) · 144 mg sodium · 581 mg potassium · 426 mg calcium · 3.1 mg iron · 105 mg magnesium · 0 mg vitamin C · 2 µg vitamin D · 0 µg vitamin B12. Recipe after Apricot Quinoa Porridge in Super Seeds (Kim Lutz), \"Apricot Quinoa Porridge\". Changed: Non-dairy milk = unsweetened almond milk. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup quinoa, rinsed (85 g)",
+    "1½ cups unsweetened almond milk (390 g)",
+    "1 tbsp maple syrup (20 g)",
+    "¼ cup chopped dried apricots (33 g)"
+   ],
+   "method": "1. Put everything in a small pot and bring to a boil.\n2. Cover, lower the heat and simmer 15 minutes. Serve warm. (Fresh peaches work instead of the apricots.)",
+   "nutrition": {
+    "kcal": 251,
+    "protein_g": 7.7,
+    "carbs_g": 45.3,
+    "fat_g": 4.8,
+    "sat_fat_g": 0.3,
+    "fiber_g": 4.2,
+    "sugar_g": 14.7,
+    "sodium_mg": 144,
+    "potassium_mg": 581,
+    "cholesterol_mg": 0,
+    "calcium_mg": 426,
+    "iron_mg": 3.1,
+    "magnesium_mg": 105,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Apricot Quinoa Porridge\""
+   }
+  },
+  {
+   "id": "strawberry-chia-breakfast-pudding",
+   "category": "breakfast",
+   "name": "Strawberry Breakfast Pudding",
+   "serves": 4,
+   "kcal": 135,
+   "macros": {
+    "p": 4.9,
+    "c": 23.6,
+    "f": 2.8
+   },
+   "health": "Per serving: 135 kcal · 4.9 g protein · 23.6 g carbs (20 g sugar, 2.8 g fibre) · 2.8 g fat (0.8 g saturated) · 51 mg sodium · 242 mg potassium · 171 mg calcium · 0.7 mg iron · 36 mg magnesium · 12 mg vitamin C · 0 µg vitamin D · 0.4 µg vitamin B12. Recipe after Strawberry Breakfast Pudding in Super Seeds (Kim Lutz), \"Strawberry Breakfast Pudding\". Changed: Non-dairy strawberry yogurt replaced by regular low-fat strawberry yogurt (easy to find here, more protein). Chia counted at 12 g per tbsp (label weight; not in USDA). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 pots strawberry yogurt, low fat (2 × 170 g)",
+    "½ cup unsweetened applesauce (120 g)",
+    "½ cup strawberries, fresh or thawed (76 g)",
+    "2 tbsp chia seeds (24 g)"
+   ],
+   "method": "1. Blend everything well (grind the chia first if you want it smoother).\n2. Divide into 4 small bowls or cups.\n3. Cover and chill overnight.",
+   "nutrition": {
+    "kcal": 135,
+    "protein_g": 4.9,
+    "carbs_g": 23.6,
+    "fat_g": 2.8,
+    "sat_fat_g": 0.8,
+    "fiber_g": 2.8,
+    "sugar_g": 20.0,
+    "sodium_mg": 51,
+    "potassium_mg": 242,
+    "cholesterol_mg": 3,
+    "calcium_mg": 171,
+    "iron_mg": 0.7,
+    "magnesium_mg": 36,
+    "vitamin_c_mg": 12,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.4
+   },
+   "time": "5 min + overnight in the fridge",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Strawberry Breakfast Pudding\""
+   }
+  },
+  {
+   "id": "fruit-sweetened-granola",
+   "category": "breakfast",
+   "name": "Fruit-Sweetened Granola",
+   "serves": 8,
+   "kcal": 213,
+   "macros": {
+    "p": 5.5,
+    "c": 29.2,
+    "f": 9.5
+   },
+   "health": "Per serving: 213 kcal · 5.5 g protein · 29.2 g carbs (11.5 g sugar, 3.8 g fibre) · 9.5 g fat (1.1 g saturated) · 4 mg sodium · 269 mg potassium · 30 mg calcium · 1.8 mg iron · 77 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Fruit-Sweetened Granola in Super Seeds (Kim Lutz), \"Fruit-Sweetened Granola\". Changed: Quinoa flakes (hard to find here) replaced by a second cup of oats. Hemp seeds replaced by sunflower seeds. Coconut oil replaced by canola/sunflower oil (better for cholesterol). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups rolled oats (160 g)",
+    "⅓ cup shelled pumpkin seeds, finely chopped (40 g)",
+    "¼ cup sunflower seeds (35 g)",
+    "¼ cup apple juice (62 g)",
+    "¼ cup date paste (2–3 Medjool dates, soaked and blended, 60 g)",
+    "2 tbsp canola or sunflower oil (28 g)",
+    "1 tsp cinnamon",
+    "½ cup raisins (73 g)"
+   ],
+   "method": "1. Heat the oven to 180°C.\n2. Mix the oats, seeds, apple juice, date paste, oil and cinnamon.\n3. Spread thin on a tray lined with baking paper. Bake 15–20 minutes until golden.\n4. Cool, then mix in the raisins. Keeps in a jar for weeks.",
+   "nutrition": {
+    "kcal": 213,
+    "protein_g": 5.5,
+    "carbs_g": 29.2,
+    "fat_g": 9.5,
+    "sat_fat_g": 1.1,
+    "fiber_g": 3.8,
+    "sugar_g": 11.5,
+    "sodium_mg": 4,
+    "potassium_mg": 269,
+    "cholesterol_mg": 0,
+    "calcium_mg": 30,
+    "iron_mg": 1.8,
+    "magnesium_mg": 77,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Fruit-Sweetened Granola\""
+   },
+   "portion": "½ cup"
+  },
+  {
+   "id": "quinoa-veggie-scramble",
+   "category": "breakfast",
+   "name": "Quinoa Veggie Scramble",
+   "serves": 2,
+   "kcal": 262,
+   "macros": {
+    "p": 8.8,
+    "c": 46.4,
+    "f": 5.1
+   },
+   "health": "Per serving: 262 kcal · 8.8 g protein · 46.4 g carbs (5.2 g sugar, 6.4 g fibre) · 5.1 g fat (0.7 g saturated) · 102 mg sodium · 660 mg potassium · 74 mg calcium · 2.8 mg iron · 114 mg magnesium · 24 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Quinoa Veggie Scramble in Super Seeds (Kim Lutz), \"Quinoa Scramble\". Changed: Cook the quinoa ahead: 1 part quinoa to 2 parts water, simmer 15 minutes covered. Counted as dry quinoa. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tsp olive oil",
+    "½ cup diced onion (80 g)",
+    "1 cup peeled, diced sweet potato (133 g)",
+    "½ cup sliced mushrooms (35 g)",
+    "2 cups chopped kale, stems removed (32 g)",
+    "1 cup cooked quinoa (from ½ cup dry, 85 g)",
+    "¼–½ tsp soy sauce (2 g)"
+   ],
+   "method": "1. Heat the oil in a large pan on medium-high. Cook the onion and sweet potato 2 minutes, stirring.\n2. Turn to medium, add the mushrooms and cook 1 minute.\n3. Add the kale and cook 2 minutes until wilted.\n4. Stir in the quinoa and soy sauce until mixed and hot. Serve.",
+   "nutrition": {
+    "kcal": 262,
+    "protein_g": 8.8,
+    "carbs_g": 46.4,
+    "fat_g": 5.1,
+    "sat_fat_g": 0.7,
+    "fiber_g": 6.4,
+    "sugar_g": 5.2,
+    "sodium_mg": 102,
+    "potassium_mg": 660,
+    "cholesterol_mg": 0,
+    "calcium_mg": 74,
+    "iron_mg": 2.8,
+    "magnesium_mg": 114,
+    "vitamin_c_mg": 24,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min (with quinoa cooked ahead)",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Quinoa Scramble\""
+   }
+  },
+  {
+   "id": "avocado-chicken-salad",
+   "category": "lunch",
+   "name": "Chicken Salad",
+   "serves": 3,
+   "kcal": 257,
+   "macros": {
+    "p": 37.7,
+    "c": 5.4,
+    "f": 9.0
+   },
+   "health": "Per serving: 257 kcal · 37.7 g protein · 5.4 g carbs (1.7 g sugar, 2.8 g fibre) · 9 g fat (1.6 g saturated) · 92 mg sodium · 771 mg potassium · 54 mg calcium · 0.9 mg iron · 59 mg magnesium · 9 mg vitamin C · 0 µg vitamin D · 0.5 µg vitamin B12. Recipe after Chicken Salad in Cooking with Avocados (Elizabeth Nyland), p. 61. Changed: Chicken breast chosen (the book allows thighs or breasts). Book yield 2–4 servings; counted as 3. Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g boneless, skinless chicken breast",
+    "½ large avocado (100 g)",
+    "⅓ cup plain nonfat Greek yogurt (80 g)",
+    "1 tsp grated lemon zest",
+    "1½ tbsp lemon juice (23 g)",
+    "1 celery stalk, chopped (40 g)",
+    "¼ cup chopped green onions (25 g)",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Season the chicken. Cook it in a non-stick pan on medium heat 10–15 minutes, turning once or twice, until cooked through. Chill about 1 hour.\n2. Blend the avocado, yogurt, lemon zest and juice until smooth. Stir in the celery and green onions; season.\n3. Cut the cold chicken into bite-sized pieces and mix with the dressing. Eat in lettuce cups, on bread, or on its own. Keeps 3 days in the fridge.",
+   "nutrition": {
+    "kcal": 257,
+    "protein_g": 37.7,
+    "carbs_g": 5.4,
+    "fat_g": 9.0,
+    "sat_fat_g": 1.6,
+    "fiber_g": 2.8,
+    "sugar_g": 1.7,
+    "sodium_mg": 92,
+    "potassium_mg": 771,
+    "cholesterol_mg": 112,
+    "calcium_mg": 54,
+    "iron_mg": 0.9,
+    "magnesium_mg": 59,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "20 min + 1 hour chilling",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "61"
+   }
+  },
+  {
+   "id": "avocado-egg-salad",
+   "category": "lunch",
+   "name": "Egg Salad",
+   "serves": 4,
+   "kcal": 193,
+   "macros": {
+    "p": 10.7,
+    "c": 5.8,
+    "f": 14.7
+   },
+   "health": "Per serving: 193 kcal · 10.7 g protein · 5.8 g carbs (0.8 g sugar, 3.8 g fibre) · 14.7 g fat (3.4 g saturated) · 430 mg sodium · 383 mg potassium · 56 mg calcium · 1.9 mg iron · 27 mg magnesium · 6 mg vitamin C · 1.5 µg vitamin D · 0.7 µg vitamin B12. Recipe after Egg Salad in Cooking with Avocados (Elizabeth Nyland), p. 66. Changed: Red WINE vinegar replaced by apple cider vinegar (your no-alcohol rule). Nutrition: USDA SR28.",
+   "ingredients": [
+    "6 large eggs",
+    "1 large avocado (200 g)",
+    "2 tsp apple cider vinegar (10 g)",
+    "2 tsp Dijon mustard (10 g)",
+    "1 tsp paprika (optional)",
+    "½ tsp salt (3 g)",
+    "¼ cup chopped green onions (25 g)",
+    "Black pepper to taste"
+   ],
+   "method": "1. Put the eggs in a small pan, cover with cold water and bring to a boil. Cover, take off the heat and leave 12 minutes. Cool under cold water, peel and chop.\n2. Mash the avocado with a fork and stir in the vinegar, mustard, paprika, salt and pepper.\n3. Mix with the eggs and top with the green onions. Serve in lettuce leaves or on whole-grain bread.",
+   "nutrition": {
+    "kcal": 193,
+    "protein_g": 10.7,
+    "carbs_g": 5.8,
+    "fat_g": 14.7,
+    "sat_fat_g": 3.4,
+    "fiber_g": 3.8,
+    "sugar_g": 0.8,
+    "sodium_mg": 430,
+    "potassium_mg": 383,
+    "cholesterol_mg": 279,
+    "calcium_mg": 56,
+    "iron_mg": 1.9,
+    "magnesium_mg": 27,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 1.5,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "25 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "66"
+   }
+  },
+  {
+   "id": "chicken-skewers-avocado-sauce",
+   "category": "lunch",
+   "name": "Chicken Skewers with Avocado Sauce",
+   "serves": 4,
+   "kcal": 236,
+   "macros": {
+    "p": 29.7,
+    "c": 5.7,
+    "f": 10.5
+   },
+   "health": "Per serving: 236 kcal · 29.7 g protein · 5.7 g carbs (1.4 g sugar, 3.4 g fibre) · 10.5 g fat (1.7 g saturated) · 211 mg sodium · 672 mg potassium · 47 mg calcium · 0.7 mg iron · 50 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0.5 µg vitamin B12. Recipe after Chicken Skewers with Avocado Sauce in The Ultimate Avocado Cookbook (Christina Tosch), \"Chicken Skewers with Avocado Sauce\". Changed: Balsamic vinegar replaced by apple cider vinegar (balsamic is often made with wine vinegar; your no-alcohol rule). Fat-free sour cream replaced by nonfat Greek yogurt (easy to find in Lebanon, more protein). Book says 16 servings = 16 strips; counted as 4 skewers = 4 servings. The marinade is thrown away, so it is not counted (a little of its salt stays on the chicken). Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g boneless, skinless chicken breast",
+    "Marinade: ½ cup lime juice, 1 tbsp apple cider vinegar, 2 tsp chipotle in adobo (or 1 tsp smoked paprika + a pinch of chili), ½ tsp salt",
+    "Sauce: 1 avocado (200 g)",
+    "½ cup plain nonfat Greek yogurt (120 g)",
+    "2 tbsp chopped fresh cilantro",
+    "2 tsp lime juice (10 g)",
+    "1 tsp grated lime zest",
+    "¼ tsp salt (1.5 g)"
+   ],
+   "method": "1. Flatten the chicken to about ½ cm and cut it lengthwise into 16 strips, 2–3 cm wide.\n2. Mix the marinade, add the chicken, turn to coat, cover and chill 30 minutes.\n3. Sauce: blend the avocado, yogurt, cilantro, lime juice, zest and salt until smooth. Chill until serving.\n4. Drain the chicken (throw the marinade away) and thread it onto 4 skewers.\n5. Grill on a lightly oiled rack over medium heat, covered, turning often, 8–12 minutes until no pink remains. Serve with the sauce.",
+   "nutrition": {
+    "kcal": 236,
+    "protein_g": 29.7,
+    "carbs_g": 5.7,
+    "fat_g": 10.5,
+    "sat_fat_g": 1.7,
+    "fiber_g": 3.4,
+    "sugar_g": 1.4,
+    "sodium_mg": 211,
+    "potassium_mg": 672,
+    "cholesterol_mg": 84,
+    "calcium_mg": 47,
+    "iron_mg": 0.7,
+    "magnesium_mg": 50,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "1 hour 5 min (30 min marinating)",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Chicken Skewers with Avocado Sauce\""
+   }
+  },
+  {
+   "id": "coronation-chicken-avocado-sandwich",
+   "category": "lunch",
+   "name": "Coronation Chicken & Avocado Sandwich",
+   "serves": 2,
+   "kcal": 528,
+   "macros": {
+    "p": 27.2,
+    "c": 66.5,
+    "f": 19.6
+   },
+   "health": "Per serving: 528 kcal · 27.2 g protein · 66.5 g carbs (23.9 g sugar, 15.1 g fibre) · 19.6 g fat (3.2 g saturated) · 445 mg sodium · 1209 mg potassium · 138 mg calcium · 4.4 mg iron · 99 mg magnesium · 58 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. Recipe after Coronation Chicken & Avocado Sandwich in The Ultimate Avocado Cookbook (Christina Tosch), \"Coronation Chicken and Avocado Sandwich\". Changed: Red chili counted with USDA jalapeño values (no red-chili entry); coriander bunch taken as 10 g. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 tbsp plain nonfat Greek yogurt (45 g)",
+    "1 tbsp mild curry powder",
+    "4 dried apricots, chopped (28 g)",
+    "Small bunch fresh coriander, chopped (10 g)",
+    "1 red chili, chopped (14 g)",
+    "Juice of 1 lime (44 g), divided",
+    "100 g cooked chicken breast, chopped small",
+    "1 avocado, sliced (200 g)",
+    "4 slices rye bread (128 g)",
+    "170 g ready-chopped mango, sliced",
+    "4–6 small lettuce leaves (Little Gem) (38 g)",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Mix the yogurt, curry powder, apricots, coriander, chili and half the lime juice.\n2. Stir in the chicken to coat; season.\n3. Toss the avocado slices with the rest of the lime juice.\n4. Spread the chicken on 2 slices of rye, top with mango, avocado and 2–3 lettuce leaves, and close with the other slices.\n5. Wrap tightly and keep in the fridge until lunch.",
+   "nutrition": {
+    "kcal": 528,
+    "protein_g": 27.2,
+    "carbs_g": 66.5,
+    "fat_g": 19.6,
+    "sat_fat_g": 3.2,
+    "fiber_g": 15.1,
+    "sugar_g": 23.9,
+    "sodium_mg": 445,
+    "potassium_mg": 1209,
+    "cholesterol_mg": 43,
+    "calcium_mg": 138,
+    "iron_mg": 4.4,
+    "magnesium_mg": 99,
+    "vitamin_c_mg": 58,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.3
+   },
+   "time": "15 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Coronation Chicken and Avocado Sandwich\""
+   }
+  },
+  {
+   "id": "creamy-avocado-pasta",
+   "category": "lunch",
+   "name": "Creamy Avocado Pasta",
+   "serves": 4,
+   "kcal": 660,
+   "macros": {
+    "p": 14.1,
+    "c": 77.5,
+    "f": 34.4
+   },
+   "health": "Per serving: 660 kcal · 14.1 g protein · 77.5 g carbs (5 g sugar, 10.4 g fibre) · 34.4 g fat (4.9 g saturated) · 57 mg sodium · 815 mg potassium · 43 mg calcium · 3.7 mg iron · 84 mg magnesium · 19 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Creamy Avocado Pasta in The Ultimate Avocado Cookbook (Christina Tosch), \"Creamy Avocado Pasta\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "340 g spaghetti (12 oz, dry)",
+    "2 ripe avocados (400 g)",
+    "½ cup fresh basil leaves (12 g)",
+    "2 garlic cloves, chopped",
+    "2 tbsp lemon juice (30 g)",
+    "⅓ cup olive oil (72 g)",
+    "1 cup cherry tomatoes, halved (150 g)",
+    "½ cup canned corn, drained and rinsed (82 g)",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Cook the spaghetti in salted boiling water until al dente. Drain.\n2. Sauce: blend the avocado, basil, garlic and lemon juice; season with salt and pepper.\n3. With the blender running, pour in the olive oil in a slow, steady stream until creamy.\n4. In a big bowl, fold the sauce, tomatoes and corn through the spaghetti. Serve.",
+   "nutrition": {
+    "kcal": 660,
+    "protein_g": 14.1,
+    "carbs_g": 77.5,
+    "fat_g": 34.4,
+    "sat_fat_g": 4.9,
+    "fiber_g": 10.4,
+    "sugar_g": 5.0,
+    "sodium_mg": 57,
+    "potassium_mg": 815,
+    "cholesterol_mg": 0,
+    "calcium_mg": 43,
+    "iron_mg": 3.7,
+    "magnesium_mg": 84,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Creamy Avocado Pasta\""
+   }
+  },
+  {
+   "id": "taco-stuffed-avocados",
+   "category": "lunch",
+   "name": "Taco-Stuffed Avocados",
+   "serves": 8,
+   "kcal": 330,
+   "macros": {
+    "p": 16.0,
+    "c": 13.0,
+    "f": 24.8
+   },
+   "health": "Per serving: 330 kcal · 16 g protein · 13 g carbs (2.1 g sugar, 7.6 g fibre) · 24.8 g fat (6.2 g saturated) · 330 mg sodium · 769 mg potassium · 87 mg calcium · 2.2 mg iron · 46 mg magnesium · 14 mg vitamin C · 0.1 µg vitamin D · 1.4 µg vitamin B12. Recipe after Taco-Stuffed Avocados in The Ultimate Avocado Cookbook (Christina Tosch), \"Taco-Stuffed Avocados\". Changed: Beef = 90% lean (book: \"ground beef\"). Fat drained off is still counted, so the real numbers are a little lower. Taco seasoning packet counted as 28 g (standard 1 oz packet). It is salty: most of the sodium comes from it. Book yield 4–8; counted as 8 (one half each). Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 ripe avocados, halved and pitted (800 g flesh)",
+    "Juice of 1 lime (44 g)",
+    "1 tbsp extra-virgin olive oil (13.5 g)",
+    "1 onion, chopped (110 g)",
+    "450 g lean minced beef (90% lean)",
+    "1 packet taco seasoning (28 g)",
+    "⅔ cup grated Mexican-blend cheese (75 g)",
+    "½ cup shredded lettuce (24 g)",
+    "½ cup grape tomatoes, quartered (75 g)",
+    "Salt and pepper to taste; sour cream to serve (optional)"
+   ],
+   "method": "1. Scoop a little flesh out of each avocado half to make a bigger hole. Dice the scooped flesh and keep it.\n2. Squeeze lime juice over the avocados so they stay green.\n3. Heat the oil in a pan on medium heat and cook the onion 5 minutes until soft.\n4. Add the beef and taco seasoning, breaking up the meat. Season and cook 5–6 minutes until no longer pink. Drain off the fat.\n5. Fill the avocado halves with the beef. Top with the diced avocado, cheese, lettuce and tomatoes.",
+   "nutrition": {
+    "kcal": 330,
+    "protein_g": 16.0,
+    "carbs_g": 13.0,
+    "fat_g": 24.8,
+    "sat_fat_g": 6.2,
+    "fiber_g": 7.6,
+    "sugar_g": 2.1,
+    "sodium_mg": 330,
+    "potassium_mg": 769,
+    "cholesterol_mg": 46,
+    "calcium_mg": 87,
+    "iron_mg": 2.2,
+    "magnesium_mg": 46,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.4
+   },
+   "time": "25 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Taco-Stuffed Avocados\""
+   },
+   "portion": "1 stuffed half (2 halves = a full meal)"
+  },
+  {
+   "id": "stuffed-peppers",
+   "category": "dinner",
+   "name": "Stuffed Peppers",
+   "serves": 6,
+   "kcal": 465,
+   "macros": {
+    "p": 37.9,
+    "c": 41.9,
+    "f": 15.8
+   },
+   "health": "Per serving: 465 kcal · 37.9 g protein · 41.9 g carbs (9 g sugar, 7.4 g fibre) · 15.8 g fat (4.5 g saturated) · 834 mg sodium · 1240 mg potassium · 59 mg calcium · 6.8 mg iron · 81 mg magnesium · 217 mg vitamin C · 0.2 µg vitamin D · 3.4 µg vitamin B12. Recipe after Stuffed Peppers in Cooking with Avocados (Elizabeth Nyland), p. 104–105. Changed: Meat = extra-lean beef (the book also lists pork: removed; ground chicken also works). Coconut oil replaced by olive oil (better for cholesterol). Optional 1 cup grated Parmesan/mozzarella left out of the numbers (adds about 70 kcal per serving). The book adds the salt only to the rice; the rest of the 1½ tsp is in the meat here, so the total salt is the book's. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup jasmine rice (185 g) + 1½ cups water",
+    "3 tsp olive oil (13 g)",
+    "1½ tsp salt (9 g)",
+    "6 bell peppers, halved, seeds removed (about 980 g)",
+    "½ onion, chopped (75 g)",
+    "¾ cup sliced mushrooms (50 g)",
+    "900 g extra-lean minced beef (95% lean)",
+    "1 tbsp chili powder (8 g)",
+    "1 tsp dried oregano",
+    "1 tsp ground cumin",
+    "1 tsp ground coriander",
+    "3 tbsp tomato paste (48 g)",
+    "Topping: 1 large avocado (200 g)",
+    "2 tbsp lime juice (30 g)",
+    "½ tsp ground cumin",
+    "¼ tsp salt (1.5 g)"
+   ],
+   "method": "1. Heat the oven to 200°C. Line a baking tray with baking paper.\n2. Rice: put the water, rice, 2 tsp of the oil and ½ tsp of the salt in a small pot. Boil, cover, simmer 15 minutes, then rest 10 minutes off the heat.\n3. Heat the last 1 tsp oil in a big pan. Brown the onion and mushrooms 10–15 minutes. Add the beef, chili powder, oregano, cumin, coriander and the rest of the salt; cook 10–15 minutes until the meat is done.\n4. Off the heat, stir in the rice and tomato paste. Fill the pepper halves and set them on the tray. Cover with foil and bake 15–20 minutes, then 10 minutes more without the foil.\n5. Topping: mash the avocado with the lime juice, cumin and salt. Spoon over the peppers and serve.",
+   "nutrition": {
+    "kcal": 465,
+    "protein_g": 37.9,
+    "carbs_g": 41.9,
+    "fat_g": 15.8,
+    "sat_fat_g": 4.5,
+    "fiber_g": 7.4,
+    "sugar_g": 9.0,
+    "sodium_mg": 834,
+    "potassium_mg": 1240,
+    "cholesterol_mg": 94,
+    "calcium_mg": 59,
+    "iron_mg": 6.8,
+    "magnesium_mg": 81,
+    "vitamin_c_mg": 217,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 3.4
+   },
+   "time": "1 hour 15 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "104–105"
+   }
+  },
+  {
+   "id": "herb-roasted-potatoes",
+   "category": "dinner",
+   "name": "Herb-Roasted Potatoes",
+   "serves": 6,
+   "kcal": 148,
+   "macros": {
+    "p": 3.0,
+    "c": 24.5,
+    "f": 4.7
+   },
+   "health": "Per serving: 148 kcal · 3 g protein · 24.5 g carbs (2 g sugar, 2.6 g fibre) · 4.7 g fat (0.7 g saturated) · 28 mg sodium · 694 mg potassium · 18 mg calcium · 1.2 mg iron · 34 mg magnesium · 13 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Herb-Roasted Potatoes in Cooking with Avocados (Elizabeth Nyland), p. 81. Changed: Avocado oil replaced by olive oil (cheaper in Lebanon; nutrition about the same). Book yield 4–6; counted as 6 side servings. Nutrition: USDA SR28.",
+   "ingredients": [
+    "900 g small new potatoes",
+    "2 tbsp olive oil (27 g)",
+    "3 garlic cloves, lightly smashed",
+    "2 sprigs each fresh rosemary, thyme and sage",
+    "Coarse salt and black pepper to taste"
+   ],
+   "method": "1. Heat the oven to 190°C.\n2. Cut the potatoes in halves or quarters (about 2–3 cm). Put them in a baking dish, pour over the oil, season and stir to coat.\n3. Scatter the garlic and herb sprigs on top. Roast 45–50 minutes until golden and crisp underneath. Serve.",
+   "nutrition": {
+    "kcal": 148,
+    "protein_g": 3.0,
+    "carbs_g": 24.5,
+    "fat_g": 4.7,
+    "sat_fat_g": 0.7,
+    "fiber_g": 2.6,
+    "sugar_g": 2.0,
+    "sodium_mg": 28,
+    "potassium_mg": 694,
+    "cholesterol_mg": 0,
+    "calcium_mg": 18,
+    "iron_mg": 1.2,
+    "magnesium_mg": 34,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "81"
+   }
+  },
+  {
+   "id": "sauteed-mixed-vegetables",
+   "category": "dinner",
+   "name": "Sautéed Mixed Vegetables",
+   "serves": 4,
+   "kcal": 91,
+   "macros": {
+    "p": 3.7,
+    "c": 12.4,
+    "f": 4.0
+   },
+   "health": "Per serving: 91 kcal · 3.7 g protein · 12.4 g carbs (5.7 g sugar, 3 g fibre) · 4 g fat (0.6 g saturated) · 11 mg sodium · 553 mg potassium · 30 mg calcium · 1.1 mg iron · 29 mg magnesium · 150 mg vitamin C · 0.1 µg vitamin D · 0 µg vitamin B12. Recipe after Sautéed Mixed Vegetables in Cooking with Avocados (Elizabeth Nyland), p. 85. Changed: Avocado oil replaced by olive oil. Book yield 4–6; counted as 4. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tbsp olive oil (13.5 g)",
+    "225 g mushrooms, thinly sliced",
+    "1 large onion, thinly sliced (150 g)",
+    "1 large yellow bell pepper, in thin strips (185 g)",
+    "1 large red bell pepper, in thin strips (165 g)",
+    "1 medium zucchini, in thin strips (195 g)",
+    "1 tsp dried basil or oregano",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Heat the oil in a big heavy pan on medium heat. Cook the mushrooms and onion until browned, 10–15 minutes.\n2. Add the peppers, zucchini and basil; season. Cook 7–8 minutes more, until soft but still a little crunchy. Serve at once.",
+   "nutrition": {
+    "kcal": 91,
+    "protein_g": 3.7,
+    "carbs_g": 12.4,
+    "fat_g": 4.0,
+    "sat_fat_g": 0.6,
+    "fiber_g": 3.0,
+    "sugar_g": 5.7,
+    "sodium_mg": 11,
+    "potassium_mg": 553,
+    "cholesterol_mg": 0,
+    "calcium_mg": 30,
+    "iron_mg": 1.1,
+    "magnesium_mg": 29,
+    "vitamin_c_mg": 150,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "85"
+   }
+  },
+  {
+   "id": "chicken-avocado-casserole",
+   "category": "dinner",
+   "name": "Chicken & Avocado Casserole",
+   "serves": 8,
+   "kcal": 501,
+   "macros": {
+    "p": 34.4,
+    "c": 27.4,
+    "f": 28.9
+   },
+   "health": "Per serving: 501 kcal · 34.4 g protein · 27.4 g carbs (4.8 g sugar, 7.3 g fibre) · 28.9 g fat (11 g saturated) · 1127 mg sodium · 768 mg potassium · 586 mg calcium · 1.8 mg iron · 81 mg magnesium · 10 mg vitamin C · 0.3 µg vitamin D · 0.9 µg vitamin B12. Recipe after Chicken & Avocado Casserole in The Ultimate Avocado Cookbook (Christina Tosch), \"Chicken and California Avocado Casserole\". Changed: Kosher salt counted at 2 g per ½ tsp (lighter than table salt). Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g green salsa (salsa verde), from a jar",
+    "¾ cup low-salt chicken broth (180 ml)",
+    "12 corn tortillas, cut in 2–3 cm strips (290 g)",
+    "3 cups cooked shredded chicken breast (420 g)",
+    "225 g Monterey Jack cheese, grated",
+    "225 g low-fat Mexican-blend cheese, grated",
+    "2 avocados, chopped (400 g)",
+    "½ tsp kosher salt (2 g)",
+    "Avocado sauce: 1 avocado (200 g)",
+    "⅔ cup low-salt chicken broth (160 ml)",
+    "¼ tsp salt (1.5 g) and ⅛ tsp black pepper"
+   ],
+   "method": "1. Heat the oven to 180°C. Spray a 33 × 23 cm baking dish.\n2. Mix the salsa verde with the ¾ cup broth.\n3. Layer half the tortilla strips, then half the salsa mix, half the chicken and half of both cheeses. Spoon the avocado over and season lightly with salt.\n4. Add the rest of the tortilla strips, pressing down gently, then the rest of the salsa mix, chicken and cheese.\n5. Bake about 35 minutes until the cheese bubbles and browns. Rest 8–10 minutes.\n6. Sauce: blend the avocado, ⅔ cup broth, salt and pepper until smooth. Spoon over and serve.",
+   "nutrition": {
+    "kcal": 501,
+    "protein_g": 34.4,
+    "carbs_g": 27.4,
+    "fat_g": 28.9,
+    "sat_fat_g": 11.0,
+    "fiber_g": 7.3,
+    "sugar_g": 4.8,
+    "sodium_mg": 1127,
+    "potassium_mg": 768,
+    "cholesterol_mg": 87,
+    "calcium_mg": 586,
+    "iron_mg": 1.8,
+    "magnesium_mg": 81,
+    "vitamin_c_mg": 10,
+    "vitamin_d_ug": 0.3,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "1 hour 25 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Chicken and California Avocado Casserole\""
+   }
+  },
+  {
+   "id": "chicken-avocado-burgers",
+   "category": "dinner",
+   "name": "Chicken Avocado Burgers",
+   "serves": 4,
+   "kcal": 265,
+   "macros": {
+    "p": 21.5,
+    "c": 8.4,
+    "f": 16.8
+   },
+   "health": "Per serving: 265 kcal · 21.5 g protein · 8.4 g carbs (0.8 g sugar, 3.7 g fibre) · 16.8 g fat (3.7 g saturated) · 399 mg sodium · 858 mg potassium · 24 mg calcium · 1.5 mg iron · 41 mg magnesium · 9 mg vitamin C · 0 µg vitamin D · 0.7 µg vitamin B12. Recipe after Chicken Avocado Burgers in The Ultimate Avocado Cookbook (Christina Tosch), \"Chicken Avocado Burgers\". Changed: Panko counted with USDA plain dry breadcrumbs at 20 g per ⅓ cup (panko is lighter than regular crumbs). Numbers are for the burger only (no bun). Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g minced chicken",
+    "1 large firm-ripe avocado, in chunks (200 g)",
+    "1 garlic clove, chopped",
+    "⅓ cup panko breadcrumbs (20 g)",
+    "1 jalapeño, minced (14 g)",
+    "½ tsp salt (3 g)",
+    "¼ tsp black pepper"
+   ],
+   "method": "1. Put everything in a bowl and toss gently.\n2. Shape into 4 patties with clean hands.\n3. Grill 4–5 minutes per side on medium heat until cooked through (74°C inside). Serve in a bun or with a green salad.",
+   "nutrition": {
+    "kcal": 265,
+    "protein_g": 21.5,
+    "carbs_g": 8.4,
+    "fat_g": 16.8,
+    "sat_fat_g": 3.7,
+    "fiber_g": 3.7,
+    "sugar_g": 0.8,
+    "sodium_mg": 399,
+    "potassium_mg": 858,
+    "cholesterol_mg": 98,
+    "calcium_mg": 24,
+    "iron_mg": 1.5,
+    "magnesium_mg": 41,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "20 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Chicken Avocado Burgers\""
+   }
+  },
+  {
+   "id": "lentils-and-quinoa",
+   "category": "dinner",
+   "name": "Lentils & Quinoa with Crispy Onions",
+   "serves": 6,
+   "kcal": 285,
+   "macros": {
+    "p": 12.8,
+    "c": 44.5,
+    "f": 6.8
+   },
+   "health": "Per serving: 285 kcal · 12.8 g protein · 44.5 g carbs (3.7 g sugar, 6.5 g fibre) · 6.8 g fat (0.9 g saturated) · 870 mg sodium · 516 mg potassium · 44 mg calcium · 3.7 mg iron · 78 mg magnesium · 5 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Lentils & Quinoa with Crispy Onions in Super Seeds (Kim Lutz), \"Middle Eastern-Inspired Lentils and Quinoa\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup quinoa, rinsed (170 g)",
+    "4¼ cups vegetable broth (1 litre)",
+    "1 cup brown lentils, rinsed (190 g)",
+    "½ tsp cumin",
+    "1 tsp salt (6 g)",
+    "2 tbsp olive oil (27 g)",
+    "1 cup chopped onion (160 g)",
+    "1 cup chopped carrot (128 g)",
+    "Black pepper to taste"
+   ],
+   "method": "1. Put the quinoa, broth, lentils, cumin and salt in a large pot. Bring to a boil, cover and simmer on low 30 minutes, until the lentils are soft.\n2. Meanwhile heat the olive oil on high and fry the onion and carrot until golden brown.\n3. Fluff the lentils and quinoa, put on a platter and top with the onions, carrots and black pepper. Serve with a green salad.",
+   "nutrition": {
+    "kcal": 285,
+    "protein_g": 12.8,
+    "carbs_g": 44.5,
+    "fat_g": 6.8,
+    "sat_fat_g": 0.9,
+    "fiber_g": 6.5,
+    "sugar_g": 3.7,
+    "sodium_mg": 870,
+    "potassium_mg": 516,
+    "cholesterol_mg": 0,
+    "calcium_mg": 44,
+    "iron_mg": 3.7,
+    "magnesium_mg": 78,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "40 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Middle Eastern-Inspired Lentils and Quinoa\""
+   }
+  },
+  {
+   "id": "black-bean-sweet-potato-chili",
+   "category": "dinner",
+   "name": "Black Bean & Sweet Potato Chili",
+   "serves": 6,
+   "kcal": 248,
+   "macros": {
+    "p": 10.8,
+    "c": 45.0,
+    "f": 5.1
+   },
+   "health": "Per serving: 248 kcal · 10.8 g protein · 45 g carbs (9.9 g sugar, 12.4 g fibre) · 5.1 g fat (0.8 g saturated) · 686 mg sodium · 975 mg potassium · 120 mg calcium · 5.4 mg iron · 115 mg magnesium · 20 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Black Bean & Sweet Potato Chili in Super Seeds (Kim Lutz), \"Black Bean and Sweet Potato Chili\". Changed: The chili powder in USDA is a salted blend, so the sodium may read a bit high or low depending on your brand. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tbsp olive oil (13.5 g)",
+    "3 medium onions, diced (330 g)",
+    "3 garlic cloves, minced",
+    "1 jalapeño, seeds removed, minced (14 g)",
+    "1 medium sweet potato, peeled and diced (130 g)",
+    "¼ cup + 2 tbsp chili powder (48 g)",
+    "1 tsp ground cumin",
+    "1 tsp dried oregano",
+    "½ tsp salt (3 g)",
+    "1 can crushed tomatoes (800 g, about 3 cups)",
+    "1 can black beans, drained and rinsed (1¾ cups, 300 g)",
+    "1 cup cooked quinoa (from ½ cup dry, 85 g)"
+   ],
+   "method": "1. Heat the oil in a large pot on medium-high.\n2. Add the onions, garlic, jalapeño and sweet potato; cook about 5 minutes until soft.\n3. Add everything else and bring to a boil.\n4. Lower the heat and simmer 20–25 minutes. Serve hot.",
+   "nutrition": {
+    "kcal": 248,
+    "protein_g": 10.8,
+    "carbs_g": 45.0,
+    "fat_g": 5.1,
+    "sat_fat_g": 0.8,
+    "fiber_g": 12.4,
+    "sugar_g": 9.9,
+    "sodium_mg": 686,
+    "potassium_mg": 975,
+    "cholesterol_mg": 0,
+    "calcium_mg": 120,
+    "iron_mg": 5.4,
+    "magnesium_mg": 115,
+    "vitamin_c_mg": 20,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Black Bean and Sweet Potato Chili\""
+   }
+  },
+  {
+   "id": "avocado-broccoli-salad",
+   "category": "salads",
+   "name": "Avocado & Broccoli Salad",
+   "serves": 4,
+   "kcal": 151,
+   "macros": {
+    "p": 9.5,
+    "c": 14.3,
+    "f": 8.0
+   },
+   "health": "Per serving: 151 kcal · 9.5 g protein · 14.3 g carbs (4.5 g sugar, 5.8 g fibre) · 8 g fat (1.3 g saturated) · 226 mg sodium · 671 mg potassium · 101 mg calcium · 1.7 mg iron · 81 mg magnesium · 111 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Avocado & Broccoli Salad in Cooking with Avocados (Elizabeth Nyland), p. 54. Changed: 3 slices of bacon REMOVED (no pork). Replaced by 30 g roasted pumpkin seeds for the crunch. Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g broccoli, cut in very small florets (about 3 cups)",
+    "¾ cup cherry tomatoes, halved (110 g)",
+    "½ small red onion, finely diced (35 g)",
+    "30 g roasted unsalted pumpkin seeds",
+    "Dressing: ½ large avocado (100 g)",
+    "½ cup plain nonfat Greek yogurt (120 g)",
+    "1 tsp grated lemon zest",
+    "4 tsp lemon juice (20 g)",
+    "2 tsp Dijon mustard (10 g)",
+    "¼ tsp salt (1.5 g)"
+   ],
+   "method": "1. Blend the avocado, lemon zest and juice, yogurt, mustard and salt until smooth.\n2. In a big bowl mix the broccoli, tomatoes and onion. Pour the dressing over and toss well.\n3. Sprinkle the pumpkin seeds on top. Serve, or keep in the fridge overnight.",
+   "nutrition": {
+    "kcal": 151,
+    "protein_g": 9.5,
+    "carbs_g": 14.3,
+    "fat_g": 8.0,
+    "sat_fat_g": 1.3,
+    "fiber_g": 5.8,
+    "sugar_g": 4.5,
+    "sodium_mg": 226,
+    "potassium_mg": 671,
+    "cholesterol_mg": 2,
+    "calcium_mg": 101,
+    "iron_mg": 1.7,
+    "magnesium_mg": 81,
+    "vitamin_c_mg": 111,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "54"
+   }
+  },
+  {
+   "id": "avocado-coleslaw",
+   "category": "salads",
+   "name": "Avocado Coleslaw",
+   "serves": 6,
+   "kcal": 112,
+   "macros": {
+    "p": 1.8,
+    "c": 8.9,
+    "f": 8.5
+   },
+   "health": "Per serving: 112 kcal · 1.8 g protein · 8.9 g carbs (3.8 g sugar, 3.9 g fibre) · 8.5 g fat (1.2 g saturated) · 145 mg sodium · 318 mg potassium · 69 mg calcium · 0.8 mg iron · 21 mg magnesium · 33 mg vitamin C · 0.1 µg vitamin D · 0 µg vitamin B12. Recipe after Avocado Coleslaw in Cooking with Avocados (Elizabeth Nyland), p. 57. Changed: The book uses ¾ cup of its Avocado Mayonnaise (p. 50); the half-batch is written in here so it is one recipe. Olive oil for the mayo (the book allows avocado or olive oil). Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ medium green cabbage, shredded (450 g)",
+    "2 medium carrots, grated (120 g)",
+    "4 green onions, chopped (60 g)",
+    "¼ cup unsweetened almond milk or milk (65 g)",
+    "2 tbsp apple cider vinegar (30 g)",
+    "½ tsp dry mustard powder (1 g)",
+    "Avocado mayo: ½ large avocado (100 g)",
+    "2½ tbsp olive oil (34 g)",
+    "1 tbsp lemon juice (15 g)",
+    "1 tsp Dijon mustard (5 g)",
+    "¼ tsp salt (1.5 g)",
+    "Black pepper to taste; black sesame seeds (optional)"
+   ],
+   "method": "1. Avocado mayo: blend the avocado, lemon juice, Dijon and salt until very smooth. With the blender running on low, pour in the olive oil in a thin stream until creamy.\n2. Mix the cabbage, carrots and green onions in a big bowl.\n3. Whisk the mayo with the milk, vinegar, dry mustard and pepper. Pour over the vegetables and toss.\n4. Sprinkle sesame seeds if you like and serve.",
+   "nutrition": {
+    "kcal": 112,
+    "protein_g": 1.8,
+    "carbs_g": 8.9,
+    "fat_g": 8.5,
+    "sat_fat_g": 1.2,
+    "fiber_g": 3.9,
+    "sugar_g": 3.8,
+    "sodium_mg": 145,
+    "potassium_mg": 318,
+    "cholesterol_mg": 0,
+    "calcium_mg": 69,
+    "iron_mg": 0.8,
+    "magnesium_mg": 21,
+    "vitamin_c_mg": 33,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "57"
+   }
+  },
+  {
+   "id": "avocado-potato-salad",
+   "category": "salads",
+   "name": "Potato Salad",
+   "serves": 4,
+   "kcal": 310,
+   "macros": {
+    "p": 4.9,
+    "c": 38.3,
+    "f": 16.4
+   },
+   "health": "Per serving: 310 kcal · 4.9 g protein · 38.3 g carbs (1.6 g sugar, 4.2 g fibre) · 16.4 g fat (2.3 g saturated) · 241 mg sodium · 945 mg potassium · 36 mg calcium · 2.1 mg iron · 54 mg magnesium · 15 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Potato Salad in Cooking with Avocados (Elizabeth Nyland), p. 58. Changed: The book uses ½ cup of its Avocado Mayonnaise (p. 50); a one-third batch is written in here. Book: 4 large russet potatoes (about 1¾ lb = 794 g). Nutrition: USDA SR28.",
+   "ingredients": [
+    "800 g potatoes, peeled, cut in 2–3 cm cubes",
+    "2 tbsp extra-virgin olive oil (27 g)",
+    "2 tsp grainy Dijon mustard (10 g)",
+    "1 tsp apple cider vinegar (5 g)",
+    "½ tsp paprika",
+    "¼ tsp salt (1.5 g)",
+    "¼ cup chopped green onions (25 g)",
+    "Avocado mayo: 70 g avocado",
+    "2 tbsp olive oil (27 g)",
+    "2 tsp lemon juice (10 g)",
+    "½ tsp Dijon mustard (2.5 g)",
+    "Pinch of salt"
+   ],
+   "method": "1. Cover the potatoes with water by 5 cm, bring to a boil, then simmer 20 minutes. Drain and let cool to room temperature.\n2. Avocado mayo: blend the avocado, lemon juice, Dijon and pinch of salt until smooth, then slowly pour in the 2 tbsp oil with the blender running.\n3. Whisk the mayo with the other 2 tbsp olive oil, grainy mustard, vinegar, paprika and salt.\n4. Pour over the cooled potatoes and stir. Top with the green onions and chill until serving; stir them in before you eat.",
+   "nutrition": {
+    "kcal": 310,
+    "protein_g": 4.9,
+    "carbs_g": 38.3,
+    "fat_g": 16.4,
+    "sat_fat_g": 2.3,
+    "fiber_g": 4.2,
+    "sugar_g": 1.6,
+    "sodium_mg": 241,
+    "potassium_mg": 945,
+    "cholesterol_mg": 0,
+    "calcium_mg": 36,
+    "iron_mg": 2.1,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min + cooling",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "58"
+   }
+  },
+  {
+   "id": "chilled-avocado-soup",
+   "category": "salads",
+   "name": "Chilled Avocado Soup",
+   "serves": 6,
+   "kcal": 172,
+   "macros": {
+    "p": 2.9,
+    "c": 10.0,
+    "f": 15.1
+   },
+   "health": "Per serving: 172 kcal · 2.9 g protein · 10 g carbs (1.3 g sugar, 6.8 g fibre) · 15.1 g fat (2.2 g saturated) · 858 mg sodium · 531 mg potassium · 22 mg calcium · 0.9 mg iron · 33 mg magnesium · 13 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Chilled Avocado Soup in The Ultimate Avocado Cookbook (Christina Tosch), \"Chilled Avocado Soup\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 avocados, in chunks (600 g)",
+    "3 cups chicken broth (750 ml)",
+    "3 tbsp lime juice (45 g)",
+    "⅓ cup fresh cilantro leaves",
+    "1 tsp ground cumin",
+    "1 tsp salt (6 g)",
+    "¼ tsp cayenne pepper"
+   ],
+   "method": "1. Blend everything until completely smooth.\n2. Chill in the fridge about 2 hours, until cold. Serve.",
+   "nutrition": {
+    "kcal": 172,
+    "protein_g": 2.9,
+    "carbs_g": 10.0,
+    "fat_g": 15.1,
+    "sat_fat_g": 2.2,
+    "fiber_g": 6.8,
+    "sugar_g": 1.3,
+    "sodium_mg": 858,
+    "potassium_mg": 531,
+    "cholesterol_mg": 2,
+    "calcium_mg": 22,
+    "iron_mg": 0.9,
+    "magnesium_mg": 33,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "10 min + 2 hours in the fridge",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Chilled Avocado Soup\""
+   }
+  },
+  {
+   "id": "artichoke-avocado-pasta-salad",
+   "category": "salads",
+   "name": "Artichoke & Avocado Pasta Salad",
+   "serves": 10,
+   "kcal": 174,
+   "macros": {
+    "p": 4.5,
+    "c": 18.8,
+    "f": 9.5
+   },
+   "health": "Per serving: 174 kcal · 4.5 g protein · 18.8 g carbs (1.1 g sugar, 3.1 g fibre) · 9.5 g fat (1.3 g saturated) · 128 mg sodium · 236 mg potassium · 40 mg calcium · 0.9 mg iron · 25 mg magnesium · 6 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Artichoke & Avocado Pasta Salad in The Ultimate Avocado Cookbook (Christina Tosch), \"Artichoke and Avocado Pasta Salad\". Changed: Artichoke hearts counted with USDA plain artichoke (no canned entry); a 14 oz can taken as 240 g drained. Book yield 10 (side-dish servings). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups dry spiral pasta (190 g)",
+    "1 can water-packed artichoke hearts, drained and chopped (240 g)",
+    "2 plum tomatoes, seeded and chopped (124 g)",
+    "1 ripe avocado, cubed (200 g)",
+    "¼ cup grated Romano cheese (25 g)",
+    "Dressing: ¼ cup canola oil (55 g)",
+    "2 tbsp lime juice (30 g)",
+    "1 tbsp chopped fresh cilantro",
+    "1½ tsp grated lime zest",
+    "½ tsp kosher salt (2 g) and ½ tsp black pepper"
+   ],
+   "method": "1. Cook the pasta until al dente. Drain and rinse under cold water.\n2. In a big bowl mix the pasta, artichokes, tomatoes, avocado and Romano.\n3. Whisk the oil, lime juice, cilantro, zest, salt and pepper. Pour over and toss.\n4. Cover and chill until serving.",
+   "nutrition": {
+    "kcal": 174,
+    "protein_g": 4.5,
+    "carbs_g": 18.8,
+    "fat_g": 9.5,
+    "sat_fat_g": 1.3,
+    "fiber_g": 3.1,
+    "sugar_g": 1.1,
+    "sodium_mg": 128,
+    "potassium_mg": 236,
+    "cholesterol_mg": 3,
+    "calcium_mg": 40,
+    "iron_mg": 0.9,
+    "magnesium_mg": 25,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Artichoke and Avocado Pasta Salad\""
+   }
+  },
+  {
+   "id": "quinoa-lentil-soup",
+   "category": "salads",
+   "name": "Quinoa Lentil Soup",
+   "serves": 10,
+   "kcal": 168,
+   "macros": {
+    "p": 8.2,
+    "c": 28.9,
+    "f": 2.8
+   },
+   "health": "Per serving: 168 kcal · 8.2 g protein · 28.9 g carbs (3.3 g sugar, 4.7 g fibre) · 2.8 g fat (0.4 g saturated) · 556 mg sodium · 418 mg potassium · 40 mg calcium · 2.9 mg iron · 55 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Quinoa Lentil Soup in Super Seeds (Kim Lutz), \"Quinoa Lentil Soup\". Changed: Red lentils counted with USDA \"lentils, raw\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tbsp olive oil (13.5 g)",
+    "2 carrots, thinly sliced (122 g)",
+    "1 onion, small dice (110 g)",
+    "3 garlic cloves, minced",
+    "1 tsp ground cumin",
+    "1 tsp smoked paprika",
+    "1 can crushed tomatoes or tomato sauce (425 g)",
+    "1 cup red lentils, rinsed (190 g)",
+    "1 cup quinoa, rinsed (170 g)",
+    "8 cups water (2 litres)",
+    "2 tsp salt (12 g)"
+   ],
+   "method": "1. Heat the oil in a soup pot on medium. Cook the carrots and onion 2 minutes.\n2. Add the garlic and cook 1 minute, then the cumin and paprika; stir.\n3. Add the tomatoes, lentils, quinoa, water and salt. Bring to a boil.\n4. Cover and simmer on low 25–30 minutes until the lentils are soft. Serve with a green salad.",
+   "nutrition": {
+    "kcal": 168,
+    "protein_g": 8.2,
+    "carbs_g": 28.9,
+    "fat_g": 2.8,
+    "sat_fat_g": 0.4,
+    "fiber_g": 4.7,
+    "sugar_g": 3.3,
+    "sodium_mg": 556,
+    "potassium_mg": 418,
+    "cholesterol_mg": 0,
+    "calcium_mg": 40,
+    "iron_mg": 2.9,
+    "magnesium_mg": 55,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "40 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Quinoa Lentil Soup\""
+   }
+  },
+  {
+   "id": "avocado-salsa-three-ways",
+   "category": "snacks",
+   "name": "Avocado Salsa, Three Ways",
+   "serves": 4,
+   "kcal": 66,
+   "macros": {
+    "p": 0.9,
+    "c": 8.8,
+    "f": 3.8
+   },
+   "health": "Mango: 66 kcal · 0.9 g protein · 8.8 g carbs (5.9 g sugar, 2.4 g fibre) · 3.8 g fat (0.6 g saturated) · 21 mg vitamin C. Southwest: 84 kcal · 2.9 g protein · 11.1 g carbs (0.8 g sugar, 4.2 g fibre) · 3.9 g fat (0.6 g saturated) · 8 mg vitamin C. Zesty: 50 kcal · 0.9 g protein · 4.5 g carbs (1.6 g sugar, 2.2 g fibre) · 3.7 g fat (0.5 g saturated) · 11 mg vitamin C. (per ⅓ cup, each salsa serves 4) Recipe after Avocado Salsa, Three Ways in Cooking with Avocados (Elizabeth Nyland), p. 23. Changed: Jalapeño fixed at ½ per salsa for the numbers (book: ¼ to 1). Nutrition: USDA SR28.",
+   "ingredients": [
+    "MANGO SALSA (about 1½ cups):",
+    "½ large avocado, diced (100 g)",
+    "1 small mango, diced (165 g)",
+    "1 tbsp lime juice (15 g)",
+    "1 tbsp chopped fresh cilantro",
+    "½ jalapeño, seeded, finely chopped (7 g)",
+    "Salt to taste",
+    "SOUTHWEST SALSA (about 1½ cups):",
+    "½ large avocado, diced (100 g)",
+    "½ cup canned black beans, drained and rinsed (120 g)",
+    "½ cup frozen corn, thawed (68 g)",
+    "1 tbsp lime juice (15 g)",
+    "1 tbsp chopped fresh cilantro",
+    "½ jalapeño, seeded, finely chopped (7 g)",
+    "Salt to taste",
+    "ZESTY SALSA (about 1½ cups):",
+    "½ large avocado, diced (100 g)",
+    "1 medium tomato, seeded and diced (120 g)",
+    "½ small onion, finely diced (35 g)",
+    "1 tsp grated lime zest + 1 tbsp lime juice (15 g)",
+    "1 tbsp chopped fresh cilantro",
+    "½ jalapeño, seeded, finely chopped (7 g)"
+   ],
+   "method": "1. Pick one salsa (or make all three). Dice everything small.\n2. Mix all its ingredients in a bowl, season with salt, and serve at once.\n3. Spice: ¼–½ jalapeño = mild, ½–1 = medium, a whole one with seeds = very hot.",
+   "nutrition": {
+    "mango": {
+     "kcal": 66,
+     "protein_g": 0.9,
+     "carbs_g": 8.8,
+     "fat_g": 3.8,
+     "sat_fat_g": 0.6,
+     "fiber_g": 2.4,
+     "sugar_g": 5.9,
+     "sodium_mg": 2,
+     "potassium_mg": 201,
+     "cholesterol_mg": 0,
+     "calcium_mg": 8,
+     "iron_mg": 0.2,
+     "magnesium_mg": 12,
+     "vitamin_c_mg": 21,
+     "vitamin_d_ug": 0.0,
+     "vitamin_b12_ug": 0.0
+    },
+    "southwest": {
+     "kcal": 84,
+     "protein_g": 2.9,
+     "carbs_g": 11.1,
+     "fat_g": 3.9,
+     "sat_fat_g": 0.6,
+     "fiber_g": 4.2,
+     "sugar_g": 0.8,
+     "sodium_mg": 44,
+     "potassium_mg": 260,
+     "cholesterol_mg": 0,
+     "calcium_mg": 15,
+     "iron_mg": 0.8,
+     "magnesium_mg": 21,
+     "vitamin_c_mg": 8,
+     "vitamin_d_ug": 0.0,
+     "vitamin_b12_ug": 0.0
+    },
+    "zesty": {
+     "kcal": 50,
+     "protein_g": 0.9,
+     "carbs_g": 4.5,
+     "fat_g": 3.7,
+     "sat_fat_g": 0.5,
+     "fiber_g": 2.2,
+     "sugar_g": 1.6,
+     "sodium_mg": 4,
+     "potassium_mg": 214,
+     "cholesterol_mg": 0,
+     "calcium_mg": 9,
+     "iron_mg": 0.3,
+     "magnesium_mg": 12,
+     "vitamin_c_mg": 11,
+     "vitamin_d_ug": 0.0,
+     "vitamin_b12_ug": 0.0
+    }
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "23"
+   }
+  },
+  {
+   "id": "perfect-guacamole",
+   "category": "snacks",
+   "name": "Perfect Guacamole",
+   "serves": 4,
+   "kcal": 88,
+   "macros": {
+    "p": 1.3,
+    "c": 6.1,
+    "f": 7.4
+   },
+   "health": "Per serving: 88 kcal · 1.3 g protein · 6.1 g carbs (1.4 g sugar, 3.7 g fibre) · 7.4 g fat (1.1 g saturated) · 296 mg sodium · 304 mg potassium · 11 mg calcium · 0.4 mg iron · 18 mg magnesium · 11 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Perfect Guacamole in Cooking with Avocados (Elizabeth Nyland), p. 35. Changed: Book says ¼ sweet onion; written here as 40 g of any onion. Jalapeño fixed at ½ (book: ¼ to 1). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 large avocado (200 g)",
+    "1 plum tomato, chopped (62 g)",
+    "¼ onion, finely diced (40 g)",
+    "2–3 tbsp chopped fresh cilantro",
+    "½ jalapeño, seeded, finely chopped (7 g)",
+    "1 tbsp lime juice (15 g)",
+    "½ tsp salt (3 g)"
+   ],
+   "method": "1. Mash the avocado in a bowl with a fork, leaving it a little chunky.\n2. Stir in the tomato, onion, cilantro, jalapeño, lime juice and salt. Serve.",
+   "nutrition": {
+    "kcal": 88,
+    "protein_g": 1.3,
+    "carbs_g": 6.1,
+    "fat_g": 7.4,
+    "sat_fat_g": 1.1,
+    "fiber_g": 3.7,
+    "sugar_g": 1.4,
+    "sodium_mg": 296,
+    "potassium_mg": 304,
+    "cholesterol_mg": 0,
+    "calcium_mg": 11,
+    "iron_mg": 0.4,
+    "magnesium_mg": 18,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "35"
+   }
+  },
+  {
+   "id": "avocado-ranch-dip",
+   "category": "snacks",
+   "name": "Avocado Ranch Dip",
+   "serves": 4,
+   "kcal": 88,
+   "macros": {
+    "p": 1.6,
+    "c": 4.9,
+    "f": 7.5
+   },
+   "health": "Per serving: 88 kcal · 1.6 g protein · 4.9 g carbs (1.7 g sugar, 1.7 g fibre) · 7.5 g fat (2.6 g saturated) · 37 mg sodium · 184 mg potassium · 43 mg calcium · 0.2 mg iron · 12 mg magnesium · 6 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Avocado Ranch Dip in The Ultimate Avocado Cookbook (Christina Tosch), \"Avocado Ranch Dip\". Changed: Laban works in place of buttermilk. Nutrition: USDA SR28.",
+   "ingredients": [
+    "⅓ cup sour cream (77 g)",
+    "¼ cup buttermilk or laban (60 g)",
+    "½ avocado, diced (100 g)",
+    "1 tsp chopped garlic",
+    "Juice of 1 lime (44 g)",
+    "Salt and black pepper to taste"
+   ],
+   "method": "1. Blend the sour cream, buttermilk, avocado, garlic and lime juice.\n2. Season and pulse until silky smooth. Serve as a dip with vegetable sticks.",
+   "nutrition": {
+    "kcal": 88,
+    "protein_g": 1.6,
+    "carbs_g": 4.9,
+    "fat_g": 7.5,
+    "sat_fat_g": 2.6,
+    "fiber_g": 1.7,
+    "sugar_g": 1.7,
+    "sodium_mg": 37,
+    "potassium_mg": 184,
+    "cholesterol_mg": 12,
+    "calcium_mg": 43,
+    "iron_mg": 0.2,
+    "magnesium_mg": 12,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Avocado Ranch Dip\""
+   }
+  },
+  {
+   "id": "crispy-kale-chips",
+   "category": "snacks",
+   "name": "Crispy Kale Chips",
+   "serves": 2,
+   "kcal": 149,
+   "macros": {
+    "p": 7.6,
+    "c": 6.9,
+    "f": 11.6
+   },
+   "health": "Per serving: 149 kcal · 7.6 g protein · 6.9 g carbs (1.2 g sugar, 2.9 g fibre) · 11.6 g fat (2.4 g saturated) · 882 mg sodium · 337 mg potassium · 104 mg calcium · 2.2 mg iron · 103 mg magnesium · 39 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Crispy Kale Chips in Super Seeds (Kim Lutz), \"Kale Chips\". Changed: Hemp seeds replaced by pumpkin seeds (hemp is hard to find in Lebanon; similar protein). Nutritional yeast (health-shop item) replaced by grated Parmesan for the cheesy taste. Book yield about 1½ cups; counted as 2 servings. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 cups kale leaves, torn, stems removed (65 g)",
+    "¼ cup pumpkin seeds, ground (30 g)",
+    "2 tbsp grated Parmesan (10 g)",
+    "1 tsp kosher salt (4 g)",
+    "2 tsp smoked paprika",
+    "1 tsp olive oil (or a light spray)"
+   ],
+   "method": "1. Heat the oven to its lowest setting (65–90°C).\n2. Mix the ground seeds, Parmesan, salt and paprika in a small bowl.\n3. Coat the kale lightly with oil, then toss with the seasoning.\n4. Spread in one layer on a tray lined with baking paper. Bake about 1 hour, shaking halfway, until crunchy but not burnt.",
+   "nutrition": {
+    "kcal": 149,
+    "protein_g": 7.6,
+    "carbs_g": 6.9,
+    "fat_g": 11.6,
+    "sat_fat_g": 2.4,
+    "fiber_g": 2.9,
+    "sugar_g": 1.2,
+    "sodium_mg": 882,
+    "potassium_mg": 337,
+    "cholesterol_mg": 4,
+    "calcium_mg": 104,
+    "iron_mg": 2.2,
+    "magnesium_mg": 103,
+    "vitamin_c_mg": 39,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "1 hour 10 min (slow oven)",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Kale Chips\""
+   }
+  },
+  {
+   "id": "italian-white-bean-dip",
+   "category": "snacks",
+   "name": "Italian White Bean Dip",
+   "serves": 6,
+   "kcal": 98,
+   "macros": {
+    "p": 5.1,
+    "c": 11.9,
+    "f": 3.7
+   },
+   "health": "Per serving: 98 kcal · 5.1 g protein · 11.9 g carbs (0.2 g sugar, 3.8 g fibre) · 3.7 g fat (0.6 g saturated) · 196 mg sodium · 233 mg potassium · 40 mg calcium · 1.4 mg iron · 41 mg magnesium · 3 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Italian White Bean Dip in Super Seeds (Kim Lutz), \"Italian Bean Dip\". Changed: Hemp seeds replaced by pumpkin seeds (hemp is hard to find in Lebanon; similar protein). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 can white beans (great northern), drained and rinsed (1¾ cups, 310 g)",
+    "¼ cup basil leaves (6 g)",
+    "2 tbsp lemon juice (30 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "2 tbsp pumpkin seeds (15 g)",
+    "1–2 garlic cloves",
+    "½ tsp salt (3 g)",
+    "Black pepper to taste"
+   ],
+   "method": "1. Blend everything until smooth. Serve with vegetable sticks or as a sandwich spread.",
+   "nutrition": {
+    "kcal": 98,
+    "protein_g": 5.1,
+    "carbs_g": 11.9,
+    "fat_g": 3.7,
+    "sat_fat_g": 0.6,
+    "fiber_g": 3.8,
+    "sugar_g": 0.2,
+    "sodium_mg": 196,
+    "potassium_mg": 233,
+    "cholesterol_mg": 0,
+    "calcium_mg": 40,
+    "iron_mg": 1.4,
+    "magnesium_mg": 41,
+    "vitamin_c_mg": 3,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Italian Bean Dip\""
+   },
+   "portion": "¼ cup"
+  },
+  {
+   "id": "avocado-lime-mousse",
+   "category": "desserts",
+   "name": "Avocado Mousse",
+   "serves": 4,
+   "kcal": 368,
+   "macros": {
+    "p": 3.0,
+    "c": 20.5,
+    "f": 31.6
+   },
+   "health": "Per serving: 368 kcal · 3 g protein · 20.5 g carbs (15.8 g sugar, 3.4 g fibre) · 31.6 g fat (16.5 g saturated) · 23 mg sodium · 334 mg potassium · 53 mg calcium · 0.4 mg iron · 21 mg magnesium · 9 mg vitamin C · 1.1 µg vitamin D · 0.1 µg vitamin B12. Recipe after Avocado Mousse in Cooking with Avocados (Elizabeth Nyland), p. 112. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 large avocado (200 g)",
+    "3 tbsp lime juice (45 g)",
+    "3 tbsp honey (63 g)",
+    "1 tbsp vanilla extract (13 g)",
+    "1 cup + 2 tbsp heavy cream (270 g)"
+   ],
+   "method": "1. Blend the avocado, lime juice, honey, vanilla and 2 tbsp of the cream until smooth.\n2. Whip the remaining 1 cup cream with a mixer until stiff. Fold in the avocado mix gently.\n3. Spoon into glasses, cover and chill 2–4 hours. Best eaten the same day.",
+   "nutrition": {
+    "kcal": 368,
+    "protein_g": 3.0,
+    "carbs_g": 20.5,
+    "fat_g": 31.6,
+    "sat_fat_g": 16.5,
+    "fiber_g": 3.4,
+    "sugar_g": 15.8,
+    "sodium_mg": 23,
+    "potassium_mg": 334,
+    "cholesterol_mg": 76,
+    "calcium_mg": 53,
+    "iron_mg": 0.4,
+    "magnesium_mg": 21,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 1.1,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "15 min + 2–4 hours in the fridge",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "112"
+   },
+   "alcohol": "1 TABLESPOON vanilla extract (contains alcohol). Use vanilla powder or vanilla sugar if you prefer."
+  },
+  {
+   "id": "avocado-truffles",
+   "category": "desserts",
+   "name": "Avocado Truffles",
+   "serves": 16,
+   "kcal": 209,
+   "macros": {
+    "p": 1.3,
+    "c": 14.9,
+    "f": 16.6
+   },
+   "health": "Per serving: 209 kcal · 1.3 g protein · 14.9 g carbs (11.3 g sugar, 1.9 g fibre) · 16.6 g fat (10.4 g saturated) · 4 mg sodium · 156 mg potassium · 13 mg calcium · 1 mg iron · 29 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Avocado Truffles in Cooking with Avocados (Elizabeth Nyland), p. 118–119. Changed: Book yield 30–35 truffles; counted as 32 (16 servings of 2). Coconut butter counted with USDA \"creamed coconut\" at 16 g per tbsp (label weight, not in USDA). Nutrition: USDA SR28.",
+   "ingredients": [
+    "Centre: 55 g cacao butter",
+    "3 tbsp honey (63 g)",
+    "3 tbsp coconut butter (48 g)",
+    "2 tbsp coconut oil (27 g)",
+    "1 large avocado, blended smooth (200 g)",
+    "3 tbsp heavy cream (45 g)",
+    "1 tsp grated lime zest",
+    "1 tbsp lime juice (15 g)",
+    "Seeds of 1 vanilla bean",
+    "Coating: 200 g dark chocolate (60–70%), chopped",
+    "3 tbsp honey (63 g)",
+    "2 tbsp coconut oil (27 g)",
+    "2 tsp vanilla extract"
+   ],
+   "method": "1. Centre: melt the cacao butter, honey, coconut butter and coconut oil together in a bowl over simmering water (the bowl must not touch the water).\n2. Blend the avocado, cream, lime zest, lime juice and vanilla seeds until smooth. Pour in the melted butter mix and blend again. Cover and chill 3–4 hours until firm.\n3. Scoop 1½-teaspoon balls onto a tray lined with baking paper and freeze until hard.\n4. Coating: melt the chocolate, honey, coconut oil and vanilla the same way. Roll each frozen ball in the chocolate and put it back on the tray.\n5. Chill until the coating is firm. Serve cold. Keeps 1 week in the fridge.",
+   "nutrition": {
+    "kcal": 209,
+    "protein_g": 1.3,
+    "carbs_g": 14.9,
+    "fat_g": 16.6,
+    "sat_fat_g": 10.4,
+    "fiber_g": 1.9,
+    "sugar_g": 11.3,
+    "sodium_mg": 4,
+    "potassium_mg": 156,
+    "cholesterol_mg": 4,
+    "calcium_mg": 13,
+    "iron_mg": 1.0,
+    "magnesium_mg": 29,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour + 4 hours chilling and freezing",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "118–119"
+   },
+   "portion": "2 truffles (the recipe makes about 32)",
+   "alcohol": "2 tsp vanilla extract in the coating (contains alcohol). Vanilla powder works the same."
+  },
+  {
+   "id": "chocolate-chia-pudding",
+   "category": "desserts",
+   "name": "Chocolate Chia Pudding",
+   "serves": 4,
+   "kcal": 181,
+   "macros": {
+    "p": 8.5,
+    "c": 21.6,
+    "f": 8.0
+   },
+   "health": "Per serving: 181 kcal · 8.5 g protein · 21.6 g carbs (16.6 g sugar, 3.5 g fibre) · 8 g fat (1.7 g saturated) · 77 mg sodium · 360 mg potassium · 241 mg calcium · 1.2 mg iron · 77 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0.6 µg vitamin B12. Recipe after Chocolate Chia Pudding in Super Seeds (Kim Lutz), \"Chocolate Sunflower Seed Butter Chia Pudding\". Changed: Coconut-milk yogurt replaced by regular low-fat vanilla yogurt. Tahini works in place of sunflower seed butter (numbers are for sunflower butter). Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g vanilla yogurt, low fat",
+    "2 tbsp sunflower seed butter, or tahini (32 g)",
+    "2 tbsp unsweetened cocoa powder (11 g)",
+    "2 tbsp chia seeds (24 g)"
+   ],
+   "method": "1. Blend everything together.\n2. Spoon into glasses and chill at least 1 hour.",
+   "nutrition": {
+    "kcal": 181,
+    "protein_g": 8.5,
+    "carbs_g": 21.6,
+    "fat_g": 8.0,
+    "sat_fat_g": 1.7,
+    "fiber_g": 3.5,
+    "sugar_g": 16.6,
+    "sodium_mg": 77,
+    "potassium_mg": 360,
+    "cholesterol_mg": 6,
+    "calcium_mg": 241,
+    "iron_mg": 1.2,
+    "magnesium_mg": 77,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.6
+   },
+   "time": "5 min + 1 hour in the fridge",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Chocolate Sunflower Seed Butter Chia Pudding\""
+   }
+  },
+  {
+   "id": "apple-crisp",
+   "category": "desserts",
+   "name": "Apple Crisp",
+   "serves": 6,
+   "kcal": 301,
+   "macros": {
+    "p": 3.7,
+    "c": 56.3,
+    "f": 8.3
+   },
+   "health": "Per serving: 301 kcal · 3.7 g protein · 56.3 g carbs (43.2 g sugar, 3.3 g fibre) · 8.3 g fat (1 g saturated) · 11 mg sodium · 266 mg potassium · 40 mg calcium · 1.2 mg iron · 54 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Apple Crisp in Super Seeds (Kim Lutz), \"Apple Crisp\". Changed: Coconut palm sugar (hard to find) replaced by brown sugar. Hemp seeds replaced by pumpkin seeds (hemp is hard to find in Lebanon; similar protein). Oat flour = oats blitzed fine in a blender. Nutrition: USDA SR28.",
+   "ingredients": [
+    "6 medium apples, peeled, cored and sliced (970 g)",
+    "¾ cup brown sugar (165 g)",
+    "1 tsp vanilla extract",
+    "Topping: ½ cup oat flour (52 g)",
+    "¼ cup pumpkin seeds (30 g)",
+    "¼ cup rolled oats (20 g)",
+    "2 tbsp canola or sunflower oil (28 g)"
+   ],
+   "method": "1. Heat the oven to 200°C.\n2. Mix the apples with the sugar and vanilla.\n3. Rub the oat flour, seeds, oats and oil together into crumbs.\n4. Spread the apples in a 1.5–2 litre baking dish and scatter the topping over.\n5. Bake 40 minutes until crisp on top and bubbling.",
+   "nutrition": {
+    "kcal": 301,
+    "protein_g": 3.7,
+    "carbs_g": 56.3,
+    "fat_g": 8.3,
+    "sat_fat_g": 1.0,
+    "fiber_g": 3.3,
+    "sugar_g": 43.2,
+    "sodium_mg": 11,
+    "potassium_mg": 266,
+    "cholesterol_mg": 0,
+    "calcium_mg": 40,
+    "iron_mg": 1.2,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "55 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Apple Crisp\""
+   },
+   "alcohol": "1 tsp vanilla extract (contains alcohol). Skip it or use vanilla powder."
+  },
+  {
+   "id": "avocado-mango-smoothie",
+   "category": "drinks",
+   "name": "Avocado & Mango Smoothie",
+   "serves": 1,
+   "kcal": 408,
+   "macros": {
+    "p": 12.6,
+    "c": 55.0,
+    "f": 17.5
+   },
+   "health": "Per serving: 408 kcal · 12.6 g protein · 55 g carbs (43.6 g sugar, 9.4 g fibre) · 17.5 g fat (2.4 g saturated) · 163 mg sodium · 1009 mg potassium · 465 mg calcium · 1.6 mg iron · 67 mg magnesium · 70 mg vitamin C · 1.8 µg vitamin D · 0.6 µg vitamin B12. Recipe after Avocado & Mango Smoothie in Cooking with Avocados (Elizabeth Nyland), p. 2. Changed: Mango cut from 1 whole mango (USDA average 336 g) to 1 cup (165 g): half the fruit sugar. Nutrition: USDA SR28.",
+   "ingredients": [
+    "⅔ cup unsweetened almond milk (175 g)",
+    "1 cup ripe mango pieces (165 g)",
+    "½ large avocado (100 g)",
+    "⅓ cup plain nonfat Greek yogurt (80 g)",
+    "1 tbsp honey (21 g)",
+    "1 tsp vanilla extract",
+    "Pinch of ground cinnamon (optional)",
+    "4–5 ice cubes"
+   ],
+   "method": "1. Put everything in the blender in the order listed.\n2. Pulse in short bursts until the ice is crushed, then blend 10–15 seconds until smooth. Drink at once.",
+   "nutrition": {
+    "kcal": 408,
+    "protein_g": 12.6,
+    "carbs_g": 55.0,
+    "fat_g": 17.5,
+    "sat_fat_g": 2.4,
+    "fiber_g": 9.4,
+    "sugar_g": 43.6,
+    "sodium_mg": 163,
+    "potassium_mg": 1009,
+    "cholesterol_mg": 4,
+    "calcium_mg": 465,
+    "iron_mg": 1.6,
+    "magnesium_mg": 67,
+    "vitamin_c_mg": 70,
+    "vitamin_d_ug": 1.8,
+    "vitamin_b12_ug": 0.6
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "2"
+   },
+   "alcohol": "1 tsp vanilla extract (vanilla extract contains alcohol; you said OK). Leave it out or use vanilla powder if you prefer."
+  },
+  {
+   "id": "chocolate-banana-smoothie",
+   "category": "drinks",
+   "name": "Chocolate-Banana Smoothie",
+   "serves": 1,
+   "kcal": 327,
+   "macros": {
+    "p": 4.9,
+    "c": 57.2,
+    "f": 13.0
+   },
+   "health": "Per serving: 327 kcal · 4.9 g protein · 57.2 g carbs (38.6 g sugar, 10.9 g fibre) · 13 g fat (1.9 g saturated) · 145 mg sodium · 1050 mg potassium · 432 mg calcium · 2.3 mg iron · 98 mg magnesium · 11 mg vitamin C · 1.9 µg vitamin D · 0 µg vitamin B12. Recipe after Chocolate-Banana Smoothie in Cooking with Avocados (Elizabeth Nyland), p. 5. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¾ cup unsweetened almond milk (195 g)",
+    "½ small avocado (68 g)",
+    "½ small banana, frozen (50 g)",
+    "1 tbsp unsweetened cocoa powder (5 g)",
+    "2 soft Medjool dates, pitted (48 g)",
+    "5–6 ice cubes"
+   ],
+   "method": "1. Put everything in the blender in the order listed.\n2. Pulse until the ice is crushed, then blend 10–15 seconds until smooth. A banana frozen the day before makes it thick like a milkshake.",
+   "nutrition": {
+    "kcal": 327,
+    "protein_g": 4.9,
+    "carbs_g": 57.2,
+    "fat_g": 13.0,
+    "sat_fat_g": 1.9,
+    "fiber_g": 10.9,
+    "sugar_g": 38.6,
+    "sodium_mg": 145,
+    "potassium_mg": 1050,
+    "cholesterol_mg": 0,
+    "calcium_mg": 432,
+    "iron_mg": 2.3,
+    "magnesium_mg": 98,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 1.9,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min (freeze the banana the day before)",
+   "source": {
+    "book": "Cooking with Avocados (Elizabeth Nyland)",
+    "page": "5"
+   }
+  },
+  {
+   "id": "coffee-avocado-milkshake",
+   "category": "drinks",
+   "name": "Coffee Avocado Milkshake",
+   "serves": 4,
+   "kcal": 276,
+   "macros": {
+    "p": 5.7,
+    "c": 36.0,
+    "f": 12.4
+   },
+   "health": "Per serving: 276 kcal · 5.7 g protein · 36 g carbs (32 g sugar, 3.4 g fibre) · 12.4 g fat (4.2 g saturated) · 79 mg sodium · 520 mg potassium · 172 mg calcium · 0.4 mg iron · 33 mg magnesium · 7 mg vitamin C · 0.1 µg vitamin D · 0.3 µg vitamin B12. Recipe after Coffee Avocado Milkshake in The Ultimate Avocado Cookbook (Christina Tosch), \"Coffee Avocado Milkshake\". Changed: The book uses fat-free sweetened condensed milk (rare in Lebanon); counted with regular condensed milk, which adds about 5 g fat per glass. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 avocado (200 g)",
+    "2 cups strong brewed coffee, cooled (475 ml)",
+    "¾ cup sweetened condensed milk (230 g)",
+    "1 tbsp vanilla extract (13 g)",
+    "3 cups ice cubes"
+   ],
+   "method": "1. Blend everything until silky smooth.\n2. Pour into chilled glasses and serve.",
+   "nutrition": {
+    "kcal": 276,
+    "protein_g": 5.7,
+    "carbs_g": 36.0,
+    "fat_g": 12.4,
+    "sat_fat_g": 4.2,
+    "fiber_g": 3.4,
+    "sugar_g": 32.0,
+    "sodium_mg": 79,
+    "potassium_mg": 520,
+    "cholesterol_mg": 20,
+    "calcium_mg": 172,
+    "iron_mg": 0.4,
+    "magnesium_mg": 33,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.3
+   },
+   "time": "10 min",
+   "source": {
+    "book": "The Ultimate Avocado Cookbook (Christina Tosch)",
+    "page": "\"Coffee Avocado Milkshake\""
+   },
+   "alcohol": "1 TABLESPOON vanilla essence (vanilla extract contains alcohol). Vanilla powder works the same."
+  },
+  {
+   "id": "mango-pineapple-smoothie",
+   "category": "drinks",
+   "name": "Mango Pineapple Smoothie",
+   "serves": 4,
+   "kcal": 104,
+   "macros": {
+    "p": 1.8,
+    "c": 21.2,
+    "f": 2.0
+   },
+   "health": "Per serving: 104 kcal · 1.8 g protein · 21.2 g carbs (15.6 g sugar, 2.9 g fibre) · 2 g fat (0.1 g saturated) · 94 mg sodium · 333 mg potassium · 230 mg calcium · 0.8 mg iron · 29 mg magnesium · 37 mg vitamin C · 1 µg vitamin D · 0 µg vitamin B12. Recipe after Mango Pineapple Smoothie in Super Seeds (Kim Lutz), \"Mango Pineapple Smoothie\". Changed: Book: ½–1 cup apple juice and 1–2 cups milk; counted at the middle (¾ cup and 1½ cups). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup frozen pineapple chunks (165 g)",
+    "1 cup frozen mango chunks (165 g)",
+    "2 carrots, peeled and grated (122 g)",
+    "2 tsp chia seeds (8 g)",
+    "¾ cup apple juice (185 g)",
+    "1½ cups unsweetened almond milk (390 g)"
+   ],
+   "method": "1. Blend everything until smooth. Keeps a day in a closed jar in the fridge; shake before drinking.",
+   "nutrition": {
+    "kcal": 104,
+    "protein_g": 1.8,
+    "carbs_g": 21.2,
+    "fat_g": 2.0,
+    "sat_fat_g": 0.1,
+    "fiber_g": 2.9,
+    "sugar_g": 15.6,
+    "sodium_mg": 94,
+    "potassium_mg": 333,
+    "cholesterol_mg": 0,
+    "calcium_mg": 230,
+    "iron_mg": 0.8,
+    "magnesium_mg": 29,
+    "vitamin_c_mg": 37,
+    "vitamin_d_ug": 1.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Mango Pineapple Smoothie\""
+   }
+  },
+  {
+   "id": "beet-strawberry-smoothie",
+   "category": "drinks",
+   "name": "Beet & Strawberry Yogurt Smoothie",
+   "serves": 2,
+   "kcal": 248,
+   "macros": {
+    "p": 8.8,
+    "c": 43.4,
+    "f": 4.7
+   },
+   "health": "Per serving: 248 kcal · 8.8 g protein · 43.4 g carbs (35.6 g sugar, 4.3 g fibre) · 4.7 g fat (1.2 g saturated) · 212 mg sodium · 750 mg potassium · 522 mg calcium · 1.6 mg iron · 68 mg magnesium · 49 mg vitamin C · 1.3 µg vitamin D · 0.6 µg vitamin B12. Recipe after Beet & Strawberry Yogurt Smoothie in Super Seeds (Kim Lutz), \"Vibrant Yogurt Smoothie\". Changed: Non-dairy vanilla yogurt replaced by regular low-fat vanilla yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 beet, baked and peeled (80 g)",
+    "1 cup frozen strawberries (150 g)",
+    "1 tsp vanilla extract",
+    "1 cup vanilla yogurt, low fat (245 g)",
+    "1 cup unsweetened almond milk (260 g)",
+    "2 tsp chia seeds (8 g)",
+    "1 cup apple juice (250 g)"
+   ],
+   "method": "1. Wrap the beet in foil and bake at 200°C for 45 minutes. Cool, peel and cut in chunks (bake a few ahead and freeze them).\n2. Blend everything until smooth. Careful: beet juice stains.",
+   "nutrition": {
+    "kcal": 248,
+    "protein_g": 8.8,
+    "carbs_g": 43.4,
+    "fat_g": 4.7,
+    "sat_fat_g": 1.2,
+    "fiber_g": 4.3,
+    "sugar_g": 35.6,
+    "sodium_mg": 212,
+    "potassium_mg": 750,
+    "cholesterol_mg": 6,
+    "calcium_mg": 522,
+    "iron_mg": 1.6,
+    "magnesium_mg": 68,
+    "vitamin_c_mg": 49,
+    "vitamin_d_ug": 1.3,
+    "vitamin_b12_ug": 0.6
+   },
+   "time": "5 min (+45 min to bake the beet ahead)",
+   "source": {
+    "book": "Super Seeds (Kim Lutz)",
+    "page": "\"Vibrant Yogurt Smoothie\""
+   },
+   "alcohol": "1 tsp vanilla extract (contains alcohol). The vanilla yogurt is already sweet, so you can skip it."
+  }
+ ]
+}

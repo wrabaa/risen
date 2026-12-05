@@ -60,38 +60,37 @@ const ExMedia = (() => {
   return { get, still, sigOf, sync, fileOf, set onChange(fn) { F.onChange = fn; } };
 })();
 
-// ---------- Recipes: assets/recipes/recipes.json + assets/recipes/<recipe id>.jpg | .png | .webp ----------
-//   recipes.json = { "recipes": [ { "id": "tabbouleh", "category": "lunch", "name": "Tabbouleh", "serves": 2, "kcal": 180,
-//                    "health": "one line", "ingredients": ["1 bunch parsley", "…"], "method": "1. …\n2. …" } ] }
+// ---------- Recipes (`2026-12-06.8`): assets/RISEN-Meals/recipes.json + one picture per recipe, named after its id, ANYWHERE in the folder ----------
+//   (the planner's master copy sits on Siza's Mac in Desktop/RISEN-Meals: one folder per recipe + IMAGES/; recipes.json is built from it).
+//   recipes.json = { "recipes": [ { "id": "perfect-guacamole", "category": "snacks", "name": "…", "serves": 4, "kcal": 88, "macros": {"p":1.3,"c":6.1,"f":7.4},
+//                    "health": "one line", "ingredients": ["…"], "method": "1. …\n2. …" } ] }   (extra fields are ignored)
 //   id: small letters, digits and dashes; NEVER change or reuse one (it ties the recipe on the phones to its picture and to updates).
-//   category: shakes | breakfast | lunch | snacks | dinner. The text is always fetched (tiny); the pictures only when the user said YES
-//   to the recipes (setting `recipePack` = 'yes'). What a phone does with the list is in meals.js (applyPack).
+//   category: breakfast | lunch | dinner | salads | snacks | desserts | drinks. Pictures: <id>.jpg | .png | .webp (≤3 MB) in IMAGES/ or any subfolder
+//   (matched by FILE NAME wherever it sits, like the exercise clips). The text is always fetched (tiny); the pictures only when the user said YES
+//   to the recipes (setting `recipePack` = 'yes'). What a phone does with the list is in meals.js (applyPack). The OLD pack (`.91`) is parked in
+//   assets/_parked/recipes-old/ and is never read again (`2026-12-05.2`); its copies on the phones stay hidden (meals.js `live()`).
 const RecipePack = (() => {
+  const DIR = 'assets/RISEN-Meals', ID = /^[a-z0-9][a-z0-9-]*$/;
   const wanted = () => { try { return S.settings.recipePack === 'yes'; } catch (e) { return false; } };
-  const F = RepoFolder({ dir: 'assets/recipes', cache: 'risen.recipes', async fallback({ gitSha }) {
-    // GitHub did not give the list: read recipes.json from the app's own site and look for each recipe's picture there (a 'p<size>' stand-in marks a change)
-    const r = await fetch('assets/recipes/recipes.json?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return null;
+  const pics = listFallback(DIR);
+  const F = RepoFolder({ dir: DIR, cache: 'risen.meals', deep: true, async fallback({ gitSha }) {
+    // GitHub did not give the list: read recipes.json from the app's own site, and the pictures from the backup list (list.json, make-lists.sh)
+    const r = await fetch(DIR + '/recipes.json?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return null;
     const b = await r.blob(), rows = [{ type: 'file', name: 'recipes.json', path: 'recipes.json', sha: await gitSha(b), size: b.size }];
     if (!wanted()) return rows;
-    let j = null; try { j = JSON.parse(await b.text()); } catch (e) {}
-    const ids = (j && Array.isArray(j.recipes) ? j.recipes : []).map(x => x && x.id).filter(id => typeof id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(id));
-    const found = await Promise.all(ids.map(async id => {
-      for (const ext of ['jpg', 'png', 'webp']) {
-        try { const h = await fetch('assets/recipes/' + id + '.' + ext, { method: 'HEAD', cache: 'no-store' }); const n = Number(h.headers.get('content-length')); if (h.ok) return { type: 'file', name: id + '.' + ext, path: id + '.' + ext, sha: 'p' + (n > 0 ? n : 1), size: n || 0 }; } catch (e) {}
-      }
-      return null;
-    }));
-    return rows.concat(found.filter(Boolean));
+    let more = null; try { more = await pics(); } catch (e) {}
+    return rows.concat(more || []);
   }, pick(rows) {
     const want = {};
     for (const r of rows) {
-      if (r.name === 'recipes.json') { want['recipes.json'] = { name: r.name, sha: r.sha, type: 'application/json' }; continue; }
+      if ((r.path || r.name) === 'recipes.json') { want['recipes.json'] = { name: r.name, path: 'recipes.json', sha: r.sha, type: 'application/json' }; continue; }
       const n = mediaName(r.name), type = n && /^(jpg|jpeg|png|webp)$/.test(n.ext) && MEDIA_TYPES[n.ext];
-      if (!type || !wanted() || r.size > 3 * 1024 * 1024 || want['img/' + n.base]) continue;
-      want['img/' + n.base] = { name: r.name, sha: r.sha, type };
+      if (!type || !wanted() || !ID.test(n.base) || r.size > 3 * 1024 * 1024 || want['img/' + n.base]) continue;
+      want['img/' + n.base] = { name: r.name, path: r.path || r.name, sha: r.sha, type };
     }
     return want;
   } });
+  const num = v => Number(v) >= 0 && v !== null && v !== '' && isFinite(Number(v)) ? Math.round(Number(v) * 10) / 10 : null;
   let parsed = null, parsedSha = null;
   // The recipes of the pack as last downloaded: a clean list (bad entries are dropped), or null when there is no file yet
   async function list() {
@@ -101,12 +100,14 @@ const RecipePack = (() => {
       const j = JSON.parse(await (await F.blob('recipes.json')).text()), seen = new Set(), out = [];
       if (!j || !Array.isArray(j.recipes)) return null;               // a wrong-shaped file is treated like a broken one: nothing changes on the phone (.96). Only a real, empty "recipes": [] empties the pack
       for (const r of j.recipes) {
-        if (!r || typeof r.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(r.id) || seen.has(r.id) || typeof r.name !== 'string' || !r.name.trim()) continue;
+        if (!r || typeof r.id !== 'string' || !ID.test(r.id) || seen.has(r.id) || typeof r.name !== 'string' || !r.name.trim()) continue;
         seen.add(r.id);
+        const m = r.macros && typeof r.macros === 'object' ? { p: num(r.macros.p), c: num(r.macros.c), f: num(r.macros.f) } : null;
         out.push({ id: r.id, category: String(r.category || '').toLowerCase(), name: r.name.trim().slice(0, 60),
           ingredients: (Array.isArray(r.ingredients) ? r.ingredients : []).map(x => String(x).trim()).filter(Boolean),
           method: typeof r.method === 'string' ? r.method : Array.isArray(r.method) ? r.method.join('\n') : '',
           kcal: Number(r.kcal) > 0 ? Math.round(Number(r.kcal)) : null, serves: Number(r.serves) > 0 ? Number(r.serves) : null,
+          macros: m && m.p !== null && m.c !== null && m.f !== null ? m : null,
           health: typeof r.health === 'string' ? r.health.trim() : '' });
       }
       parsed = out; parsedSha = s; return out;
@@ -118,11 +119,9 @@ const RecipePack = (() => {
   // .129: what the phone can reach, in plain words (shown when the recipes cannot be found)
   async function diag() {
     const t = async (label, url) => { try { const r = await fetch(url, { cache: 'no-store' }); return label + ': ' + r.status; } catch (e) { return label + ': no answer'; } };
-    return [await t('GitHub list', 'https://api.github.com/repos/wrabaa/risen/contents/assets/recipes'), await t('Recipe file', 'assets/recipes/recipes.json?v=' + Date.now()), 'Online: ' + (navigator.onLine ? 'yes' : 'no')].join('\n');
+    return [await t('GitHub list', 'https://api.github.com/repos/wrabaa/risen/contents/' + DIR), await t('Recipe file', DIR + '/recipes.json?v=' + Date.now()), 'Online: ' + (navigator.onLine ? 'yes' : 'no')].join('\n');
   }
-  // `2026-12-05.2` MEALS RESTART (Siza): the old pack is parked in assets/_parked/recipes-old/, so the phones stop asking for it (what is already on a phone stays, unused)
-  const PARKED = true;
-  return { list, image, imageBlob, images, diag, sync: force => PARKED ? Promise.resolve() : F.sync([], force), set onChange(fn) { F.onChange = fn; } };
+  return { list, image, imageBlob, images, diag, sync: force => F.sync([], force), set onChange(fn) { F.onChange = fn; } };
 })();
 
 // ---------- Intro clips: assets/bg.mp4 (built in) + assets/intro/<any name>.mp4 ----------

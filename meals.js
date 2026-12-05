@@ -3,7 +3,7 @@
 const Meals = (() => {
   const icon = p => `<svg class="icon" viewBox="0 0 24 24">${p}</svg>`;
   // `2026-12-05.2` MEALS RESTART (Siza): 7 new categories, starting EMPTY. Old recipes (the parked pack, and anything made before the restart)
-  // stay in the phone's data untouched but are not shown (`live()`); the pack is no longer loaded (media.js RecipePack PARKED).
+  // stay in the phone's data untouched but are not shown (`live()`). `2026-12-06.8`: the NEW RISEN pack (assets/RISEN-Meals/, ids `meal-…`, `packv: 2`) is shown.
   const PARKED_BEFORE = '2026-12-05T21:00:00.000Z';
   const CATS = [
     { id: 'breakfast', no: '01', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
@@ -14,7 +14,7 @@ const Meals = (() => {
     { id: 'desserts', no: '06', label: 'Desserts', one: 'dessert', icon: icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8"/>') },
     { id: 'drinks', no: '07', label: 'Drinks', one: 'drink', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
   ];
-  const live = r => !r.pack && (r.created || '') >= PARKED_BEFORE && CATS.some(c => c.id === r.category);
+  const live = r => (r.pack ? r.packv === 2 : (r.created || '') >= PARKED_BEFORE) && CATS.some(c => c.id === r.category);      // old pack copies (no packv) stay hidden
   const cat = id => CATS.find(c => c.id === id) || CATS[0];
   let curCat = null;
 
@@ -104,23 +104,23 @@ const Meals = (() => {
   const setting = (k, v) => { S.settings[k] = v; return RisenDB.setSetting(k, v).catch(e => toast('Could not save: ' + e.message)); };
   let applying = false;
   async function applyPack() {
-    if (PARKED_BEFORE || applying || S.settings.recipePack !== 'yes') return;   // parked (.05.2): the old pack is never applied
+    if (applying || S.settings.recipePack !== 'yes') return;
     applying = true;
     try {
       const pack = await RecipePack.list(); if (!pack) return;
       const gone = new Set(S.settings.recipePackGone || []), ids = new Set(); let changed = false;
       for (const p of pack) {
-        const id = 'pack-' + p.id; ids.add(id);
+        const id = 'meal-' + p.id; ids.add(id);
         if (gone.has(p.id) || (rec && rec.id === id)) continue;            // deleted by the user, or open in the editor right now
         const sig = JSON.stringify(p), have = S.recipes.find(r => r.id === id);
         if (have && (have.edited || have.packSig === sig)) continue;
         const now = new Date().toISOString();
         const out = { id, category: CATS.some(c => c.id === p.category) ? p.category : 'lunch', name: p.name, ingredients: p.ingredients.map(text => ({ text })), method: p.method,
-          kcal: p.kcal, serves: p.serves, health: p.health, pack: p.id, packSig: sig, created: have ? have.created : now, updated: now };
+          kcal: p.kcal, serves: p.serves, macros: p.macros, health: p.health, pack: p.id, packv: 2, packSig: sig, created: have ? have.created : now, updated: now };
         await RisenDB.saveRecipe(out); changed = true;
         S.recipes = have ? S.recipes.map(x => x.id === id ? out : x) : [...S.recipes, out];
       }
-      for (const r of S.recipes.filter(r => r.pack && !r.edited && !ids.has(r.id) && !(rec && rec.id === r.id))) {      // taken out of the pack: an untouched copy goes
+      for (const r of S.recipes.filter(r => r.pack && r.packv === 2 && !r.edited && !ids.has(r.id) && !(rec && rec.id === r.id))) {      // taken out of the pack: an untouched copy goes
         await RisenDB.deleteRecipe(r.id); S.recipes = S.recipes.filter(x => x.id !== r.id); dropUrl(r.id); changed = true;
       }
       if (changed) redraw();
@@ -137,12 +137,11 @@ const Meals = (() => {
   }
   async function packOff() {                       // the untouched RISEN recipes go; the user's own and the ones he edited stay
     await setting('recipePack', 'no');
-    for (const r of S.recipes.filter(r => r.pack && !r.edited)) { await RisenDB.deleteRecipe(r.id); S.recipes = S.recipes.filter(x => x.id !== r.id); dropUrl(r.id); }
+    for (const r of S.recipes.filter(r => r.pack && r.packv === 2 && !r.edited)) { await RisenDB.deleteRecipe(r.id); S.recipes = S.recipes.filter(x => x.id !== r.id); dropUrl(r.id); }
     RecipePack.sync(true); redraw();                // (the pictures leave the phone too)
   }
   let offering = false;
   async function offerPack() {                     // opening Meals: asked once, and only when there really are recipes to load
-    if (PARKED_BEFORE) return;                     // parked (.05.2): no question about the old pack
     if (offering || S.settings.recipePack !== undefined) return applyPack();
     const pack = await RecipePack.list(); if (!pack || !pack.length || $('view-meals').hidden) return;
     offering = true;
@@ -151,7 +150,7 @@ const Meals = (() => {
     if (yes) { await packOn(); toast('Recipes loaded'); } else await setting('recipePack', 'no');
   }
   RecipePack.onChange = key => {
-    if (key && key.startsWith('img/')) { const id = 'pack-' + key.slice(4); if (packUrl.has(id)) dropUrl(id); tryFollow(id); return; }      // a picture arrived or was replaced: the old one is let go, the screens load the new one (.99)
+    if (key && key.startsWith('img/')) { const id = 'meal-' + key.slice(4); if (packUrl.has(id)) dropUrl(id); tryFollow(id); return; }      // a picture arrived or was replaced: the old one is let go, the screens load the new one (.99)
     if (key === null) applyPack().then(() => { if (S.settings.recipePack === 'yes') redraw(); if (!$('view-meals').hidden) offerPack(); tryPrep().then(ok => { if (ok) dispatchEvent(new Event('risen-try')); }); });
   };
   // Settings row "RISEN recipes"
@@ -192,8 +191,8 @@ const Meals = (() => {
     try {
       const out = { id: rec.id, category: rec.category, name: rec.name.trim(), ingredients: ingredientsFrom(rec.ingText, rec.ingredients),
         method: rec.method.replace(/\s+$/, ''), created: rec.created, updated: new Date().toISOString() };
-      for (const k of ['kcal', 'serves', 'health']) if (rec[k]) out[k] = rec[k];
-      if (rec.pack) { out.pack = rec.pack; out.packSig = rec.packSig; out.edited = rec.edited = true; }       // a RISEN recipe he changed is his now: the pack never touches it again
+      for (const k of ['kcal', 'serves', 'macros', 'health']) if (rec[k]) out[k] = rec[k];
+      if (rec.pack) { out.pack = rec.pack; out.packSig = rec.packSig; if (rec.packv) out.packv = rec.packv; out.edited = rec.edited = true; }       // a RISEN recipe he changed is his now: the pack never touches it again
       await RisenDB.saveRecipe(out); persisted = true; rec.ingredients = out.ingredients;
       S.recipes = S.recipes.some(x => x.id === out.id) ? S.recipes.map(x => x.id === out.id ? out : x) : [...S.recipes, out];
       flashSaved();
@@ -208,7 +207,7 @@ const Meals = (() => {
     $('recipeTitle').textContent = ex ? 'Recipe' : 'New recipe';
     $('recipeBody').innerHTML = `<div id="rPhoto"></div>
       <div class="label">Name</div><input class="field" id="rName" type="text" maxlength="60" autocapitalize="sentences" autocomplete="off" enterkeyhint="done" placeholder="e.g. Protein pancakes" value="${esc(rec.name)}">
-      ${rec.kcal || rec.serves || rec.health ? `<div class="rfacts">${[rec.kcal ? `<b>${rec.kcal} kcal</b> per serving` : '', rec.serves ? `Serves ${rec.serves}` : ''].filter(Boolean).join(' · ')}${rec.health ? `<p>${esc(rec.health)}</p>` : ''}</div>` : ''}
+      ${rec.kcal || rec.serves || rec.health ? `<div class="rfacts">${[rec.kcal ? `<b>${rec.kcal} kcal</b> per serving` : '', rec.serves ? `Serves ${rec.serves}` : ''].filter(Boolean).join(' · ')}${rec.macros ? `<div class="rmac">Protein <b>${rec.macros.p} g</b> · Carbs <b>${rec.macros.c} g</b> · Fat <b>${rec.macros.f} g</b></div>` : ''}${rec.health ? `<p>${esc(rec.health)}</p>` : ''}</div>` : ''}
       <div class="label">Ingredients</div><textarea class="field grow" id="rIng" rows="5" placeholder="One ingredient per line">${esc(rec.ingText)}</textarea>
       <div class="label">How to make it (optional)</div><textarea class="field grow" id="rMethod" rows="4" placeholder="Steps, tips…">${esc(rec.method)}</textarea>
       <button class="ghost" id="rMove" type="button" style="width:100%;margin-top:22px">MOVE TO…</button>
@@ -317,5 +316,5 @@ const Meals = (() => {
 
   function reset() { closeAll(); closeSheet(); curCat = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
 
-  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged, parked: !!PARKED_BEFORE };
+  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged, parked: false };
 })();
