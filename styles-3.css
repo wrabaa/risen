@@ -452,3 +452,16 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 .rread-ing li,.rread-steps li{margin:6px 0}
 .rread-ing li::marker,.rread-steps li::marker{color:var(--volt)}
 /* `2026-12-06.28` (Siza: the portrait showed a hard vertical edge on the left) the fade now reaches 0 exactly at the photo's left edge */
+/* `2026-12-06.33` (Siza: Supplements cards the same size as the rest of the app) dose cards and MY SUPPS rows = 150 px like the Gym day exercise cards:
+   the box photo a 150 px square on the left, the name in the italic headline font */
+.dose{height:150px}
+.dose .dphoto{width:150px}
+.card.lcard{height:150px}
+.lcard .dphoto{width:150px}
+.dose .dname,.lcard .ltxt .t{font-family:var(--ital);font-style:italic;font-weight:800;font-size:24px;line-height:1;text-transform:uppercase}
+/* `2026-12-06.33` (Siza: every Home card the same size) the one-thing cards (Training, Supplements, Water, Coffee, Classes, Try today, Music without a cover)
+   are all 180 px tall; picture cards keep their 134 px wide picture, now over the full 180 px. Weekly progress and Week summary carry more (a week strip, four rings)
+   and stay taller. A minimized card stays its small title line. */
+#tiles .tile:not(.min):not(.weekp){min-height:180px}
+#tiles .tile.pic:not(.min){height:180px}
+#tiles .tile.pic .tpic{width:134px}            /* kept 134 wide: the title line needs the room */
