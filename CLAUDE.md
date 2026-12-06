@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.22)
+## Status (release 2026-12-06.23)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -450,6 +450,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.20` audit Release B, batch 2: after a ✓ the page glides so the NEXT set sits at 40% of the screen, clear of the rest bar (`view-gym.scrollBy`) · "Skip today" link on today's day page under ADD / START (`data-act="skipday"`) · the exercise picture in the running workout is 150 px tall (was up to 260, `#gymLog .pslot-img.fix`), less scrolling · the window is put back if anything shifts it sideways (`scroll` listener at the end of `app.js`; the off-screen sub-pages make the page 750 px wide). Still open from B: Supps ✓ under the tab bar + NEXT UP button, recipe opens to read first, fold finished exercises.
 - `2026-12-06.21` (Siza) GYM week day cards are taller and more visual: 150 px (was 96), the B&W photo covers 72% of the card (was 62%) and is brighter (.95, rest days .6), day names 36 px.
 - `2026-12-06.22` (Siza: consistent with the rest of the app) GYM week day cards = the SAME card as the Classes rows (`.06.9`): 180 px, text at the BOTTOM left, B&W photo on the right 60% with the same fade, names 30 px italic with the same shadow.
+- `2026-12-06.23` (Siza) GYM DAY page exercise cards taller: 150 px (was 112), the picture a 150 px square, names in the italic headline font (24 px, uppercase) like the week / Classes cards, ▲ ▼ 🗑 44 px tall. Scoped to `#gymPage` (Supps rows unchanged).
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST

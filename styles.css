@@ -811,6 +811,12 @@
   .vtools{flex:none;display:flex;flex-direction:column;justify-content:center;gap:0;margin:0 4px 0 0}
   .vtools button{width:40px;height:36px;border-radius:12px}
   .gcount{flex:none;margin-right:10px;font-size:13px;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+  /* `2026-12-06.23` (Siza) gym day exercise cards taller, names in the app's italic headline like the week / Classes cards */
+  #gymPage .card.xcard{height:150px}
+  #gymPage .xcard .exthumb{width:150px;height:150px}
+  #gymPage .xcard .xt .t{font-family:var(--ital);font-style:italic;font-weight:800;font-size:24px;line-height:1;text-transform:uppercase}
+  #gymPage .xcard .xt .s{margin-top:6px}
+  #gymPage .vtools button{height:44px}
   .dose{display:flex;align-items:stretch;padding:0;height:124px;overflow:hidden}
   .dose .dphoto{width:124px;height:auto;border-radius:0}
   .dbody{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px 8px}
