@@ -1208,7 +1208,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 /* his Home: the portrait on the right, fading into the black on the left and at the bottom; the first card rides over its bottom */
 .greet.withhero{min-height:330px;margin:-8px -20px -46px;padding:20px 20px 0}
 .greet .hero{position:absolute;z-index:0;top:-20px;right:0;width:78%;height:400px;object-fit:cover;object-position:62% 10%;pointer-events:none;
-  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 62% 36%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 62% 36%,#000 52%,transparent 100%);animation:fade .6s ease both}
+  -webkit-mask-image:radial-gradient(ellipse 62% 70% at 62% 36%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 62% 36%,#000 45%,transparent 100%);animation:fade .6s ease both}
 .greet .hero.c{right:-150px;width:92%}                     /* a portrait with the face in the middle of the picture: moved right, clear of the greeting */
 .greet.withhero::after{content:"";position:absolute;z-index:0;right:-8px;top:40px;width:46px;height:190px;background:var(--volt);transform:skewX(-18deg);opacity:.9;
   -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
@@ -1419,3 +1419,4 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 .rread-ing,.rread-steps{margin:6px 0 0;padding-left:22px;font-size:16px;line-height:1.5}
 .rread-ing li,.rread-steps li{margin:6px 0}
 .rread-ing li::marker,.rread-steps li::marker{color:var(--volt)}
+/* `2026-12-06.28` (Siza: the portrait showed a hard vertical edge on the left) the fade now reaches 0 exactly at the photo's left edge */
