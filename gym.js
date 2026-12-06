@@ -458,12 +458,23 @@ const Gym = (() => {
     card.querySelector('.sets').innerHTML = setsHtml(e, i);
     const b = card.querySelector('.setbtns'); if (b) b.outerHTML = setBtnsHtml(e, i);
   }
+  // `2026-12-06.35` FOLD: when every set of an exercise is ticked its card shrinks to the title + "✓ 3 sets done" (less scrolling); a tap opens it again
+  const foldText = e => `<span>✓</span> ${e.cardio ? 'Done' : e.sets.length + ' set' + (e.sets.length === 1 ? '' : 's') + ' done'} <u>open</u>`;
+  function refold(row) {
+    const card = row && row.closest('.card.ex'), d = draft(); if (!card || !d) return;
+    const e = d.exercises[card.dataset.exi]; if (!e) return;
+    const fin = e.sets.length && e.sets.every(s => s.done);
+    if (fin && !card.classList.contains('folded')) setTimeout(() => { card.classList.add('folded'); card.classList.remove('unfold'); }, 450);   // after the ✓ pop
+    if (!fin) card.classList.remove('folded', 'unfold');
+    const sm = card.querySelector('.exsum'); if (sm) sm.innerHTML = foldText(e);
+  }
   function renderLog(el, d) {
     leaveField(el);
     let h = `<div class="subline"><span class="meta sname">${esc(d.name)}</span><span class="meta elapsed" id="elapsed">${fmtClock(Date.now() - new Date(d.startedAt))}</span></div><div class="gstack">`;
     d.exercises.forEach((e, i) => {
       const x = exerciseInfo(e.exerciseId);
-      h += `<div class="card ex"><div class="exhead"><div><h3>${esc(x.name)}</h3>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}</div>
+      const fin = e.sets.length && e.sets.every(s => s.done);            // `2026-12-06.35` a finished exercise folds to its title line
+      h += `<div class="card ex${fin ? ' folded' : ''}" data-exi="${i}"><button class="exsum" data-unfold="${i}">${foldText(e)}</button><div class="exhead"><div><h3>${esc(x.name)}</h3>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}</div>
         <div class="tools"><button data-rmex="${i}" aria-label="Delete from this workout">${I.trash}</button></div></div>
         <div class="last">${e.last ? `Last time: <b>${e.cardio ? esc(cardioText(e.last)) : fmtN(e.last.kg) + ' kg × ' + fmtN(e.last.reps)}</b>` : 'First time'}</div>
         <div data-photo="${esc(e.exerciseId)}"></div>
@@ -524,6 +535,8 @@ const Gym = (() => {
     $('gymLog').addEventListener('contextmenu', e => { if (e.target.closest('.sbtn')) e.preventDefault(); });
   }
   $('gymLog').addEventListener('click', async e => {
+    const uf = e.target.closest('[data-unfold]');               // `2026-12-06.35` open / close a folded (finished) exercise
+    if (uf) { const c = uf.closest('.card.ex'); if (c) c.classList.toggle('unfold'); return; }
     const t = e.target.closest('button'); if (!t || t.classList.contains('sbtn')) return;
     const d = draft();
     if (t.hasAttribute('data-tick')) {
@@ -537,6 +550,7 @@ const Gym = (() => {
         s.done = true; document.activeElement.blur(); Rest.start();
       } else s.done = false;
       if (s.done) d.lastAt = new Date().toISOString();         // `2026-12-06.29` the time of the last TICK (overnight check), not of any edit
+      setTimeout(() => refold(row), 0);
       row.classList.toggle('done', s.done); if (s.done) Motion.pop(row.querySelector('.tick'), row); syncPr(row); saveDraft();
       if (s.done) { const nx = [...$('gymLog').querySelectorAll('.setrow:not(.done)')].find(r => r.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_PRECEDING);   // `2026-12-06.20` next set, clear of the rest bar
         if (nx) setTimeout(() => { const v = $('view-gym'), r = nx.getBoundingClientRect(); v.scrollBy({ top: r.top - innerHeight * 0.4, behavior: 'smooth' }); }, 250); }

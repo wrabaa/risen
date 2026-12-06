@@ -465,3 +465,12 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 #tiles .tile:not(.min):not(.weekp){min-height:180px}
 #tiles .tile.pic:not(.min){height:180px}
 #tiles .tile.pic .tpic{width:134px}            /* kept 134 wide: the title line needs the room */
+/* `2026-12-06.35` a FINISHED exercise in the workout folds to its title + one line "✓ 3 sets done · open"; the line opens it again */
+.card.ex .exsum{display:none}
+.card.ex.folded .exsum{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 4px;padding:0;border:0;background:none;color:var(--volt);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer;order:2}
+.card.ex.folded .exsum u{color:var(--muted);text-decoration:none;margin-left:auto;font-weight:500}
+.card.ex.folded{display:flex;flex-direction:column}
+.card.ex.folded>*{order:3}
+.card.ex.folded .exhead{order:1}
+.card.ex.folded:not(.unfold) .last,.card.ex.folded:not(.unfold) [data-photo],.card.ex.folded:not(.unfold) .sets,.card.ex.folded:not(.unfold) .setbtns{display:none}
+.card.ex.folded.unfold .exsum u{visibility:hidden}
