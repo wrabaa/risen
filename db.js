@@ -288,6 +288,14 @@ const RisenDB = (() => {
     for (const workoutId of workoutIds) t.objectStore('sessions').put({ id: uid(), date, workoutId, routineId, skipped: true, reason, startedAt: null, finishedAt: null });
     await done(t);
   }
+  // `2026-12-06.24` a wrong workout or a skip by mistake can be taken back: the session and ALL its exercise entries go in one step
+  async function deleteSession(id) {
+    const db = await open(), t = db.transaction(['sessions', 'logs'], 'readwrite'), logs = t.objectStore('logs');
+    t.objectStore('sessions').delete(id);
+    logs.index('sessionId').getAllKeys(id).onsuccess = e => { for (const k of e.target.result) logs.delete(k); };
+    await done(t);
+  }
+  async function deleteLog(id) { const db = await open(), t = db.transaction('logs', 'readwrite'); t.objectStore('logs').delete(id); await done(t); }
   // Newest first
   const historyOf = async exerciseId => (await byIndex('logs', 'exerciseId', exerciseId))
     .sort((a, b) => (b.at || b.date).localeCompare(a.at || a.date));
@@ -607,5 +615,5 @@ const RisenDB = (() => {
   }
 
   return { DB_VERSION, init, all, uid, getSettings, setSetting, activeRoutine, createRoutine, renameRoutine, migrateWeekdays, migrateLibrary, adoptSeedClasses, saveWorkout, workoutsOf,
-    songs, addSong, songBlob, deleteSong, saveExercise, saveMed, deleteMed, saveStudent, deleteStudent, logDose, undoDose, moveDose, saveRecipe, deleteRecipe, saveClass, saveInstructor, deleteClass, deleteInstructor, attendClass, unattendClass, seedClasses, reloadSeedClasses, clearClasses, photoKeys, logSession, skipWorkouts, resetAll, historyOf, setPhoto, getPhoto, deletePhoto, saveBody, deleteBody, setWater, putCoffee, deleteCoffee, exportBlob, importAll };
+    deleteSession, deleteLog, songs, addSong, songBlob, deleteSong, saveExercise, saveMed, deleteMed, saveStudent, deleteStudent, logDose, undoDose, moveDose, saveRecipe, deleteRecipe, saveClass, saveInstructor, deleteClass, deleteInstructor, attendClass, unattendClass, seedClasses, reloadSeedClasses, clearClasses, photoKeys, logSession, skipWorkouts, resetAll, historyOf, setPhoto, getPhoto, deletePhoto, saveBody, deleteBody, setWater, putCoffee, deleteCoffee, exportBlob, importAll };
 })();

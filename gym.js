@@ -261,8 +261,9 @@ const Gym = (() => {
       : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`);
     if (d === isoDay(new Date()) && n) {              // starting is only possible on today's day
       const today = new Date();
-      if (doneIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:14px"><div class="wrow"><div><div class="t">Workout done</div></div><span class="status ok">DONE ✓</span></div></div>`;
-      else if (skippedIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:14px"><div class="wrow"><div><div class="t">Skipped today</div><div class="s">${esc(S.sessions.find(x => x.date === dayKey(today) && x.skipped && x.workoutId === w.id).reason)}</div></div><span class="status">SKIPPED</span></div></div>`;
+      const sOf = k => S.sessions.find(x => x.date === dayKey(today) && x.workoutId === w.id && (k ? x.skipped : x.finishedAt && !x.skipped));
+      if (doneIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:6px"><div class="wrow"><div><div class="t">Workout done</div></div><span class="status ok">DONE ✓</span></div></div><button class="textbtn" data-act="delsess" data-sid="${sOf(0) ? sOf(0).id : ''}" style="margin:0 0 14px">Delete this workout</button>`;
+      else if (skippedIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:14px"><div class="wrow"><div><div class="t">Skipped today</div><div class="s">${esc(S.sessions.find(x => x.date === dayKey(today) && x.skipped && x.workoutId === w.id).reason)}</div></div><span class="status">SKIPPED</span></div></div><button class="textbtn" data-act="undoskip" data-sid="${sOf(1) ? sOf(1).id : ''}" style="margin:-8px 0 14px">Undo skip</button>`;
     }
     if (n && onlyDayOff(w)) {                         // Day Off: the day page IS the picture / clip (his own first, else assets/exercises/day-off.*), vertical, nothing to open or fill in; swipe right = back like any day
       h += `<div class="dayoff"><div class="dayoffm" data-xph="${esc(list[0].exerciseId)}">${DAYOFF_PH}</div><button class="dayoff-del" data-del="0" aria-label="Delete">${I.trash}</button></div>`;
@@ -299,7 +300,15 @@ const Gym = (() => {
         await persistDay(curDay); renderDay();
       });
       case 'startw': return start(w.id);
-      case 'skipday': return skipSheet();                       // `2026-12-06.20` SKIP TODAY on today's page too
+      case 'skipday': return skipSheet();
+      case 'delsess': case 'undoskip': {                        // `2026-12-06.24` take back a finished workout (with its sets) or a skip
+        const sid = t.dataset.sid; if (!sid) return;
+        const del = t.dataset.act === 'delsess';
+        if (!(await ask(del ? { title: 'Delete this workout?', text: 'Its sets are deleted too, and "Last time" goes back to the workout before. This cannot be undone.', ok: 'DELETE', danger: true }
+                              : { title: 'Undo skip?', text: 'Today goes back to a workout to do.', ok: 'UNDO SKIP' }))) return;
+        await RisenDB.deleteSession(sid); S.sessions = S.sessions.filter(x => x.id !== sid);
+        toast(del ? 'Workout deleted' : 'Skip taken back'); renderDay(curDay); if (typeof renderHome === 'function') renderHome(); return;
+      }                       // `2026-12-06.20` SKIP TODAY on today's page too
       case 'copy': return copySheet();
       case 'name': return nameSheet();
     }
@@ -349,7 +358,8 @@ const Gym = (() => {
       const cardio = isCardio(it.exerciseId), l = cardio ? cardioLastOf(hs) : hs.find(h => h.sets && h.sets.length), el = $('exLast'); if (!el || curEx !== idx) return;
       if (cardio) { el.innerHTML = l ? `Last time: <b>${esc(cardioText(l))}</b>` : 'No history yet'; return; }       // no PR on cardio
       const s = l && topSet(l.sets);
-      el.innerHTML = (l ? `Last time: <b>${fmtN(s.kg)} kg × ${fmtN(s.reps)}</b>` : 'No history yet') + (prToday(it.exerciseId) ? ' <span class="prtoday">▲ PR today</span>' : '');
+      el.innerHTML = (l ? `Last time: <b>${fmtN(s.kg)} kg × ${fmtN(s.reps)}</b>` : 'No history yet') + (prToday(it.exerciseId) ? ' <span class="prtoday">▲ PR today</span>' : '')
+        + (l ? ` <button class="textbtn" data-dellog="${esc(l.id)}" data-when="${esc(l.date)}" style="display:inline;padding:0 0 0 8px;font-size:13px">Wrong? Delete</button>` : '');   // `2026-12-06.24`
     });
   }
   $('exBody').addEventListener('input', e => {
@@ -371,6 +381,9 @@ const Gym = (() => {
   });
   $('exBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });
   $('exBody').addEventListener('click', async e => {
+    const dl = e.target.closest('[data-dellog]');                  // `2026-12-06.24` delete a wrong "Last time" entry
+    if (dl) { if (await ask({ title: 'Delete this entry?', text: 'The ' + fmtDate(dl.dataset.when) + ' entry of this exercise is deleted. "Last time" goes back to the one before.', ok: 'DELETE', danger: true })) {
+      await RisenDB.deleteLog(dl.dataset.dellog); toast('Entry deleted'); if (curDay != null && curEx != null) openExercise(curEx); } return; }
     const t = e.target.closest('button'); if (!t || !t.dataset.xm) return;
     const id = dayRec(curDay).exercises[curEx].exerciseId, x = S.exercises.find(z => z.id === id); if (!x) return;
     x.muscle = t.dataset.xm; await RisenDB.saveExercise(x); flashSaved();
