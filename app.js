@@ -9,7 +9,13 @@
       RisenDB.all('workouts'),RisenDB.all('sessions'),RisenDB.all('exercises')]);
     [S.meds,S.medlogs]=await Promise.all([RisenDB.all('meds'),RisenDB.all('medlogs')]);
     [S.classes,S.instructors,S.classlogs]=await Promise.all([RisenDB.all('classes'),RisenDB.all('instructors'),RisenDB.all('classlogs')]);
-    S.recipes=await RisenDB.all('recipes'); S.body=await RisenDB.all('body'); S.water=await RisenDB.all('waterlogs'); S.coffee=await RisenDB.all('coffeelogs');
+    S.recipes=await RisenDB.all('recipes');
+    // `2026-12-06.15` (Siza) the OLD recipes are deleted for good: the first pack's copies (`pack-…`, no `packv`) and anything made before the Meals restart
+    // (5 Dec 2026). Runs at every load, so an old backup restored later is cleaned too. The baking book (its own database `risen-baking`) is never touched.
+    const oldRec=r=>r.pack?r.packv!==2:(r.created||'')<'2026-12-05T21:00:00.000Z';
+    for(const r of S.recipes.filter(oldRec)){ try{ await RisenDB.deleteRecipe(r.id); }catch(e){} }
+    S.recipes=S.recipes.filter(r=>!oldRec(r));
+    S.body=await RisenDB.all('body'); S.water=await RisenDB.all('waterlogs'); S.coffee=await RisenDB.all('coffeelogs');
   }
 
   // ---- Schedule helpers ----
