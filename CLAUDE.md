@@ -8,9 +8,9 @@ Rule of thumb: **one screen, one job, one big button. No manual needed.**
 
 ## How it runs
 - Files: `index.html` (markup only) · `styles.css` · `shared.js` (helpers every tab uses) ·
-  `app.js` (Home, tabs, Settings, backup, updates) · `profile.js` (profile button, Personal info) · `coach.js` (instructor: Users, `.124`) · `media.js` (content that comes from repo folders by itself: exercise pictures / clips `.90`, recipe pack `.91`) · one file per tab. A new file must be
+  `app.js` (data + Home) · `app-nav.js` (tabs, swipe, pull to refresh, ENTER) · `app-settings.js` (Settings, backup, updates, install) — ONE app shell split in three since `2026-12-06.31`, same global scope, load in this order · `profile.js` (profile button, Personal info) · `coach.js` (instructor: Users, `.124`) · `media.js` (content that comes from repo folders by itself: exercise pictures / clips `.90`, recipe pack `.91`) · one file per tab. A new file must be
   added to `CORE` in `sw.js` or it will not work offline.
-- Plain HTML/CSS/JS PWA, no build step, no framework. Hosted on GitHub Pages:
+- Plain HTML/CSS/JS PWA, no build step, no framework. Styles: `styles.css` → `styles-2.css` → `styles-3.css` (one sheet split in three, `.31`; every page, incl. `qiyam/index.html`, loads all three in this order). Hosted on GitHub Pages:
   https://wrabaa.github.io/risen/ (repo `wrabaa/risen`, branch `main`).
 - Installed on iPhone via Safari → Share → Add to Home Screen.
 - Fully offline, no accounts, no server, no analytics. Each phone keeps its own data.
@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.30)
+## Status (release 2026-12-06.31)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -458,6 +458,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.28` (Siza: a hard vertical line on the LEFT of the Home portrait, e.g. the sofa photo) the portrait's fade is `radial-gradient(ellipse 62% 70% at 62% 36%, #000 45%, transparent 100%)` (was 72% / 52%), so it reaches nothing exactly at the photo's left edge.
 - `2026-12-06.29` review of tonight's releases (one reviewer, no 🔴, four 🟡 fixed): (1) the me.html 'portraits' pass touches ONLY the portraits (no size checks on the ~90 other files, its index entries are merged into the index as it is now, so it can never undo a release's write) · (2) `lastAt` (overnight "Workout left open" check) is stamped only by a ✓, not by any edit · (3) BACK UP NOW on the Workout done sheet is not awaited, so BACK TO HOME never waits on the share sheet · (4) "Wrong? Delete" removing a workout's LAST entry also deletes that now-empty workout (no empty DONE day; toast says so).
 - `2026-12-06.30` CLEANUP (Siza: the core, no visible change): deleted `backupPrompt()` (unused since `.18`), `RisenDB.workoutsOf` (never called), `.micon` and `--scrim` CSS, the unused `id="coachNote"`; ONE copy of `num`, `fmtN`, `pad`, `CARDIO_FIELDS` in `shared.js` (were pasted in gym.js, coach.js, meds.js, classes.js); out-of-date comments fixed (library.js, repofolder.js, sw.js). `coffee.png` 512 → 268 px (162 → 85 KB, ASSETS 2). Baking pictures (64, many were WebP inside a .jpg name) re-saved as real JPEG ≤1000 px: 111 MB → 11 MB; `make-lists.sh` run. KEPT on purpose: the Deen card CSS (`.dk…`, `.z…`, `.ts…`, `.pcol`, `--tasbih-*`, `--ramadan-red`, `.tpeek.center/.red`): QIYAM's code inside the Deen tab uses them (checked against wrabaa/noor). Tested: workout, delete, Supps TAKE, recipe read view, no errors.
+- `2026-12-06.31` SPLIT the two biggest files, NO visible change: `app.js` (77 KB) → `app.js` (data + Home) · `app-nav.js` (tabs, swipe, pull, ENTER, role) · `app-settings.js` (Settings, reset, backup, updates, install); `styles.css` (115 KB) → `styles.css` · `styles-2.css` · `styles-3.css`. Same code, same order, cut only between whole sections; all six in `CORE`; `index.html` (→ `make-me.sh`) and `qiyam/index.html` load them in order. A NEW app-shell function goes in the part of its job. Checked: screenshots of me.html, index.html and the Deen page are pixel-identical before / after; all tests pass, no errors.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST

@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.30';
+const VERSION = '2026-12-06.31';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles.css', 'shared.js', 'music.js', 'app.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles.css', 'styles-2.css', 'styles-3.css', 'shared.js', 'music.js', 'app.js', 'app-nav.js', 'app-settings.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.
