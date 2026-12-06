@@ -10,6 +10,7 @@ This folder IS the RISEN recipe pack (`2026-12-06.8`). Change it and every phone
   (the names are in IMAGE-LIST.md on the Mac, column "File name"). JPG best (PNG / WebP fine), about
   1200 px wide, under 3 MB. A picture is found by its FILE NAME wherever it sits in this folder,
   so one in a category folder (`05-Snacks/`) works too.
+- `MENU.md` = the whole menu at a glance (per category: #, name, kcal, P/C/F, book, picture ✅/❌). Rebuilt by `python3 make-menu.py` (repo root) after every change; never edit it by hand.
 - After adding / replacing / deleting pictures run `./make-lists.sh` and commit `list.json`
   (the backup list phones use when GitHub's list service does not answer). A picture missing
   from the list still arrives whenever GitHub's normal list answers.
