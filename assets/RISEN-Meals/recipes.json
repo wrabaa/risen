@@ -3333,6 +3333,1327 @@
     "page": "\"Carob Molasses and Tahini (Dibs Be Theeneh)\""
    },
    "alcohol": null
+  },
+  {
+   "no": 70,
+   "id": "foul-medamass",
+   "category": "breakfast",
+   "name": "Foul Medamass",
+   "serves": 4,
+   "kcal": 308,
+   "macros": {
+    "p": 10.3,
+    "c": 27.2,
+    "f": 18.7
+   },
+   "health": "Per serving: 308 kcal · 10.3 g protein · 27.2 g carbs (3.7 g sugar, 8.9 g fibre) · 18.7 g fat (2.6 g saturated) · 589 mg sodium · 450 mg potassium · 49 mg calcium · 3.1 mg iron · 68 mg magnesium · 13 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Foul Medamass in Lebanese Home Cooking (Kamal Mouzawak), \"Fava Bean Stew (Foul Medamass)\". Changed: Canned foul (2 cans, drained) saves the soaking and hours of cooking. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¾ cup dried small brown fava beans (120 g)",
+    "1 medium onion, halved (110 g)",
+    "2 garlic cloves (6 g)",
+    "A handful of split yellow lentils (30 g)",
+    "1 lemon in quarters (cooked in, not counted) + juice of 2 lemons (95 g)",
+    "⅓ cup olive oil (72 g)",
+    "1 tsp ground cumin",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "To serve: bread, onion, mint, tomato, radishes (not counted)"
+   ],
+   "method": "1. Soak the fava beans 10 hours. Drain, put in a pot with the onion halves, whole garlic and lentils, cover with water by 2 fingers and bring to a boil; skim.\n2. Turn the heat as low as it goes and cook until the beans are very soft and mushy (several hours; add water if needed).\n3. Add the lemon quarters and cook 20 minutes more.\n4. Off the heat, add the lemon juice, olive oil, cumin and salt. Serve hot with bread, onion, mint and tomato.",
+   "nutrition": {
+    "kcal": 308,
+    "protein_g": 10.3,
+    "carbs_g": 27.2,
+    "fat_g": 18.7,
+    "sat_fat_g": 2.6,
+    "fiber_g": 8.9,
+    "sugar_g": 3.7,
+    "sodium_mg": 589,
+    "potassium_mg": 450,
+    "cholesterol_mg": 0,
+    "calcium_mg": 49,
+    "iron_mg": 3.1,
+    "magnesium_mg": 68,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "Overnight soak + 3–4 hours",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Fava Bean Stew (Foul Medamass)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 71,
+   "id": "manaqish-zaatar",
+   "category": "breakfast",
+   "name": "Manaqish Za'atar",
+   "serves": 4,
+   "kcal": 469,
+   "macros": {
+    "p": 8.7,
+    "c": 46.1,
+    "f": 30.2
+   },
+   "health": "Per serving: 469 kcal · 8.7 g protein · 46.1 g carbs (0.6 g sugar, 7.9 g fibre) · 30.2 g fat (4.3 g saturated) · 585 mg sodium · 257 mg potassium · 107 mg calcium · 6.5 mg iron · 99 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Manaqish Za'atar in Lebanese Home Cooking (Kamal Mouzawak), \"Thyme Flatbread (Manaiish)\". Changed: Za'atar is not in USDA: counted as half dried thyme, half sesame seeds (sumac not counted). The book leaves the za'atar and oil amounts open; 4 tbsp each are counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Dough: ½ tsp dry yeast",
+    "¼ tsp sugar (1 g)",
+    "2 cups whole wheat flour (240 g)",
+    "¼ cup olive oil (54 g)",
+    "1 tsp salt (6 g)",
+    "About 1 cup lukewarm water",
+    "Spread: 4 tbsp za'atar, counted as dried thyme (12 g)",
+    "…and sesame seeds (12 g)",
+    "4 tbsp olive oil (54 g)",
+    "To roll inside: tomato, cucumber, mint (not counted)"
+   ],
+   "method": "1. Dissolve the yeast and sugar in ½ cup lukewarm water; leave 10 minutes until foamy.\n2. Rub the flour with the oil, add the yeast, salt and enough warm water to make a soft dough that does not stick. Knead well, cover and leave 3 hours in a warm place to double.\n3. Heat the oven to 200°C. Divide into 4 balls, roll into rounds on a floured surface.\n4. Mix the za'atar with the oil to a spreadable paste, spread over the rounds and bake about 15 minutes until golden. Roll up with tomato, cucumber and mint.",
+   "nutrition": {
+    "kcal": 469,
+    "protein_g": 8.7,
+    "carbs_g": 46.1,
+    "fat_g": 30.2,
+    "sat_fat_g": 4.3,
+    "fiber_g": 7.9,
+    "sugar_g": 0.6,
+    "sodium_mg": 585,
+    "potassium_mg": 257,
+    "cholesterol_mg": 0,
+    "calcium_mg": 107,
+    "iron_mg": 6.5,
+    "magnesium_mg": 99,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min + 3 hours rising",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Thyme Flatbread (Manaiish)\""
+   },
+   "alcohol": null,
+   "portion": "1 manousheh"
+  },
+  {
+   "no": 72,
+   "id": "makmoura-bulgur-vegetables",
+   "category": "lunch",
+   "name": "Makmoura (Bulgur with Vegetables)",
+   "serves": 4,
+   "kcal": 487,
+   "macros": {
+    "p": 15.3,
+    "c": 80.8,
+    "f": 15.7
+   },
+   "health": "Per serving: 487 kcal · 15.3 g protein · 80.8 g carbs (16.5 g sugar, 17.4 g fibre) · 15.7 g fat (2.3 g saturated) · 626 mg sodium · 1562 mg potassium · 130 mg calcium · 4.4 mg iron · 203 mg magnesium · 77 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Makmoura (Bulgur with Vegetables) in Lebanese Home Cooking (Kamal Mouzawak), \"Bulgur with Mixed Vegetables (Makmoura)\". Changed: Yogurt on the side is not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 medium onions, chopped (220 g)",
+    "¼ cup olive oil (54 g)",
+    "510 g flat (romano) green beans, halved",
+    "510 g zucchini, in big chunks",
+    "1 kg tomatoes, in chunks",
+    "1¾ cups coarse bulgur (280 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Yogurt to serve (not counted)"
+   ],
+   "method": "1. Soften the onions in the oil on medium heat, 5–10 minutes. Add the green beans and cook 10 minutes.\n2. Add the zucchini and the tomatoes, bring to a boil, then simmer gently until the vegetables are nearly cooked.\n3. Wash and drain the bulgur, stir it in and salt. The juices should just cover the bulgur; add a little water if not.\n4. Cook on low heat until the bulgur has drunk the juices and is tender. Serve warm with yogurt.",
+   "nutrition": {
+    "kcal": 487,
+    "protein_g": 15.3,
+    "carbs_g": 80.8,
+    "fat_g": 15.7,
+    "sat_fat_g": 2.3,
+    "fiber_g": 17.4,
+    "sugar_g": 16.5,
+    "sodium_mg": 626,
+    "potassium_mg": 1562,
+    "cholesterol_mg": 0,
+    "calcium_mg": 130,
+    "iron_mg": 4.4,
+    "magnesium_mg": 203,
+    "vitamin_c_mg": 77,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "50 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Bulgur with Mixed Vegetables (Makmoura)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 73,
+   "id": "frikeh-grilled-vegetables",
+   "category": "lunch",
+   "name": "Frikeh with Grilled Vegetables",
+   "serves": 4,
+   "kcal": 404,
+   "macros": {
+    "p": 9.1,
+    "c": 48.0,
+    "f": 21.9
+   },
+   "health": "Per serving: 404 kcal · 9.1 g protein · 48 g carbs (7.9 g sugar, 3.8 g fibre) · 21.9 g fat (2.3 g saturated) · 618 mg sodium · 734 mg potassium · 77 mg calcium · 2.6 mg iron · 100 mg magnesium · 30 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Frikeh with Grilled Vegetables in Lebanese Home Cooking (Kamal Mouzawak), \"Smoked Green Wheat with Vegetables (Frikeh bel Khodra)\". Changed: Frikeh is not in USDA: counted as durum wheat (the same grain, picked green). Vegetable oil counted as canola. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 medium onions, finely chopped (330 g)",
+    "¼ cup vegetable oil (54 g)",
+    "1 cup frikeh (184 g)",
+    "6 scallions (90 g)",
+    "2 medium zucchini, sliced (390 g)",
+    "2 medium carrots, sliced (120 g)",
+    "2 tbsp olive oil (27 g)",
+    "½ tsp black pepper",
+    "Salt to taste (1 tsp counted, 6 g)"
+   ],
+   "method": "1. Cook the onions in the oil on medium-low, stirring often, 20–30 minutes until they melt and caramelise.\n2. Rinse and drain the frikeh (do not soak it). Add to the onions and keep stirring and frying until dry and it starts to stick.\n3. Add water to cover the grains by a finger and cook on low heat until all the water is absorbed.\n4. Toss the scallions, zucchini and carrots with the olive oil, pepper and salt and grill them (carrots first). Serve the frikeh hot with the vegetables.",
+   "nutrition": {
+    "kcal": 404,
+    "protein_g": 9.1,
+    "carbs_g": 48.0,
+    "fat_g": 21.9,
+    "sat_fat_g": 2.3,
+    "fiber_g": 3.8,
+    "sugar_g": 7.9,
+    "sodium_mg": 618,
+    "potassium_mg": 734,
+    "cholesterol_mg": 0,
+    "calcium_mg": 77,
+    "iron_mg": 2.6,
+    "magnesium_mg": 100,
+    "vitamin_c_mg": 30,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Smoked Green Wheat with Vegetables (Frikeh bel Khodra)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 74,
+   "id": "armenian-lentil-kibbeh",
+   "category": "lunch",
+   "name": "Armenian Lentil Kibbeh (Vospov Kofte)",
+   "serves": 4,
+   "kcal": 375,
+   "macros": {
+    "p": 16.3,
+    "c": 56.6,
+    "f": 11.1
+   },
+   "health": "Per serving: 375 kcal · 16.3 g protein · 56.6 g carbs (4.4 g sugar, 10.3 g fibre) · 11.1 g fat (1.6 g saturated) · 599 mg sodium · 700 mg potassium · 63 mg calcium · 4.8 mg iron · 82 mg magnesium · 37 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Armenian Lentil Kibbeh (Vospov Kofte) in Lebanese Home Cooking (Kamal Mouzawak), \"Armenian Lentil Kibbeh (Vospov Kofte)\". Changed: Yellow split lentils counted with USDA \"lentils, raw\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup split yellow lentils (192 g)",
+    "1 medium onion, chopped (110 g)",
+    "3 tbsp olive oil (40 g)",
+    "3 scallions (45 g)",
+    "½ bunch parsley, chopped (30 g)",
+    "½ cup + 2 tbsp fine white bulgur (100 g)",
+    "1 tsp salt (6 g)",
+    "½ tsp cumin, ½ tsp paprika, a pinch of cayenne",
+    "Garnish: 1 medium tomato (120 g)",
+    "1 cucumber (100 g)",
+    "1 scallion (15 g)",
+    "1 small green pepper (75 g)",
+    "A few parsley sprigs, a pinch of salt and cumin, sumac"
+   ],
+   "method": "1. Cover the rinsed lentils with water, boil, skim, and simmer about 30 minutes, stirring, until they break into a thick paste.\n2. Fry the onion in the oil until light golden. Finely chop the scallions and parsley.\n3. Knead the lentils, onion, scallions, parsley, bulgur, salt and spices together into a dough: not runny, not stiff (let it cool if too soft).\n4. Garnish: finely chop the tomato, cucumber, scallion, pepper and parsley; season with salt, cumin and sumac.\n5. Shape the kibbeh into fingers and serve with the garnish.",
+   "nutrition": {
+    "kcal": 375,
+    "protein_g": 16.3,
+    "carbs_g": 56.6,
+    "fat_g": 11.1,
+    "sat_fat_g": 1.6,
+    "fiber_g": 10.3,
+    "sugar_g": 4.4,
+    "sodium_mg": 599,
+    "potassium_mg": 700,
+    "cholesterol_mg": 0,
+    "calcium_mg": 63,
+    "iron_mg": 4.8,
+    "magnesium_mg": 82,
+    "vitamin_c_mg": 37,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "45 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Armenian Lentil Kibbeh (Vospov Kofte)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 75,
+   "id": "fish-kibbeh",
+   "category": "lunch",
+   "name": "Fish Kibbeh (Kebbet Samak)",
+   "serves": 8,
+   "kcal": 680,
+   "macros": {
+    "p": 40.8,
+    "c": 90.7,
+    "f": 20.0
+   },
+   "health": "Per serving: 680 kcal · 40.8 g protein · 90.7 g carbs (8.1 g sugar, 16.3 g fibre) · 20 g fat (1.9 g saturated) · 252 mg sodium · 1263 mg potassium · 143 mg calcium · 3.5 mg iron · 235 mg magnesium · 17 mg vitamin C · 12.8 µg vitamin D · 3.8 µg vitamin B12. Recipe after Fish Kibbeh (Kebbet Samak) in Lebanese Home Cooking (Kamal Mouzawak), \"Fish Kibbeh (Kebbet Samak)\". Changed: Book says it serves 4; with 1 kg fish and 760 g bulgur it is 8 real plates, so counted as 8. Oil cut from 1 cup to ½ cup. Almonds instead of pine nuts (cheaper in Lebanon, same crunch). Vegetable oil counted as canola. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4¾ cups fine bulgur (760 g)",
+    "1 kg firm white fish fillets (snapper or bass)",
+    "1.4 kg onions (1400 g): a quarter in chunks for the dough, the rest sliced",
+    "Zest of 1 lemon and 1 orange",
+    "2 bunches green coriander (about 56 g)",
+    "4 tsp ground coriander (8 g)",
+    "½ tsp allspice, ½ tsp cumin",
+    "½ tsp salt (3 g)",
+    "5½ tbsp sliced almonds (50 g)",
+    "½ tsp red chile flakes",
+    "¼ cup vegetable oil in the filling (54 g)",
+    "¼ cup vegetable oil on top (54 g)"
+   ],
+   "method": "1. Heat the oven to 220°C. Wash the bulgur and squeeze it well.\n2. Grind the fish with the onion chunks, both zests, the green coriander, half the ground coriander, the allspice, cumin and salt (a meat grinder is best), then work in the bulgur to a smooth kibbeh dough.\n3. Mix the sliced onions with the almonds, the rest of the ground coriander, the chile and ¼ cup oil; spread in a 30 cm square pan.\n4. Flatten balls of kibbeh into discs to cover the filling, press smooth with a wet hand and draw a pattern on top with a knife.\n5. Pour the last ¼ cup oil over and bake about 30 minutes until golden and crisp.",
+   "nutrition": {
+    "kcal": 680,
+    "protein_g": 40.8,
+    "carbs_g": 90.7,
+    "fat_g": 20.0,
+    "sat_fat_g": 1.9,
+    "fiber_g": 16.3,
+    "sugar_g": 8.1,
+    "sodium_mg": 252,
+    "potassium_mg": 1263,
+    "cholesterol_mg": 46,
+    "calcium_mg": 143,
+    "iron_mg": 3.5,
+    "magnesium_mg": 235,
+    "vitamin_c_mg": 17,
+    "vitamin_d_ug": 12.8,
+    "vitamin_b12_ug": 3.8
+   },
+   "time": "1 hour 15 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Fish Kibbeh (Kebbet Samak)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 76,
+   "id": "bemyieh-okra-stew",
+   "category": "dinner",
+   "name": "Bemyieh (Okra Stew with Beef)",
+   "serves": 4,
+   "kcal": 448,
+   "macros": {
+    "p": 29.1,
+    "c": 33.8,
+    "f": 24.4
+   },
+   "health": "Per serving: 448 kcal · 29.1 g protein · 33.8 g carbs (13.5 g sugar, 9.6 g fibre) · 24.4 g fat (2.9 g saturated) · 663 mg sodium · 1455 mg potassium · 236 mg calcium · 3.6 mg iron · 163 mg magnesium · 73 mg vitamin C · 0 µg vitamin D · 1.8 µg vitamin B12. Recipe after Bemyieh (Okra Stew with Beef) in Lebanese Home Cooking (Kamal Mouzawak), \"Okra Stew (Yakhnet Bemyieh)\". Changed: The book's meaty version (its note): 390 g lean beef. Pomegranate molasses counted as USDA molasses (no entry). Rice not counted. Vegetable oil counted as canola. Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "390 g lean beef, cubed",
+    "2 tbsp vegetable oil for the beef (27 g)",
+    "3 medium onions, finely chopped (330 g)",
+    "¼ cup vegetable oil (54 g)",
+    "1 head garlic, sliced (30 g)",
+    "4 medium tomatoes, chopped (490 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Red chile flakes to taste",
+    "800 g okra (fresh or frozen)",
+    "1 tbsp pomegranate molasses (20 g)"
+   ],
+   "method": "1. Brown the beef cubes in 2 tbsp oil, then add the ¼ cup oil and the onions and cook on low heat 10 minutes without colouring.\n2. Add the garlic, cover and cook on low heat about 30 minutes until the onions nearly melt. Add the tomatoes and the chopped coriander stems; season with salt and chile.\n3. Add the okra and stir gently so the pods do not break. Cook 20–30 minutes.\n4. Add the chopped coriander leaves and the pomegranate molasses. Serve with rice.",
+   "nutrition": {
+    "kcal": 448,
+    "protein_g": 29.1,
+    "carbs_g": 33.8,
+    "fat_g": 24.4,
+    "sat_fat_g": 2.9,
+    "fiber_g": 9.6,
+    "sugar_g": 13.5,
+    "sodium_mg": 663,
+    "potassium_mg": 1455,
+    "cholesterol_mg": 58,
+    "calcium_mg": 236,
+    "iron_mg": 3.6,
+    "magnesium_mg": 163,
+    "vitamin_c_mg": 73,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 1.8
+   },
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Okra Stew (Yakhnet Bemyieh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 77,
+   "id": "fassolia-bzeit-red-beans",
+   "category": "dinner",
+   "name": "Fassolia b'Zeit (Red Bean Stew)",
+   "serves": 4,
+   "kcal": 515,
+   "macros": {
+    "p": 16.8,
+    "c": 53.6,
+    "f": 27.9
+   },
+   "health": "Per serving: 515 kcal · 16.8 g protein · 53.6 g carbs (9.8 g sugar, 18.3 g fibre) · 27.9 g fat (3.9 g saturated) · 610 mg sodium · 1349 mg potassium · 137 mg calcium · 5.8 mg iron · 110 mg magnesium · 31 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Fassolia b'Zeit (Red Bean Stew) in Lebanese Home Cooking (Kamal Mouzawak), \"Red Bean Stew (Fassolia b'Zeit)\". Changed: Kept the book's ½ cup olive oil (27 g per plate). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1¼ cups dried red kidney beans (235 g)",
+    "4 medium tomatoes (490 g)",
+    "1 head garlic, cloves peeled (30 g)",
+    "1 tbsp tomato paste (16 g)",
+    "4 medium onions, finely chopped (440 g)",
+    "½ cup olive oil (108 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Black pepper"
+   ],
+   "method": "1. Soak the beans overnight. Drain, cover with fresh water and cook on low heat until half cooked (you can bite them but they are firm).\n2. Add the tomatoes, whole garlic cloves and tomato paste.\n3. Cook the onions in half the oil until soft and lightly coloured, 10–15 minutes, and add to the beans.\n4. Season and cook until the beans are soft and the sauce is brown and thick. Stir in the rest of the oil and serve warm with scallions, radishes and salad.",
+   "nutrition": {
+    "kcal": 515,
+    "protein_g": 16.8,
+    "carbs_g": 53.6,
+    "fat_g": 27.9,
+    "sat_fat_g": 3.9,
+    "fiber_g": 18.3,
+    "sugar_g": 9.8,
+    "sodium_mg": 610,
+    "potassium_mg": 1349,
+    "cholesterol_mg": 0,
+    "calcium_mg": 137,
+    "iron_mg": 5.8,
+    "magnesium_mg": 110,
+    "vitamin_c_mg": 31,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "Overnight soak + 2 hours",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Red Bean Stew (Fassolia b'Zeit)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 78,
+   "id": "butter-bean-stew",
+   "category": "dinner",
+   "name": "White Butter Bean Stew",
+   "serves": 4,
+   "kcal": 472,
+   "macros": {
+    "p": 20.9,
+    "c": 68.3,
+    "f": 14.4
+   },
+   "health": "Per serving: 472 kcal · 20.9 g protein · 68.3 g carbs (13.5 g sugar, 19.5 g fibre) · 14.4 g fat (2.1 g saturated) · 609 mg sodium · 1905 mg potassium · 110 mg calcium · 7.3 mg iron · 218 mg magnesium · 22 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after White Butter Bean Stew in Lebanese Home Cooking (Kamal Mouzawak), \"White Butter Bean Stew (Yakhnet Fassolia Baida Arrida)\". Changed: Rice not counted. Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 medium onions, chopped (330 g)",
+    "4 garlic cloves (12 g)",
+    "¼ cup olive oil (54 g)",
+    "3 medium tomatoes, chopped (370 g)",
+    "2 cups dried large butter (lima) beans (350 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Black pepper",
+    "White rice to serve (not counted)"
+   ],
+   "method": "1. Cook the onions and garlic in the oil on medium heat until lightly coloured, about 10 minutes.\n2. Add the tomatoes, the beans (no soaking needed) and water to cover by a finger. Boil, lower the heat and cook until the beans are as soft as you like.\n3. Stir in the chopped coriander, season and serve hot with rice.",
+   "nutrition": {
+    "kcal": 472,
+    "protein_g": 20.9,
+    "carbs_g": 68.3,
+    "fat_g": 14.4,
+    "sat_fat_g": 2.1,
+    "fiber_g": 19.5,
+    "sugar_g": 13.5,
+    "sodium_mg": 609,
+    "potassium_mg": 1905,
+    "cholesterol_mg": 0,
+    "calcium_mg": 110,
+    "iron_mg": 7.3,
+    "magnesium_mg": 218,
+    "vitamin_c_mg": 22,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"White Butter Bean Stew (Yakhnet Fassolia Baida Arrida)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 79,
+   "id": "foul-akhdar-green-fava",
+   "category": "dinner",
+   "name": "Foul Akhdar (Green Fava Stew)",
+   "serves": 4,
+   "kcal": 325,
+   "macros": {
+    "p": 14.8,
+    "c": 35.1,
+    "f": 15.1
+   },
+   "health": "Per serving: 325 kcal · 14.8 g protein · 35.1 g carbs (2.4 g sugar, 11.7 g fibre) · 15.1 g fat (2.2 g saturated) · 712 mg sodium · 748 mg potassium · 76 mg calcium · 5.1 mg iron · 103 mg magnesium · 89 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Foul Akhdar (Green Fava Stew) in Lebanese Home Cooking (Kamal Mouzawak), \"Green Fava Bean Stew (Foul Akhdar b' Zeit)\". Changed: Counted with frozen shelled beans (USDA immature broad beans). Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 kg frozen shelled green fava beans (or 1.5 kg fresh pods)",
+    "2 medium onions, chopped (220 g)",
+    "¼ cup olive oil (54 g)",
+    "2 garlic cloves (6 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "Salt to taste (1 tsp counted, 6 g)"
+   ],
+   "method": "1. Thaw the beans (or string fresh pods and cut them in thumb-size pieces).\n2. Cook the onions in the oil until they start to colour, about 10 minutes. Add the garlic and the beans.\n3. Cover and cook on very low heat about 1 hour, adding a little water only if needed.\n4. Stir in the coriander, salt and serve hot or at room temperature.",
+   "nutrition": {
+    "kcal": 325,
+    "protein_g": 14.8,
+    "carbs_g": 35.1,
+    "fat_g": 15.1,
+    "sat_fat_g": 2.2,
+    "fiber_g": 11.7,
+    "sugar_g": 2.4,
+    "sodium_mg": 712,
+    "potassium_mg": 748,
+    "cholesterol_mg": 0,
+    "calcium_mg": 76,
+    "iron_mg": 5.1,
+    "magnesium_mg": 103,
+    "vitamin_c_mg": 89,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 15 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Green Fava Bean Stew (Foul Akhdar b' Zeit)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 80,
+   "id": "adass-bi-hammod",
+   "category": "dinner",
+   "name": "Adass bi Hammod (Lemony Lentils & Chard)",
+   "serves": 4,
+   "kcal": 280,
+   "macros": {
+    "p": 10.8,
+    "c": 39.0,
+    "f": 11.0
+   },
+   "health": "Per serving: 280 kcal · 10.8 g protein · 39 g carbs (5.4 g sugar, 7.4 g fibre) · 11 g fat (1.5 g saturated) · 896 mg sodium · 1097 mg potassium · 123 mg calcium · 5.2 mg iron · 153 mg magnesium · 63 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Adass bi Hammod (Lemony Lentils & Chard) in Lebanese Home Cooking (Kamal Mouzawak), \"Lemony Lentil Stew (Aadass bi Hammod)\". Changed: Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "570 g Swiss chard, stalks and leaves separated",
+    "2 medium onions, chopped (220 g)",
+    "3 tbsp olive oil (40 g)",
+    "4 garlic cloves (12 g)",
+    "1 medium potato, diced (210 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "1 tbsp ground coriander (6 g)",
+    "½ cup brown lentils (96 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Juice of 2 lemons (95 g)"
+   ],
+   "method": "1. Finely chop the chard stalks; roughly chop the leaves.\n2. Cook the onions in the oil until they start to colour. Add the garlic, chard stalks, potato, chopped coriander stalks, ground coriander and lentils; stir until a little dry.\n3. Add water to cover by 2 fingers, boil, then simmer about 40 minutes until the lentils and potato are cooked.\n4. Add the chard leaves and salt, cook 10 minutes, then the coriander leaves and lemon juice. It should be between a soup and a stew. Serve hot.",
+   "nutrition": {
+    "kcal": 280,
+    "protein_g": 10.8,
+    "carbs_g": 39.0,
+    "fat_g": 11.0,
+    "sat_fat_g": 1.5,
+    "fiber_g": 7.4,
+    "sugar_g": 5.4,
+    "sodium_mg": 896,
+    "potassium_mg": 1097,
+    "cholesterol_mg": 0,
+    "calcium_mg": 123,
+    "iron_mg": 5.2,
+    "magnesium_mg": 153,
+    "vitamin_c_mg": 63,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Lemony Lentil Stew (Aadass bi Hammod)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 81,
+   "id": "koussa-mehshi",
+   "category": "dinner",
+   "name": "Koussa Mehshi (Stuffed Zucchini)",
+   "serves": 4,
+   "kcal": 312,
+   "macros": {
+    "p": 19.9,
+    "c": 40.5,
+    "f": 8.1
+   },
+   "health": "Per serving: 312 kcal · 19.9 g protein · 40.5 g carbs (8.4 g sugar, 3.5 g fibre) · 8.1 g fat (3 g saturated) · 941 mg sodium · 1025 mg potassium · 58 mg calcium · 2.9 mg iron · 72 mg magnesium · 51 mg vitamin C · 0.1 µg vitamin D · 1.5 µg vitamin B12. Recipe after Koussa Mehshi (Stuffed Zucchini) in Lebanese Home Cooking (Kamal Mouzawak), \"Beef-Stuffed Zucchini (Koussa Mehsheh)\". Changed: Beef = 90% lean. The cored-out zucchini flesh is not counted (use it in an omelet). Zucchini weight after coring is our estimate (15 small, ~60 g each). Nutrition: USDA SR28.",
+   "ingredients": [
+    "¾ cup short-grain rice (144 g)",
+    "280 g minced beef (90% lean)",
+    "Salt, black pepper and cinnamon",
+    "15 small zucchini, cored (about 900 g after coring)",
+    "1 medium onion, thickly sliced (110 g)",
+    "2 medium tomatoes, in chunks (250 g)",
+    "1 tsp salt for the cooking water (6 g)"
+   ],
+   "method": "1. Wash the rice and mix it with the beef, salt, pepper and cinnamon.\n2. Fill each cored zucchini two-thirds to three-quarters full (the rice swells).\n3. Line a pot with the onion slices, lay the zucchini on top, add the tomato chunks, cover with water and salt it.\n4. Bring to a boil, lower the heat and cook about 1 hour until the zucchini and filling are cooked. Serve hot.",
+   "nutrition": {
+    "kcal": 312,
+    "protein_g": 19.9,
+    "carbs_g": 40.5,
+    "fat_g": 8.1,
+    "sat_fat_g": 3.0,
+    "fiber_g": 3.5,
+    "sugar_g": 8.4,
+    "sodium_mg": 941,
+    "potassium_mg": 1025,
+    "cholesterol_mg": 46,
+    "calcium_mg": 58,
+    "iron_mg": 2.9,
+    "magnesium_mg": 72,
+    "vitamin_c_mg": 51,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.5
+   },
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Beef-Stuffed Zucchini (Koussa Mehsheh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 82,
+   "id": "msaqaa-eggplant-tomato",
+   "category": "dinner",
+   "name": "Msaqa'a (Eggplant & Chickpeas in Tomato)",
+   "serves": 4,
+   "kcal": 456,
+   "macros": {
+    "p": 12.4,
+    "c": 57.7,
+    "f": 23.1
+   },
+   "health": "Per serving: 456 kcal · 12.4 g protein · 57.7 g carbs (26.1 g sugar, 18.9 g fibre) · 23.1 g fat (3.2 g saturated) · 612 mg sodium · 1782 mg potassium · 106 mg calcium · 3 mg iron · 110 mg magnesium · 52 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Msaqa'a (Eggplant & Chickpeas in Tomato) in Lebanese Home Cooking (Kamal Mouzawak), \"Eggplant in Spicy Tomato Sauce (Massaee't Batenjenn)\". Changed: Eggplant counted at the book weight (1.5 kg); peeling makes the real numbers a little lower. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup dried chickpeas (100 g)",
+    "1.5 kg large eggplants, peeled and in big chunks",
+    "2 tbsp olive oil for the eggplant (27 g)",
+    "4 tbsp olive oil for the onions (54 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "3 medium onions, sliced (330 g)",
+    "1 fresh chile pepper",
+    "1 head garlic, cloves peeled (30 g)",
+    "1 kg tomatoes, in chunks"
+   ],
+   "method": "1. Soak the chickpeas overnight and simmer until cooked.\n2. Heat the oven to 200°C. Toss the eggplant with 2 tbsp oil and some salt and bake about 20 minutes until coloured.\n3. Cook the onions in 4 tbsp oil until soft; add the whole garlic, chile and chickpeas.\n4. Add the tomatoes, boil, then simmer 20 minutes until thickening. Add the eggplant, salt and cook 20 minutes more. Serve at room temperature.",
+   "nutrition": {
+    "kcal": 456,
+    "protein_g": 12.4,
+    "carbs_g": 57.7,
+    "fat_g": 23.1,
+    "sat_fat_g": 3.2,
+    "fiber_g": 18.9,
+    "sugar_g": 26.1,
+    "sodium_mg": 612,
+    "potassium_mg": 1782,
+    "cholesterol_mg": 0,
+    "calcium_mg": 106,
+    "iron_mg": 3.0,
+    "magnesium_mg": 110,
+    "vitamin_c_mg": 52,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "Overnight soak + 1 hour 30 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Eggplant in Spicy Tomato Sauce (Massaee't Batenjenn)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 83,
+   "id": "mfaraket-koussa",
+   "category": "dinner",
+   "name": "Mfaraket Koussa (Zucchini & Chickpea Stew)",
+   "serves": 4,
+   "kcal": 480,
+   "macros": {
+    "p": 17.8,
+    "c": 68.6,
+    "f": 18.0
+   },
+   "health": "Per serving: 480 kcal · 17.8 g protein · 68.6 g carbs (26.6 g sugar, 15.1 g fibre) · 18 g fat (2.5 g saturated) · 635 mg sodium · 1908 mg potassium · 146 mg calcium · 4.3 mg iron · 133 mg magnesium · 97 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Mfaraket Koussa (Zucchini & Chickpea Stew) in Lebanese Home Cooking (Kamal Mouzawak), \"Summer Zucchini Stew (Mfaraket Koussa)\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup dried chickpeas (200 g)",
+    "800 g onions, thinly sliced",
+    "1 fresh chile pepper",
+    "¼ cup olive oil (54 g)",
+    "4 garlic cloves, whole (12 g)",
+    "1 kg zucchini, cubed",
+    "¼ tsp allspice, ¼ tsp white pepper",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "1 kg tomatoes, finely chopped"
+   ],
+   "method": "1. Soak the chickpeas overnight and simmer until cooked.\n2. Cook the onions, whole garlic and chile in the oil about 15 minutes until soft.\n3. Add the zucchini and cook until it starts to colour, about 10 minutes. Season with the allspice, pepper and salt.\n4. Add the tomatoes and chickpeas and cook 30 minutes on low heat. Serve at room temperature.",
+   "nutrition": {
+    "kcal": 480,
+    "protein_g": 17.8,
+    "carbs_g": 68.6,
+    "fat_g": 18.0,
+    "sat_fat_g": 2.5,
+    "fiber_g": 15.1,
+    "sugar_g": 26.6,
+    "sodium_mg": 635,
+    "potassium_mg": 1908,
+    "cholesterol_mg": 0,
+    "calcium_mg": 146,
+    "iron_mg": 4.3,
+    "magnesium_mg": 133,
+    "vitamin_c_mg": 97,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "Overnight soak + 1 hour",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Summer Zucchini Stew (Mfaraket Koussa)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 84,
+   "id": "masbahet-el-darwish",
+   "category": "dinner",
+   "name": "Masbahet el Darwish (Slow Vegetable & Bean Stew)",
+   "serves": 4,
+   "kcal": 490,
+   "macros": {
+    "p": 24.1,
+    "c": 85.5,
+    "f": 8.5
+   },
+   "health": "Per serving: 490 kcal · 24.1 g protein · 85.5 g carbs (11.5 g sugar, 19.5 g fibre) · 8.5 g fat (0.9 g saturated) · 659 mg sodium · 2219 mg potassium · 222 mg calcium · 8 mg iron · 175 mg magnesium · 87 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Masbahet el Darwish (Slow Vegetable & Bean Stew) in Lebanese Home Cooking (Kamal Mouzawak), \"Baked Vegetable Stew (Masbahet el Darwish)\". Changed: Meatless Good Friday version (the book's). Vegetable oil counted as canola. Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 medium onions, chopped (220 g)",
+    "1 head garlic, chopped (30 g)",
+    "2 tbsp vegetable oil (27 g)",
+    "1 fresh chile, chopped",
+    "1 tbsp grated fresh ginger (8 g)",
+    "½ tsp 7 spices, black pepper",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "2 carrots, thickly sliced (120 g)",
+    "2 medium potatoes, thickly sliced (430 g)",
+    "200 g zucchini, sliced",
+    "2 medium tomatoes, in chunks (250 g)",
+    "390 g cauliflower florets",
+    "200 g green beans, in pieces",
+    "2 cups cooked white beans (358 g)",
+    "2 cups cooked red kidney or borlotti beans (354 g)",
+    "0.5 bunch green coriander, chopped (about 14 g)",
+    "1 tsp ground coriander (2 g)",
+    "½ cup water"
+   ],
+   "method": "1. Cook the onions and garlic in the oil until soft; add the chile, ginger, 7 spices, a little pepper and salt.\n2. Season all the vegetables with pepper and salt. In a large pot layer a third of the onion mix, then half of: carrots, tomatoes, potatoes, green beans, zucchini, white beans, red beans.\n3. Add another third of the onions, repeat the layers, finish with the cauliflower and the rest of the onions.\n4. Mix the chopped coriander and ground coriander with ½ cup water and pour over. Boil, then cook about 5 hours on the lowest fire, checking the water: it should fill half the pot and end as a thick dark sauce.\n5. Cool in the pot, then turn out onto a plate.",
+   "nutrition": {
+    "kcal": 490,
+    "protein_g": 24.1,
+    "carbs_g": 85.5,
+    "fat_g": 8.5,
+    "sat_fat_g": 0.9,
+    "fiber_g": 19.5,
+    "sugar_g": 11.5,
+    "sodium_mg": 659,
+    "potassium_mg": 2219,
+    "cholesterol_mg": 0,
+    "calcium_mg": 222,
+    "iron_mg": 8.0,
+    "magnesium_mg": 175,
+    "vitamin_c_mg": 87,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 hours (mostly waiting)",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Baked Vegetable Stew (Masbahet el Darwish)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 85,
+   "id": "tabbouleh",
+   "category": "salads",
+   "name": "Tabbouleh",
+   "serves": 4,
+   "kcal": 239,
+   "macros": {
+    "p": 3.3,
+    "c": 12.8,
+    "f": 21.0
+   },
+   "health": "Per serving: 239 kcal · 3.3 g protein · 12.8 g carbs (3 g sugar, 3.9 g fibre) · 21 g fat (2.9 g saturated) · 332 mg sodium · 570 mg potassium · 106 mg calcium · 4.6 mg iron · 50 mg magnesium · 100 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Tabbouleh in Lebanese Home Cooking (Kamal Mouzawak), \"Tabouleh\". Changed: Bunches written as weights (our estimate). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 medium tomatoes, finely diced (250 g)",
+    "2 tbsp fine bulgur (20 g)",
+    "½ bunch mint (about 10 g)",
+    "1 fresh green chile",
+    "4 bunches flat-leaf parsley, finely sliced (about 240 g)",
+    "½ bunch scallions (about 50 g)",
+    "¼ tsp black pepper",
+    "Salt to taste (½ tsp counted, 3 g)",
+    "Juice of 2 lemons (95 g)",
+    "6 tbsp olive oil (81 g)",
+    "Romaine, white cabbage or grape leaves to scoop (not counted)"
+   ],
+   "method": "1. Dice the tomatoes into a big bowl and stir in the bulgur so it soaks up the juice.\n2. Chop the mint and chile and add. Slice the parsley very finely and pile it on top (it keeps the mint green).\n3. Chop the scallions, rub them with the pepper and a pinch of salt, and add. Do not stir yet.\n4. Just before eating, mix, add the lemon juice and olive oil and salt. Serve at once with lettuce or cabbage leaves.",
+   "nutrition": {
+    "kcal": 239,
+    "protein_g": 3.3,
+    "carbs_g": 12.8,
+    "fat_g": 21.0,
+    "sat_fat_g": 2.9,
+    "fiber_g": 3.9,
+    "sugar_g": 3.0,
+    "sodium_mg": 332,
+    "potassium_mg": 570,
+    "cholesterol_mg": 0,
+    "calcium_mg": 106,
+    "iron_mg": 4.6,
+    "magnesium_mg": 50,
+    "vitamin_c_mg": 100,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "30 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Tabouleh\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 86,
+   "id": "fattoush",
+   "category": "salads",
+   "name": "Fattoush",
+   "serves": 4,
+   "kcal": 217,
+   "macros": {
+    "p": 4.3,
+    "c": 20.0,
+    "f": 14.3
+   },
+   "health": "Per serving: 217 kcal · 4.3 g protein · 20 g carbs (7.7 g sugar, 3.5 g fibre) · 14.3 g fat (2 g saturated) · 421 mg sodium · 681 mg potassium · 156 mg calcium · 3.1 mg iron · 69 mg magnesium · 40 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Fattoush in Lebanese Home Cooking (Kamal Mouzawak), \"Bread Salad (Fattoush)\". Changed: Pomegranate molasses counted as USDA molasses (no entry). Bunches written as weights (our estimate). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 pita, toasted (60 g)",
+    "2 medium tomatoes, in chunks (250 g)",
+    "200 g radishes, sliced",
+    "2 scallions (30 g)",
+    "200 g arugula",
+    "½ bunch purslane (about 50 g)",
+    "Leaves from ½ bunch thyme (about 5 g)",
+    "½ bunch parsley (about 30 g)",
+    "½ bunch mint (about 10 g)",
+    "1 tbsp sumac (not counted, no USDA value)",
+    "1 tbsp pomegranate molasses (20 g)",
+    "¼ cup olive oil (54 g)",
+    "Salt to taste (½ tsp counted, 3 g)"
+   ],
+   "method": "1. Toast or grill the pita until crisp.\n2. Cut the tomatoes in chunks, slice the radishes, chop the scallions; tear the arugula and purslane; strip the thyme and chop the parsley and mint.\n3. Mix everything in a big bowl with the sumac, pomegranate molasses, olive oil and salt.\n4. Break the bread over the top and serve straight away.",
+   "nutrition": {
+    "kcal": 217,
+    "protein_g": 4.3,
+    "carbs_g": 20.0,
+    "fat_g": 14.3,
+    "sat_fat_g": 2.0,
+    "fiber_g": 3.5,
+    "sugar_g": 7.7,
+    "sodium_mg": 421,
+    "potassium_mg": 681,
+    "cholesterol_mg": 0,
+    "calcium_mg": 156,
+    "iron_mg": 3.1,
+    "magnesium_mg": 69,
+    "vitamin_c_mg": 40,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Bread Salad (Fattoush)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 87,
+   "id": "white-bean-salad",
+   "category": "salads",
+   "name": "White Bean Salad (Fassolia Moutabale)",
+   "serves": 4,
+   "kcal": 309,
+   "macros": {
+    "p": 11.9,
+    "c": 35.9,
+    "f": 13.9
+   },
+   "health": "Per serving: 309 kcal · 11.9 g protein · 35.9 g carbs (5 g sugar, 10.5 g fibre) · 13.9 g fat (2 g saturated) · 301 mg sodium · 964 mg potassium · 47 mg calcium · 4.2 mg iron · 124 mg magnesium · 5 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after White Bean Salad (Fassolia Moutabale) in Lebanese Home Cooking (Kamal Mouzawak), \"White Bean Salad (Fassolia Aa'rida Moutabale)\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "1¼ cups dried large white (butter or lima) beans (220 g)",
+    "1 garlic clove (3 g)",
+    "Salt to taste (½ tsp counted, 3 g)",
+    "Juice of 1 lemon (48 g)",
+    "¼ cup olive oil (54 g)",
+    "Leaves from 2 parsley sprigs"
+   ],
+   "method": "1. Cook the beans in unsalted water on low heat until soft (lower the heat near the end; they keep cooking in their water).\n2. Drain while warm. Crush the garlic with a pinch of salt, add the lemon juice, oil and salt.\n3. Pour over the warm beans, scatter the parsley and serve warm.",
+   "nutrition": {
+    "kcal": 309,
+    "protein_g": 11.9,
+    "carbs_g": 35.9,
+    "fat_g": 13.9,
+    "sat_fat_g": 2.0,
+    "fiber_g": 10.5,
+    "sugar_g": 5.0,
+    "sodium_mg": 301,
+    "potassium_mg": 964,
+    "cholesterol_mg": 0,
+    "calcium_mg": 47,
+    "iron_mg": 4.2,
+    "magnesium_mg": 124,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 15 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"White Bean Salad (Fassolia Aa'rida Moutabale)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 88,
+   "id": "purslane-beet-salad",
+   "category": "salads",
+   "name": "Purslane & Beet Salad (Baa'leh w Shmandar)",
+   "serves": 4,
+   "kcal": 155,
+   "macros": {
+    "p": 3.1,
+    "c": 14.3,
+    "f": 10.4
+   },
+   "health": "Per serving: 155 kcal · 3.1 g protein · 14.3 g carbs (8.8 g sugar, 3.6 g fibre) · 10.4 g fat (1.4 g saturated) · 413 mg sodium · 670 mg potassium · 54 mg calcium · 2.1 mg iron · 64 mg magnesium · 19 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Purslane & Beet Salad (Baa'leh w Shmandar) in Lebanese Home Cooking (Kamal Mouzawak), \"Purslane and Beets (Baa'leh w Shmandar)\". Changed: Red wine vinegar replaced by apple cider vinegar (no alcohol). Bunches written as weights (our estimate). Nutrition: USDA SR28.",
+   "ingredients": [
+    "510 g beets",
+    "2 bunches purslane (about 200 g)",
+    "Juice of ½ lemon (24 g)",
+    "1 tbsp apple cider vinegar (15 g)",
+    "3 tbsp olive oil (40 g)",
+    "Salt to taste (½ tsp counted, 3 g)"
+   ],
+   "method": "1. Boil the beets in water until tender, about 1 hour. Cool, peel and cut into chunks.\n2. Put in a bowl and tear the purslane leaves over them (watercress if you cannot find purslane).\n3. Whisk the lemon, vinegar, oil and salt, pour over and serve.",
+   "nutrition": {
+    "kcal": 155,
+    "protein_g": 3.1,
+    "carbs_g": 14.3,
+    "fat_g": 10.4,
+    "sat_fat_g": 1.4,
+    "fiber_g": 3.6,
+    "sugar_g": 8.8,
+    "sodium_mg": 413,
+    "potassium_mg": 670,
+    "cholesterol_mg": 0,
+    "calcium_mg": 54,
+    "iron_mg": 2.1,
+    "magnesium_mg": 64,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 10 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Purslane and Beets (Baa'leh w Shmandar)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 89,
+   "id": "itch-armenian-bulgur-salad",
+   "category": "salads",
+   "name": "Itch (Armenian Bulgur Salad)",
+   "serves": 4,
+   "kcal": 352,
+   "macros": {
+    "p": 8.1,
+    "c": 52.8,
+    "f": 14.7
+   },
+   "health": "Per serving: 352 kcal · 8.1 g protein · 52.8 g carbs (14.4 g sugar, 9.5 g fibre) · 14.7 g fat (1.2 g saturated) · 606 mg sodium · 999 mg potassium · 67 mg calcium · 2.1 mg iron · 116 mg magnesium · 76 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Itch (Armenian Bulgur Salad) in Lebanese Home Cooking (Kamal Mouzawak), \"Armenian Fine Bulgur Salad (Itch)\". Changed: The book says \"1 cup (120 ml)\" oil; we use ¼ cup, which is plenty. Pomegranate molasses counted as USDA molasses. Vegetable oil counted as canola. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 medium onions, finely chopped (220 g)",
+    "¼ cup vegetable oil (54 g)",
+    "1 kg tomatoes, peeled and diced",
+    "1 green bell pepper, finely chopped (120 g)",
+    "1 cup fine white bulgur (160 g)",
+    "Juice of 3 lemons (145 g)",
+    "1 tbsp red chile paste (not counted, no USDA value)",
+    "1 tbsp pomegranate molasses (20 g)",
+    "Salt to taste (1 tsp counted, 6 g)"
+   ],
+   "method": "1. Soften the onions in the oil on medium heat. Add the pepper and tomatoes, boil, then cook 15 minutes until the tomatoes start to melt.\n2. Off the heat, stir in the bulgur, lemon juice, chile paste, pomegranate molasses and salt.\n3. Leave the bulgur to soak up the juices. Serve at room temperature.",
+   "nutrition": {
+    "kcal": 352,
+    "protein_g": 8.1,
+    "carbs_g": 52.8,
+    "fat_g": 14.7,
+    "sat_fat_g": 1.2,
+    "fiber_g": 9.5,
+    "sugar_g": 14.4,
+    "sodium_mg": 606,
+    "potassium_mg": 999,
+    "cholesterol_mg": 0,
+    "calcium_mg": 67,
+    "iron_mg": 2.1,
+    "magnesium_mg": 116,
+    "vitamin_c_mg": 76,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Armenian Fine Bulgur Salad (Itch)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 90,
+   "id": "makhlouta-bean-soup",
+   "category": "salads",
+   "name": "Makhlouta (Thick Mixed Bean Soup)",
+   "serves": 4,
+   "kcal": 456,
+   "macros": {
+    "p": 22.9,
+    "c": 74.3,
+    "f": 9.2
+   },
+   "health": "Per serving: 456 kcal · 22.9 g protein · 74.3 g carbs (8.7 g sugar, 17.7 g fibre) · 9.2 g fat (1.3 g saturated) · 605 mg sodium · 1251 mg potassium · 141 mg calcium · 7.2 mg iron · 138 mg magnesium · 11 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Makhlouta (Thick Mixed Bean Soup) in Lebanese Home Cooking (Kamal Mouzawak), \"Thick Mixed Bean Soup (Makhlouta)\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup dried white beans (92 g)",
+    "½ cup dried red beans (94 g)",
+    "½ cup dried chickpeas (100 g)",
+    "⅓ cup coarse bulgur (53 g)",
+    "⅓ cup brown lentils (64 g)",
+    "4 medium onions, chopped (440 g)",
+    "2 tbsp olive oil (27 g)",
+    "½ tsp cumin",
+    "Salt to taste (1 tsp counted, 6 g)"
+   ],
+   "method": "1. Soak the white beans, red beans and chickpeas separately for at least 10 hours.\n2. Drain, put in a big pot with fresh water to cover, the bulgur and lentils. Boil, then simmer until everything is tender.\n3. Cook the onions in the oil until lightly coloured, add to the pot with the cumin and salt and cook 30 minutes more. It should be like a porridge. Serve hot.",
+   "nutrition": {
+    "kcal": 456,
+    "protein_g": 22.9,
+    "carbs_g": 74.3,
+    "fat_g": 9.2,
+    "sat_fat_g": 1.3,
+    "fiber_g": 17.7,
+    "sugar_g": 8.7,
+    "sodium_mg": 605,
+    "potassium_mg": 1251,
+    "cholesterol_mg": 0,
+    "calcium_mg": 141,
+    "iron_mg": 7.2,
+    "magnesium_mg": 138,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "10 hours soak + 2 hours",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Thick Mixed Bean Soup (Makhlouta)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 91,
+   "id": "batata-harra",
+   "category": "salads",
+   "name": "Batata Harra (Baked)",
+   "serves": 4,
+   "kcal": 221,
+   "macros": {
+    "p": 3.7,
+    "c": 30.4,
+    "f": 10.2
+   },
+   "health": "Per serving: 221 kcal · 3.7 g protein · 30.4 g carbs (1.4 g sugar, 2.3 g fibre) · 10.2 g fat (1.4 g saturated) · 302 mg sodium · 721 mg potassium · 29 mg calcium · 1.6 mg iron · 40 mg magnesium · 16 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Batata Harra (Baked) in Lebanese Home Cooking (Kamal Mouzawak), \"Potatoes with Green Coriander and Chile Flakes (Batata Harra)\". Changed: Baked, the book's lighter way (it is usually fried). Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 medium potatoes, peeled and cubed (640 g)",
+    "3 tbsp olive oil (40 g)",
+    "Salt to taste (½ tsp counted, 3 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "2 garlic cloves (6 g)",
+    "Juice of 1 lemon (48 g)",
+    "Red chile flakes to taste"
+   ],
+   "method": "1. Heat the oven to 250°C. Toss the potato cubes with the oil and salt and bake about 40 minutes until puffed and golden.\n2. Chop the coriander finely, crush the garlic with a little salt and mix with the lemon juice and chile flakes.\n3. Pour over the hot potatoes, toss and serve hot.",
+   "nutrition": {
+    "kcal": 221,
+    "protein_g": 3.7,
+    "carbs_g": 30.4,
+    "fat_g": 10.2,
+    "sat_fat_g": 1.4,
+    "fiber_g": 2.3,
+    "sugar_g": 1.4,
+    "sodium_mg": 302,
+    "potassium_mg": 721,
+    "cholesterol_mg": 0,
+    "calcium_mg": 29,
+    "iron_mg": 1.6,
+    "magnesium_mg": 40,
+    "vitamin_c_mg": 16,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "50 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Potatoes with Green Coriander and Chile Flakes (Batata Harra)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 92,
+   "id": "hendbeh-bzeit",
+   "category": "salads",
+   "name": "Hendbeh b'Zeit (Wilted Greens with Onions)",
+   "serves": 4,
+   "kcal": 320,
+   "macros": {
+    "p": 7.6,
+    "c": 29.7,
+    "f": 22.1
+   },
+   "health": "Per serving: 320 kcal · 7.6 g protein · 29.7 g carbs (4.5 g sugar, 9.9 g fibre) · 22.1 g fat (3.3 g saturated) · 778 mg sodium · 1128 mg potassium · 489 mg calcium · 8.1 mg iron · 98 mg magnesium · 99 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Hendbeh b'Zeit (Wilted Greens with Onions) in Lebanese Home Cooking (Kamal Mouzawak), \"Wilted Greens with Fried Onions (Hendbeh b Zeit)\". Changed: The book deep-fries the onion rings in 2.5 cm of oil; here they are pan-fried in 2 tbsp. Herb bunches written as weights (our estimate: parsley 60 g, coriander 28 g, mint 20 g a bunch). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 kg dandelion greens (or kale / chard)",
+    "2 tbsp olive oil to fry the onion rings (27 g)",
+    "2 medium onions: 1 sliced, 1 chopped (220 g)",
+    "2 garlic cloves (6 g)",
+    "¼ cup olive oil (54 g)",
+    "1 bunch green coriander, chopped (about 28 g)",
+    "Salt to taste (1 tsp counted, 6 g)",
+    "Juice of 1 lemon (48 g)"
+   ],
+   "method": "1. Chop the greens and drop them in batches into boiling water for 3 minutes. Drain and squeeze out the water.\n2. Fry the sliced onion in 2 tbsp oil in a non-stick pan until golden and crisp; keep aside.\n3. Soften the chopped onion and garlic in ¼ cup oil, add the chopped coriander stalks; when the onion starts to colour, add the greens and cook on high heat 5 minutes to dry them. Salt.\n4. Add the coriander leaves and lemon juice, top with the crisp onions. Serve hot or at room temperature.",
+   "nutrition": {
+    "kcal": 320,
+    "protein_g": 7.6,
+    "carbs_g": 29.7,
+    "fat_g": 22.1,
+    "sat_fat_g": 3.3,
+    "fiber_g": 9.9,
+    "sugar_g": 4.5,
+    "sodium_mg": 778,
+    "potassium_mg": 1128,
+    "cholesterol_mg": 0,
+    "calcium_mg": 489,
+    "iron_mg": 8.1,
+    "magnesium_mg": 98,
+    "vitamin_c_mg": 99,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Wilted Greens with Fried Onions (Hendbeh b Zeit)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 93,
+   "id": "moutabal",
+   "category": "snacks",
+   "name": "Moutabal (Smoky Eggplant Dip)",
+   "serves": 4,
+   "kcal": 255,
+   "macros": {
+    "p": 6.7,
+    "c": 28.6,
+    "f": 15.5
+   },
+   "health": "Per serving: 255 kcal · 6.7 g protein · 28.6 g carbs (14.7 g sugar, 12.8 g fibre) · 15.5 g fat (2.2 g saturated) · 304 mg sodium · 1013 mg potassium · 60 mg calcium · 1.7 mg iron · 72 mg magnesium · 19 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Moutabal (Smoky Eggplant Dip) in Lebanese Home Cooking (Kamal Mouzawak), \"Eggplant Dip (Moutabal)\". Changed: Eggplant counted as the peeled flesh (our estimate: 80% of the whole). Olive oil to drizzle counted as 2 tbsp (the book: \"olive oil\"). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 large eggplants (2 kg; about 1.6 kg of flesh)",
+    "¼ cup tahini (60 g)",
+    "Juice of 2 lemons (95 g)",
+    "1 garlic clove (3 g)",
+    "Salt to taste (½ tsp counted, 3 g)",
+    "2 tbsp olive oil to drizzle (27 g)"
+   ],
+   "method": "1. Prick the eggplants and char them straight on a gas flame or grill, turning, until black outside and soft inside.\n2. Peel quickly, rinse off any black bits and drain; squeeze out the water.\n3. Mash with the tahini and lemon, add the crushed garlic and salt. Chill to set.\n4. Serve with a good drizzle of olive oil.",
+   "nutrition": {
+    "kcal": 255,
+    "protein_g": 6.7,
+    "carbs_g": 28.6,
+    "fat_g": 15.5,
+    "sat_fat_g": 2.2,
+    "fiber_g": 12.8,
+    "sugar_g": 14.7,
+    "sodium_mg": 304,
+    "potassium_mg": 1013,
+    "cholesterol_mg": 0,
+    "calcium_mg": 60,
+    "iron_mg": 1.7,
+    "magnesium_mg": 72,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "30 min + chilling",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Eggplant Dip (Moutabal)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 94,
+   "id": "lahm-bajin",
+   "category": "snacks",
+   "name": "Lahm b'Ajin (Meat Pies)",
+   "serves": 10,
+   "kcal": 527,
+   "macros": {
+    "p": 29.1,
+    "c": 64.3,
+    "f": 16.4
+   },
+   "health": "Per serving: 527 kcal · 29.1 g protein · 64.3 g carbs (6.2 g sugar, 4.5 g fibre) · 16.4 g fat (4.5 g saturated) · 545 mg sodium · 789 mg potassium · 61 mg calcium · 6.3 mg iron · 57 mg magnesium · 28 mg vitamin C · 0.1 µg vitamin D · 2.2 µg vitamin B12. Recipe after Lahm b'Ajin (Meat Pies) in Lebanese Home Cooking (Kamal Mouzawak), \"Meat Pies (Lahm b'Ajin)\". Changed: Beef = 90% lean. Vegetable oil counted as canola. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Dough: ½ tsp dry yeast",
+    "½ tsp sugar (2 g)",
+    "5½ cups flour (690 g)",
+    "¼ cup vegetable oil (54 g)",
+    "1 tsp salt (6 g)",
+    "About 1½ cups water",
+    "Filling: 1 kg minced beef (90% lean)",
+    "1 kg tomatoes",
+    "680 g onions",
+    "7 garlic cloves (21 g)",
+    "1–2 green chiles (optional)",
+    "1 tbsp tomato paste (16 g)",
+    "1 tbsp hot chile paste (not counted)",
+    "1 bunch parsley (about 60 g)",
+    "1 tsp salt (6 g)",
+    "1 tsp black pepper",
+    "Lemon juice and paprika to serve"
+   ],
+   "method": "1. Dough: dissolve the yeast and sugar in ½ cup lukewarm water, 10 minutes. Rub the flour with the oil, add 1 cup water little by little, then the yeast and salt; knead to a bread dough. Leave 1–2 hours to double.\n2. Heat the oven to 250°C. Put all the filling ingredients through a meat grinder (coarse) to a paste (a food processor makes it mushy).\n3. Cut the dough into walnut-size balls, roll very thin, spread with the filling.\n4. Bake about 15 minutes until the meat is cooked and the edges are golden. Serve hot with lemon and paprika.",
+   "nutrition": {
+    "kcal": 527,
+    "protein_g": 29.1,
+    "carbs_g": 64.3,
+    "fat_g": 16.4,
+    "sat_fat_g": 4.5,
+    "fiber_g": 4.5,
+    "sugar_g": 6.2,
+    "sodium_mg": 545,
+    "potassium_mg": 789,
+    "cholesterol_mg": 65,
+    "calcium_mg": 61,
+    "iron_mg": 6.3,
+    "magnesium_mg": 57,
+    "vitamin_c_mg": 28,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 2.2
+   },
+   "time": "45 min + 2 hours rising",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Meat Pies (Lahm b'Ajin)\""
+   },
+   "alcohol": null,
+   "portion": "2 pies (the recipe makes 20)"
+  },
+  {
+   "no": 95,
+   "id": "falafel-sandwich",
+   "category": "snacks",
+   "name": "Falafel Sandwich (Cheat Day)",
+   "serves": 4,
+   "kcal": 564,
+   "macros": {
+    "p": 20.2,
+    "c": 67.4,
+    "f": 25.3
+   },
+   "health": "Per serving: 564 kcal · 20.2 g protein · 67.4 g carbs (2.8 g sugar, 3.1 g fibre) · 25.3 g fat (3.4 g saturated) · 586 mg sodium · 846 mg potassium · 137 mg calcium · 5.8 mg iron · 111 mg magnesium · 25 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Falafel Sandwich (Cheat Day) in Lebanese Home Cooking (Kamal Mouzawak), \"Falafel\". Changed: 🍔 Cheat-day recipe: deep-fried. The falafel are counted with USDA \"falafel, home-prepared\" (17 g each), which includes the frying oil. Tarator = a quarter of the book's tarator recipe. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Falafel mix: 1 cup split skinned fava beans (160 g), ½ cup dried chickpeas (100 g), 1 onion, 2 garlic cloves, 1 bunch coriander, 1 tsp baking powder, 1 tsp each cumin and ground coriander, ½ tsp ginger, salt (counted below as fried falafel)",
+    "Vegetable oil for deep-frying",
+    "20 fried falafel for 4 sandwiches (340 g, USDA home-made falafel)",
+    "4 pitas (240 g)",
+    "Tarator: ¼ cup tahini (60 g)",
+    "Juice of ¾ lemon (36 g)",
+    "1 tsp olive oil (5 g)",
+    "A little crushed garlic and salt",
+    "2 tomatoes, sliced (250 g)",
+    "4 radishes (20 g)",
+    "Mint and parsley leaves (30 g)",
+    "Pickled chile peppers (optional, not counted)"
+   ],
+   "method": "1. Soak the favas and chickpeas separately 10 hours. Drain and mix with the onion, garlic, coriander, baking powder and spices; salt.\n2. Blend in small batches to a paste that is not too smooth and not too coarse (add 1 tbsp flour if it will not hold).\n3. Shape walnut-size balls, flatten into thick discs and deep-fry until golden and crisp. Extra falafel freeze well raw.\n4. Tarator: crush the garlic with salt, stir in the tahini and lemon until smooth, then the olive oil.\n5. Fill each pita with 5 hot falafel, tarator, tomato, radish, mint and parsley.",
+   "nutrition": {
+    "kcal": 564,
+    "protein_g": 20.2,
+    "carbs_g": 67.4,
+    "fat_g": 25.3,
+    "sat_fat_g": 3.4,
+    "fiber_g": 3.1,
+    "sugar_g": 2.8,
+    "sodium_mg": 586,
+    "potassium_mg": 846,
+    "cholesterol_mg": 0,
+    "calcium_mg": 137,
+    "iron_mg": 5.8,
+    "magnesium_mg": 111,
+    "vitamin_c_mg": 25,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min + 10 hours soak",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "\"Falafel\""
+   },
+   "alcohol": null,
+   "portion": "1 sandwich with 5 falafel"
   }
  ]
 }
