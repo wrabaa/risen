@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.9';
+const VERSION = '2026-12-06.10';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -91,20 +91,20 @@ const ASSETS = {
   'assets/gym/gym-rest-6.jpg': 1,
   'assets/gym/gym-rest-7.jpg': 1,
   'assets/gym/gym-rest-8.jpg': 1,
-  'assets/instructors/bader.jpg': 2,
-  'assets/instructors/bahaa.jpg': 2,
-  'assets/instructors/dolly.jpg': 2,
-  'assets/instructors/elie.jpg': 2,
-  'assets/instructors/ghada.jpg': 2,
-  'assets/instructors/jad.jpg': 2,
-  'assets/instructors/mira.jpg': 2,
-  'assets/instructors/mjay.jpg': 2,
-  'assets/instructors/olga.jpg': 2,
-  'assets/instructors/patricia.jpg': 2,
-  'assets/instructors/robert.jpg': 2,
-  'assets/instructors/rouane.jpg': 2,
-  'assets/instructors/samir.jpg': 2,
-  'assets/instructors/yasmine.jpg': 2,
+  'assets/instructors/bader.jpg': 3,
+  'assets/instructors/bahaa.jpg': 3,
+  'assets/instructors/dolly.jpg': 3,
+  'assets/instructors/elie.jpg': 3,
+  'assets/instructors/ghada.jpg': 3,
+  'assets/instructors/jad.jpg': 3,
+  'assets/instructors/mira.jpg': 3,
+  'assets/instructors/mjay.jpg': 3,
+  'assets/instructors/olga.jpg': 3,
+  'assets/instructors/patricia.jpg': 3,
+  'assets/instructors/robert.jpg': 3,
+  'assets/instructors/rouane.jpg': 3,
+  'assets/instructors/samir.jpg': 3,
+  'assets/instructors/yasmine.jpg': 3,
 };
 // Not named "risen-…" on purpose: every cache with that prefix is an app version and gets deleted on update.
 const ASSET_CACHE = 'risen.assets';

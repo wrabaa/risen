@@ -1412,7 +1412,7 @@ body.deenon #tbar{display:none}
    The photo stays a button (instructor page); the name side opens the class; the star sits on the photo, top right. Replaces the .86 square. */
 .ccard .clsrow{position:relative;height:180px;gap:0;padding:0;align-items:stretch}
 .cpic{position:absolute;right:0;top:0;width:60%;height:100%;padding:0;border:0;border-radius:0;background:none;overflow:hidden;z-index:0}
-.cpic .cpimg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.08);opacity:.9;
+.cpic .cpimg{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.95;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
 .ccard .wmain{position:relative;z-index:1;flex:0 1 66%;max-width:66%;padding:16px 0 16px 18px;align-items:flex-end}
 .ccard .xt .t{font-family:var(--ital);font-style:italic;font-weight:800;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:0;
