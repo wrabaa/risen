@@ -409,7 +409,11 @@
   // `2026-12-06.4` (Siza: Qiyam loaded again at every tap and sometimes flickered) the Deen page now opens INSIDE the app, in a frame that is made at the
   // first tap and then KEPT for the whole opening: switching tabs never reloads it, the music keeps playing, nothing restarts.
   let deenFrame=null;
+  // `2026-12-06.12` after a restore or a reset the Deen frame is thrown away (it kept the old tasbih / azkar / prayer values in memory and wrote them back)
+  function dropDeen(){ if(deenFrame){ deenFrame.remove(); deenFrame=null; } if(!$('view-deen').hidden) show('home'); }
   function openDeen(){
+    // `2026-12-06.12` a release waiting to load: load it FIRST (straight onto the Deen tab), so the frame never runs newer code than the page around it
+    if(!deenFrame&&updateWaiting&&!reloading){ try{ sessionStorage.setItem('risen.toTab','deen'); }catch(e){} reloadToHome(); return; }
     if(!deenFrame){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen'; $('view-deen').appendChild(deenFrame); }
     show('deen');
   }
@@ -618,7 +622,7 @@
   let toMeals=false; try{ toMeals=sessionStorage.getItem('risen.toMeals')==='1'; sessionStorage.removeItem('risen.toMeals'); }catch(e){}
   // 2026-12-04.3 a tab tapped in the Deen page's menu (qiyam/) lands on that tab
   let toTab=null; try{ toTab=sessionStorage.getItem('risen.toTab'); sessionStorage.removeItem('risen.toTab'); }catch(e){}
-  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); const tb=toTab&&document.querySelector('.tab[data-view="'+toTab+'"]');
+  if(skipIntro&&!intro.classList.contains('hidden')){ intro.classList.add('hidden'); app.classList.remove('hidden'); ready.then(()=>{ tryStart(); renderHome(); const tb=toTab&&document.querySelector('.tab[data-view="'+toTab+'"],.tab[data-go="'+toTab+'"]');
     if(toMeals) Meals.open(); else if(tb&&toTab!=='home') tb.click(); else show('home'); }); }
   intro.onclick=async()=>{
     if(updateWaiting){ reloadToHome(); return; }          // .135: a new release is waiting: the tap to enter loads it and lands on Home
@@ -691,7 +695,7 @@
   $('resetGo').onclick=async()=>{
     if(!(await ask({title:'Last check',text:"Delete everything on this phone? This can't be undone.",ok:'DELETE EVERYTHING',danger:true}))) return;
     try{ await RisenDB.resetAll(); }catch(e){ toast('Reset failed: '+e.message); return; }
-    $('resetSheet').hidden=true; Gym.reset(); if(typeof Music!=='undefined') await Music.reset(); await load(); renderHome();
+    $('resetSheet').hidden=true; dropDeen(); Gym.reset(); if(typeof Music!=='undefined') await Music.reset(); await load(); renderHome();
     $('settings').classList.remove('open'); $('settings').setAttribute('aria-hidden','true');
     app.classList.add('hidden'); intro.classList.remove('hidden'); toast('All data deleted');
   };
@@ -770,7 +774,7 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
     }
   }
   let res; try{ res=await RisenDB.importAll(b); }catch(e){ toast(e.message==='Not a RISEN backup'?'That file is not a RISEN backup':e.message); return; }
-  await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
+  dropDeen(); await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
     openSettings(); renderHome(); toast(res&&res.settingsOnly?'Name and rest timer restored':'Backup restored');
 };
 
@@ -791,6 +795,8 @@ if('serviceWorker' in navigator){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) applyUpdate(); });
   function quietNow(){
     if(!intro.classList.contains('hidden')) return true;
+    if(typeof Music!=='undefined'&&Music.state().playing) return false;      // `2026-12-06.12` never cut the music on the lock screen
+    if(app.classList.contains('resting')) return false;                      // nor a running rest timer
     if($('view-home').hidden) return false;
     if(document.querySelector('.subpage.open,#settings.open,.sheet-wrap:not([hidden]),.pviewer.open')) return false;
     const a=document.activeElement; return !(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));

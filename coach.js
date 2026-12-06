@@ -335,6 +335,7 @@ const Coach = (() => {
     try { data = JSON.parse(await file.text()); } catch (e) {}
     if (!data || data.app !== 'risen-coach' || typeof data.days !== 'object' || !data.days) return toast('That is not a RISEN coach file');
     if (data.version > 1) return toast('This file is from a newer RISEN. Update the app first (pull down on Home).');
+    if (S.settings.activeSession) return toast('Finish or discard your workout first, then load the program.');    // `2026-12-06.12` never touch a running workout
     const days = Object.keys(data.days).filter(k => Array.isArray(data.days[k]) && data.days[k].length).map(Number).filter(d => d >= 1 && d <= 7).sort();
     const supps = Array.isArray(data.supps) ? data.supps.filter(s => s && s.name && Array.isArray(s.times) && s.times.length) : [];
     const nEx = days.reduce((n, d) => n + data.days[d].length, 0);
@@ -353,15 +354,22 @@ const Coach = (() => {
       }
       const known = new Set([...(typeof LIBRARY !== 'undefined' ? LIBRARY.list.map(x => x.id) : []), ...S.exercises.map(x => x.id)]);
       const clean = {}; let skipped = 0;
+      const AL = (typeof LIBRARY !== 'undefined' && LIBRARY.aliases) || {};                     // `2026-12-06.12` an old exercise id follows the current list
+      for (const d of days) data.days[d].forEach(x => { if (x && AL[x.exerciseId]) x.exerciseId = AL[x.exerciseId]; });
       for (const d of days) clean[d] = data.days[d].filter(x => { const ok = x && x.exerciseId && (known.size < 2 || known.has(x.exerciseId) || String(x.exerciseId).startsWith('lib-')); if (!ok) skipped++; return ok; });
       if (nEx) await Gym.loadDays(clean, data.labels && typeof data.labels === 'object' ? data.labels : {});          // `2026-12-04.6` optional day names
       for (const s of supps) {                                                         // id 'coach-<id>': a newer file from the same coach updates the same supplement
-        const id = 'coach-' + String(s.id || s.name), old = S.meds.find(m => m.id === id);
+        const id = 'coach-' + String(s.id || s.name).replace(/\|/g, '-'), old = S.meds.find(m => m.id === id);
         const rec = { id, name: String(s.name).trim(), dose: String(s.dose || '').trim(), times: [...new Set(s.times.filter(t => /^\d\d:\d\d$/.test(t)))].sort(),
           freq: s.freq === 'weekly' || s.freq === 'days' ? s.freq : 'daily', days: s.freq === 'daily' ? [] : (Array.isArray(s.days) ? s.days.filter(n => n >= 1 && n <= 7) : []),
           food: s.food || 'any', notes: String(s.notes || '').trim(), paused: old ? !!old.paused : false, created: old ? old.created : new Date().toISOString() };
         if (!rec.times.length) continue;
         if (rec.freq !== 'daily' && !rec.days.length) rec.freq = 'daily';
+        if (old) {                                                       // `2026-12-06.12` a dose already taken today follows a changed time (no double dose)
+          const today = dayKey(new Date()), taken = (old.times || []).filter(t => !rec.times.includes(t) && S.medlogs.some(l => l.id === `${id}|${today}|${t}`));
+          const free = rec.times.filter(t => !(old.times || []).includes(t) && !S.medlogs.some(l => l.id === `${id}|${today}|${t}`));
+          for (const t of taken) { const to = free.shift(); if (!to) break; const mv = await RisenDB.moveDose(`${id}|${today}|${t}`, to); if (mv) S.medlogs = S.medlogs.filter(l => l.id !== `${id}|${today}|${t}`).concat(mv); }
+        }
         await RisenDB.saveMed(rec);
         const i = S.meds.findIndex(m => m.id === id); if (i >= 0) S.meds[i] = rec; else S.meds.push(rec);
       }

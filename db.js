@@ -264,7 +264,8 @@ const RisenDB = (() => {
 
   // ---- Sessions + per-exercise logs, saved together ----
   async function logSession({ date, workoutId, routineId, name, extra, startedAt, entries, prs }) {
-    const db = await open(), t = db.transaction(['sessions', 'logs'], 'readwrite'), at = now();
+    const db = await open(), t = db.transaction(['sessions', 'logs', 'settings'], 'readwrite'), at = now();
+    t.objectStore('settings').put({ key: 'activeSession', value: null });          // `2026-12-06.12` saved and cleared together: a workout can never be saved twice
     const session = { id: uid(), date, workoutId: workoutId || null, routineId: routineId || null, name: name || '', extra: !!extra,
       startedAt: startedAt || at, finishedAt: at };
     if (prs && prs.length) session.prs = prs;                      // exercise ids where a set beat "Last time" (shows "PR today")
@@ -307,13 +308,14 @@ const RisenDB = (() => {
       r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); p = null; }; res(d); }; r.onerror = () => { p = null; rej(r.error); };
     }));
     const run = (stores, mode, fn) => open().then(d => new Promise((res, rej) => {
-      const t = d.transaction(stores, mode), out = fn(t); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
+      const t = d.transaction(stores, mode), out = fn(t); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out);      // `2026-12-06.12` a request that found nothing gives undefined, never the request itself t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
     }));
     const one = (st, fn) => run(st, 'readonly', t => fn(t.objectStore(st)));
     async function read() {                                  // null = nothing to back up
       const [book, favs, keys] = await Promise.all([one('kv', s => s.get('book')), one('kv', s => s.get('favs')), one('photos', s => s.getAllKeys())]);
-      if (!book && !(favs && favs.length) && !keys.length) return null;
-      return { book: book || null, favs: favs || null, keys };
+      const okBook = book && Array.isArray(book.recipes) ? book : null, okFavs = Array.isArray(favs) && favs.length ? favs : null;   // `2026-12-06.12` only real data counts
+      if (!okBook && !okFavs && !keys.length) return null;
+      return { book: okBook, favs: okFavs, keys };
     }
     const photo = id => one('photos', s => s.get(id));
     function write(b) {                                      // replaces everything in the baking database with b (already checked)
@@ -382,23 +384,25 @@ const RisenDB = (() => {
     if (b.format !== 2 || !b.stores || typeof b.stores !== 'object') throw new Error('Not a RISEN backup');
     const stores = {};
     for (const s of STORES) {                // check every row before touching the phone's data
-      const rows = b.stores[s] == null ? [] : b.stores[s];
+      if (b.stores[s] == null) continue;                    // `2026-12-06.12` a store the backup does not have (an older backup) is left as it is on the phone
+      const rows = b.stores[s];
       if (!Array.isArray(rows)) throw new Error(DAMAGED);
       const k = KEY_OF[s] || 'id';
       for (const row of rows) if (!row || typeof row !== 'object' || (typeof row[k] !== 'string' && typeof row[k] !== 'number')) throw new Error(DAMAGED);
       stores[s] = rows;
     }
-    try { stores.photos = stores.photos.map(p => ({ ...p, data: fromB64(p.data) })); } catch (e) { throw new Error(DAMAGED); }
+    try { if (stores.photos) stores.photos = stores.photos.map(p => ({ ...p, data: fromB64(p.data) })); } catch (e) { throw new Error(DAMAGED); }
     let bake = null;                                         // .165 checked before anything is written, like the rest
     if (b.baking != null) {
       const k = b.baking.kv || {}, ph = b.baking.photos;
       if (typeof b.baking !== 'object' || !Array.isArray(ph)) throw new Error(DAMAGED);
-      try { bake = { kv: { book: k.book || null, favs: Array.isArray(k.favs) ? k.favs : null }, photos: ph.map(x => { if (!x || typeof x.id !== 'string') throw 0; return { id: x.id, blob: new Blob([fromB64(x.data)], { type: x.type || 'image/jpeg' }) }; }) }; }
+      try { bake = { kv: { book: k.book && Array.isArray(k.book.recipes) ? k.book : null, favs: Array.isArray(k.favs) && k.favs.length ? k.favs : null }, photos: ph.map(x => { if (!x || typeof x.id !== 'string') throw 0; return { id: x.id, blob: new Blob([fromB64(x.data)], { type: x.type || 'image/jpeg' }) }; }) }; }
       catch (e) { throw new Error(DAMAGED); }
+      if (!bake.kv.book && !bake.kv.favs && !bake.photos.length) bake = null;        // `2026-12-06.12` an empty baking part (a phone with no baking) never wipes this phone's book
     }
     const db = await open(), t = db.transaction(STORES, 'readwrite'), finished = done(t);
     try {
-      for (const s of STORES) { const st = t.objectStore(s); st.clear(); for (const row of stores[s]) st.put(row); }
+      for (const s of STORES) { if (!stores[s]) continue; const st = t.objectStore(s); st.clear(); for (const row of stores[s]) st.put(row); }
     } catch (e) { try { t.abort(); } catch (x) {} await finished.catch(() => {}); throw new Error(DAMAGED); }
     try { await finished; } catch (e) { throw new Error('Could not restore the backup. Nothing was changed.'); }
     if (bake) { try { await Bake.write(bake); } catch (e) { throw new Error('Your data was restored, but the baking book could not be. Try the import again.'); } }

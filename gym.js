@@ -551,7 +551,7 @@ const Gym = (() => {
     let ses;
     try { ses = await RisenDB.logSession({ date: d.date, workoutId: d.workoutId, routineId: d.routineId, name: d.name, extra: d.extra, startedAt: d.startedAt, entries, prs }); }
     catch (err) { toast('Could not save the workout. Nothing is lost: tap FINISH WORKOUT again.'); return; }
-    S.settings.activeSession = null; await saveDraft(); Rest.stop();
+    S.settings.activeSession = null; Rest.stop();          // `2026-12-06.12` logSession already cleared it in the same save
     await load(); renderHome(); renderGym();
     openSheet(`<h2>Workout done</h2><p>${esc(d.name)}</p>
       <div class="stats"><div><b>${entries.length}</b><span>Exercises</span></div><div><b>${doneN}</b><span>Sets</span></div>
@@ -746,7 +746,7 @@ const Gym = (() => {
       const d = Number(k); if (!(d >= 1 && d <= 7) || !Array.isArray(list)) continue;
       const rec = await ensureDay(d);
       const lb = labels && typeof labels[k] === 'string' ? labels[k].trim().toUpperCase().slice(0, 16) : '';
-      if (lb) rec.label = lb; else delete rec.label;
+      if (lb) rec.label = lb; else if (labels && Object.keys(labels).length) delete rec.label;      // `2026-12-06.12` a file with no day names keeps yours
       rec.exercises = list.filter(x => x && x.exerciseId).map(x => isCardio(x.exerciseId)
         ? { exerciseId: x.exerciseId, min: x.min ?? null, speed: x.speed ?? null, incline: x.incline ?? null }
         : { exerciseId: x.exerciseId, sets: Math.max(1, Math.min(20, Math.round(Number(x.sets) || 3))), kg: Number(x.kg) || 0, reps: Math.max(0, Math.round(Number(x.reps) || 0)) });
