@@ -190,8 +190,26 @@ const Meals = (() => {
   }, 400);
   const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
 
-  function openRecipe(id) {
-    const ex = id ? S.recipes.find(r => r.id === id) : null; persisted = !!ex;
+  // `2026-12-06.26` a saved recipe opens to READ (no fields, nothing to change by accident); EDIT RECIPE turns the same page into the form
+  function readRecipe(ex) {
+    rec = JSON.parse(JSON.stringify(ex)); rec.method = rec.method || ''; rec.ingText = lines(rec); persisted = true;
+    $('recipeTitle').textContent = 'Recipe';
+    const ing = rec.ingText.split('\n').map(s => s.trim()).filter(Boolean), steps = rec.method.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    $('recipeBody').innerHTML = `<div id="rPhoto"></div>
+      <h2 class="rread-name">${esc(rec.name)}</h2>
+      ${rec.kcal || rec.serves ? `<div class="rfacts">${[rec.kcal ? `<b>${rec.kcal} kcal</b> per serving` : '', rec.serves ? `Serves ${rec.serves}` : ''].filter(Boolean).join(' · ')}${rec.macros ? `<div class="rmac">Protein <b>${rec.macros.p} g</b> · Carbs <b>${rec.macros.c} g</b> · Fat <b>${rec.macros.f} g</b></div>` : ''}</div>` : ''}
+      ${rec.health ? `<p class="rread-health">${esc(rec.health)}</p>` : ''}
+      ${ing.length ? `<div class="label">Ingredients</div><ul class="rread-ing">${ing.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${steps.length ? `<div class="label">How to make it</div><ol class="rread-steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+      <button class="ghost" id="rEdit" type="button" style="width:100%;margin-top:22px">EDIT RECIPE</button>`;
+    PhotoSlot.mount($('rPhoto'), 'recipe-' + rec.id, { editable: false, builtIn: rec.pack ? (p => () => RecipePack.image(p))(rec.pack) : null });
+    if (!$('recipePage').classList.contains('open')) openPage('recipePage');
+    onClose.recipePage = () => finishRecipe();
+  }
+  function openRecipe(id, edit) {
+    const ex = id ? S.recipes.find(r => r.id === id) : null;
+    if (ex && !edit) return readRecipe(ex);
+    persisted = !!ex;
     rec = ex ? JSON.parse(JSON.stringify(ex)) : { id: RisenDB.uid(), category: curCat, name: '', ingredients: [], method: '', created: new Date().toISOString() };
     rec.method = rec.method || ''; rec.ingText = lines(rec);
     $('recipeTitle').textContent = ex ? 'Recipe' : 'New recipe';
@@ -210,7 +228,7 @@ const Meals = (() => {
       if (r && r.pack && !r.edited) { r.edited = true; RisenDB.saveRecipe(r).catch(() => {}); }
     })(rec.id) : undefined;
     PhotoSlot.mount($('rPhoto'), 'recipe-' + rec.id, { editable: true, swap: true, onChange: mine, builtIn: rec.pack ? (p => () => RecipePack.image(p))(rec.pack) : null });
-    openPage('recipePage'); $('recipeBody').querySelectorAll('textarea.grow').forEach(grow);
+    if (!$('recipePage').classList.contains('open')) openPage('recipePage'); $('recipeBody').querySelectorAll('textarea.grow').forEach(grow);
     onClose.recipePage = () => finishRecipe();
     if (!ex) setTimeout(() => $('rName').focus(), 320);
   }
@@ -225,6 +243,7 @@ const Meals = (() => {
   $('recipeBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'rName') { e.preventDefault(); e.target.blur(); } });
   $('recipeBody').addEventListener('click', async e => {
     const t = e.target.closest('button'); if (!t || !rec) return;
+    if (t.id === 'rEdit') { $('recipeBody').scrollTop = 0; return openRecipe(rec.id, true); }
     if (t.id === 'rMove') {
       await saveRec.flush();
       if (!persisted) return toast('Add a name first');

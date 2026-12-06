@@ -1413,3 +1413,9 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 .dayrow .wdm .m,.dayrow .wdm .m.lbl{font-size:40px;line-height:.92}
 .dayrow.rest .wdm .s{font-size:28px}
 .dayrow .wdm .m:not(.lbl){font-size:30px;overflow-wrap:normal}
+/* `2026-12-06.26` recipe READ view */
+.rread-name{margin:18px 0 6px;font-family:var(--ital);font-style:italic;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase}
+.rread-health{margin:10px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
+.rread-ing,.rread-steps{margin:6px 0 0;padding-left:22px;font-size:16px;line-height:1.5}
+.rread-ing li,.rread-steps li{margin:6px 0}
+.rread-ing li::marker,.rread-steps li::marker{color:var(--volt)}
