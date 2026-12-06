@@ -129,7 +129,7 @@ const RecipePack = (() => {
 //   and it plays for that whole opening. Clips in assets/intro/ come by themselves like the exercise clips (no release; over 8 MB is skipped).
 //   With no internet, or before they were downloaded, only bg.mp4 is in the draw. The video starts on assets/bg.mp4 straight from index.html (`.123`); this only swaps the src when an extra clip is picked.
 const IntroMedia = (() => {
-  const F = RepoFolder({ dir: 'assets/intro', cache: 'risen.intro', fallback: listFallback('assets/intro'), pick(rows) {
+  const F = RepoFolder({ dir: 'assets/intro', cache: 'risen.intro', deep: true, fallback: listFallback('assets/intro'), pick(rows) {
     const want = {};
     for (const r of rows) { const n = mediaName(r.name); if (!n || (n.ext !== 'mp4' && n.ext !== 'mov') || r.size > 8 * 1024 * 1024 || want[n.base]) continue; want[n.base] = { name: r.name, path: r.name, sha: r.sha, type: MEDIA_TYPES[n.ext] }; }
     return want;

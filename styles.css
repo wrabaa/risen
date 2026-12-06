@@ -80,7 +80,7 @@
   #app{background:var(--bg-grad),var(--bg)}
   .view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
     padding:var(--topb) 20px var(--tabspace);
-    -webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--topb) - 12px),#000 calc(var(--topb) + 4px));mask-image:linear-gradient(to bottom,transparent calc(var(--topb) - 12px),#000 calc(var(--topb) + 4px))}   /* content that scrolls up fades out under the top bar */
+}   /* `2026-12-06.32` no mask-image on the scrolling page any more (a known cause of taps landing beside the finger on iPhone): the top bar itself covers the content with the background colour and a soft fade, see `.tbar` in styles-2.css */   /* content that scrolls up fades out under the top bar */
   .view[hidden]{display:none}
   .tab[hidden]{display:none}
   .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

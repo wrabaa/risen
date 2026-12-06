@@ -203,7 +203,8 @@ const Meds = (() => {
   const saveMed = debounce(async () => {
     if (!med || problem()) return;
     try {
-      const rec = normalized(); await RisenDB.saveMed(rec); persisted = true; if (med) await moveTicks();
+      const rec = normalized(); if (String(rec.id).startsWith('coach-')) rec.edited = true;      // `2026-12-06.32` a coach supplement the student changed is his: a new coach file leaves it alone
+      await RisenDB.saveMed(rec); persisted = true; if (med) await moveTicks();
       S.meds = S.meds.some(x => x.id === rec.id) ? S.meds.map(x => x.id === rec.id ? rec : x) : [...S.meds, rec];
       flashSaved();
     } catch (err) { toast(err.message); }

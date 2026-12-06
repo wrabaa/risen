@@ -80,6 +80,8 @@
     readyBackup=null;
     let blob, file; try{ ({blob,file}=await buildBackup()); }
     catch(e){ toast('Backup not saved: '+e.message); return; }
+    // `2026-12-06.32` a very big backup (many own clips / photos) can crash Safari when it is restored: say so before saving it
+    if(blob&&blob.size>150*1048576&&!(await ask({title:'Very big backup',text:'This backup is '+Math.round(blob.size/1048576)+' MB. Restoring a file this big can make Safari close. Delete some of your own exercise clips or photos to make it smaller, or save it anyway.',ok:'SAVE ANYWAY'}))) return;
     const name=file.name;
     if(canShareFile(file)){ // iPhone: Save to Files
       const r=await shareBackup(file);

@@ -457,7 +457,7 @@ const Classes = (() => {
     if (dayKey(new Date()) !== lastDay) {                       // a new day began while the app was open: today moves on by itself
       if (quiet) { if (mode === 'day') viewDay = isoDay(new Date()); render(); } else lastDay = dayKey(new Date());
     } else if (quiet && mode === 'day' && viewDay === isoDay(new Date()) && nowMinutes() !== lastMin) render();      // live timing: every minute
-    const s = sig(); if (s !== lastSig) { lastSig = s; if (!$('view-home').hidden) renderHome(); }
+    const s = sig(); if (s !== lastSig) { lastSig = s; if (!$('view-home').hidden) (typeof tickHome === 'function' ? tickHome() : renderHome()); }   // `2026-12-06.32` only the Classes card is redrawn (tickHome redraws a clock card only when what it says changed), not all of Home
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else tick(); });
   addEventListener('pagehide', flush);

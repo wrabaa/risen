@@ -208,7 +208,7 @@
 
   /* THE SHARED TOP BAR (.66): the same bar on every tab: R mark · title (Oswald, same size everywhere) · profile button. Fixed, never scrolls,
      the same box on every tab (the touches pass through it to the page below). Under it, .subline = what each tab had at the top (date, WEEK...). */
-  .tbar{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--topb);padding:calc(env(safe-area-inset-top) + 4px) 20px 0;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+  .tbar{position:absolute;z-index:4;top:0;left:0;right:0;height:calc(var(--topb) + 4px);background:linear-gradient(to bottom,var(--bg-top) calc(100% - 16px),transparent);padding:calc(env(safe-area-inset-top) + 4px) 20px 0;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
   .tbar>*{height:44px}
   .tb-mark{width:auto;height:24px;margin:10px 0 0;opacity:.95;flex:none}
   .tbar h1{flex:1;min-width:0;margin:0;line-height:44px;height:44px;font-family:Oswald,sans-serif;font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

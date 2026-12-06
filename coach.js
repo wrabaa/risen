@@ -355,12 +355,14 @@ const Coach = (() => {
       for (const d of days) data.days[d].forEach(x => { if (x && AL[x.exerciseId]) x.exerciseId = AL[x.exerciseId]; });
       for (const d of days) clean[d] = data.days[d].filter(x => { const ok = x && x.exerciseId && (known.size < 2 || known.has(x.exerciseId) || String(x.exerciseId).startsWith('lib-')); if (!ok) skipped++; return ok; });
       if (nEx) await Gym.loadDays(clean, data.labels && typeof data.labels === 'object' ? data.labels : {});          // `2026-12-04.6` optional day names
+      let keptOwn = 0;
       for (const s of supps) {                                                         // id 'coach-<id>': a newer file from the same coach updates the same supplement
         const id = 'coach-' + String(s.id || s.name).replace(/\|/g, '-'), old = S.meds.find(m => m.id === id);
         const rec = { id, name: String(s.name).trim(), dose: String(s.dose || '').trim(), times: [...new Set(s.times.filter(t => /^\d\d:\d\d$/.test(t)))].sort(),
           freq: s.freq === 'weekly' || s.freq === 'days' ? s.freq : 'daily', days: s.freq === 'daily' ? [] : (Array.isArray(s.days) ? s.days.filter(n => n >= 1 && n <= 7) : []),
           food: s.food || 'any', notes: String(s.notes || '').trim(), paused: old ? !!old.paused : false, created: old ? old.created : new Date().toISOString() };
         if (!rec.times.length) continue;
+        if (old && old.edited) { keptOwn++; continue; }                // `2026-12-06.32` the student changed this one himself: keep his version
         if (rec.freq !== 'daily' && !rec.days.length) rec.freq = 'daily';
         if (old) {                                                       // `2026-12-06.12` a dose already taken today follows a changed time (no double dose)
           const today = dayKey(new Date()), taken = (old.times || []).filter(t => !rec.times.includes(t) && S.medlogs.some(l => l.id === `${id}|${today}|${t}`));
@@ -371,7 +373,7 @@ const Coach = (() => {
         const i = S.meds.findIndex(m => m.id === id); if (i >= 0) S.meds[i] = rec; else S.meds.push(rec);
       }
       if (typeof renderHome === 'function') renderHome();
-      toast(skipped ? `Loaded (${skipped} unknown exercise${skipped === 1 ? '' : 's'} left out)` : 'Program loaded ✓');
+      toast((skipped ? `Loaded (${skipped} unknown exercise${skipped === 1 ? '' : 's'} left out)` : 'Program loaded ✓') + (keptOwn ? ` · ${keptOwn} supplement${keptOwn === 1 ? '' : 's'} you changed kept` : ''));
     } catch (e) { toast('Could not load: ' + e.message); }
   }
   if ($('loadCoachBtn')) {

@@ -9,6 +9,16 @@ function listFallback(dir) {
     return j.files.filter(f => f && typeof f.path === 'string' && typeof f.sha === 'string').map(f => ({ type: 'file', path: f.path, name: f.path.slice(f.path.lastIndexOf('/') + 1), sha: f.sha, size: Number(f.size) || 0 }));
   };
 }
+// `2026-12-06.32` ONE ask to GitHub's tree for every deep folder (exercises, meals, intro, baking): the answer is shared for 60 s,
+// so a round costs one of the 60 asks an hour instead of one per folder.
+let treeAsk = null, treeAt = 0;
+function repoTree(url) {
+  if (!treeAsk || Date.now() - treeAt > 60000) {
+    treeAt = Date.now();
+    treeAsk = fetch(url, { cache: 'no-store', headers: { accept: 'application/vnd.github+json' } }).then(t => t.ok ? t.json() : null).catch(() => null);
+  }
+  return treeAsk;
+}
 function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) {
   const API = 'https://api.github.com/repos/wrabaa/risen/contents/' + dir, DIR = dir + '/';
   const TREE = 'https://api.github.com/repos/wrabaa/risen/git/trees/main?recursive=1';      // deep folders (.105): ONE ask lists the folder AND its subfolders
@@ -75,8 +85,8 @@ function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) 
       let rows = null;                                                // { type:'file', name (the file's own name), path (inside the folder, "chest/chest-press.mp4"), sha, size }
       if (deep) {                                                     // the whole repo tree in one answer; keep what sits under this folder, however deep
         try {
-          const t = await fetch(TREE, { cache: 'no-store', headers: { accept: 'application/vnd.github+json' } });
-          if (t.ok) { const j = await t.json(); if (j && Array.isArray(j.tree) && !j.truncated) rows = j.tree.filter(x => x && x.type === 'blob' && String(x.path).startsWith(DIR)).map(x => ({ type: 'file', path: x.path.slice(DIR.length), name: x.path.slice(x.path.lastIndexOf('/') + 1), sha: x.sha, size: x.size })); }
+          const j = await repoTree(TREE);
+          { if (j && Array.isArray(j.tree) && !j.truncated) rows = j.tree.filter(x => x && x.type === 'blob' && String(x.path).startsWith(DIR)).map(x => ({ type: 'file', path: x.path.slice(DIR.length), name: x.path.slice(x.path.lastIndexOf('/') + 1), sha: x.sha, size: x.size })); }
         } catch (e) {}
       }
       let fromFallback = false;                                       // .127: a list from the fallback may be incomplete: it never deletes what is already on the phone
