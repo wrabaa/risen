@@ -165,17 +165,6 @@
           <button type="button" class="mbtn" data-music="next" aria-label="Next song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg></button></div>
         <div class="mbar"><i style="width:${pct}%"></i></div><div class="mtimes"><span class="mpos">${fmtT(m.pos)}</span><span>${m.dur?fmtT(m.dur):''}</span></div></div>`;
     }},
-    {title:'Supplements', tap:'meds', html(){ // the whole tile opens the SUPPLEMENTS tab (meds.js)
-      if(typeof Meds==='undefined') return '';
-      const s=Meds.homeInfo();
-      if(!s.hasMeds) return `<div><div class="wname">Nothing added yet</div><div class="sub">Add them in Supplements</div></div><button class="ghost" data-tab="meds">ADD</button>`;
-      if(!s.total) return `<div><div class="wname">No doses today</div><div class="sub">Nothing scheduled</div></div>`;
-      // the next dose only: its box photo on the left (the shared picture layout), name and time, and the taken/total count
-      const p=s.pick, when=!p?'':s.kind==='due'?p.t+' · due':s.kind==='later'?'At '+p.t:s.kind==='tomorrow'?'Tomorrow · '+p.t:'Earlier today · '+p.t;
-      const count=`<div class="tcount"><span data-count="${s.taken}">${s.taken}</span><small>/${s.total}</small></div>`;
-      if(!p) return `<div><div class="wname ok">All done today ✓</div></div>${count}`;
-      return picRow(`<div class="tpic" data-mphoto="${esc(p.m.id)}">${Meds.thumbHtml(p.m.id)}</div>`,`<div class="wname">${esc(p.m.name)}</div><div class="sub">${esc(when)}</div>`,count);
-    }},
     {title:'Water', tap:'water', cls:'water', html(){       // tap anywhere on the tile = one more glass (250 ml); − takes the last one back; the gear sets the goal
       const g=waterToday(), goal=waterGoal(), L=g*GLASS_L, shown=Math.min(g,goal), extra=Math.max(0,g-goal);
       // one small glass per glass of the goal (lime = drunk, outline = still to go); wrapped into evenly filled rows when they do not fit on one line; over the goal: +N at the end
@@ -190,6 +179,17 @@
       const list=coffeeMonth(), total=list.reduce((n,c)=>n+(Number(c.price)||0),0), month=new Date().toLocaleDateString('en-GB',{month:'long'});
       const pic=`<div class="tpic">${coffeePic?'<img alt="" src="assets/coffee.png">':'<svg class="icon" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>'}</div>`;
       return picRow(pic,`<div class="big">$<span data-count="${total}" data-dec="2" data-fix="2">${total.toFixed(2)}</span></div><div class="sub">${list.length} ${list.length===1?'cup':'cups'} · ${month}</div>`,'',`<div class="wtools"><button type="button" class="wminus" data-coffee="minus" aria-label="Delete the last drink"${list.length?'':' disabled'}>&minus;</button><button type="button" class="wgear" data-coffee="goal" aria-label="Coffee name and price"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>`);
+    }},
+    {title:'Supplements', tap:'meds', html(){ // the whole tile opens the SUPPLEMENTS tab (meds.js)
+      if(typeof Meds==='undefined') return '';
+      const s=Meds.homeInfo();
+      if(!s.hasMeds) return `<div><div class="wname">Nothing added yet</div><div class="sub">Add them in Supplements</div></div><button class="ghost" data-tab="meds">ADD</button>`;
+      if(!s.total) return `<div><div class="wname">No doses today</div><div class="sub">Nothing scheduled</div></div>`;
+      // the next dose only: its box photo on the left (the shared picture layout), name and time, and the taken/total count
+      const p=s.pick, when=!p?'':s.kind==='due'?p.t+' · due':s.kind==='later'?'At '+p.t:s.kind==='tomorrow'?'Tomorrow · '+p.t:'Earlier today · '+p.t;
+      const count=`<div class="tcount"><span data-count="${s.taken}">${s.taken}</span><small>/${s.total}</small></div>`;
+      if(!p) return `<div><div class="wname ok">All done today ✓</div></div>${count}`;
+      return picRow(`<div class="tpic" data-mphoto="${esc(p.m.id)}">${Meds.thumbHtml(p.m.id)}</div>`,`<div class="wname">${esc(p.m.name)}</div><div class="sub">${esc(when)}</div>`,count);
     }},
     {title:'Try today', tap:'try', cls:'tryit', show(){ return typeof Meals!=='undefined'&&!!Meals.tryInfo(); }, html(){      // one recipe with a picture, picked when the app opens; the whole card opens it (meals.js: tryInfo / openTry)
       const t=Meals.tryInfo(); if(!t) return '';
@@ -289,9 +289,49 @@
     homeDay=dayKey(new Date());
     if(!Music.state().ready) Music.load();                                 // (the songs, both Homes)
     $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;      // the entrance animation plays once, not at every refresh
+    applyOrder();
     $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join('');
     if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));                                  // the box photos on the SUPPLEMENTS tile (same loader as the Supps tab)
   }
+  // `2026-12-06.40` (Siza) MOVE THE HOME CARDS: HOLD a card (0.45 s) until it lifts, drag it up / down, let go. The order is per phone (setting `homeOrder`,
+  // card titles); the numbers follow the new order. A quick tap still works as before (a drag never adds a glass / a coffee); scrolling is untouched.
+  const TILE_DEF=TILES.map(t=>t.title);
+  function applyOrder(){
+    const o=(S.settings.homeOrder||[]).filter(x=>TILE_DEF.includes(x)); if(!o.length) return;
+    const full=[...o]; TILE_DEF.forEach((x,i)=>{ if(full.includes(x)) return; const prev=TILE_DEF.slice(0,i).reverse().find(y=>full.includes(y)); full.splice(prev?full.indexOf(prev)+1:0,0,x); });     // a card new to this phone keeps its place
+    TILES.sort((a,b)=>full.indexOf(a.title)-full.indexOf(b.title));
+  }
+  (function TileDrag(){
+    const box=$('tiles'), view=$('view-home'); let tm=null, el=null, sx=0, sy=0, grab=0, ty=0, eatClick=false, lastY=0, roll=null;
+    const stop=()=>{ clearTimeout(tm); tm=null; };
+    box.addEventListener('touchstart',e=>{
+      if(el||e.touches.length!==1) return; const card=e.target.closest('#tiles > article'); if(!card||e.target.closest('input,textarea,select')) return;
+      const t=e.touches[0]; sx=t.clientX; sy=t.clientY; stop();
+      tm=setTimeout(()=>{ tm=null; el=card; const r=el.getBoundingClientRect(); grab=sy-r.top; ty=0; lastY=sy; el.classList.add('dragging'); document.body.classList.add('tiledrag'); try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){} },450);
+    },{passive:true});
+    const place=y=>{
+      const nat=el.getBoundingClientRect().top-ty; ty=(y-grab)-nat; el.style.transform=`translateY(${ty}px) scale(1.02)`;
+      const sib=[...box.children].filter(x=>x!==el), mid=y-grab+el.offsetHeight/2;
+      let before=null; for(const x of sib){ const r=x.getBoundingClientRect(); if(mid<r.top+r.height/2){ before=x; break; } }
+      if(before!==el.nextElementSibling&&!(before===null&&el===box.lastElementChild)){ box.insertBefore(el,before); const n2=el.getBoundingClientRect().top-ty; ty=(y-grab)-n2; el.style.transform=`translateY(${ty}px) scale(1.02)`; }
+    };
+    const edge=()=>{ cancelAnimationFrame(roll); roll=null; if(!el) return; const h=innerHeight, d=lastY<140?-(140-lastY)/8:lastY>h-170?(lastY-(h-170))/8:0; if(!d) return; view.scrollTop+=d; place(lastY); roll=requestAnimationFrame(edge); };
+    box.addEventListener('touchmove',e=>{
+      const t=e.touches[0];
+      if(tm&&(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)) stop();        // moved first = a scroll or a swipe, not a hold
+      if(!el) return; e.preventDefault(); e.stopPropagation(); lastY=t.clientY; place(lastY); if(!roll) roll=requestAnimationFrame(edge);
+    },{passive:false});
+    const drop=e=>{
+      stop(); if(!el) return; if(e){ e.stopPropagation(); } cancelAnimationFrame(roll); roll=null;
+      const vis=[...box.children].map(x=>x.dataset.tile); let k=0; const full=TILES.map(t=>vis.includes(t.title)?vis[k++]:t.title);
+      el.style.transform=''; el.classList.remove('dragging'); el=null; document.body.classList.remove('tiledrag'); eatClick=true; setTimeout(()=>eatClick=false,400);
+      S.settings.homeOrder=full; RisenDB.setSetting('homeOrder',full).catch(er=>toast('Could not save: '+er.message));
+      applyOrder(); $('tiles').classList.add('still'); $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join(''); if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));
+    };
+    box.addEventListener('touchend',drop); box.addEventListener('touchcancel',drop);
+    box.addEventListener('click',e=>{ if(eatClick){ e.stopPropagation(); e.preventDefault(); eatClick=false; } },true);
+    box.addEventListener('contextmenu',e=>{ if(el||tm) e.preventDefault(); });
+  })();
   function renderHome(){
     if(typeof Profile!=='undefined') Profile.avatars();
     drawHome();
