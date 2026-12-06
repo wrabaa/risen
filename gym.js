@@ -377,8 +377,8 @@ const Gym = (() => {
   // ================= The workout in progress (logger) =================
   const draft = () => S.settings.activeSession || null;
   // `2026-12-06.16` a failed save is never silent: the app shows a message (app.js 'risen-db' savefail)
-  const saveDraft = () => RisenDB.setSetting('activeSession', S.settings.activeSession || null)
-    .catch(e => { console.error(e); try { dispatchEvent(new CustomEvent('risen-db', { detail: 'savefail' })); } catch (x) {} });
+  const saveDraft = () => (S.settings.activeSession && (S.settings.activeSession.lastAt = new Date().toISOString()), RisenDB.setSetting('activeSession', S.settings.activeSession || null)
+    .catch(e => { console.error(e); try { dispatchEvent(new CustomEvent('risen-db', { detail: 'savefail' })); } catch (x) {} }));
   const saveDraftSoon = debounce(saveDraft, 400);
 
   function topSet(sets) { return sets.reduce((a, b) => (num(b.kg) ?? 0) > (num(a.kg) ?? 0) || ((num(b.kg) ?? 0) === (num(a.kg) ?? 0) && (num(b.reps) ?? 0) > (num(a.reps) ?? 0)) ? b : a); }
@@ -542,29 +542,43 @@ const Gym = (() => {
     }
   });
 
-  async function finish() {
+  let finishing = false;                                     // `2026-12-06.18` a second tap while saving does nothing
+  async function finish() { if (finishing) return; finishing = true; try { await finishNow(); } finally { finishing = false; } }
+  async function finishNow() {
     const d = draft();
     const all = d.exercises.flatMap(e => e.sets), doneN = all.filter(s => s.done).length;
     if (!doneN) { if (await ask({ title: 'Nothing to save', text: 'No sets are ticked. Discard this workout?', ok: 'DISCARD', danger: true, cancel: 'Keep going' })) { S.settings.activeSession = null; await saveDraft(); Rest.stop(); renderGym(); } return; }
     if (doneN < all.length && !(await ask({ title: 'Finish anyway?', text: "Unchecked sets won't be saved.", ok: 'FINISH' }))) return;
+    // `2026-12-06.18` a typo like 800 kg would become "Last time" for good: ask first
+    const big = all.filter(s => s.done && ((num(s.kg) || 0) > 500 || (num(s.reps) || 0) > 100));
+    if (big.length && !(await ask({ title: 'Check your numbers', text: big.map(s => fmtN(s.kg) + ' kg × ' + fmtN(s.reps)).join(', ') + ' looks too big. Save anyway?', ok: 'SAVE ANYWAY', cancel: 'Fix it' }))) return;
+    // `2026-12-06.18` left open for hours (overnight): end it at the last ticked set, not now
+    let endAt = null;
+    if (d.lastAt && Date.now() - new Date(d.lastAt) > 3 * 3600e3) {
+      const t = new Date(d.lastAt), when = t.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + t.toTimeString().slice(0, 5);
+      if (!(await ask({ title: 'Workout left open', text: 'Your last set was ' + when + '. It will be saved as ending then.', ok: 'SAVE' }))) return;
+      endAt = d.lastAt;
+    }
     const entries = d.exercises.map(e => e.cardio
       ? (e.sets[0] && e.sets[0].done ? { exerciseId: e.exerciseId, sets: [], min: pos(e.sets[0].min), speed: pos(e.sets[0].speed), incline: pos(e.sets[0].incline) } : null)
       : { exerciseId: e.exerciseId, sets: e.sets.filter(s => s.done).map(s => ({ kg: num(s.kg) ?? 0, reps: num(s.reps) ?? 0 })) })
       .filter(e => e && (e.sets.length || e.min != null));
     const prs = d.exercises.filter(e => !e.cardio && e.sets.some(s => s.done && beats(e.last, s))).map(e => e.exerciseId);       // exercises where a ticked set beat last time
     let ses;
-    try { ses = await RisenDB.logSession({ date: d.date, workoutId: d.workoutId, routineId: d.routineId, name: d.name, extra: d.extra, startedAt: d.startedAt, entries, prs }); }
+    try { ses = await RisenDB.logSession({ date: d.date, workoutId: d.workoutId, routineId: d.routineId, name: d.name, extra: d.extra, startedAt: d.startedAt, finishedAt: endAt, entries, prs }); }
     catch (err) { toast('Could not save the workout. Nothing is lost: tap FINISH WORKOUT again.'); return; }
     S.settings.activeSession = null; Rest.stop();          // `2026-12-06.12` logSession already cleared it in the same save
     await load(); renderHome(); renderGym();
     openSheet(`<h2>Workout done</h2><p>${esc(d.name)}</p>
       <div class="stats"><div><b>${entries.length}</b><span>Exercises</span></div><div><b>${doneN}</b><span>Sets</span></div>
       <div><b>${fmtDur(new Date(ses.finishedAt) - new Date(d.startedAt))}</b><span>Time</span></div></div>
-      <button class="primary" data-sheet="home">BACK TO HOME</button>`, { dismiss: false });
+      ${backupDue() ? '<button class="primary" data-sheet="backup">BACK UP NOW</button><p style="color:var(--muted)">Your last backup is over a week old.</p>' : ''}
+      <button class="${backupDue() ? 'textbtn' : 'primary'}" data-sheet="home">BACK TO HOME</button>`, { dismiss: false });
   }
 
+  const backupDue = () => { const l = S.settings.lastExport; return !l || Date.now() - new Date(l) > 7 * 864e5; };   // `2026-12-06.18`
   function skipSheet() {
-    openSheet(`<h2>Skip today?</h2><p>Pick a reason. A skipped day doesn't break your streak.</p>
+    openSheet(`<h2>Skip today?</h2><p>Pick a reason.</p>
       <div class="chips">${['Sick', 'Travel', 'Family', 'Rest needed'].map(c => `<button type="button" aria-pressed="false" data-chip="${c}">${c}</button>`).join('')}</div>
       <input class="field" id="skipNote" type="text" maxlength="80" placeholder="Other reason (optional)" enterkeyhint="done">
       <button class="primary" data-sheet="doskip">SKIP DAY</button><button class="textbtn" data-sheet="cancel">Cancel</button>`);
@@ -576,7 +590,12 @@ const Gym = (() => {
       <button class="textbtn" data-sheet="cancel">Cancel</button>`);
   }
 
+  let sheetBusy = false;                                     // `2026-12-06.18` double taps on CREATE / COPY / SKIP DAY save once
   $('gymSheetBody').addEventListener('click', async e => {
+    if (sheetBusy) return; sheetBusy = true;
+    try { await sheetClick(e); } finally { sheetBusy = false; }
+  });
+  async function sheetClick(e) {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.chip) { const on = t.getAttribute('aria-pressed') !== 'true'; $('gymSheetBody').querySelectorAll('[data-chip]').forEach(c => c.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); return; }
     if (t.dataset.mchip) { const on = t.getAttribute('aria-pressed') !== 'true'; $('gymSheetBody').querySelectorAll('[data-mchip]').forEach(c => c.setAttribute('aria-pressed', 'false')); t.setAttribute('aria-pressed', on); return; }
@@ -585,6 +604,7 @@ const Gym = (() => {
     switch (t.dataset.sheet) {
       case 'cancel': return closeSheet();
       case 'home': closeSheet(); renderHome(); return show('home');
+      case 'backup': if (typeof doExport === 'function') await doExport(); return;
       case 'doskip': {
         const chip = $('gymSheetBody').querySelector('[data-chip][aria-pressed="true"]'), note = $('skipNote').value.trim();
         const reason = [chip && chip.dataset.chip, note].filter(Boolean).join(': ');
@@ -621,7 +641,7 @@ const Gym = (() => {
         S.exercises.push(ex); closeSheet(); return pick(ex.id);
       }
     }
-  });
+  }
 
   // ================= Rest timer =================
   // The "pong" when the rest time is over: a soft bell made with the phone's own audio (no sound file, so it works offline).
@@ -713,7 +733,7 @@ const Gym = (() => {
   function flush() { return Promise.all([saveDay.flush(), saveNotes.flush(), saveDraftSoon.flush()]).catch(err => toast(err.message)); }
   function dayRolled() {      // a new day started while the app was open: today's row moves on by itself
     if (dayKey(new Date()) === lastDay) return;
-    if (!$('view-gym').hidden && !draft() && !$('gymPage').classList.contains('open')) renderWeek(); else lastDay = dayKey(new Date());
+    if (!$('view-gym').hidden && !draft()) { closeAll(); renderWeek(); } else lastDay = dayKey(new Date());   // `2026-12-06.18` an open day page closes too (no START on yesterday's plan)
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else dayRolled(); keepAwake(); });
   addEventListener('pagehide', flush);

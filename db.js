@@ -272,11 +272,11 @@ const RisenDB = (() => {
   async function undoDose(id) { const db = await open(), t = db.transaction('medlogs', 'readwrite'); t.objectStore('medlogs').delete(id); await done(t); }
 
   // ---- Sessions + per-exercise logs, saved together ----
-  async function logSession({ date, workoutId, routineId, name, extra, startedAt, entries, prs }) {
+  async function logSession({ date, workoutId, routineId, name, extra, startedAt, finishedAt, entries, prs }) {
     const db = await open(), t = db.transaction(['sessions', 'logs', 'settings'], 'readwrite'), at = now();
     t.objectStore('settings').put({ key: 'activeSession', value: null });          // `2026-12-06.12` saved and cleared together: a workout can never be saved twice
     const session = { id: uid(), date, workoutId: workoutId || null, routineId: routineId || null, name: name || '', extra: !!extra,
-      startedAt: startedAt || at, finishedAt: at };
+      startedAt: startedAt || at, finishedAt: finishedAt || at };            // `2026-12-06.18` finishedAt = last tick for a workout left open overnight
     if (prs && prs.length) session.prs = prs;                      // exercise ids where a set beat "Last time" (shows "PR today")
     t.objectStore('sessions').put(session);
     for (const e of entries || []) t.objectStore('logs').put({ id: uid(), exerciseId: e.exerciseId, sessionId: session.id, date, at, sets: e.sets,
