@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.20)
+## Status (release 2026-12-06.21)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -448,6 +448,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.18` audit Release A (data, 8 of 9): FINISH and every gym sheet button (CREATE, COPY, SKIP DAY…) ignore a second tap while saving · a workout whose last tick is 3 h+ old asks "Workout left open" and is saved as ending at the last tick (`lastAt` on the draft, `finishedAt` in logSession) · "Check your numbers" before saving a set over 500 kg or 100 reps · Import is refused during a workout · the old-recipe clean-up runs ONCE (`oldRecipesGone`) · backup file name carries the date (`RISEN-backup-YYYY-MM-DD.json`) · the weekly backup question left the intro tap: a BACK UP NOW button sits on the Workout done sheet when the last backup is 7+ days old (`backupPrompt()` now unused, delete in the cleanup) · a day page open past midnight closes back to the week · Skip sheet no longer promises a streak. Still open from A: delete / edit a saved workout or skip.
 - `2026-12-06.19` audit Release B, batch 1 (gym floor): back on the Gym tab mid-workout keeps your place (`logScroll`, restored again after the page slide) · first time on an exercise, set 1's kg / reps fill the empty (or 0) unticked sets below (`s.filled`) · rest bar stays at 0:00 and counts the extra rest (`+0:12`), stops itself after 10 min · KG / REPS − / + are 44 px (spec; were 38) and the KG column is wider (`1.2fr`) so 102.5 fits at 16 px.
 - `2026-12-06.20` audit Release B, batch 2: after a ✓ the page glides so the NEXT set sits at 40% of the screen, clear of the rest bar (`view-gym.scrollBy`) · "Skip today" link on today's day page under ADD / START (`data-act="skipday"`) · the exercise picture in the running workout is 150 px tall (was up to 260, `#gymLog .pslot-img.fix`), less scrolling · the window is put back if anything shifts it sideways (`scroll` listener at the end of `app.js`; the off-screen sub-pages make the page 750 px wide). Still open from B: Supps ✓ under the tab bar + NEXT UP button, recipe opens to read first, fold finished exercises.
+- `2026-12-06.21` (Siza) GYM week day cards are taller and more visual: 150 px (was 96), the B&W photo covers 72% of the card (was 62%) and is brighter (.95, rest days .6), day names 36 px.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST

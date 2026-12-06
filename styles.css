@@ -1298,14 +1298,14 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .whero.ph .dhimg{object-position:center 25%}
 .mcat .mt{font-family:var(--ital);font-style:italic;font-weight:800;letter-spacing:0;font-size:34px;line-height:1}
 /* `2026-12-04.21` GYM week list in the A style: every day row = a photo card (its kind's B&W photo on the right, fading into the card), names in big italic */
-.dayrow{position:relative;overflow:hidden;min-height:96px;display:flex;align-items:center}
+.dayrow{position:relative;overflow:hidden;min-height:150px;display:flex;align-items:center}   /* `2026-12-06.21` taller (was 96), more photo */
 .dayrow .wrow{position:relative;z-index:1;width:100%}
-.drimg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center 30%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%);opacity:.85}
-.dayrow.rest .drimg{opacity:.45}
+.drimg{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:center 30%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%);opacity:.95}
+.dayrow.rest .drimg{opacity:.6}
 .dayrow.today .drimg{opacity:1;filter:contrast(1.1)}
 .dayrow .wdn{font-family:var(--ital);font-style:italic;font-weight:800;font-size:26px;letter-spacing:0}
-.dayrow .wdm .m,.dayrow .wdm .m.lbl{font-family:var(--ital);font-style:italic;font-weight:800;font-size:30px;letter-spacing:0;line-height:1;text-transform:uppercase}
+.dayrow .wdm .m,.dayrow .wdm .m.lbl{font-family:var(--ital);font-style:italic;font-weight:800;font-size:36px;letter-spacing:0;line-height:1;text-transform:uppercase}
 .dayrow .wdm .s{text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .dayrow.today .wdm .s{text-shadow:none}
 .dayrow.rest .wdm .s{font-family:var(--ital);font-style:italic;font-weight:700;font-size:22px;text-transform:uppercase;color:var(--soft)}
