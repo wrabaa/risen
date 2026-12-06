@@ -55,9 +55,9 @@ No dot-matrix font. Intro = Siza's photo + logo + "STRONGER EVERY DAY" + no ENTE
 
 ## Structure
 Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · MEALS · SUPPS · CLASSES** (+ on me.html a crescent = the DEEN page `qiyam/`, see `2026-12-04.1`). A round profile button (top right of the shared top bar) opens the profile page: SETTINGS · PERSONAL INFO.
-- **HOME** (`app.js`): Hello [name], tiles 01 TRAINING (shortcut to today's gym day),
-  02 SUPPLEMENTS, 03 WATER, 04 COFFEE, 05 TRY TODAY (a recipe card, `.98`), 06 CLASSES, 07 THIS WEEK, 08 STREAK, 09 WEEK SUMMARY (four small rings: workouts · supplements taken/due ·
-  classes attended · water), backup reminder line.
+- **HOME** (`app.js`): greeting (GOOD MORNING + name; on me.html a shuffled B&W portrait), tiles TODAY'S WORKOUT (shortcut to today's gym day),
+  WEEKLY PROGRESS, SUPPLEMENTS, WATER, COFFEE, TRY TODAY (a recipe card, `.98`), CLASSES, MUSIC, WEEK SUMMARY (four big rings: workouts · supplements taken/due ·
+  classes attended · water), backup reminder line. Every card can be minimized (`.114`). The old STREAK tile is gone (`2026-12-04.7`, code removed `.14`).
 - **GYM** (`gym.js`, `library.js`): Week (Mon–Sun, today lime) → Day (+ ADD EXERCISE,
   list, Copy to…, START WORKOUT on today) → Exercise (photo, sets/kg/reps, notes,
   "Last time"). Logging: pre-filled sets, ✓, auto rest timer, finish. History per exercise ID.
@@ -445,7 +445,35 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.15` (Siza) the OLD recipes are DELETED for good on every phone: the first pack's copies (`pack-…`, no `packv`) and every recipe made before the Meals restart (5 Dec 2026), with their photos (`load()` in `app.js`, at every start, so an old backup restored later is cleaned too). The new RISEN pack (`meal-…`, `packv: 2`) and recipes made since stay. The baking book (Magnolia, its own database) is never touched. Tested (old pack + old own gone, new pack + new own kept), no errors. iPhone test pending.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
-## WHERE WE STOPPED (4 Dec 2026, evening — Siza: "almost done, small fine-tunes left, not today")
+## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST
+**Today (6 Dec):** FREEZE = no new features, fine-tuning only (Siza). Done today, in order:
+- Meals content: Book 4 (Taste of Beirut, #43–69) and Book 5 (Lebanese Home Cooking, #70–95) added → 93 RISEN recipes live (no pictures yet for #41–95:
+  Siza makes them; on "push" they go to `assets/RISEN-Meals/IMAGES/` at 1200 px, then `./make-lists.sh` + `python3 make-menu.py`). Desserts skipped for now.
+- `.09` class rows = big photo cards · `.10` 14 new B&W instructor portraits (Cesar, Hanin, Hassan still none) · `.11` backup file always `RISEN-backup.json`.
+- Backup before the review: branch `backup-2026-12-06` (= `.10`; tag push is refused by GitHub's proxy, branch works).
+- FRESH REVIEW by three independent reviewers → project doc `claude/RISEN-REVIEW-2026-12-06.md` (sections A–E). Fixed in three rounds:
+  Round 1 data safety (`.12`) · Round 2 daily bugs (`.13`) · Round 3 cleanup, ~800 lines and 4 files gone (`.14`) · old recipes deleted for good, Magnolia kept (`.15`).
+- Test tools used (not in the repo, rebuild if needed): Playwright at 375 / 390 on me.html + index.html, all tabs + Deen (serve `risen/` and a clone of `wrabaa/noor` as `noor/`
+  side by side, else the Deen page has nothing to load); node + fake-indexeddb for backup round trips.
+
+**Grades (6 Dec, honest):** overall 7.5 / 10 · design 8.5 · code 7 · data safety 8 · speed / offline 8 · testing 5 (Siza DOES test on his iPhone every day, but without a
+written checklist, so "iPhone test pending" piles up) · Home 8.5 · Gym 8 · Supplements 8 · Classes 8.5 · Meals 6 · Deen 8 · Music 7.5 · Coach 6.5.
+
+**Road to 11/10 (agreed order, one step at a time, nothing new before it is planned with Siza):**
+1. **iPhone test checklist**: Claude writes short steps ("do this, expect that"), Siza tests ONE at a time and answers OK / what he saw. Covers every tab, Deen,
+   music on a locked screen, backup → restore, a full workout with rest timer, update arriving while in use. Every OK turns its "iPhone test pending" into tested.
+2. **Leftovers from the review** (doc sections A–E, not done yet): warn before a very big backup (> ~150 MB, many clips); keep a student's own edits to a coach supplement;
+   one shared GitHub tree call for exercises + meals (fewer asks, GitHub limit); Classes / Supplements minute timers redraw only their own card; the `.view` fade
+   `mask-image` (suspect for taps landing off the finger, `.93`) → overlay on `.tbar`; one helper for "one picture per opening, never the last one" (written 7 times);
+   one photo list instead of four hand-kept lists; duplicate helpers (num, fmtN, isCardio, CARDIO_FIELDS, pad, fmtDate); rename the Home portrait class (`.hero` is also the intro);
+   merge the two `.ccard` blocks and the duplicated `.greet` rules; last raw colour codes → named colours; "Rest / Rest day / Day off" one word; tab swipe to reach Deen (Siza to decide).
+3. **Split the two biggest files** (`app.js` 77 KB, `styles.css` 115 KB) into smaller files by job, no visible change, tested tab by tab.
+4. **Meals finished**: pictures for #41–95, then the section plan (Today · Plan · Recipes · Favorites, calorie ring) WITH Siza, then calories (To-do 6).
+5. **Look leftovers**: intro video B&W + new intro clips; Glute Machine picture; more PUSH photos; Supplements hero text size; exercise pictures still in colour (Siza decides).
+6. **Gather RISEN on the Mac** (Siza asked): collect every RISEN file / folder, keep the originals, delete what is not needed (list to Siza first).
+7. Then **RISEN 1.0** (tag the release), and later the native app (Capacitor, App Store) — Baking (Magnolia) may become its own app, only for Siza.
+
+## EARLIER STOP (4 Dec 2026, evening — Siza: "almost done, small fine-tunes left, not today")
 - New look (design A, B&W + lime + italic) is on EVERY page: Home, Gym (week + day), Supplements, Meals, Classes, Day Off. Live = `2026-12-04.40` + Day Off pictures 4–5.
 - Photo counts: Home shuffle 31 · Gym push 4 / pull 6 / rest 8 · Classes 8 · Day Off 5 (tall B&W) · Supplements top = all gym photos.
 - Siza adds his supplement BOX photos himself on the phone (cropped in chat). They are PRIVATE: never put box photos or medicine names in the repo (it is public).
@@ -621,8 +649,9 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   My stats = this calendar month. The tab always opens on today, scrolled to the live/next class.
 
 **MEALS**
-- 5 fixed categories. Ingredients stored as objects `{text}` so grams/kcal can be added
-  later without breaking recipes. Calories/barcode come later, planned in small steps.
+- 7 fixed categories since `2026-12-05.2` (breakfast, lunch, dinner, salads, snacks, desserts, drinks). Ingredients stored as objects `{text}` so grams/kcal can be added
+  later without breaking recipes. RISEN recipes come from `assets/RISEN-Meals/recipes.json` (USDA numbers, kcal + P/C/F per serving; built book by book in the planner chat
+  from Siza's cookbooks; rules: no pork, no alcohol (wine / wine vinegar / balsamic → apple cider vinegar), vanilla extract always flagged). Calories/barcode come later, planned in small steps.
 
 ## How we work (important)
 - **Both Homes (Siza's rule, `.115`):** from now on EVERYTHING is built for both Homes (friends' `index.html` and Siza's `me.html`) unless Siza says "only for me" (then the tile gets `only:'me'`). Shared code (gym, stills, music, minimize…) already reaches both.
