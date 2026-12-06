@@ -461,6 +461,17 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.31` SPLIT the two biggest files, NO visible change: `app.js` (77 KB) → `app.js` (data + Home) · `app-nav.js` (tabs, swipe, pull, ENTER, role) · `app-settings.js` (Settings, reset, backup, updates, install); `styles.css` (115 KB) → `styles.css` · `styles-2.css` · `styles-3.css`. Same code, same order, cut only between whole sections; all six in `CORE`; `index.html` (→ `make-me.sh`) and `qiyam/index.html` load them in order. A NEW app-shell function goes in the part of its job. Checked: screenshots of me.html, index.html and the Deen page are pixel-identical before / after; all tests pass, no errors.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
+## WHERE WE STOPPED (6 Dec 2026, night, live `2026-12-06.31`) — READ THIS FIRST
+- Deep audit (6 reviewers + judge) → project docs `claude/RISEN-BOARD-MEETING-2026-12-06.md` + `claude/RISEN-AUDIT-VERDICT-2026-12-06.md`. ALL its 🔴 and 🟡 items are fixed (`.16`–`.29`),
+  a second reviewer checked tonight's releases (4 small 🟡 fixed in `.29`). Cleanup `.30`, split `.31` (pixel-identical).
+- **NEXT, in order:** (1) Siza runs `IPHONE-TESTS.md` (repo root) one test at a time, Claude fixes what he reports · (2) engine leftovers: one shared GitHub tree call
+  (exercises + meals + intro; skip the intro folder while `list.json` is empty), Supps / Classes minute timers redraw only their own card, a warning before a backup over ~150 MB,
+  keep a student's own edits to coach supplements, the `.view` mask-image suspect · (3) small code leftovers: one helper for "one picture per opening, never the last one",
+  one photo list, `fmtDate` x2 (different inputs!), duplicate `typing()` / `overlay()` in app-nav.js, `risen-baking` opened by two pieces of code, raw colour codes,
+  "Rest / Rest day / Day off" one word · (4) optional: fold finished exercises in a workout (after Siza tries `.31` at the gym) · (5) then content (Meals plan, look leftovers),
+  the ONE Fable review, RISEN 1.0.
+- Privacy note for Siza to decide: GitHub Pages serves every file of this public repo, including this CLAUDE.md and the planning .md files (health / family notes).
+
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST
 **Today (6 Dec):** FREEZE = no new features, fine-tuning only (Siza). Done today, in order:
 - Meals content: Book 4 (Taste of Beirut, #43–69) and Book 5 (Lebanese Home Cooking, #70–95) added → 93 RISEN recipes live (no pictures yet for #41–95:
