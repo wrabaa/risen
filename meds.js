@@ -117,7 +117,8 @@ const Meds = (() => {
       if (due) pill = '<span class="livepill">TIME TO TAKE</span>';
     }
     return `<div class="card nextup${due ? ' due' : ''}">${media}<div class="nu-top"><span class="nu-label">NEXT UP</span><span class="nu-count"><span data-count="${taken}">${taken}</span>/${total}</span></div>
-      <div class="nu-info">${pill}<div class="nu-name${complete ? ' ok' : ''}">${title}</div>${sub ? `<div class="nu-sub">${sub}</div>` : ''}</div></div>`;
+      <div class="nu-info">${pill}<div class="nu-name${complete ? ' ok' : ''}">${title}</div>${sub ? `<div class="nu-sub">${sub}</div>` : ''}
+      ${pick && !complete ? `<button class="primary nu-take" data-dose="${esc(pick.id)}">✓ TAKE</button>` : ''}</div></div>`;   // `2026-12-06.25` take it right here, at the top (the dose cards' ✓ can sit under the tab bar)
   }
 
   function render() {

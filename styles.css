@@ -1402,3 +1402,14 @@ body.deenon #tbar{display:none}
 /* `2026-12-06.13` every sheet can scroll inside its dim layer (SAVE never sits under the keyboard on SE / iPhone X); while typing it starts near the top */
 .sheet-wrap{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
+/* `2026-12-06.25` NEXT UP card: one ✓ TAKE button for the dose it shows */
+.nextup .nu-take{margin-top:14px;width:100%}
+/* `2026-12-06.25` (Siza) gym week cards: the weekday alone in the TOP-left corner, the day name / muscles at the BOTTOM-left, both bigger */
+.dayrow{padding:16px 18px}
+.dayrow .wrow{position:static}
+.dayrow .wrow>*{position:relative;z-index:1}
+.dayrow .wrow>.wdn{position:absolute;top:14px;left:18px;z-index:1;font-size:36px;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.dayrow.today .wdn{text-shadow:none}
+.dayrow .wdm .m,.dayrow .wdm .m.lbl{font-size:40px;line-height:.92}
+.dayrow.rest .wdm .s{font-size:28px}
+.dayrow .wdm .m:not(.lbl){font-size:30px;overflow-wrap:normal}
