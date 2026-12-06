@@ -471,7 +471,14 @@ written checklist, so "iPhone test pending" piles up) · Home 8.5 · Gym 8 · Su
 4. **Meals finished**: pictures for #41–95, then the section plan (Today · Plan · Recipes · Favorites, calorie ring) WITH Siza, then calories (To-do 6).
 5. **Look leftovers**: intro video B&W + new intro clips; Glute Machine picture; more PUSH photos; Supplements hero text size; exercise pictures still in colour (Siza decides).
 6. **Gather RISEN on the Mac** (Siza asked): collect every RISEN file / folder, keep the originals, delete what is not needed (list to Siza first).
-7. Then **RISEN 1.0** (tag the release), and later the native app (Capacitor, App Store) — Baking (Magnolia) may become its own app, only for Siza.
+7. **FABLE FINAL REVIEW, ONE TIME ONLY, at the very end** (Siza, 6 Dec): Fable costs Siza a lot, so it is opened ONCE, and ONLY when Claude tells him "now is the time":
+   after the guided iPhone tests, the file split, the Meals section and the content are all done. Fable gets the whole code, finds what we missed, Claude fixes it.
+8. Then **RISEN 1.0** (tag the release), and later the native app (Capacitor, App Store) — Baking (Magnolia) may become its own app, only for Siza.
+
+**Pace (Siza, 6 Dec): no rush, until at least the end of December.** Content keeps coming every day, one set at a time, pushed the same way:
+Meals book by book (more books after #95, then pictures; desserts later), the remaining exercise clips / stills, and the 41 free-weight exercises of `PLANNED.md`
+(only when Siza says GO). Rule: never spaghetti. Every addition goes in the way the app already works (fixed ids, repo folders, `make-lists.sh`, one release note);
+no quick hacks, no shortcuts that would undo the cleanup of 6 Dec.
 
 ## EARLIER STOP (4 Dec 2026, evening — Siza: "almost done, small fine-tunes left, not today")
 - New look (design A, B&W + lime + italic) is on EVERY page: Home, Gym (week + day), Supplements, Meals, Classes, Day Off. Live = `2026-12-04.40` + Day Off pictures 4–5.
