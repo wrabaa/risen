@@ -126,7 +126,7 @@ const Classes = (() => {
 
   // ---- a day: header, filter, weekday strip, timeline ----
   function dayHtml() {
-    const d = viewDay, tIso = isoDay(new Date()), isToday = d === tIso, date = weekDays()[d - 1];
+    const d = viewDay, tIso = isoDay(new Date()), isToday = d === tIso, date = new Date(); date.setDate(date.getDate() + ((d - tIso + 7) % 7));      // `2026-12-06.13` another weekday = its COMING date, never a past one
     const meta = todayText(date);      // `2026-12-06.3` the app's one date format
     const weekBtn = `<button type="button" class="ghost sm" data-act="week">WEEK</button>`;
     const n = isToday && S.classes.length ? next() : { none: true };

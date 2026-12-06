@@ -81,7 +81,10 @@ function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) 
       }
       let fromFallback = false;                                       // .127: a list from the fallback may be incomplete: it never deletes what is already on the phone
       if (!rows) {                                                    // flat listing of the folder itself (recipes; and the fallback when the tree could not be read)
-        try {
+        // `2026-12-06.13` a DEEP folder whose tree could not be read tries its own complete list first (list.json: every subfolder, real shas):
+        // the flat GitHub listing only sees the top level, so subfolder pictures (clips, RISEN-Meals/IMAGES) would never arrive
+        if (deep && fallback) { try { rows = await fallback({ gitSha }); if (rows) fromFallback = true; } catch (e) {} }
+        if (!rows) try {
           const res = await fetch(API, { cache: 'no-store', headers: { accept: 'application/vnd.github+json' } });
           const flat = res.ok ? await res.json() : null;
           if (Array.isArray(flat)) rows = flat.filter(r => r && r.type === 'file').map(r => ({ type: 'file', name: r.name, path: r.name, sha: r.sha, size: r.size }));

@@ -11,6 +11,8 @@ function exerciseInfo(id) {
 function onlyDayOff(w) {            // a day whose only content is "Day Off" (group Rest): it is a rest day, not a workout (no START, not planned, not counted)
   const l = (w && w.exercises) || []; return l.length > 0 && l.every(it => exerciseInfo(it.exerciseId).muscle === 'Rest');
 }
+const isRestEx = id => exerciseInfo(id).muscle === 'Rest';     // `2026-12-06.13` Day Off on a day WITH exercises: shown on the day, but never a set to tick, a count or minutes
+const exCount = w => ((w && w.exercises) || []).filter(it => !isRestEx(it.exerciseId)).length;
 function workoutTitle(w) {          // "Chest · Triceps": the muscle groups of the exercises, in order
   const seen = [];
   for (const it of w.exercises || []) { const m = exerciseInfo(it.exerciseId).muscle; if (m && m !== 'Custom' && !seen.includes(m)) seen.push(m); }
@@ -139,7 +141,7 @@ const Gym = (() => {
     return ps > pl ? 'push' : pl > ps ? 'pull' : ps ? 'push' : ''; };
   const nameCls = t => t.length > 10 ? ' long' : '';      // `.24` a long name (the muscle groups when the day has no name) in a smaller size, one group per line, never cut inside a word
   function weekHero(d) {
-    const w = dayRec(d), n = w ? w.exercises.length : 0, rest = !n || onlyDayOff(w);
+    const w = dayRec(d), n = exCount(w), rest = !n;
     const lb = rest ? '' : dayLabel(w), kind = picKind(w);
     const pic = pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
     const sub = rest ? 'Recover · recharge · come back stronger' : `${lb ? esc(workoutTitle(w)) + ' · ' : ''}${n} exercise${n === 1 ? '' : 's'}`;
@@ -154,12 +156,12 @@ const Gym = (() => {
     let h = weekHero(tIso) + `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
     let pending = false;
     for (let d = 1; d <= 7; d++) {
-      const w = dayRec(d), n = w ? w.exercises.length : 0, isToday = d === tIso;
+      const w = dayRec(d), n = w ? w.exercises.length : 0, nx = exCount(w), isToday = d === tIso;
       let stat = '';
       if (isToday && n && !onlyDayOff(w)) { if (ids.has(w.id)) stat = '<span class="status ok">DONE ✓</span>'; else if (sk.has(w.id)) stat = '<span class="status">SKIPPED</span>'; else pending = true; }
       const rp = isToday ? "" : pickPic(picKind(w), d + 3);        // `2026-12-04.21` each day row carries its kind's B&W photo on the right (a different one than the TODAY card when there are several)
       h += `<button class="card dayrow${isToday ? ' today' : ''}${rp ? ' pic' : ''}${!n || onlyDayOff(w) ? ' rest' : ''}" data-day="${d}">${rp ? `<img class="drimg" alt="" src="${rp}" loading="lazy">` : ''}<div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
-        <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? (dayLabel(w) ? `<div class="m lbl">${esc(dayLabel(w))}</div><div class="s">${esc(workoutTitle(w))} · ${n} ex</div>` : `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${n} exercise${n === 1 ? '' : 's'}</div>`) : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
+        <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? (dayLabel(w) ? `<div class="m lbl">${esc(dayLabel(w))}</div><div class="s">${esc(workoutTitle(w))} · ${nx} ex</div>` : `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${nx} exercise${nx === 1 ? '' : 's'}</div>`) : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
     }
     h += '</div>';
     const extras = S.sessions.filter(x => x.date === dayKey(today) && x.extra && x.finishedAt);
@@ -233,20 +235,20 @@ const Gym = (() => {
     onClose.gymPage = async () => { await flush(); curDay = null; renderWeek(); renderHome(); };
   }
   function renderDay() {
-    const d = curDay, w = dayRec(d), list = w ? w.exercises : [], n = list.length;
+    const d = curDay, w = dayRec(d), list = w ? w.exercises : [], n = list.length, nx = exCount(w);
     const canStart = d === isoDay(new Date()) && n && !onlyDayOff(w) && !doneIds(new Date()).has(w.id) && !skippedIds(new Date()).has(w.id);   // START WORKOUT is the main button then
     $('gymPageTitle').textContent = dayLabel(w) || DAYNAMES[d - 1];          // a named day shows its name; the weekday moves to the count line
-    $('gymPageCount').textContent = (dayLabel(w) ? DAYS[d - 1] + ' · ' : '') + (n && onlyDayOff(w) ? 'Day off' : n ? `${n} exercise${n === 1 ? '' : 's'}` : 'Rest day');       // the count lives on the day title's line (no big muscle-group heading any more)
+    $('gymPageCount').textContent = (dayLabel(w) ? DAYS[d - 1] + ' · ' : '') + (n && onlyDayOff(w) ? 'Day off' : n ? `${nx} exercise${nx === 1 ? '' : 's'}` : 'Rest day');       // the count lives on the day title's line (no big muscle-group heading any more)
     // `2026-12-04.16` A-STYLE DAY HERO (new look, Gym step 1): a B&W photo on the right (by the day's name: PUSH… / PULL…; none yet = no photo), the day name big in italic,
     // the muscle groups, and three facts (exercises · about N min · type). The minutes are an estimate: 2.5 min per strength set + the cardio minutes.
     let hero = '';
     if (n && !onlyDayOff(w)) {
       const lb = dayLabel(w), kind = picKind(w);
       const pic = pickPic(kind, d);
-      const mins = Math.round(list.reduce((m, it) => m + (isCardio(it.exerciseId) ? (num(it.min) || 0) : 2.5 * (it.sets ?? 3)), 0) / 5) * 5;
+      const mins = Math.round(list.reduce((m, it) => m + (isRestEx(it.exerciseId) ? 0 : isCardio(it.exerciseId) ? (num(it.min) || 0) : 2.5 * (it.sets ?? 3)), 0) / 5) * 5;
       const strength = list.some(it => !isCardio(it.exerciseId) && exerciseInfo(it.exerciseId).muscle !== 'Rest');
       hero = `<div class="dhero${pic ? ' withpic' : ''}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="dhtxt"><div class="dhname${nameCls(lb || workoutTitle(w))}">${esc(lb || workoutTitle(w)).split(' · ').join('<br>')}</div>${lb ? `<div class="dhgroups">${esc(workoutTitle(w)).split(' · ').join('<br>')}</div>` : ''}</div></div>
-        <div class="dhfacts"><div><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><b>${n}</b><span>Exercises</span></div>
+        <div class="dhfacts"><div><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><b>${nx}</b><span>Exercises</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><b>~${mins}</b><span>Minutes</span></div>
         <div><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>${strength ? 'Strength' : 'Cardio'}</b><span>Type</span></div></div>`;
     }
@@ -401,7 +403,7 @@ const Gym = (() => {
     const w = workoutId ? S.workouts.find(x => x.id === workoutId) : null;
     if (w && !(w.exercises || []).length) return toast('Nothing planned for that day');
     const exercises = [];
-    for (const t of (w ? w.exercises : [])) exercises.push(await newEntry(t.exerciseId, t));
+    for (const t of (w ? w.exercises : [])) if (!isRestEx(t.exerciseId)) exercises.push(await newEntry(t.exerciseId, t));
     S.settings.activeSession = { id: RisenDB.uid(), workoutId: w ? w.id : null, routineId: w ? w.routineId : ((activeRoutine() || {}).id || null),
       name: w ? (dayLabel(w) || workoutTitle(w) || w.name || 'Workout') : 'Extra workout', extra, date: dayKey(new Date()), startedAt: new Date().toISOString(), exercises };
     await saveDraft(); open();
@@ -430,7 +432,7 @@ const Gym = (() => {
   const setsHtml = (e, i) => (e.cardio ? '' : '<div class="setrow sethead"><span>KG</span><span>REPS</span><span></span></div>')
     + e.sets.map((s, j) => e.cardio ? cardioRow(i, j, s, exerciseInfo(e.exerciseId).name) : strengthRow(e, i, j, s)).join('');
   const setBtnsHtml = (e, i) => e.cardio ? '' : `<div class="setbtns"><button class="dashed addset" data-addset="${i}">+ Add set</button>
-    <button class="dashed addset" data-rmset="${i}"${e.sets.length <= 1 ? ' disabled' : ''}>&minus; Remove set</button></div>`;
+    <button class="dashed addset" data-rmset="${i}"${e.sets.length <= 1 ? ' disabled' : ''}>&minus; Delete set</button></div>`;
   // A field that is redrawn away while it still has the focus leaves iPhone's keyboard half open and the page nudged, so the next taps land
   // off target. Let go of it first (the ✓ already does this).
   const leaveField = root => { const a = document.activeElement; if (a && root && root.contains(a) && a.blur) a.blur(); };
@@ -521,7 +523,7 @@ const Gym = (() => {
     }
     if (t.dataset.rmset != null) {        // takes the LAST set of this exercise out of this workout (the plan doesn't change); one set always stays
       const i = +t.dataset.rmset, ent = d.exercises[i], n = ent.sets.length; if (n <= 1) return;
-      if (ent.sets[n - 1].done && !(await ask({ title: `Remove set ${n}?`, text: "It is already ticked, so it won't be saved.", ok: 'REMOVE', danger: true }))) return;
+      if (ent.sets[n - 1].done && !(await ask({ title: `Delete set ${n}?`, text: "It is already ticked, so it won't be saved.", ok: 'DELETE', danger: true }))) return;
       if (ent.sets.length > 1) { ent.sets.pop(); saveDraft(); refreshSets(i); }
       return;
     }
@@ -606,8 +608,8 @@ const Gym = (() => {
         if (!days.length) return toast('Pick a day');
         const filled = days.filter(d => (dayRec(d) || { exercises: [] }).exercises.length);
         if (filled.length && !(await ask({ title: 'Replace exercises?', text: `The exercises on ${filled.map(d => DAYNAMES[d - 1]).join(', ')} will be replaced.`, ok: 'REPLACE', danger: true }))) return;
-        const copy = JSON.parse(JSON.stringify(dayRec(curDay).exercises));
-        for (const d of days) { const w = await ensureDay(d); w.exercises = JSON.parse(JSON.stringify(copy)); await persistDay(d); }
+        const src = dayRec(curDay), copy = JSON.parse(JSON.stringify(src.exercises));
+        for (const d of days) { const w = await ensureDay(d); w.exercises = JSON.parse(JSON.stringify(copy)); if (src.label) w.label = src.label; else delete w.label; await persistDay(d); }      // `2026-12-06.13` the name travels with the exercises
         closeSheet(); renderDay(); return toast('Copied to ' + days.map(d => DAYS[d - 1]).join(', '));
       }
       case 'custom': {

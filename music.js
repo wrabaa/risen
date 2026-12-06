@@ -57,11 +57,16 @@ const Music=(()=>{
         }
         return null;
       }
-      const a=new Uint8Array(await blob.arrayBuffer());          // M4A / MP4: find the "covr" atom, then its "data" atom
-      for(let i=4;i<a.length-24;i++){
-        if(a[i]===0x63&&a[i+1]===0x6f&&a[i+2]===0x76&&a[i+3]===0x72&&a[i+8]===0x64&&a[i+9]===0x61&&a[i+10]===0x74&&a[i+11]===0x61){
-          const len=be(a,i+4), t=a[i+15]; const st=i+20, en=Math.min(a.length,i+4+len);
-          if(en-st>100) return new Blob([a.slice(st,en)],{type:t===14?'image/png':'image/jpeg'});
+      // M4A / MP4: find the "covr" atom, then its "data" atom. `2026-12-06.13` only the first and the last 3 MB are read (the tags sit at one end),
+      // never the whole song: no freeze, no big memory spike on the iPhone X
+      const W=3*1024*1024, parts=blob.size<=2*W?[blob]:[blob.slice(0,W),blob.slice(blob.size-W)];
+      for(const part of parts){
+        const a=new Uint8Array(await part.arrayBuffer());
+        for(let i=4;i<a.length-24;i++){
+          if(a[i]===0x63&&a[i+1]===0x6f&&a[i+2]===0x76&&a[i+3]===0x72&&a[i+8]===0x64&&a[i+9]===0x61&&a[i+10]===0x74&&a[i+11]===0x61){
+            const len=be(a,i+4), t=a[i+15]; const st=i+20, en=Math.min(a.length,i+4+len);
+            if(en-st>100) return new Blob([a.slice(st,en)],{type:t===14?'image/png':'image/jpeg'});
+          }
         }
       }
     }catch(e){}
@@ -88,7 +93,7 @@ const Music=(()=>{
   function media(s){                                           // the lock-screen / control-centre card (where the phone allows it)
     if(!('mediaSession' in navigator)) return;
     try{ const art=covers.get(s.id); navigator.mediaSession.metadata=new MediaMetadata(Object.assign({title:s.name,artist:'RISEN'},art?{artwork:[{src:art,sizes:'512x512'}]}:{}));
-      navigator.mediaSession.setActionHandler('play',()=>toggle()); navigator.mediaSession.setActionHandler('pause',()=>toggle());
+      navigator.mediaSession.setActionHandler('play',()=>{ if(audio.paused) toggle(); }); navigator.mediaSession.setActionHandler('pause',()=>{ if(!audio.paused) toggle(); });      // `2026-12-06.13` play only plays, pause only pauses
       navigator.mediaSession.setActionHandler('nexttrack',()=>next()); navigator.mediaSession.setActionHandler('previoustrack',()=>prev()); }catch(e){}
   }
   function toggle(){

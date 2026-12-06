@@ -357,32 +357,8 @@
   Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
-  // BAKING card (.141, me.html only): ONE picture from the baking folder per opening (never the one of the last opening), with that recipe's name when the
-  // recipe file is on the phone (database `risen-baking`, read only). The pictures come by themselves (BakingPics, the same cache as baking.html).
-  setTimeout(()=>{ if((window.RISEN_HOME||'friends')==='me'&&typeof BakingPics==='function'){      // (after all scripts: repofolder.js loads after app.js)
-    const BP=BakingPics();
-    const bookOf=()=>new Promise(res=>{ try{ const r=indexedDB.open('risen-baking',1);
-      r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); if(!d.objectStoreNames.contains('photos')) d.createObjectStore('photos'); };
-      r.onsuccess=()=>{ try{ const g=r.result.transaction('kv').objectStore('kv').get('book'); g.onsuccess=()=>{ res(g.result||null); r.result.close(); }; g.onerror=()=>{ res(null); r.result.close(); }; }catch(e){ res(null); } };
-      r.onerror=()=>res(null); }catch(e){ res(null); } });
-    const bakePrep=async()=>{
-      if(bakeCard.url) return;
-      let keys=[]; try{ keys=await BP.keys(); }catch(e){}
-      const book=await bookOf(); if(book&&Array.isArray(book.recipes)) bakeCard.count=book.recipes.length;
-      if(keys.length){
-        let last=''; try{ last=localStorage.getItem('risen.bakepic')||''; }catch(e){}
-        const pool=keys.length>1?keys.filter(k=>k!==last):keys, k=pool[Math.floor(Math.random()*pool.length)];
-        const g=await BP.get(k).catch(()=>null);
-        if(g){ bakeCard.url=g.url; bakeCard.key=k; try{ localStorage.setItem('risen.bakepic',k); }catch(e){}
-          const [cat,id]=k.split('/'), rec=book&&book.recipes&&book.recipes.find(r=>r.id===id), ct=book&&book.categories&&book.categories.find(c=>c.id===(cat==='main'?id:cat));
-          bakeCard.name=rec?rec.name:(ct?ct.name:''); }
-      }
-      if(typeof Meals!=='undefined') Meals.bakeChanged();
-    };
-    BP.onChange=()=>{ if(!bakeCard.url) bakePrep(); };
-    setTimeout(()=>{ bakePrep(); BP.sync().catch(()=>{}); },2500);
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ BP.sync().catch(()=>{}); bookOf().then(b=>{ const n=b&&b.recipes?b.recipes.length:0; if(n!==bakeCard.count){ bakeCard.count=n; if(typeof Meals!=='undefined') Meals.bakeChanged(); } }); } });
-  } },0);
+  // `2026-12-06.13` the Baking card is parked (meals.js BAKE_PARKED): RISEN no longer syncs the 64 baking pictures or opens the baking database at every opening
+  // (it used up GitHub's hourly limit for nothing). baking.html keeps its own sync. The card code comes back with Baking inside the app.
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)
   const tryReady=()=>{ if(!app.classList.contains('hidden')&&!$('view-home').hidden) drawHome(); };       // (also under a pop-up: it only draws the tiles behind it)
@@ -414,7 +390,10 @@
   function openDeen(){
     // `2026-12-06.12` a release waiting to load: load it FIRST (straight onto the Deen tab), so the frame never runs newer code than the page around it
     if(!deenFrame&&updateWaiting&&!reloading){ try{ sessionStorage.setItem('risen.toTab','deen'); }catch(e){} reloadToHome(); return; }
-    if(!deenFrame){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen'; $('view-deen').appendChild(deenFrame); }
+    if(!deenFrame){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen';
+      deenFrame.addEventListener('load',()=>{ try{ const d=deenFrame.contentDocument;        // `2026-12-06.13` its focus changes reach the page (tab bar steps aside, no jump back while typing)
+        for(const ev of ['focusin','focusout']) d.addEventListener(ev,()=>document.dispatchEvent(new Event(ev))); }catch(e){} });
+      $('view-deen').appendChild(deenFrame); }
     show('deen');
   }
   if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
@@ -422,8 +401,11 @@
   // The floating tab bar steps aside while a text field is focused (keyboard up), and comes back as soon as none is.
   // The state is never trusted to "focus lost" alone: a field that is redrawn away while still focused (iPhone: tapping a button
   // does not leave the field) sends no such event. So it is simply re-checked on every focus change, tap and redraw.
-  { const FIELD='input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select';
-    const sync=()=>{ const a=document.activeElement; document.body.classList.toggle('typing',!!(a&&a.isConnected&&a.matches&&a.matches(FIELD))); };
+  const FIELD='input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select';
+  // `2026-12-06.13` a field focused INSIDE the Deen frame (QIYAM) counts too: the page then only sees the frame as focused
+  function fieldFocused(){ const a=document.activeElement; if(!a||!a.isConnected||!a.matches) return false; if(a.matches(FIELD)) return true;
+    if(a.tagName==='IFRAME'){ try{ const i=a.contentDocument&&a.contentDocument.activeElement; return !!(i&&i.matches&&i.matches(FIELD)); }catch(e){} } return false; }
+  { const sync=()=>{ document.body.classList.toggle('typing',fieldFocused()); };
     let queued=false; const soon=()=>{ if(queued) return; queued=true; setTimeout(()=>{ queued=false; sync(); },0); };
     document.addEventListener('focusin',sync);
     document.addEventListener('focusout',()=>setTimeout(sync,120));       // moving from one field to the next: no flicker
@@ -432,9 +414,8 @@
     document.addEventListener('visibilitychange',sync); }
   // iPhone keeps the page nudged after the keyboard closes (or after the field it was typing in is redrawn away): every tap then lands a row
   // above or below the finger. This app never scrolls the window itself, so whenever no field is focused the window is put back at the origin.
-  { const FIELD='input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select';
-    const settle=()=>{ const a=document.activeElement; if(a&&a.matches&&a.matches(FIELD)&&a.isConnected) return;
-      const vv=window.visualViewport, off=(window.scrollY||0)+(document.scrollingElement?document.scrollingElement.scrollTop:0)+(vv?Math.abs(vv.offsetTop||0)+Math.abs(vv.offsetLeft||0):0);
+  { const settle=()=>{ if(fieldFocused()) return;
+      const vv=window.visualViewport, off=(window.scrollY||0)+Math.abs(window.scrollX||0)+(document.scrollingElement?document.scrollingElement.scrollTop:0)+(vv?Math.abs(vv.offsetTop||0)+Math.abs(vv.offsetLeft||0):0);
       if(off>0.5) window.scrollTo(0,0); };
     document.addEventListener('focusout',()=>{ setTimeout(settle,80); setTimeout(settle,400); });
     for(const ev of ['click','touchend']) document.addEventListener(ev,()=>setTimeout(settle,120),{capture:true,passive:true});
@@ -527,6 +508,7 @@
       const t=e.touches[0], dx=t.clientX-st.x0, dy=t.clientY-st.y0;
       if(!st.locked){
         if(dy<-LOCK||(Math.abs(dx)>LOCK&&Math.abs(dx)>Math.abs(dy))){ st=null; return; }       // up, or sideways: not ours
+        if(dy>2&&dy>Math.abs(dx)*1.5&&e.cancelable) e.preventDefault();                         // `2026-12-06.13` at the very top a clear pull down never lets iPhone bounce the page itself
         if(dy>LOCK&&dy>Math.abs(dx)*1.5){ st.locked=true; el.classList.remove('snap'); clearTimeout(timer); } else return;
       }
       if(e.cancelable) e.preventDefault();
@@ -695,7 +677,7 @@
   $('resetGo').onclick=async()=>{
     if(!(await ask({title:'Last check',text:"Delete everything on this phone? This can't be undone.",ok:'DELETE EVERYTHING',danger:true}))) return;
     try{ await RisenDB.resetAll(); }catch(e){ toast('Reset failed: '+e.message); return; }
-    $('resetSheet').hidden=true; dropDeen(); Gym.reset(); if(typeof Music!=='undefined') await Music.reset(); await load(); renderHome();
+    $('resetSheet').hidden=true; dropDeen(); Gym.reset(); try{ Meals.reset(); Classes.reset(); }catch(e){} if(typeof Music!=='undefined') await Music.reset(); await load(); renderHome();
     $('settings').classList.remove('open'); $('settings').setAttribute('aria-hidden','true');
     app.classList.add('hidden'); intro.classList.remove('hidden'); toast('All data deleted');
   };

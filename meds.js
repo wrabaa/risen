@@ -134,7 +134,7 @@ const Meds = (() => {
     let h = S.meds.length ? '' : `<div class="subline"><span class="meta">${dateTxt}</span></div>`;      // `2026-12-06.2` with supplements the date sits ON the hero photo
     if (S.meds.length) {                    // `2026-12-04.20` the page hero (shared.js pageHero): today's doses taken / due and the next one
       const hi = homeInfo(), pk = hi.pick, when = !pk ? '' : hi.kind === 'due' ? 'Time to take' : hi.kind === 'tomorrow' ? 'Tomorrow ' + pk.t : hi.kind === 'earlier' ? 'Earlier today' : 'Next at ' + pk.t;
-      h += pageHero({ pic: pagePic('supps'), date: dateTxt, tag: 'Today', name: total && taken === total ? 'All done' : `${taken}<small>/${total}</small> taken`,
+      h += pageHero({ pic: pagePic('supps'), date: dateTxt, tag: 'Today', name: !total ? 'No doses' : taken === total ? 'All done' : `${taken}<small>/${total}</small> taken`,       // `2026-12-06.13` never "0/0 taken"
         sub: pk ? `${esc(pk.m.name)} · ${esc(when)}` : 'Nothing due today' });
     }
     const groups = []; for (const d of doses) { const g = groups[groups.length - 1]; if (g && g.t === d.t) g.ds.push(d); else groups.push({ t: d.t, ds: [d] }); }
