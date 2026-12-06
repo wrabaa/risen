@@ -474,3 +474,5 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 .card.ex.folded .exhead{order:1}
 .card.ex.folded:not(.unfold) .last,.card.ex.folded:not(.unfold) [data-photo],.card.ex.folded:not(.unfold) .sets,.card.ex.folded:not(.unfold) .setbtns{display:none}
 .card.ex.folded.unfold .exsum u{visibility:hidden}
+/* `2026-12-06.36` (Siza) the coffee logo fits inside its square (was cut by object-fit: cover in the 134 x 180 box) */
+#tiles .tile.coffee .tpic img{width:78%;height:auto;object-fit:contain}
