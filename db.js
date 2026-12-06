@@ -94,19 +94,28 @@ const RisenDB = (() => {
     }
   }
 
+  // `2026-12-06.16` iOS can drop the connection while RISEN sits in the background. A dead connection (or a failed open) is never kept:
+  // every call checks it is alive and opens a fresh one if not.
   function open() {
+    return conn().then(db => {
+      try { db.transaction('settings'); return db; }               // throws InvalidStateError when the connection is gone
+      catch (e) { if (e && e.name === 'InvalidStateError') { dbp = null; return conn(); } throw e; }
+    });
+  }
+  function conn() {
     return dbp || (dbp = new Promise((res, rej) => {
       const r = indexedDB.open(DB_NAME, DB_VERSION); let wait = null;
       r.onupgradeneeded = e => upgrade(r.result, e.oldVersion);
       r.onsuccess = () => {
         clearTimeout(wait); const db = r.result;
         // A newer RISEN window wants to upgrade: this (old) window lets go of the database at once and tells the app (it shows a plain message).
+        db.onclose = () => { dbp = null; };                       // closed by the system (not by us): reopen on the next call
         db.onversionchange = () => { db.close(); dbp = null; try { dispatchEvent(new CustomEvent('risen-db', { detail: 'closed' })); } catch (e) {} };
         res(db);
       };
-      r.onerror = () => { clearTimeout(wait); rej(r.error); };
+      r.onerror = () => { clearTimeout(wait); dbp = null; rej(r.error); };
       // The upgrade waits for old windows to close (they were just asked to). Give them a moment; if it is still blocked, a plain message (no system error).
-      r.onblocked = () => { clearTimeout(wait); wait = setTimeout(() => { const e = new Error('Close other RISEN windows, then reopen.'); e.blocked = true; rej(e); }, 4000); };
+      r.onblocked = () => { clearTimeout(wait); wait = setTimeout(() => { const e = new Error('Close other RISEN windows, then reopen.'); e.blocked = true; dbp = null; rej(e); }, 4000); };
     }));
   }
   const done = t => new Promise((res, rej) => { t.oncomplete = () => res(); t.onerror = t.onabort = () => rej(t.error); });
@@ -308,7 +317,9 @@ const RisenDB = (() => {
       r.onsuccess = () => { const d = r.result; d.onversionchange = () => { d.close(); p = null; }; res(d); }; r.onerror = () => { p = null; rej(r.error); };
     }));
     const run = (stores, mode, fn) => open().then(d => new Promise((res, rej) => {
-      const t = d.transaction(stores, mode), out = fn(t); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out);      // `2026-12-06.12` a request that found nothing gives undefined, never the request itself t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
+      const t = d.transaction(stores, mode), out = fn(t); // `2026-12-06.12` a request that found nothing gives undefined, never the request itself
+      t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out);
+      t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
     }));
     const one = (st, fn) => run(st, 'readonly', t => fn(t.objectStore(st)));
     async function read() {                                  // null = nothing to back up

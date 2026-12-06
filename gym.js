@@ -376,7 +376,9 @@ const Gym = (() => {
 
   // ================= The workout in progress (logger) =================
   const draft = () => S.settings.activeSession || null;
-  const saveDraft = () => RisenDB.setSetting('activeSession', S.settings.activeSession || null);
+  // `2026-12-06.16` a failed save is never silent: the app shows a message (app.js 'risen-db' savefail)
+  const saveDraft = () => RisenDB.setSetting('activeSession', S.settings.activeSession || null)
+    .catch(e => { console.error(e); try { dispatchEvent(new CustomEvent('risen-db', { detail: 'savefail' })); } catch (x) {} });
   const saveDraftSoon = debounce(saveDraft, 400);
 
   function topSet(sets) { return sets.reduce((a, b) => (num(b.kg) ?? 0) > (num(a.kg) ?? 0) || ((num(b.kg) ?? 0) === (num(a.kg) ?? 0) && (num(b.reps) ?? 0) > (num(a.reps) ?? 0)) ? b : a); }

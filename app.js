@@ -527,7 +527,7 @@
     return new Promise(()=>{}); // never continues
   });
   // This window is the OLD one and another RISEN window has just upgraded the data: it lets go of the database (db.js) and asks to be reopened
-  addEventListener('risen-db',e=>{ if(e.detail==='closed') storageProblem('RISEN was updated','RISEN was updated in another window. Close this window, then reopen RISEN. Your data has not been deleted.'); });
+  addEventListener('risen-db',e=>{ if(e.detail==='savefail') toast('Not saved. Close RISEN fully and reopen it.'); if(e.detail==='closed') storageProblem('RISEN was updated','RISEN was updated in another window. Close this window, then reopen RISEN. Your data has not been deleted.'); });
   $('storageRetry').onclick=()=>location.reload();
   // Back to the front (from another app, or the phone was unlocked): Home shows the current day, doses and next class
   document.addEventListener('visibilitychange',()=>{
