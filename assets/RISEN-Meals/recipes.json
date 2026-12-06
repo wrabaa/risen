@@ -1988,6 +1988,1351 @@
     "page": "\"Apple Crisp\""
    },
    "alcohol": "1 tsp vanilla extract (contains alcohol). Skip it or use vanilla powder."
+  },
+  {
+   "no": 43,
+   "id": "eggs-in-tomato-beyd-bel-banadoora",
+   "category": "breakfast",
+   "name": "Eggs in Tomato Stew (Beyd bel-Banadoora)",
+   "serves": 4,
+   "kcal": 348,
+   "macros": {
+    "p": 16.1,
+    "c": 19.8,
+    "f": 23.7
+   },
+   "health": "Per serving: 348 kcal · 16.1 g protein · 19.8 g carbs (10.8 g sugar, 4.6 g fibre) · 23.7 g fat (5.1 g saturated) · 741 mg sodium · 913 mg potassium · 109 mg calcium · 2.8 mg iron · 51 mg magnesium · 44 mg vitamin C · 2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Eggs in Tomato Stew (Beyd bel-Banadoora) in The Taste of Beirut (Joumana Accad), \"Eggs Poached in Tomato Stew (Beyd Bel-Banadoora)\". Changed: Bread is not counted (a large pita adds about 165 kcal). Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ cup olive oil (54 g)",
+    "2 large onions, finely chopped (300 g)",
+    "6 large tomatoes, skinned, seeded and diced, with their juice (1.1 kg)",
+    "1 tbsp garlic paste: 6 garlic cloves pounded with 1 tsp salt",
+    "8 eggs",
+    "Pita or markouk bread to serve (not counted)"
+   ],
+   "method": "1. Heat the oil in a large pan on medium heat for 5 minutes. Cook the onions until golden and soft, about 15 minutes.\n2. Add the tomatoes with their juice and cook gently 10 minutes.\n3. Stir in the garlic paste and cook 5 minutes more.\n4. Break each egg into a small bowl, make a hollow in the sauce with a spoon and slide the egg in; repeat with all 8.\n5. Cook about 15 minutes until the whites are set. Eat with bread to scoop up the sauce.",
+   "nutrition": {
+    "kcal": 348,
+    "protein_g": 16.1,
+    "carbs_g": 19.8,
+    "fat_g": 23.7,
+    "sat_fat_g": 5.1,
+    "fiber_g": 4.6,
+    "sugar_g": 10.8,
+    "sodium_mg": 741,
+    "potassium_mg": 913,
+    "cholesterol_mg": 372,
+    "calcium_mg": 109,
+    "iron_mg": 2.8,
+    "magnesium_mg": 51,
+    "vitamin_c_mg": 44,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "50 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Eggs Poached in Tomato Stew (Beyd Bel-Banadoora)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 44,
+   "id": "eggs-with-potato-mfarket-batata",
+   "category": "breakfast",
+   "name": "Eggs with Potato (Mfarket Batata)",
+   "serves": 4,
+   "kcal": 378,
+   "macros": {
+    "p": 16.5,
+    "c": 34.2,
+    "f": 19.7
+   },
+   "health": "Per serving: 378 kcal · 16.5 g protein · 34.2 g carbs (1.5 g sugar, 2.5 g fibre) · 19.7 g fat (4.6 g saturated) · 733 mg sodium · 910 mg potassium · 82 mg calcium · 3.4 mg iron · 55 mg magnesium · 11 mg vitamin C · 2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Eggs with Potato (Mfarket Batata) in The Taste of Beirut (Joumana Accad), \"Eggs with Potato (Mfarket el-Batata)\". Changed: The book DEEP-FRIES the potatoes in 1½ cups olive oil + 1½ cups corn oil; here they are pan-fried in 3 tbsp olive oil, so the numbers are real and the dish is much lighter. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 large potatoes, peeled and diced (740 g)",
+    "3 tbsp olive oil (40 g)",
+    "8 eggs",
+    "1 tsp salt (6 g)",
+    "½ tsp white pepper",
+    "½ tsp ground allspice"
+   ],
+   "method": "1. Soak the diced potatoes in water, then drain and pat dry.\n2. Heat the oil in a large non-stick pan on medium heat. Cook the potatoes, turning often, until golden and soft (about 15 minutes, lid on for the first 5).\n3. Whisk the eggs with the salt, pepper and allspice. Pour over the potatoes, turn the heat to medium-low and cook until the eggs are set. Serve.",
+   "nutrition": {
+    "kcal": 378,
+    "protein_g": 16.5,
+    "carbs_g": 34.2,
+    "fat_g": 19.7,
+    "sat_fat_g": 4.6,
+    "fiber_g": 2.5,
+    "sugar_g": 1.5,
+    "sodium_mg": 733,
+    "potassium_mg": 910,
+    "cholesterol_mg": 372,
+    "calcium_mg": 82,
+    "iron_mg": 3.4,
+    "magnesium_mg": 55,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Eggs with Potato (Mfarket el-Batata)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 45,
+   "id": "ejjeh-parsley-onion-omelet",
+   "category": "breakfast",
+   "name": "Ejjeh (Baked Parsley & Onion Omelet)",
+   "serves": 4,
+   "kcal": 307,
+   "macros": {
+    "p": 14.1,
+    "c": 10.2,
+    "f": 23.2
+   },
+   "health": "Per serving: 307 kcal · 14.1 g protein · 10.2 g carbs (1.7 g sugar, 1.2 g fibre) · 23.2 g fat (5 g saturated) · 152 mg sodium · 270 mg potassium · 84 mg calcium · 3.2 mg iron · 24 mg magnesium · 22 mg vitamin C · 2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Ejjeh (Baked Parsley & Onion Omelet) in The Taste of Beirut (Joumana Accad), \"Oven-Baked Omelet with Parsley and Onion (Ejjeh)\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "8 large eggs",
+    "1 cup chopped flat-leaf parsley (60 g)",
+    "1 medium onion, chopped (110 g)",
+    "¼ cup all-purpose flour (31 g)",
+    "Salt to taste, a pinch of pepper and cinnamon",
+    "4 tbsp olive oil (54 g)"
+   ],
+   "method": "1. Heat the oven to 180°C. Beat the eggs with the parsley, onion, flour, salt, pepper and cinnamon.\n2. Heat the oil in an oven-proof dish for 5 minutes, pour in the egg mix all at once and bake 15 minutes until puffed and set.\n3. Serve warm or cold with pita, pickles and sliced tomatoes.",
+   "nutrition": {
+    "kcal": 307,
+    "protein_g": 14.1,
+    "carbs_g": 10.2,
+    "fat_g": 23.2,
+    "sat_fat_g": 5.0,
+    "fiber_g": 1.2,
+    "sugar_g": 1.7,
+    "sodium_mg": 152,
+    "potassium_mg": 270,
+    "cholesterol_mg": 372,
+    "calcium_mg": 84,
+    "iron_mg": 3.2,
+    "magnesium_mg": 24,
+    "vitamin_c_mg": 22,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "25 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Oven-Baked Omelet with Parsley and Onion (Ejjeh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 46,
+   "id": "fattet-hummus",
+   "category": "breakfast",
+   "name": "Fattet Hummus",
+   "serves": 4,
+   "kcal": 519,
+   "macros": {
+    "p": 24.0,
+    "c": 75.5,
+    "f": 14.1
+   },
+   "health": "Per serving: 519 kcal · 24 g protein · 75.5 g carbs (17.5 g sugar, 9.9 g fibre) · 14.1 g fat (5.7 g saturated) · 899 mg sodium · 637 mg potassium · 422 mg calcium · 3.5 mg iron · 89 mg magnesium · 2 mg vitamin C · 0.2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Fattet Hummus in The Taste of Beirut (Joumana Accad), \"Chickpea and Yogurt Casserole (Fattet al-Hummus)\". Changed: Croutons BAKED (the book's oven method), not fried. Almonds instead of fried pine nuts (the book allows both). The optional 4 tbsp tahini in the yogurt sauce is left out. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cans chickpeas, drained and rinsed (510 g)",
+    "2 cups water",
+    "4 cups pita croutons: 4 pitas cut in squares and oven-baked (240 g)",
+    "Yogurt sauce: 4 cups plain whole yogurt (980 g)",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)",
+    "3 tbsp toasted sliced almonds (17 g)",
+    "1 tsp ground cumin",
+    "Pomegranate seeds to garnish (optional)"
+   ],
+   "method": "1. Croutons: cut the pitas into small squares and bake at 150°C for about 10 minutes until golden and crisp.\n2. Yogurt sauce: mix the yogurt with the garlic paste and a little salt.\n3. Simmer the chickpeas in the water on medium-low for at least 15 minutes until very soft.\n4. Put the croutons in a serving dish, add the hot chickpeas with half a ladle of their water, pour the yogurt over, top with the almonds and cumin. Serve at once.",
+   "nutrition": {
+    "kcal": 519,
+    "protein_g": 24.0,
+    "carbs_g": 75.5,
+    "fat_g": 14.1,
+    "sat_fat_g": 5.7,
+    "fiber_g": 9.9,
+    "sugar_g": 17.5,
+    "sodium_mg": 899,
+    "potassium_mg": 637,
+    "cholesterol_mg": 32,
+    "calcium_mg": 422,
+    "iron_mg": 3.5,
+    "magnesium_mg": 89,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Chickpea and Yogurt Casserole (Fattet al-Hummus)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 47,
+   "id": "labneh-veggie-roll-up",
+   "category": "breakfast",
+   "name": "Labneh & Veggie Roll-Up (Arooss Labneh)",
+   "serves": 1,
+   "kcal": 607,
+   "macros": {
+    "p": 18.3,
+    "c": 47.9,
+    "f": 39.3
+   },
+   "health": "Per serving: 607 kcal · 18.3 g protein · 47.9 g carbs (10.7 g sugar, 4.4 g fibre) · 39.3 g fat (7.5 g saturated) · 901 mg sodium · 694 mg potassium · 218 mg calcium · 2.5 mg iron · 59 mg magnesium · 20 mg vitamin C · 0 µg vitamin D · 0.9 µg vitamin B12. Recipe after Labneh & Veggie Roll-Up (Arooss Labneh) in The Taste of Beirut (Joumana Accad), \"Yogurt Cheese and Veggie Roll-Ups (Arooss Labneh)\". Changed: Labneh counted with USDA whole-milk Greek yogurt (no labneh entry); real labneh is a little richer. Cucumber = 1 small Lebanese cucumber (100 g). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 large pita (60 g)",
+    "½ cup labneh (120 g)",
+    "¼ cup olives (34 g)",
+    "1 tomato, sliced (120 g)",
+    "1 small cucumber, sliced (100 g)",
+    "6 fresh mint leaves",
+    "2 tbsp olive oil (27 g)"
+   ],
+   "method": "1. Open the pita and spread the labneh over it.\n2. Scatter the olives, tomato, cucumber and mint on top and drizzle with the olive oil. Roll up and eat.",
+   "nutrition": {
+    "kcal": 607,
+    "protein_g": 18.3,
+    "carbs_g": 47.9,
+    "fat_g": 39.3,
+    "sat_fat_g": 7.5,
+    "fiber_g": 4.4,
+    "sugar_g": 10.7,
+    "sodium_mg": 901,
+    "potassium_mg": 694,
+    "cholesterol_mg": 16,
+    "calcium_mg": 218,
+    "iron_mg": 2.5,
+    "magnesium_mg": 59,
+    "vitamin_c_mg": 20,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Yogurt Cheese and Veggie Roll-Ups (Arooss Labneh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 48,
+   "id": "sheesh-tawook-sandwich",
+   "category": "lunch",
+   "name": "Sheesh Tawook Sandwich",
+   "serves": 4,
+   "kcal": 544,
+   "macros": {
+    "p": 32.4,
+    "c": 48.7,
+    "f": 23.7
+   },
+   "health": "Per serving: 544 kcal · 32.4 g protein · 48.7 g carbs (1 g sugar, 2.6 g fibre) · 23.7 g fat (2.4 g saturated) · 970 mg sodium · 662 mg potassium · 81 mg calcium · 2.8 mg iron · 61 mg magnesium · 17 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Sheesh Tawook Sandwich in The Taste of Beirut (Joumana Accad), \"Grilled Chicken Sandwich (Sheesh Tawook)\". Changed: Toom = two thirds of the book's garlic-cream recipe (the book uses 1 cup); counted fully. Fries oven-baked (the book allows baked). Vinegar = apple cider (the book also lists white wine vinegar: not used). The marinade is poured off, so it is not counted (a little oil and salt stay on the chicken). Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g boneless chicken breast, in chunks",
+    "Marinade (drained off after baking, not counted): ½ cup lemon juice, 1 tbsp apple cider vinegar, ½ cup olive oil, 1 onion puréed, 1 tbsp garlic paste, ½ cup tomato paste or yogurt, 1 tsp salt, ½ tsp white pepper, 1 tsp Aleppo pepper or paprika, ½ tsp nutmeg, ½ tsp cinnamon",
+    "Toom (garlic cream), 1 cup: 2 tbsp cornstarch (16 g)",
+    "1 cup water",
+    "7 garlic cloves (20 g)",
+    "1 tsp salt (6 g)",
+    "⅓ cup sunflower or canola oil (73 g)",
+    "2 tsp lemon juice (10 g)",
+    "2 cups oven-baked frozen fries (130 g)",
+    "½ cup chopped parsley (30 g)",
+    "4 large pitas (240 g)",
+    "Pickles, radishes, tomato, cucumber on the side (not counted)"
+   ],
+   "method": "1. The night before: whisk the marinade, coat the chicken, cover and chill overnight.\n2. Toom: whisk the cornstarch into the water, cook on medium heat until thick, cool. Pound the garlic with the salt to a paste, then blend, adding the oil and lemon juice drop by drop; fold into the starch mix.\n3. Heat the oven to 180°C. Bake the chicken in its marinade 10 minutes, and the fries at the same time. Drain off the marinade, then grill the chicken until brown spots appear.\n4. Spread one side of each pita with toom, add chicken, fries and parsley, roll up tight in foil or paper and serve with the trimmings.",
+   "nutrition": {
+    "kcal": 544,
+    "protein_g": 32.4,
+    "carbs_g": 48.7,
+    "fat_g": 23.7,
+    "sat_fat_g": 2.4,
+    "fiber_g": 2.6,
+    "sugar_g": 1.0,
+    "sodium_mg": 970,
+    "potassium_mg": 662,
+    "cholesterol_mg": 83,
+    "calcium_mg": 81,
+    "iron_mg": 2.8,
+    "magnesium_mg": 61,
+    "vitamin_c_mg": 17,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "30 min + overnight marinating",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Grilled Chicken Sandwich (Sheesh Tawook)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 49,
+   "id": "kafta-sandwich",
+   "category": "lunch",
+   "name": "Kafta Sandwich",
+   "serves": 4,
+   "kcal": 380,
+   "macros": {
+    "p": 25.4,
+    "c": 47.8,
+    "f": 9.8
+   },
+   "health": "Per serving: 380 kcal · 25.4 g protein · 47.8 g carbs (8.7 g sugar, 5.3 g fibre) · 9.8 g fat (3.5 g saturated) · 992 mg sodium · 979 mg potassium · 115 mg calcium · 5.9 mg iron · 67 mg magnesium · 73 mg vitamin C · 0.1 µg vitamin D · 1.9 µg vitamin B12. Recipe after Kafta Sandwich in The Taste of Beirut (Joumana Accad), \"Kafta Sandwich\". Changed: Beef = 90% lean. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 small onions: 1 chopped, 1 in rings (140 g)",
+    "1 tsp salt (6 g)",
+    "½ tsp allspice",
+    "½ tsp cinnamon",
+    "1 tsp Aleppo pepper or paprika (optional)",
+    "340 g lean minced beef (90%)",
+    "1 cup chopped parsley (60 g)",
+    "½ cup tomato paste (130 g)",
+    "4 pitas (240 g)",
+    "Topping: 2 tbsp sumac (not counted, no USDA value)",
+    "1 cup cherry tomatoes (150 g)",
+    "1 bell pepper, diced (120 g)",
+    "Pickles (optional, not counted)"
+   ],
+   "method": "1. Toss the chopped onion with the salt, allspice, cinnamon and pepper; leave 15 minutes, then squeeze dry.\n2. Blend the onion, beef and half the parsley in a food processor about 3 minutes until smooth.\n3. Heat the oven to 180°C. Spread a quarter of the tomato paste on each pita, then a quarter of the meat, as thin and even as you can.\n4. Bake about 7 minutes until the meat is cooked. Top with the onion rings, the rest of the parsley, sumac, tomatoes and pepper. Serve open.",
+   "nutrition": {
+    "kcal": 380,
+    "protein_g": 25.4,
+    "carbs_g": 47.8,
+    "fat_g": 9.8,
+    "sat_fat_g": 3.5,
+    "fiber_g": 5.3,
+    "sugar_g": 8.7,
+    "sodium_mg": 992,
+    "potassium_mg": 979,
+    "cholesterol_mg": 55,
+    "calcium_mg": 115,
+    "iron_mg": 5.9,
+    "magnesium_mg": 67,
+    "vitamin_c_mg": 73,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.9
+   },
+   "time": "35 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Kafta Sandwich\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 50,
+   "id": "cauliflower-potato-sandwich",
+   "category": "lunch",
+   "name": "Roasted Cauliflower & Potato Sandwich",
+   "serves": 4,
+   "kcal": 543,
+   "macros": {
+    "p": 14.7,
+    "c": 61.2,
+    "f": 29.1
+   },
+   "health": "Per serving: 543 kcal · 14.7 g protein · 61.2 g carbs (6.5 g sugar, 7.4 g fibre) · 29.1 g fat (4.2 g saturated) · 1440 mg sodium · 991 mg potassium · 163 mg calcium · 4.6 mg iron · 86 mg magnesium · 77 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Roasted Cauliflower & Potato Sandwich in The Taste of Beirut (Joumana Accad), \"Roasted Cauliflower and Potato Sandwich\". Changed: Oil cut from 1 cup to 3 tbsp (roasting needs no more). Pickles cut from 2 cups to 1 cup (very salty). Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cauliflower, boiled 4 minutes and drained (300 g)",
+    "2 cups frozen fries (130 g)",
+    "3 tbsp olive oil (40 g)",
+    "1 tsp salt (6 g)",
+    "1 tsp Aleppo pepper or paprika",
+    "4 pitas (240 g)",
+    "Tarator (1 cup): 0.5 cup tahini (120 g)",
+    "0.33 cup lemon juice (80 g)",
+    "water to make it creamy",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)",
+    "4 tomatoes, sliced (490 g)",
+    "1 cup sliced pickles (140 g)",
+    "½ cup chopped parsley (30 g)"
+   ],
+   "method": "1. Heat the oven to 190°C and line a tray with foil.\n2. Break the cauliflower into florets and put them on the tray with the fries. Toss with the oil, salt and paprika.\n3. Roast about 20 minutes, turning the cauliflower once, until browned in spots and the fries are crisp.\n4. Tarator: mix the tahini with the garlic paste, then stir in the lemon juice and water little by little until creamy.\n5. Fill each pita with cauliflower and fries, tarator, tomato and pickles; sprinkle parsley, roll up.",
+   "nutrition": {
+    "kcal": 543,
+    "protein_g": 14.7,
+    "carbs_g": 61.2,
+    "fat_g": 29.1,
+    "sat_fat_g": 4.2,
+    "fiber_g": 7.4,
+    "sugar_g": 6.5,
+    "sodium_mg": 1440,
+    "potassium_mg": 991,
+    "cholesterol_mg": 0,
+    "calcium_mg": 163,
+    "iron_mg": 4.6,
+    "magnesium_mg": 86,
+    "vitamin_c_mg": 77,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Roasted Cauliflower and Potato Sandwich\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 51,
+   "id": "balila-chickpeas-cumin",
+   "category": "lunch",
+   "name": "Balila (Warm Chickpeas with Cumin)",
+   "serves": 4,
+   "kcal": 543,
+   "macros": {
+    "p": 9.4,
+    "c": 30.9,
+    "f": 43.8
+   },
+   "health": "Per serving: 543 kcal · 9.4 g protein · 30.9 g carbs (5.1 g sugar, 8.2 g fibre) · 43.8 g fat (5.9 g saturated) · 854 mg sodium · 171 mg potassium · 71 mg calcium · 2.1 mg iron · 35 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Balila (Warm Chickpeas with Cumin) in The Taste of Beirut (Joumana Accad), \"Chickpeas with Cumin (Balila)\". Changed: Kept the book's ¾ cup olive oil: that is 40 g oil per plate (about 360 kcal of it). ¼ cup is plenty if you want it lighter. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cans chickpeas, rinsed (510 g)",
+    "¾ cup extra-virgin olive oil (160 g)",
+    "1 tbsp garlic paste: 6 garlic cloves pounded with 1 tsp salt",
+    "1½ tsp ground cumin",
+    "Salt to taste"
+   ],
+   "method": "1. Put the rinsed chickpeas in a pot and just cover with water. Add the oil, garlic paste, cumin and salt.\n2. Simmer 30 minutes on low heat, mashing a few chickpeas here and there until thick and soupy.\n3. Serve warm with extra cumin, pita, radishes, green onions, mint, pickles and olives.",
+   "nutrition": {
+    "kcal": 543,
+    "protein_g": 9.4,
+    "carbs_g": 30.9,
+    "fat_g": 43.8,
+    "sat_fat_g": 5.9,
+    "fiber_g": 8.2,
+    "sugar_g": 5.1,
+    "sodium_mg": 854,
+    "potassium_mg": 171,
+    "cholesterol_mg": 0,
+    "calcium_mg": 71,
+    "iron_mg": 2.1,
+    "magnesium_mg": 35,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "35 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Chickpeas with Cumin (Balila)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 52,
+   "id": "mujaddara-hamra",
+   "category": "lunch",
+   "name": "Mujaddara Hamra (Lentils & Bulgur)",
+   "serves": 4,
+   "kcal": 557,
+   "macros": {
+    "p": 17.6,
+    "c": 70.5,
+    "f": 24.7
+   },
+   "health": "Per serving: 557 kcal · 17.6 g protein · 70.5 g carbs (7.5 g sugar, 11.2 g fibre) · 24.7 g fat (3.5 g saturated) · 887 mg sodium · 670 mg potassium · 67 mg calcium · 4.9 mg iron · 84 mg magnesium · 13 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Mujaddara Hamra (Lentils & Bulgur) in The Taste of Beirut (Joumana Accad), \"Lentil and Bulgur Pilaf (Mujaddara Hamra)\". Changed: The book uses 1 cup + 1 tbsp oil and deep-fries the onion rings; here the rings are shallow-fried in ¼ cup, counted in full. Olive oil counted with USDA olive oil. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup brown lentils (190 g)",
+    "3 cups water",
+    "4 large onions (600 g)",
+    "3 tbsp oil for the chopped onions (40 g)",
+    "¼ cup oil for the onion rings (54 g)",
+    "1½ tsp salt (9 g)",
+    "¾ cup coarse bulgur (105 g)",
+    "1 tsp cumin",
+    "¼ cup flour (31 g)"
+   ],
+   "method": "1. Simmer the lentils in the water about 20 minutes.\n2. Chop 2 onions finely and fry them in 3 tbsp oil until golden brown; add to the lentils.\n3. Slice the other 2 onions into rings and sprinkle with 1 tsp of the salt.\n4. Add the bulgur to the lentils and cook about 20 minutes more until both are soft and the water is gone; add the cumin and the rest of the salt 10 minutes before the end (add ½ cup water if still hard).\n5. Shake the onion rings in a bag with the flour and fry them in ¼ cup oil until crispy. Top the mujaddara with them and serve at room temperature with radishes and yogurt-cucumber salad.",
+   "nutrition": {
+    "kcal": 557,
+    "protein_g": 17.6,
+    "carbs_g": 70.5,
+    "fat_g": 24.7,
+    "sat_fat_g": 3.5,
+    "fiber_g": 11.2,
+    "sugar_g": 7.5,
+    "sodium_mg": 887,
+    "potassium_mg": 670,
+    "cholesterol_mg": 0,
+    "calcium_mg": 67,
+    "iron_mg": 4.9,
+    "magnesium_mg": 84,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "55 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Lentil and Bulgur Pilaf (Mujaddara Hamra)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 53,
+   "id": "mujaddara-safra",
+   "category": "lunch",
+   "name": "Mujaddara Safra (Red Lentils & Rice)",
+   "serves": 4,
+   "kcal": 524,
+   "macros": {
+    "p": 20.0,
+    "c": 70.5,
+    "f": 18.9
+   },
+   "health": "Per serving: 524 kcal · 20 g protein · 70.5 g carbs (3.8 g sugar, 8.6 g fibre) · 18.9 g fat (2.7 g saturated) · 298 mg sodium · 587 mg potassium · 39 mg calcium · 5.1 mg iron · 45 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Mujaddara Safra (Red Lentils & Rice) in The Taste of Beirut (Joumana Accad), \"Red Lentil and Rice Pilaf (Mujaddara Safra)\". Changed: Red lentils counted with USDA \"lentils, raw\". Olive oil counted with USDA olive oil. Nutrition: USDA SR28.",
+   "ingredients": [
+    "⅓ cup oil (72 g)",
+    "2 medium onions, finely chopped (220 g)",
+    "1½ cups red lentils (290 g)",
+    "½ cup short-grain rice (100 g)",
+    "6 cups water",
+    "Salt to taste (½ tsp counted, 3 g)"
+   ],
+   "method": "1. Heat the oil in a heavy pot for 3 minutes, then cook the onions until soft and golden.\n2. Add the lentils and rice and stir a few seconds. Add the water, cover and bring to a boil.\n3. Lower the heat and simmer 45 minutes or more, stirring now and then, until thick. Salt to taste.\n4. Serve warm or at room temperature with salad, pickles, radishes and olives.",
+   "nutrition": {
+    "kcal": 524,
+    "protein_g": 20.0,
+    "carbs_g": 70.5,
+    "fat_g": 18.9,
+    "sat_fat_g": 2.7,
+    "fiber_g": 8.6,
+    "sugar_g": 3.8,
+    "sodium_mg": 298,
+    "potassium_mg": 587,
+    "cholesterol_mg": 0,
+    "calcium_mg": 39,
+    "iron_mg": 5.1,
+    "magnesium_mg": 45,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Red Lentil and Rice Pilaf (Mujaddara Safra)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 54,
+   "id": "tuna-tagen",
+   "category": "lunch",
+   "name": "Tuna Tagen",
+   "serves": 4,
+   "kcal": 539,
+   "macros": {
+    "p": 28.3,
+    "c": 24.9,
+    "f": 38.9
+   },
+   "health": "Per serving: 539 kcal · 28.3 g protein · 24.9 g carbs (5.8 g sugar, 5 g fibre) · 38.9 g fat (5.5 g saturated) · 1145 mg sodium · 604 mg potassium · 133 mg calcium · 4.4 mg iron · 96 mg magnesium · 23 mg vitamin C · 4 µg vitamin D · 1.3 µg vitamin B12. Recipe after Tuna Tagen in The Taste of Beirut (Joumana Accad), \"Tuna Tagen\". Changed: Tuna oil used for the onions counted as 2 tbsp (olive oil values). Almonds instead of pine nuts (the book allows both). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cans tuna in oil, drained (240 g)",
+    "2 tbsp of the tuna oil (or olive oil) for the onions (27 g)",
+    "3 large yellow onions, sliced (450 g)",
+    "Tarator (1.5 cup): 0.75 cup tahini (180 g)",
+    "0.5 cup lemon juice (120 g)",
+    "water to make it creamy",
+    "1.5 tsp garlic paste (3.0 garlic cloves pounded with a little salt)",
+    "1 tsp salt (6 g)",
+    "½ tsp white pepper",
+    "¼ cup toasted sliced almonds (23 g)",
+    "1 tbsp cumin",
+    "Pita to serve (not counted)"
+   ],
+   "method": "1. Drain the oil from the tuna into a pan and soften the onions in it on medium-low for a few minutes. Cover and cook 10 minutes on low.\n2. Tarator: mix the tahini with the garlic paste, then the lemon juice and water little by little until creamy.\n3. Add the tarator, salt and pepper to the onions and warm through; fold in the tuna.\n4. Spread on a platter, top with the almonds and cumin, and serve with pita.",
+   "nutrition": {
+    "kcal": 539,
+    "protein_g": 28.3,
+    "carbs_g": 24.9,
+    "fat_g": 38.9,
+    "sat_fat_g": 5.5,
+    "fiber_g": 5.0,
+    "sugar_g": 5.8,
+    "sodium_mg": 1145,
+    "potassium_mg": 604,
+    "cholesterol_mg": 11,
+    "calcium_mg": 133,
+    "iron_mg": 4.4,
+    "magnesium_mg": 96,
+    "vitamin_c_mg": 23,
+    "vitamin_d_ug": 4.0,
+    "vitamin_b12_ug": 1.3
+   },
+   "time": "30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Tuna Tagen\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 55,
+   "id": "burghul-bel-banadoora",
+   "category": "lunch",
+   "name": "Burghul bel-Banadoora (Bulgur & Tomato Pilaf)",
+   "serves": 8,
+   "kcal": 244,
+   "macros": {
+    "p": 4.7,
+    "c": 27.8,
+    "f": 14.1
+   },
+   "health": "Per serving: 244 kcal · 4.7 g protein · 27.8 g carbs (4.7 g sugar, 5.3 g fibre) · 14.1 g fat (2 g saturated) · 450 mg sodium · 460 mg potassium · 30 mg calcium · 1.2 mg iron · 60 mg magnesium · 19 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Burghul bel-Banadoora (Bulgur & Tomato Pilaf) in The Taste of Beirut (Joumana Accad), \"Bulgur with Tomatoes Pilaf (Burghul Bel-Banadoora)\". Changed: Book serves 8 as a side; as a main, count 2 servings. Nutrition: USDA SR28.",
+   "ingredients": [
+    "900 g ripe tomatoes, puréed with their juice",
+    "1½ tsp salt (9 g)",
+    "½ cup olive oil (108 g)",
+    "2 medium onions, finely chopped (220 g)",
+    "1½ cups coarse bulgur (210 g)",
+    "1 tsp allspice or ground caraway",
+    "3 cups water",
+    "2 tbsp tomato paste (32 g)"
+   ],
+   "method": "1. Purée the tomatoes (or hollow them and keep the shells for serving, as the book does).\n2. Heat the oil in a heavy pot on medium heat and soften the onions, about 10 minutes.\n3. Add the bulgur and stir until shiny. Add the spice, the tomato purée, the tomato paste and the water. Boil, cover, lower the heat and simmer about 20 minutes.\n4. Check: soft and silky = done; if hard, add ½ cup water and cook a little more. Serve warm or at room temperature.",
+   "nutrition": {
+    "kcal": 244,
+    "protein_g": 4.7,
+    "carbs_g": 27.8,
+    "fat_g": 14.1,
+    "sat_fat_g": 2.0,
+    "fiber_g": 5.3,
+    "sugar_g": 4.7,
+    "sodium_mg": 450,
+    "potassium_mg": 460,
+    "cholesterol_mg": 0,
+    "calcium_mg": 30,
+    "iron_mg": 1.2,
+    "magnesium_mg": 60,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "45 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Bulgur with Tomatoes Pilaf (Burghul Bel-Banadoora)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 56,
+   "id": "moghrabieh-chicken",
+   "category": "lunch",
+   "name": "Moghrabieh with Chicken",
+   "serves": 8,
+   "kcal": 638,
+   "macros": {
+    "p": 32.1,
+    "c": 61.7,
+    "f": 28.9
+   },
+   "health": "Per serving: 638 kcal · 32.1 g protein · 61.7 g carbs (3.7 g sugar, 6.9 g fibre) · 28.9 g fat (4.7 g saturated) · 868 mg sodium · 418 mg potassium · 72 mg calcium · 2.4 mg iron · 61 mg magnesium · 5 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. Recipe after Moghrabieh with Chicken in The Taste of Beirut (Joumana Accad), \"Lebanese Couscous with Chicken (Moghrabieh)\". Changed: Olive oil (the book allows clarified butter or olive oil). Moghrabieh counted with USDA dry couscous; chicken as skinless roasted meat, 600 g from one bird. Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g dry moghrabieh (pearl couscous)",
+    "2½ tsp salt (15 g)",
+    "¾ cup + 1 tbsp olive oil (175 g)",
+    "1 whole chicken (about 1.4 kg), cooked; skinless meat counted (600 g)",
+    "1 cinnamon stick, 1 bay leaf, 1 whole onion for the broth (not counted)",
+    "450 g small (pearl) onions, peeled",
+    "1½ tbsp ground caraway",
+    "1 tbsp ground cinnamon",
+    "1 tsp allspice",
+    "1 can chickpeas, drained (250 g)",
+    "¼ cup cornstarch in ½ cup water (32 g)"
+   ],
+   "method": "1. Bring 6 cups water with 1 tsp salt and 1 tbsp oil to a simmer. Boil the moghrabieh 5 minutes, drain over a bowl and put the water back in the pot.\n2. Simmer the chicken in that water with the cinnamon stick, bay leaf and whole onion, skimming, until cooked. Cool a little; strain the broth, keep 2 cups for the sauce.\n3. Brown the small onions gently in the rest of the oil; take them out. In the same pan cook the moghrabieh with the caraway, cinnamon, allspice and the rest of the salt, adding broth a ladle at a time until tender. Add half the chickpeas and two thirds of the onions.\n4. Sauce: heat the kept broth, stir in the cornstarch mix, the rest of the chickpeas and onions until thick.\n5. Pile the moghrabieh on a platter with the chicken in large pieces (no skin, no bones) around it; serve the sauce on the side.",
+   "nutrition": {
+    "kcal": 638,
+    "protein_g": 32.1,
+    "carbs_g": 61.7,
+    "fat_g": 28.9,
+    "sat_fat_g": 4.7,
+    "fiber_g": 6.9,
+    "sugar_g": 3.7,
+    "sodium_mg": 868,
+    "potassium_mg": 418,
+    "cholesterol_mg": 67,
+    "calcium_mg": 72,
+    "iron_mg": 2.4,
+    "magnesium_mg": 61,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "2 hours",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Lebanese Couscous with Chicken (Moghrabieh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 57,
+   "id": "loobieh-bel-zeit",
+   "category": "dinner",
+   "name": "Loobieh bel-Zeit (Green Beans in Tomato)",
+   "serves": 8,
+   "kcal": 349,
+   "macros": {
+    "p": 4.7,
+    "c": 24.9,
+    "f": 27.6
+   },
+   "health": "Per serving: 349 kcal · 4.7 g protein · 24.9 g carbs (11.5 g sugar, 6.5 g fibre) · 27.6 g fat (3.9 g saturated) · 309 mg sodium · 698 mg potassium · 91 mg calcium · 2 mg iron · 54 mg magnesium · 40 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Loobieh bel-Zeit (Green Beans in Tomato) in The Taste of Beirut (Joumana Accad), \"Green Beans and Tomato Stew (Loobieh Bel-Zeit)\". Changed: Kept the book's 1 cup olive oil (2 tbsp per plate, the traditional way). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup olive oil (216 g)",
+    "900 g onions, chopped",
+    "900 g green beans, ends off, halved",
+    "1 tbsp garlic paste: 6 garlic cloves pounded with 1 tsp salt",
+    "1 head garlic, cloves peeled and kept whole (30 g)",
+    "900 g tomatoes, chopped (fresh or canned)",
+    "1 red chili, whole (optional)",
+    "Salt to taste, ½ tsp white pepper"
+   ],
+   "method": "1. Heat the oil in a heavy pot on medium heat and cook the onions until golden, about 15 minutes.\n2. Add the beans, lower the heat and cook with the onions, stirring now and then, about 30 minutes until soft.\n3. Add the garlic paste, whole garlic, tomatoes, chili, salt and pepper. Cover and simmer gently about 35 minutes.\n4. Uncover and simmer 15 minutes more if the beans are not melting-soft or there is too much juice. Cool and serve at room temperature with pita.",
+   "nutrition": {
+    "kcal": 349,
+    "protein_g": 4.7,
+    "carbs_g": 24.9,
+    "fat_g": 27.6,
+    "sat_fat_g": 3.9,
+    "fiber_g": 6.5,
+    "sugar_g": 11.5,
+    "sodium_mg": 309,
+    "potassium_mg": 698,
+    "cholesterol_mg": 0,
+    "calcium_mg": 91,
+    "iron_mg": 2.0,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 40,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 40 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Green Beans and Tomato Stew (Loobieh Bel-Zeit)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 58,
+   "id": "bazella-w-jazar",
+   "category": "dinner",
+   "name": "Bazella w Jazar (Peas & Carrot Stew)",
+   "serves": 4,
+   "kcal": 494,
+   "macros": {
+    "p": 32.8,
+    "c": 31.4,
+    "f": 28.2
+   },
+   "health": "Per serving: 494 kcal · 32.8 g protein · 31.4 g carbs (13.9 g sugar, 8.5 g fibre) · 28.2 g fat (4.8 g saturated) · 1388 mg sodium · 1265 mg potassium · 111 mg calcium · 4.4 mg iron · 64 mg magnesium · 31 mg vitamin C · 0 µg vitamin D · 2.1 µg vitamin B12. Recipe after Bazella w Jazar (Peas & Carrot Stew) in The Taste of Beirut (Joumana Accad), \"Carrot and Pea Stew (Yakhnet al-Bazella w-Jazar)\". Changed: Meat = lean beef (the book: beef or lamb). Rice not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 tbsp olive oil (40 g)",
+    "450 g lean beef stew meat",
+    "½ cup tomato paste (130 g)",
+    "6 cups water",
+    "1 large onion, chopped (150 g)",
+    "1 bay leaf, 3 parsley sprigs",
+    "1 tsp cinnamon",
+    "1 tsp allspice",
+    "1 tsp salt (6 g)",
+    "½ tsp black pepper",
+    "450 g carrots, sliced",
+    "225 g frozen peas",
+    "Cilantro pesto: ¼ cup olive oil (54 g)",
+    "1 bunch cilantro, chopped (1 packed cup, 28 g)",
+    "8 garlic cloves mashed with 1 tsp salt"
+   ],
+   "method": "1. Brown the meat in the oil in a heavy pot, about 10 minutes.\n2. Add the tomato paste and water, the onion, bay leaf, parsley, spices, salt and pepper. Bring to a boil, lower the heat and simmer.\n3. After 20 minutes add the carrots and skim the froth. Add the peas for the last 10 minutes.\n4. Cilantro pesto: heat the oil 3 minutes, add the cilantro and garlic paste, stir seconds until fragrant. Stir it into the stew for the last 5 minutes. Serve with rice.",
+   "nutrition": {
+    "kcal": 494,
+    "protein_g": 32.8,
+    "carbs_g": 31.4,
+    "fat_g": 28.2,
+    "sat_fat_g": 4.8,
+    "fiber_g": 8.5,
+    "sugar_g": 13.9,
+    "sodium_mg": 1388,
+    "potassium_mg": 1265,
+    "cholesterol_mg": 68,
+    "calcium_mg": 111,
+    "iron_mg": 4.4,
+    "magnesium_mg": 64,
+    "vitamin_c_mg": 31,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 2.1
+   },
+   "time": "1 hour",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Carrot and Pea Stew (Yakhnet al-Bazella w-Jazar)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 59,
+   "id": "yakhnet-sabanekh",
+   "category": "dinner",
+   "name": "Sabanekh (Spinach & Beef Stew)",
+   "serves": 4,
+   "kcal": 413,
+   "macros": {
+    "p": 30.4,
+    "c": 18.4,
+    "f": 25.9
+   },
+   "health": "Per serving: 413 kcal · 30.4 g protein · 18.4 g carbs (4.6 g sugar, 6.7 g fibre) · 25.9 g fat (6.5 g saturated) · 1421 mg sodium · 1780 mg potassium · 272 mg calcium · 9.1 mg iron · 212 mg magnesium · 77 mg vitamin C · 0.1 µg vitamin D · 2.5 µg vitamin B12. Recipe after Sabanekh (Spinach & Beef Stew) in The Taste of Beirut (Joumana Accad), \"Spinach and Ground Beef Stew (Yakhnet el-Sabanekh)\". Changed: Beef = 90% lean. Rice not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ cup olive oil (54 g)",
+    "2 large onions, chopped (300 g)",
+    "450 g lean minced beef (90%)",
+    "1 tsp salt (6 g)",
+    "½ tsp black pepper",
+    "1 tsp allspice",
+    "½ tsp cinnamon",
+    "1 cup water",
+    "900 g fresh spinach with stems, finely chopped",
+    "1 tbsp garlic paste: 6 garlic cloves pounded with 1 tsp salt",
+    "Juice of 1 lemon (¼ cup, 60 g) + 2 lemons in quarters to serve"
+   ],
+   "method": "1. Heat the oil in a heavy pot on medium heat and cook the onions until golden.\n2. Add the beef and brown it, breaking it into small bits. Season with the salt, pepper, allspice and cinnamon.\n3. Add the water and spinach, stir, cover and cook 5 minutes on lower heat.\n4. Stir in the garlic paste and lemon juice and simmer very gently 10 minutes. Serve with rice and lemon quarters.",
+   "nutrition": {
+    "kcal": 413,
+    "protein_g": 30.4,
+    "carbs_g": 18.4,
+    "fat_g": 25.9,
+    "sat_fat_g": 6.5,
+    "fiber_g": 6.7,
+    "sugar_g": 4.6,
+    "sodium_mg": 1421,
+    "potassium_mg": 1780,
+    "cholesterol_mg": 74,
+    "calcium_mg": 272,
+    "iron_mg": 9.1,
+    "magnesium_mg": 212,
+    "vitamin_c_mg": 77,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 2.5
+   },
+   "time": "35 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Spinach and Ground Beef Stew (Yakhnet el-Sabanekh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 60,
+   "id": "yakhnet-arnabeet",
+   "category": "dinner",
+   "name": "Arnabeet Stew (Cauliflower & Beef)",
+   "serves": 4,
+   "kcal": 516,
+   "macros": {
+    "p": 30.1,
+    "c": 17.3,
+    "f": 38.2
+   },
+   "health": "Per serving: 516 kcal · 30.1 g protein · 17.3 g carbs (6.2 g sugar, 4.1 g fibre) · 38.2 g fat (6.3 g saturated) · 1265 mg sodium · 903 mg potassium · 79 mg calcium · 2.8 mg iron · 44 mg magnesium · 76 mg vitamin C · 0 µg vitamin D · 2.1 µg vitamin B12. Recipe after Arnabeet Stew (Cauliflower & Beef) in The Taste of Beirut (Joumana Accad), \"Cauliflower Stew (Yakhnet al-Arnabeet)\". Changed: The book fries the florets in about 1¾ cups oil; here they are roasted in 2 tbsp. Meat = lean beef (the book: beef or lamb). Rice not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ cup olive oil for the onions (54 g)",
+    "2 large onions, chopped (300 g)",
+    "450 g lean beef stew meat",
+    "1 tsp salt (6 g)",
+    "½ tsp white pepper, ½ tsp cinnamon, ¼ tsp nutmeg",
+    "3 cups water",
+    "½ large cauliflower in florets (450 g)",
+    "2 tbsp olive oil to roast the florets (27 g)",
+    "Cilantro pesto: ¼ cup olive oil (54 g)",
+    "1 bunch cilantro, chopped (1 packed cup, 28 g)",
+    "8 garlic cloves mashed with 1 tsp salt",
+    "½ cup lemon juice (120 g)"
+   ],
+   "method": "1. Heat the oil in a heavy pot and soften the onions. Add the meat and brown it; season with the salt and spices. Add the water, boil, cover and simmer gently 30 minutes.\n2. Meanwhile boil the florets 3 minutes, drain and dry. Toss with 2 tbsp oil and roast at 220°C about 20 minutes until golden.\n3. Make the cilantro pesto (oil, cilantro and garlic paste, a few seconds in a hot pan).\n4. Add the florets and pesto to the meat and simmer 20 minutes. Add the lemon juice for the last 5 minutes. Serve with rice-and-vermicelli.",
+   "nutrition": {
+    "kcal": 516,
+    "protein_g": 30.1,
+    "carbs_g": 17.3,
+    "fat_g": 38.2,
+    "sat_fat_g": 6.3,
+    "fiber_g": 4.1,
+    "sugar_g": 6.2,
+    "sodium_mg": 1265,
+    "potassium_mg": 903,
+    "cholesterol_mg": 68,
+    "calcium_mg": 79,
+    "iron_mg": 2.8,
+    "magnesium_mg": 44,
+    "vitamin_c_mg": 76,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 2.1
+   },
+   "time": "1 hour 10 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Cauliflower Stew (Yakhnet al-Arnabeet)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 61,
+   "id": "silq-mehshi-stuffed-chard",
+   "category": "dinner",
+   "name": "Silq Mehshi (Stuffed Chard Leaves)",
+   "serves": 4,
+   "kcal": 684,
+   "macros": {
+    "p": 10.5,
+    "c": 72.7,
+    "f": 41.9
+   },
+   "health": "Per serving: 684 kcal · 10.5 g protein · 72.7 g carbs (11.5 g sugar, 8.3 g fibre) · 41.9 g fat (5.9 g saturated) · 1158 mg sodium · 1697 mg potassium · 185 mg calcium · 7.5 mg iron · 182 mg magnesium · 145 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Silq Mehshi (Stuffed Chard Leaves) in The Taste of Beirut (Joumana Accad), \"Swiss Chard Leaves with Rice and Herbs (Warak Selek Mehshi Bel-Zeit)\". Changed: Parsley and mint bunches written as weights (the book gives bunches). Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 bunches flat-leaf parsley, chopped (about 3 cups, 180 g)",
+    "1 bunch mint, chopped (about 20 g)",
+    "4 small onions: 2 chopped, 2 sliced (280 g)",
+    "5 tomatoes: 3 diced, 2 sliced (615 g)",
+    "1½ tsp salt (9 g)",
+    "½ tsp black pepper, 1 tsp allspice",
+    "¾ cup lemon juice (180 g)",
+    "¾ cup olive oil (160 g)",
+    "¾ cup medium-grain (Egyptian) rice (150 g)",
+    "1 tsp sugar (4 g)",
+    "450 g Swiss chard leaves",
+    "2 medium potatoes, sliced (430 g)"
+   ],
+   "method": "1. Stuffing: mix the parsley, mint, chopped onions and diced tomatoes with the salt, pepper and allspice, ½ cup of the lemon juice, ½ cup of the oil, the rice, the tomato juice and the sugar.\n2. Cut the chard leaves from their stalks into squares and blanch a few seconds in boiling water until limp; drain.\n3. Line a heavy pot with the sliced onions, tomatoes and potatoes. Roll a long spoonful of stuffing in each leaf like a cigar, not too tight, and pack them seam-down in the pot. Hold them down with a plate.\n4. Pour over the rest of the lemon juice and oil and a small cup of water (the rolls should be almost covered). Cover and simmer gently 45–60 minutes. Cool in the pot, then turn out onto a platter.",
+   "nutrition": {
+    "kcal": 684,
+    "protein_g": 10.5,
+    "carbs_g": 72.7,
+    "fat_g": 41.9,
+    "sat_fat_g": 5.9,
+    "fiber_g": 8.3,
+    "sugar_g": 11.5,
+    "sodium_mg": 1158,
+    "potassium_mg": 1697,
+    "cholesterol_mg": 0,
+    "calcium_mg": 185,
+    "iron_mg": 7.5,
+    "magnesium_mg": 182,
+    "vitamin_c_mg": 145,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Swiss Chard Leaves with Rice and Herbs (Warak Selek Mehshi Bel-Zeit)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 62,
+   "id": "tomatoes-sumac-dressing",
+   "category": "salads",
+   "name": "Tomatoes with Sumac Dressing",
+   "serves": 4,
+   "kcal": 276,
+   "macros": {
+    "p": 1.7,
+    "c": 8.4,
+    "f": 27.4
+   },
+   "health": "Per serving: 276 kcal · 1.7 g protein · 8.4 g carbs (5.1 g sugar, 2.2 g fibre) · 27.4 g fat (3.8 g saturated) · 204 mg sodium · 449 mg potassium · 22 mg calcium · 0.7 mg iron · 21 mg magnesium · 30 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Tomatoes with Sumac Dressing in The Taste of Beirut (Joumana Accad), \"Tomatoes with Sumac Dressing (Banadoora Bel-Summak)\". Changed: Kept the book's ½ cup olive oil (2 tbsp per plate); half is plenty if you prefer it lighter. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 large tomatoes, sliced (730 g)",
+    "1 tbsp sumac (not counted, no USDA value)",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)",
+    "Juice of 1 lemon (3 tbsp, 45 g)",
+    "½ cup olive oil (108 g)"
+   ],
+   "method": "1. Slice the tomatoes onto a plate.\n2. Whisk the sumac, garlic paste, lemon juice and oil with a fork and pour over. Serve.",
+   "nutrition": {
+    "kcal": 276,
+    "protein_g": 1.7,
+    "carbs_g": 8.4,
+    "fat_g": 27.4,
+    "sat_fat_g": 3.8,
+    "fiber_g": 2.2,
+    "sugar_g": 5.1,
+    "sodium_mg": 204,
+    "potassium_mg": 449,
+    "cholesterol_mg": 0,
+    "calcium_mg": 22,
+    "iron_mg": 0.7,
+    "magnesium_mg": 21,
+    "vitamin_c_mg": 30,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Tomatoes with Sumac Dressing (Banadoora Bel-Summak)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 63,
+   "id": "classic-hummus",
+   "category": "snacks",
+   "name": "Classic Hummus",
+   "serves": 8,
+   "kcal": 343,
+   "macros": {
+    "p": 13.0,
+    "c": 36.2,
+    "f": 17.8
+   },
+   "health": "Per serving: 343 kcal · 13 g protein · 36.2 g carbs (5.8 g sugar, 7 g fibre) · 17.8 g fat (2.4 g saturated) · 115 mg sodium · 453 mg potassium · 53 mg calcium · 2.9 mg iron · 55 mg magnesium · 9 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Classic Hummus in The Taste of Beirut (Joumana Accad), \"Classic Hummus (Hummus M'tabbal)\". Changed: Canned chickpeas work too (rinse, then blend and season to taste). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups dry chickpeas, soaked overnight (400 g)",
+    "8 cups water",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)",
+    "½ cup tahini (120 g)",
+    "Juice of 3 lemons (½ cup, 120 g)",
+    "¼ cup extra-virgin olive oil to garnish (54 g)",
+    "1 tsp paprika or cumin to garnish",
+    "Pita to serve (not counted)"
+   ],
+   "method": "1. Drain the chickpeas, cover with the water in a heavy pot, bring to a boil and skim. Simmer about 2 hours until very soft.\n2. Drain, keeping 1 cup of the water. Keep ¼ cup whole chickpeas aside; mash the rest in a food mill or food processor.\n3. Stir the tahini well, then blend it in with the lemon juice and garlic paste. Too thick? Add a little cooking water. Taste and adjust.\n4. Spread in a bowl, make a ring, pour in the oil, dust with paprika or cumin and top with the whole chickpeas.",
+   "nutrition": {
+    "kcal": 343,
+    "protein_g": 13.0,
+    "carbs_g": 36.2,
+    "fat_g": 17.8,
+    "sat_fat_g": 2.4,
+    "fiber_g": 7.0,
+    "sugar_g": 5.8,
+    "sodium_mg": 115,
+    "potassium_mg": 453,
+    "cholesterol_mg": 0,
+    "calcium_mg": 53,
+    "iron_mg": 2.9,
+    "magnesium_mg": 55,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min + overnight soak + 2 hours cooking",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Classic Hummus (Hummus M'tabbal)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 64,
+   "id": "red-pepper-hummus",
+   "category": "snacks",
+   "name": "Red Pepper Hummus",
+   "serves": 4,
+   "kcal": 294,
+   "macros": {
+    "p": 11.9,
+    "c": 24.5,
+    "f": 18.4
+   },
+   "health": "Per serving: 294 kcal · 11.9 g protein · 24.5 g carbs (3.5 g sugar, 8.7 g fibre) · 18.4 g fat (2.7 g saturated) · 605 mg sodium · 491 mg potassium · 71 mg calcium · 3.6 mg iron · 100 mg magnesium · 103 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Red Pepper Hummus in The Taste of Beirut (Joumana Accad), \"Red Pepper Hummus\". Changed: Counted with store hummus (USDA \"hummus, commercial\") and raw red pepper. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup roasted, peeled red peppers (from 2 peppers, 300 g raw)",
+    "1 tub hummus (425 g) or a batch of Classic Hummus",
+    "¼ cup lemon juice (60 g)",
+    "¼ cup tahini (60 g)",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)"
+   ],
+   "method": "1. Blend everything until smooth. Taste and add more lemon, tahini or garlic if you like.\n2. Serve with pita or vegetable sticks. (Jarred roasted peppers save time.)",
+   "nutrition": {
+    "kcal": 294,
+    "protein_g": 11.9,
+    "carbs_g": 24.5,
+    "fat_g": 18.4,
+    "sat_fat_g": 2.7,
+    "fiber_g": 8.7,
+    "sugar_g": 3.5,
+    "sodium_mg": 605,
+    "potassium_mg": 491,
+    "cholesterol_mg": 0,
+    "calcium_mg": 71,
+    "iron_mg": 3.6,
+    "magnesium_mg": 100,
+    "vitamin_c_mg": 103,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "10 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Red Pepper Hummus\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 65,
+   "id": "zucchini-herb-fritters",
+   "category": "snacks",
+   "name": "Zucchini & Herb Fritters",
+   "serves": 4,
+   "kcal": 185,
+   "macros": {
+    "p": 7.8,
+    "c": 5.4,
+    "f": 15.1
+   },
+   "health": "Per serving: 185 kcal · 7.8 g protein · 5.4 g carbs (2.6 g sugar, 1.4 g fibre) · 15.1 g fat (3 g saturated) · 570 mg sodium · 346 mg potassium · 66 mg calcium · 2.2 mg iron · 27 mg magnesium · 33 mg vitamin C · 1 µg vitamin D · 0.4 µg vitamin B12. Recipe after Zucchini & Herb Fritters in The Taste of Beirut (Joumana Accad), \"Zucchini Fritters\". Changed: The book fries in 1 cup of oil; here 3 tbsp in a non-stick pan, counted in full. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 large eggs",
+    "2 cups grated zucchini (250 g)",
+    "1 cup chopped parsley or mixed herbs (60 g)",
+    "1 small white onion, chopped (70 g)",
+    "1 tsp garlic paste (2 garlic cloves pounded with a little salt)",
+    "½ tsp salt (3 g)",
+    "¼ tsp pepper",
+    "3 tbsp olive oil for the pan (40 g)"
+   ],
+   "method": "1. Beat the eggs and mix in the zucchini, parsley, onion and garlic paste. Season with salt and pepper.\n2. Heat the oil in a large non-stick pan. Drop ¼-cup spoonfuls of the mix in and cook until golden on both sides.\n3. Serve warm or at room temperature.",
+   "nutrition": {
+    "kcal": 185,
+    "protein_g": 7.8,
+    "carbs_g": 5.4,
+    "fat_g": 15.1,
+    "sat_fat_g": 3.0,
+    "fiber_g": 1.4,
+    "sugar_g": 2.6,
+    "sodium_mg": 570,
+    "potassium_mg": 346,
+    "cholesterol_mg": 186,
+    "calcium_mg": 66,
+    "iron_mg": 2.2,
+    "magnesium_mg": 27,
+    "vitamin_c_mg": 33,
+    "vitamin_d_ug": 1.0,
+    "vitamin_b12_ug": 0.4
+   },
+   "time": "25 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Zucchini Fritters\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 66,
+   "id": "spinach-fatayer",
+   "category": "snacks",
+   "name": "Spinach Fatayer",
+   "serves": 7,
+   "kcal": 406,
+   "macros": {
+    "p": 10.2,
+    "c": 54.8,
+    "f": 17.3
+   },
+   "health": "Per serving: 406 kcal · 10.2 g protein · 54.8 g carbs (5.1 g sugar, 5.8 g fibre) · 17.3 g fat (2.4 g saturated) · 1104 mg sodium · 915 mg potassium · 157 mg calcium · 6.3 mg iron · 123 mg magnesium · 46 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Spinach Fatayer in The Taste of Beirut (Joumana Accad), \"Spinach Turnovers (Fatayer Bel-Sabanegh)\". Changed: Dough made without yeast, as the book says for these. Book: 1 tbsp salt in the filling; written as 2 tsp, since most is squeezed out. Pine nuts (optional) left out. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Dough: 3 cups all-purpose flour (375 g)",
+    "1 cup warm water (more as needed)",
+    "1 tsp salt (6 g)",
+    "1 tsp sugar (4 g)",
+    "2 tbsp oil (27 g)",
+    "Filling: 900 g fresh spinach, chopped",
+    "4 large onions, finely chopped (600 g)",
+    "¼ cup sumac (not counted, no USDA value)",
+    "2 tsp salt (12 g) — most of it is squeezed out with the water",
+    "1 tsp black pepper",
+    "⅓ cup olive oil + 1 tbsp to brush (86 g)",
+    "¼ cup lemon juice (60 g)"
+   ],
+   "method": "1. Dough: mix the flour and salt, add the oil, then the water with the sugar, and knead about 10 minutes until smooth. Cut into 6 balls, flour them, cover.\n2. Filling: put the spinach and onions in a colander with the sumac, salt and pepper and squeeze out as much water as you can. Dress with the oil and lemon (moist, not wet).\n3. Heat the oven to 190°C. Roll each ball thin, cut rounds, put a spoon of filling on each and pinch into a triangle.\n4. Brush with oil and bake about 15 minutes until golden top and bottom. Serve at room temperature. They freeze well.",
+   "nutrition": {
+    "kcal": 406,
+    "protein_g": 10.2,
+    "carbs_g": 54.8,
+    "fat_g": 17.3,
+    "sat_fat_g": 2.4,
+    "fiber_g": 5.8,
+    "sugar_g": 5.1,
+    "sodium_mg": 1104,
+    "potassium_mg": 915,
+    "cholesterol_mg": 0,
+    "calcium_mg": 157,
+    "iron_mg": 6.3,
+    "magnesium_mg": 123,
+    "vitamin_c_mg": 46,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Spinach Turnovers (Fatayer Bel-Sabanegh)\""
+   },
+   "alcohol": null,
+   "portion": "5 small turnovers (the recipe makes about 35)"
+  },
+  {
+   "no": 67,
+   "id": "ruz-bi-haleeb",
+   "category": "desserts",
+   "name": "Ruz bi Haleeb (Rice Pudding)",
+   "serves": 5,
+   "kcal": 209,
+   "macros": {
+    "p": 4.4,
+    "c": 40.5,
+    "f": 3.3
+   },
+   "health": "Per serving: 209 kcal · 4.4 g protein · 40.5 g carbs (24.9 g sugar, 0 g fibre) · 3.3 g fat (1.8 g saturated) · 42 mg sodium · 144 mg potassium · 111 mg calcium · 0.2 mg iron · 14 mg magnesium · 0 mg vitamin C · 1.3 µg vitamin D · 0.4 µg vitamin B12. Recipe after Ruz bi Haleeb (Rice Pudding) in The Taste of Beirut (Joumana Accad), \"Rice Pudding (Ruz B-Haleeb)\". Changed: Whole milk (book: \"milk\"); low-fat milk cuts the fat by about two thirds. Book serves 4–6; counted as 5. Rose and orange blossom water have no alcohol. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup short-grain rice (100 g)",
+    "2 cups milk (490 g)",
+    "1 vanilla bean (optional)",
+    "½ cup sugar (100 g)",
+    "1 tsp rose water, 1 tsp orange blossom water"
+   ],
+   "method": "1. Cover the rice with water by 2–3 cm, bring to a boil and simmer about 20 minutes.\n2. Add the milk and bring to a boil; scrape in the vanilla seeds.\n3. Lower the heat and simmer gently, stirring often so it does not catch, until thick and creamy; stir in the sugar along the way.\n4. Add the rose and orange blossom water, stir a few seconds and pour into cups. Serve at room temperature or cold.",
+   "nutrition": {
+    "kcal": 209,
+    "protein_g": 4.4,
+    "carbs_g": 40.5,
+    "fat_g": 3.3,
+    "sat_fat_g": 1.8,
+    "fiber_g": 0.0,
+    "sugar_g": 24.9,
+    "sodium_mg": 42,
+    "potassium_mg": 144,
+    "cholesterol_mg": 10,
+    "calcium_mg": 111,
+    "iron_mg": 0.2,
+    "magnesium_mg": 14,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 1.3,
+    "vitamin_b12_ug": 0.4
+   },
+   "time": "45 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Rice Pudding (Ruz B-Haleeb)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 68,
+   "id": "labneh-mousse-berries",
+   "category": "desserts",
+   "name": "Labneh Mousse with Berries",
+   "serves": 4,
+   "kcal": 263,
+   "macros": {
+    "p": 9.8,
+    "c": 36.7,
+    "f": 8.8
+   },
+   "health": "Per serving: 263 kcal · 9.8 g protein · 36.7 g carbs (26 g sugar, 3 g fibre) · 8.8 g fat (3.2 g saturated) · 102 mg sodium · 244 mg potassium · 92 mg calcium · 1.2 mg iron · 23 mg magnesium · 32 mg vitamin C · 0.5 µg vitamin D · 0.7 µg vitamin B12. Recipe after Labneh Mousse with Berries in The Taste of Beirut (Joumana Accad), \"Yogurt Cheese Mousse with Berries\". Changed: ⚠️ The eggs are eaten RAW: use very fresh or pasteurised eggs. Labneh counted with USDA whole-milk Greek yogurt; mixed berries counted as strawberries. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 large eggs, separated (RAW in this mousse)",
+    "⅓ cup powdered sugar (40 g)",
+    "1 cup labneh (240 g)",
+    "½ tsp vanilla extract",
+    "1 tsp orange blossom water",
+    "1 cup raspberries (125 g)",
+    "2 tbsp cherry or berry jam (40 g)",
+    "1 tbsp sugar (12 g)",
+    "1 tsp lemon juice",
+    "4 shortbread cookies (47 g)",
+    "1 cup mixed fresh berries (150 g)"
+   ],
+   "method": "1. Beat the egg whites to a stiff, glossy meringue.\n2. Beat the yolks with the powdered sugar until pale and thick. Fold in the labneh and vanilla, then gently fold this into the meringue. Cover and chill.\n3. Blend the raspberries, jam, sugar and lemon juice into a sauce (strain if you like).\n4. In 4 glasses: 2 tbsp sauce, a cookie, spoonfuls of mousse, fresh berries on top. Serve at once.",
+   "nutrition": {
+    "kcal": 263,
+    "protein_g": 9.8,
+    "carbs_g": 36.7,
+    "fat_g": 8.8,
+    "sat_fat_g": 3.2,
+    "fiber_g": 3.0,
+    "sugar_g": 26.0,
+    "sodium_mg": 102,
+    "potassium_mg": 244,
+    "cholesterol_mg": 101,
+    "calcium_mg": 92,
+    "iron_mg": 1.2,
+    "magnesium_mg": 23,
+    "vitamin_c_mg": 32,
+    "vitamin_d_ug": 0.5,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "25 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Yogurt Cheese Mousse with Berries\""
+   },
+   "alcohol": "½ tsp vanilla extract (contains alcohol). Vanilla powder works the same; orange blossom water has none."
+  },
+  {
+   "no": 69,
+   "id": "dibs-bi-tahini",
+   "category": "desserts",
+   "name": "Dibs bi Tahini (Carob Molasses & Tahini)",
+   "serves": 1,
+   "kcal": 280,
+   "macros": {
+    "p": 7.9,
+    "c": 28.4,
+    "f": 16.3
+   },
+   "health": "Per serving: 280 kcal · 7.9 g protein · 28.4 g carbs (5.6 g sugar, 2.1 g fibre) · 16.3 g fat (2.3 g saturated) · 174 mg sodium · 276 mg potassium · 82 mg calcium · 2.4 mg iron · 53 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Dibs bi Tahini (Carob Molasses & Tahini) in The Taste of Beirut (Joumana Accad), \"Carob Molasses and Tahini (Dibs Be Theeneh)\". Changed: Carob molasses counted with USDA \"molasses\" (no carob entry). Bread counted as half a pita. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tsp carob molasses (or grape molasses), more to taste (7 g)",
+    "2 tbsp tahini (30 g)",
+    "½ pita (30 g) — or crackers, or cucumber sticks"
+   ],
+   "method": "1. Put the molasses and tahini on a plate and swirl them together as you like.\n2. Dip in pieces of pita, a cracker or cucumber sticks.",
+   "nutrition": {
+    "kcal": 280,
+    "protein_g": 7.9,
+    "carbs_g": 28.4,
+    "fat_g": 16.3,
+    "sat_fat_g": 2.3,
+    "fiber_g": 2.1,
+    "sugar_g": 5.6,
+    "sodium_mg": 174,
+    "potassium_mg": 276,
+    "cholesterol_mg": 0,
+    "calcium_mg": 82,
+    "iron_mg": 2.4,
+    "magnesium_mg": 53,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "1 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "\"Carob Molasses and Tahini (Dibs Be Theeneh)\""
+   },
+   "alcohol": null
   }
  ]
 }
