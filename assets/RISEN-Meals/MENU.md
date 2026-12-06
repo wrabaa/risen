@@ -126,7 +126,7 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 66 | Spinach Fatayer | 406 | 10.2 / 54.8 / 17.3 | 4 | ❌ |
 | 93 | Moutabal (Smoky Eggplant Dip) | 255 | 6.7 / 28.6 / 15.5 | 5 | ❌ |
 | 94 | Lahm b'Ajin (Meat Pies) | 527 | 29.1 / 64.3 / 16.4 | 5 | ❌ |
-| 95 | Falafel Sandwich (Cheat Day) | 564 | 20.2 / 67.4 / 25.3 | 5 | ❌ |
+| 95 | Falafel Sandwich (Air-Fried) | 569 | 25.4 / 84.7 / 16.0 | 5 | ❌ |
 
 ## Desserts (7)
 
