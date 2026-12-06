@@ -64,12 +64,15 @@ const Gym = (() => {
   function openToday() {       // Home's Training tile: today's day (or the workout already running)
     closeAll(); show('gym'); renderGym(); if (!draft()) openDay(isoDay(new Date()));
   }
+  const logScroll = { id: null, y: 0 };
+  $('view-gym').addEventListener('scroll', () => { const d = draft(); if (d && !$('view-gym').hidden && !$('view-gym').classList.contains('enter')) { logScroll.id = d.id; logScroll.y = $('view-gym').scrollTop; } }, { passive: true });
   function renderGym() {
     if (syncDraft()) toast('Workout closed: no exercises left');
     const d = draft();
     $('gymLog').hidden = !d; $('gymWeek').hidden = !!d;
     if (d) renderLog($('gymLog'), d); else { $('gymLog').innerHTML = ''; renderWeek(); }
-    $('view-gym').scrollTop = 0;
+    const back = d && logScroll.id === d.id ? logScroll.y : 0;   // `2026-12-06.19` back from Supps mid-workout: same place, not exercise 1
+    $('view-gym').scrollTop = back; if (back) setTimeout(() => { if (draft() && !$('view-gym').hidden) $('view-gym').scrollTop = back; }, 450);   // again after the page slide
     keepAwake();
   }
   // Keep the screen awake while a workout is running (the phone gives the lock back when the app goes to the background,
@@ -467,6 +470,11 @@ const Gym = (() => {
     const inp = e.target.closest('.num'); if (!inp) return;
     const row = inp.closest('.setrow'), d = draft();
     d.exercises[row.dataset.ex].sets[row.dataset.set][inp.dataset.f] = inp.value; saveDraftSoon(); syncPr(row);
+    const ent = d.exercises[row.dataset.ex], f = inp.dataset.f;      // `2026-12-06.19` first time on an exercise: set 1 fills the empty, unticked sets below
+    if (+row.dataset.set === 0 && !ent.last && (f === 'kg' || f === 'reps')) ent.sets.forEach((s, i) => {
+      if (!i || s.done || (s[f] !== '' && s[f] != null && +s[f] !== 0 && !(s.filled && s.filled[f]))) return;
+      s[f] = inp.value; (s.filled = s.filled || {})[f] = 1; const o = $('gymLog').querySelector(`.setrow[data-ex="${row.dataset.ex}"][data-set="${i}"] .num[data-f="${f}"]`); if (o) o.value = inp.value;
+    });
   });
   $('gymLog').addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target.matches('.num')) return;
@@ -669,9 +677,10 @@ const Gym = (() => {
     function paint() {
       const left = end - Date.now();
       if (left > 0) { bar.classList.remove('zero'); $('restCd').textContent = fmtClock(left + 999); return; }
-      $('restCd').textContent = '0:00';
+      $('restCd').textContent = '+' + fmtClock(-left);                // `2026-12-06.19` stays on screen and counts the extra rest
+      if (-left > 600000) return stop();
       if (!bar.classList.contains('zero')) {
-        bar.classList.add('zero'); clearInterval(iv); iv = null; hideT = setTimeout(stop, 5000);
+        bar.classList.add('zero');
         if (Date.now() - end < 3000) Pong.play();                   // only the moment it ends: coming back to a timer that ran out long ago stays quiet
       }
     }
