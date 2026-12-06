@@ -7,13 +7,10 @@
 const Coach = (() => {
   const on = () => window.RISEN_HOME === 'me' || (window.RisenRole && window.RisenRole() === 'instructor');        // .124: Siza's own Home. (A later release also turns it on for the public app's "Instructor" choice.)
   let list = [], cur = null, curDay = 1, supp = null, suppNew = false, flashId = 'uxSaved';
-  const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
-  const fmtN = n => (n === '' || n == null) ? '' : String(Math.round(Number(n) * 100) / 100);
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
   const dayList = d => (cur.days[d] = cur.days[d] || []);
   const exCount = u => Object.values(u.days || {}).reduce((n, a) => n + a.length, 0);
   const open = id => document.getElementById(id).classList.contains('open');
-  const CARDIO_FIELDS = [['min', 'MIN', 'numeric'], ['speed', 'SPEED KM/H', 'decimal'], ['incline', 'INCLINE %', 'decimal']];
   const STRENGTH_FIELDS = [['sets', 'SETS', 'numeric'], ['kg', 'KG', 'decimal'], ['reps', 'REPS', 'numeric']];
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 

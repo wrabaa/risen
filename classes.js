@@ -10,7 +10,6 @@ const Classes = (() => {
   let lastDay = dayKey(new Date());
 
   // ================= Small helpers =================
-  const pad = n => String(n).padStart(2, '0');
   const hm = t => String(t).replace(/^0/, '');                                   // 09:00 -> 9:00
   const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
   const addMin = (t, m) => { const x = ((toMin(t) + m) % 1440 + 1440) % 1440; return pad(Math.floor(x / 60)) + ':' + pad(x % 60); };

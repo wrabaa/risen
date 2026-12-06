@@ -648,19 +648,6 @@
     return {blob, file:new File([blob],'RISEN-backup-'+dayKey(new Date())+'.json',{type:'application/json'})};
   }
   const canShareFile=f=>{ try{ return !!(navigator.canShare&&navigator.canShare({files:[f]})); }catch(e){ return false; } };
-  // Weekly "Back up now?" when the app is opened: only if there is something to lose, the last backup is a week old (or
-  // missing) and the question was not asked in the last 7 days. The file is prepared while the question is on screen,
-  // so one tap on BACK UP NOW opens the share sheet.
-  async function backupPrompt(){
-    const has=S.workouts.length||S.sessions.length||S.meds.length||S.recipes.length||S.classlogs.length;
-    if(!has||S.settings.activeSession) return;
-    const age=iso=>iso?Math.floor((Date.now()-new Date(iso))/864e5):null, last=age(S.settings.lastExport), asked=age(S.settings.backupAsked);
-    if((last!=null&&last<7)||(asked!=null&&asked<7)) return;
-    S.settings.backupAsked=new Date().toISOString(); RisenDB.setSetting('backupAsked',S.settings.backupAsked);
-    buildBackup().then(({file})=>{ if(canShareFile(file)) readyBackup={file,at:Date.now()}; }).catch(()=>{});
-    const yes=await ask({title:'Back up now?',text:(last==null?'You have no backup yet.':'Your last backup was '+last+' days ago.')+' Everything is stored only on this phone.',ok:'BACK UP NOW',cancel:'Later'});
-    if(yes) doExport();
-  }
   async function doExport(){
     if(readyBackup&&Date.now()-readyBackup.at<120000){ // second tap: the file is ready, share straight away
       const f=readyBackup.file; readyBackup=null;

@@ -7,7 +7,6 @@ const Meds = (() => {
   };
 
   // ================= Schedule helpers =================
-  const pad = n => String(n).padStart(2, '0');
   const hhmm = iso => { const d = new Date(iso); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
   const logId = (medId, date, time) => `${medId}|${date}|${time}`;
   const logMap = () => new Map(S.medlogs.map(l => [l.id, l]));

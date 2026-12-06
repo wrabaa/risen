@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.29';
+const VERSION = '2026-12-06.30';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -21,7 +21,7 @@ const ASSETS = {
   'assets/icon-180.png': 1,
   'assets/icon-192.png': 1,
   'assets/icon-512.png': 1,
-  'assets/coffee.png': 1,
+  'assets/coffee.png': 2,
   'assets/fonts/inter.woff2': 1,
   'assets/fonts/oswald.woff2': 1,
   'assets/fonts/barlow-cond-700i.woff2': 1,
@@ -188,7 +188,7 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// (`2026-12-06.14` also drops `risen.recipes`, the pictures of the old recipe pack, which nothing reads any more)
+// (`2026-12-06.14` also drops `risen.meals`, `risen.intro`, `risen.baking`, the pictures of the old recipe pack, which nothing reads any more)
 // Cache-first: instant and fully offline. Fresh app files arrive when VERSION changes, fresh images when their number changes.
 self.addEventListener('fetch', e => {
   const req = e.request;

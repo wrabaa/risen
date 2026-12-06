@@ -163,7 +163,6 @@ const RisenDB = (() => {
     await assertEditable(w.routineId);
     return put('workouts', { id: uid(), days: [], time: '', order: 0, exercises: [], ...w });
   }
-  const workoutsOf = routineId => byIndex('workouts', 'routineId', routineId);
 
   // ---- Exercise library ----
   const saveExercise = e => put('exercises', { id: uid(), ...e });
@@ -620,6 +619,6 @@ const RisenDB = (() => {
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
   }
 
-  return { DB_VERSION, init, all, uid, getSettings, setSetting, activeRoutine, createRoutine, renameRoutine, migrateWeekdays, migrateLibrary, adoptSeedClasses, saveWorkout, workoutsOf,
+  return { DB_VERSION, init, all, uid, getSettings, setSetting, activeRoutine, createRoutine, renameRoutine, migrateWeekdays, migrateLibrary, adoptSeedClasses, saveWorkout,
     deleteSession, deleteLog, songs, addSong, songBlob, deleteSong, saveExercise, saveMed, deleteMed, saveStudent, deleteStudent, logDose, undoDose, moveDose, saveRecipe, deleteRecipe, saveClass, saveInstructor, deleteClass, deleteInstructor, attendClass, unattendClass, seedClasses, reloadSeedClasses, clearClasses, photoKeys, logSession, skipWorkouts, resetAll, historyOf, setPhoto, getPhoto, deletePhoto, saveBody, deleteBody, setWater, putCoffee, deleteCoffee, exportBlob, importAll };
 })();

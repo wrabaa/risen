@@ -144,11 +144,11 @@ const mediaName = n => { const m = /^(.+)\.([a-z0-9]+)$/i.exec(n); return m ? { 
 
 
 // The baking pictures (`.138`/`.141`): assets/baking/<category id>/<recipe id>.jpg|png|webp and assets/baking/main/<category id>.jpg (≤3 MB).
-// Used by baking.html (all screens) and by Siza's Home card 07 BAKING (one picture per opening). Same cache, so a picture is downloaded once.
+// Used by baking.html (all screens; the Home / Meals baking cards were removed in `.14`).
 function BakingPics() {
   const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
   // .152 backup list: when GitHub's list service does not answer (60 asks an hour per network), the phone reads assets/baking/list.json from the app's own
-  // site (made by make-baking-list.sh, with the real git sha of each picture, so the downloaded bytes are still checked)
+  // site (made by make-lists.sh, with the real git sha of each picture, so the downloaded bytes are still checked)
   return RepoFolder({ dir: 'assets/baking', cache: 'risen.baking', deep: true, fallback: listFallback('assets/baking'), pick(rows) {
     const want = {};
     for (const r of rows) {

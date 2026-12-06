@@ -1,11 +1,11 @@
-// RISEN built-in exercise library: Fitness Zone's real gym (82 exercises, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
+// RISEN built-in exercise library: Fitness Zone's real gym (83 exercises, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
 // Every exercise has a FIXED id, written here. The id never changes and is never reused: history, "Last time", plans and
 // photos are linked to it. The NAME, the muscle group and the equipment can be changed freely at any time.
 // Custom exercises live in the `exercises` store and use random IDs.
 //
 // Fields: id · name · muscle (the group it is listed under) · equipment (Machine, Cable, Dumbbell, Barbell, Bodyweight or
-// Cardio; stored only, no filter screen yet) · file (the name of its image/clip for later: assets/exercises/<file>.jpg or
-// .mp4; nothing uses it yet).
+// Cardio; stored only, no filter screen yet) · file (the name of its clip / still in assets/exercises/,
+// matched by media.js ExMedia).
 //
 // REBUILDING THE LIST (RisenDB.migrateLibrary applies this on the next open and never deletes anything):
 //   - rename an exercise        -> just change `name`, keep `id`.

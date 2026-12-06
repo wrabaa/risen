@@ -189,3 +189,9 @@ function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', 
   return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}${date ? `<div class="whdate">${date}</div>` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
     ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
 }
+
+// `2026-12-06.30` small helpers used by several tabs: ONE copy here (they were pasted into gym.js, coach.js, meds.js and classes.js)
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };   // "2,5" → 2.5, empty → null
+const fmtN = n => (n === '' || n == null) ? '' : String(Math.round(Number(n) * 100) / 100);
+const pad = n => String(n).padStart(2, '0');
+const CARDIO_FIELDS = [['min', 'MIN', 'numeric'], ['speed', 'SPEED KM/H', 'decimal'], ['incline', 'INCLINE %', 'decimal']];
