@@ -2,16 +2,16 @@
 
 Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**93 recipes · 66 with a picture · target about 28 per category (~200).**
+**93 recipes · 93 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 14 | 9 | 28 |
-| Lunch | 19 | 10 | 28 |
-| Dinner | 21 | 16 | 28 |
-| Salads & Soups | 15 | 14 | 28 |
-| Snacks | 12 | 8 | 28 |
-| Desserts | 7 | 4 | 28 |
+| Breakfast | 14 | 14 | 28 |
+| Lunch | 19 | 19 | 28 |
+| Dinner | 21 | 21 | 28 |
+| Salads & Soups | 15 | 15 | 28 |
+| Snacks | 12 | 12 | 28 |
+| Desserts | 7 | 7 | 28 |
 | Drinks | 5 | 5 | 28 |
 
 ## Books used
@@ -33,11 +33,11 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 29 | Strawberry Breakfast Pudding | 135 | 4.9 / 23.6 / 2.8 | 3 | ✅ |
 | 30 | Fruit-Sweetened Granola | 213 | 5.5 / 29.2 / 9.5 | 3 | ✅ |
 | 31 | Quinoa Veggie Scramble | 262 | 8.8 / 46.4 / 5.1 | 3 | ✅ |
-| 43 | Eggs in Tomato Stew (Beyd bel-Banadoora) | 348 | 16.1 / 19.8 / 23.7 | 4 | ❌ |
-| 44 | Eggs with Potato (Mfarket Batata) | 378 | 16.5 / 34.2 / 19.7 | 4 | ❌ |
-| 45 | Ejjeh (Baked Parsley & Onion Omelet) | 307 | 14.1 / 10.2 / 23.2 | 4 | ❌ |
-| 46 | Fattet Hummus | 519 | 24.0 / 75.5 / 14.1 | 4 | ❌ |
-| 47 | Labneh & Veggie Roll-Up (Arooss Labneh) | 607 | 18.3 / 47.9 / 39.3 | 4 | ❌ |
+| 43 | Eggs in Tomato Stew (Beyd bel-Banadoora) | 348 | 16.1 / 19.8 / 23.7 | 4 | ✅ |
+| 44 | Eggs with Potato (Mfarket Batata) | 378 | 16.5 / 34.2 / 19.7 | 4 | ✅ |
+| 45 | Ejjeh (Baked Parsley & Onion Omelet) | 307 | 14.1 / 10.2 / 23.2 | 4 | ✅ |
+| 46 | Fattet Hummus | 519 | 24.0 / 75.5 / 14.1 | 4 | ✅ |
+| 47 | Labneh & Veggie Roll-Up (Arooss Labneh) | 607 | 18.3 / 47.9 / 39.3 | 4 | ✅ |
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 
@@ -51,15 +51,15 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 19 | Coronation Chicken & Avocado Sandwich | 528 | 27.2 / 66.5 / 19.6 | 2 | ✅ |
 | 20 | Creamy Avocado Pasta | 660 | 14.1 / 77.5 / 34.4 | 2 | ✅ |
 | 21 | Taco-Stuffed Avocados | 330 | 16.0 / 13.0 / 24.8 | 2 | ✅ |
-| 48 | Sheesh Tawook Sandwich | 544 | 32.4 / 48.7 / 23.7 | 4 | ❌ |
-| 49 | Kafta Sandwich | 380 | 25.4 / 47.8 / 9.8 | 4 | ❌ |
-| 50 | Roasted Cauliflower & Potato Sandwich | 543 | 14.7 / 61.2 / 29.1 | 4 | ❌ |
-| 51 | Balila (Warm Chickpeas with Cumin) | 543 | 9.4 / 30.9 / 43.8 | 4 | ❌ |
-| 52 | Mujaddara Hamra (Lentils & Bulgur) | 557 | 17.6 / 70.5 / 24.7 | 4 | ❌ |
-| 53 | Mujaddara Safra (Red Lentils & Rice) | 524 | 20.0 / 70.5 / 18.9 | 4 | ❌ |
-| 54 | Tuna Tagen | 539 | 28.3 / 24.9 / 38.9 | 4 | ❌ |
-| 55 | Burghul bel-Banadoora (Bulgur & Tomato Pilaf) | 244 | 4.7 / 27.8 / 14.1 | 4 | ❌ |
-| 56 | Moghrabieh with Chicken | 638 | 32.1 / 61.7 / 28.9 | 4 | ❌ |
+| 48 | Sheesh Tawook Sandwich | 544 | 32.4 / 48.7 / 23.7 | 4 | ✅ |
+| 49 | Kafta Sandwich | 380 | 25.4 / 47.8 / 9.8 | 4 | ✅ |
+| 50 | Roasted Cauliflower & Potato Sandwich | 543 | 14.7 / 61.2 / 29.1 | 4 | ✅ |
+| 51 | Balila (Warm Chickpeas with Cumin) | 543 | 9.4 / 30.9 / 43.8 | 4 | ✅ |
+| 52 | Mujaddara Hamra (Lentils & Bulgur) | 557 | 17.6 / 70.5 / 24.7 | 4 | ✅ |
+| 53 | Mujaddara Safra (Red Lentils & Rice) | 524 | 20.0 / 70.5 / 18.9 | 4 | ✅ |
+| 54 | Tuna Tagen | 539 | 28.3 / 24.9 / 38.9 | 4 | ✅ |
+| 55 | Burghul bel-Banadoora (Bulgur & Tomato Pilaf) | 244 | 4.7 / 27.8 / 14.1 | 4 | ✅ |
+| 56 | Moghrabieh with Chicken | 638 | 32.1 / 61.7 / 28.9 | 4 | ✅ |
 | 72 | Makmoura (Bulgur with Vegetables) | 487 | 15.3 / 80.8 / 15.7 | 5 | ✅ |
 | 73 | Frikeh with Grilled Vegetables | 404 | 9.1 / 48.0 / 21.9 | 5 | ✅ |
 | 74 | Armenian Lentil Kibbeh (Vospov Kofte) | 375 | 16.3 / 56.6 / 11.1 | 5 | ✅ |
@@ -76,11 +76,11 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 23 | Chicken Avocado Burgers | 265 | 21.5 / 8.4 / 16.8 | 2 | ✅ |
 | 34 | Lentils & Quinoa with Crispy Onions | 285 | 12.8 / 44.5 / 6.8 | 3 | ✅ |
 | 35 | Black Bean & Sweet Potato Chili | 248 | 10.8 / 45.0 / 5.1 | 3 | ✅ |
-| 57 | Loobieh bel-Zeit (Green Beans in Tomato) | 349 | 4.7 / 24.9 / 27.6 | 4 | ❌ |
-| 58 | Bazella w Jazar (Peas & Carrot Stew) | 494 | 32.8 / 31.4 / 28.2 | 4 | ❌ |
-| 59 | Sabanekh (Spinach & Beef Stew) | 413 | 30.4 / 18.4 / 25.9 | 4 | ❌ |
-| 60 | Arnabeet Stew (Cauliflower & Beef) | 516 | 30.1 / 17.3 / 38.2 | 4 | ❌ |
-| 61 | Silq Mehshi (Stuffed Chard Leaves) | 684 | 10.5 / 72.7 / 41.9 | 4 | ❌ |
+| 57 | Loobieh bel-Zeit (Green Beans in Tomato) | 349 | 4.7 / 24.9 / 27.6 | 4 | ✅ |
+| 58 | Bazella w Jazar (Peas & Carrot Stew) | 494 | 32.8 / 31.4 / 28.2 | 4 | ✅ |
+| 59 | Sabanekh (Spinach & Beef Stew) | 413 | 30.4 / 18.4 / 25.9 | 4 | ✅ |
+| 60 | Arnabeet Stew (Cauliflower & Beef) | 516 | 30.1 / 17.3 / 38.2 | 4 | ✅ |
+| 61 | Silq Mehshi (Stuffed Chard Leaves) | 684 | 10.5 / 72.7 / 41.9 | 4 | ✅ |
 | 76 | Bemyieh (Okra Stew with Beef) | 448 | 29.1 / 33.8 / 24.4 | 5 | ✅ |
 | 77 | Fassolia b'Zeit (Red Bean Stew) | 515 | 16.8 / 53.6 / 27.9 | 5 | ✅ |
 | 78 | White Butter Bean Stew | 472 | 20.9 / 68.3 / 14.4 | 5 | ✅ |
@@ -101,7 +101,7 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 18 | Chilled Avocado Soup | 172 | 2.9 / 10.0 / 15.1 | 2 | ✅ |
 | 24 | Artichoke & Avocado Pasta Salad | 174 | 4.5 / 18.8 / 9.5 | 2 | ✅ |
 | 36 | Quinoa Lentil Soup | 168 | 8.2 / 28.9 / 2.8 | 3 | ✅ |
-| 62 | Tomatoes with Sumac Dressing | 276 | 1.7 / 8.4 / 27.4 | 4 | ❌ |
+| 62 | Tomatoes with Sumac Dressing | 276 | 1.7 / 8.4 / 27.4 | 4 | ✅ |
 | 85 | Tabbouleh | 239 | 3.3 / 12.8 / 21.0 | 5 | ✅ |
 | 86 | Fattoush | 217 | 4.3 / 20.0 / 14.3 | 5 | ✅ |
 | 87 | White Bean Salad (Fassolia Moutabale) | 309 | 11.9 / 35.9 / 13.9 | 5 | ✅ |
@@ -120,10 +120,10 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 25 | Avocado Ranch Dip | 88 | 1.6 / 4.9 / 7.5 | 2 | ✅ |
 | 37 | Crispy Kale Chips | 149 | 7.6 / 6.9 / 11.6 | 3 | ✅ |
 | 38 | Italian White Bean Dip | 98 | 5.1 / 11.9 / 3.7 | 3 | ✅ |
-| 63 | Classic Hummus | 343 | 13.0 / 36.2 / 17.8 | 4 | ❌ |
-| 64 | Red Pepper Hummus | 294 | 11.9 / 24.5 / 18.4 | 4 | ❌ |
-| 65 | Zucchini & Herb Fritters | 185 | 7.8 / 5.4 / 15.1 | 4 | ❌ |
-| 66 | Spinach Fatayer | 406 | 10.2 / 54.8 / 17.3 | 4 | ❌ |
+| 63 | Classic Hummus | 343 | 13.0 / 36.2 / 17.8 | 4 | ✅ |
+| 64 | Red Pepper Hummus | 294 | 11.9 / 24.5 / 18.4 | 4 | ✅ |
+| 65 | Zucchini & Herb Fritters | 185 | 7.8 / 5.4 / 15.1 | 4 | ✅ |
+| 66 | Spinach Fatayer | 406 | 10.2 / 54.8 / 17.3 | 4 | ✅ |
 | 93 | Moutabal (Smoky Eggplant Dip) | 255 | 6.7 / 28.6 / 15.5 | 5 | ✅ |
 | 94 | Lahm b'Ajin (Meat Pies) | 527 | 29.1 / 64.3 / 16.4 | 5 | ✅ |
 | 95 | Falafel Sandwich (Air-Fried) | 569 | 25.4 / 84.7 / 16.0 | 5 | ✅ |
@@ -136,9 +136,9 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 13 | Avocado Truffles | 209 | 1.3 / 14.9 / 16.6 | 1 | ✅ |
 | 41 | Chocolate Chia Pudding | 181 | 8.5 / 21.6 / 8.0 | 3 | ✅ |
 | 42 | Apple Crisp | 301 | 3.7 / 56.3 / 8.3 | 3 | ✅ |
-| 67 | Ruz bi Haleeb (Rice Pudding) | 209 | 4.4 / 40.5 / 3.3 | 4 | ❌ |
-| 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ❌ |
-| 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ❌ |
+| 67 | Ruz bi Haleeb (Rice Pudding) | 209 | 4.4 / 40.5 / 3.3 | 4 | ✅ |
+| 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ✅ |
+| 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ✅ |
 
 ## Drinks (5)
 
