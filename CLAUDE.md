@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.37)
+## Status (release 2026-12-06.38)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -464,6 +464,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.34` small code leftovers, no visible change: ONE copy of `typing()` / `overlay()` at the top of `app-nav.js` (tab swipe and pull to refresh each had one); two raw `#0B0B0B` → `var(--bg)` (`.prtopdone`, `.mbtn.big`). Left on purpose: rgba values inside keyframes / masks, and `fmtDate` in gym.js (ISO time) vs profile.js (YYYY-MM-DD day): different inputs, so they stay two local helpers.
 - `2026-12-06.35` FOLD finished exercises (audit, Snob #2): in a running workout, when every set of an exercise is ticked its card shrinks to the name + a lime "✓ 3 sets done   open" line (`foldText()` / `refold()` in `gym.js`, `.card.ex.folded` in `styles-3.css`); the line opens / closes it again (`data-unfold`, `.unfold`); un-ticking a set unfolds it. Tested: 2 exercises, first one fully ticked → 116 px folded, open → full again, no errors.
 - `2026-12-06.36` (Siza) the COFFEE card's logo (`assets/coffee.png`) fits whole inside its picture square (92% wide since `.37`, `object-fit: contain`; `.tile.coffee .tpic img` in `styles-3.css`); it was cut on the sides since the cards became 180 px tall (`.33`).
+- `2026-12-06.38` (Siza) COFFEE card: the logo square is 180 × 180 (as tall as the card), the title sits under the − / gear row and the amount + "24 cups · December" lower down (the cups line may wrap); rules at the end of `styles-3.css`, full-size card only.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, night, live `2026-12-06.31`) — READ THIS FIRST

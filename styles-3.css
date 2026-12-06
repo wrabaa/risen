@@ -476,3 +476,8 @@ body.typing .sheet-wrap{padding-top:calc(env(safe-area-inset-top) + 12px)}
 .card.ex.folded.unfold .exsum u{visibility:hidden}
 /* `2026-12-06.36` (Siza) the coffee logo fits inside its square (was cut by object-fit: cover in the 134 x 180 box) */
 #tiles .tile.coffee .tpic img{width:92%;height:auto;object-fit:contain}
+/* `2026-12-06.38` (Siza) the coffee picture is a full SQUARE (as wide as the card is tall), the text moves right */
+#tiles .tile.coffee.pic:not(.min) .tpic{width:180px}
+#tiles .tile.coffee.pic:not(.min) .tcol{padding-top:54px}      /* the title sits under the − / gear row, the text lower down */
+#tiles .tile.coffee.pic:not(.min) .tile-body{align-items:flex-end}
+#tiles .tile.coffee.pic:not(.min) .ttxt .sub{white-space:normal}
