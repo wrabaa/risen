@@ -804,3 +804,5 @@ if('serviceWorker' in navigator){
     runningVersion=said||cacheV;     // fixed from now on (nothing found: stays empty and is tried again)
   }
   showVersion();
+// `2026-12-06.20` the page is never left shifted sideways (off-screen sub-pages make it wider than the screen; taps then land beside the finger)
+addEventListener('scroll',()=>{ if(scrollX) scrollTo(0,scrollY); },{passive:true});

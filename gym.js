@@ -257,7 +257,7 @@ const Gym = (() => {
     }
     // with a workout to start: the two buttons sit side by side (ADD on the left, START, the main glowing one, on the right); otherwise ADD alone, full width
     if (hero) { $('gymPageTitle').textContent = DAYNAMES[d - 1]; $('gymPageCount').textContent = ''; }          // the hero carries the day's name: the top bar keeps the weekday
-    let h = hero + (canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div>`
+    let h = hero + (canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div><button class="textbtn" data-act="skipday" style="margin:-4px 0 10px">Skip today</button>`
       : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`);
     if (d === isoDay(new Date()) && n) {              // starting is only possible on today's day
       const today = new Date();
@@ -299,6 +299,7 @@ const Gym = (() => {
         await persistDay(curDay); renderDay();
       });
       case 'startw': return start(w.id);
+      case 'skipday': return skipSheet();                       // `2026-12-06.20` SKIP TODAY on today's page too
       case 'copy': return copySheet();
       case 'name': return nameSheet();
     }
@@ -525,7 +526,10 @@ const Gym = (() => {
         if (num(s.kg) == null) { s.kg = '0'; row.querySelector('[data-f="kg"]').value = '0'; }
         s.done = true; document.activeElement.blur(); Rest.start();
       } else s.done = false;
-      row.classList.toggle('done', s.done); if (s.done) Motion.pop(row.querySelector('.tick'), row); syncPr(row); saveDraft(); return;
+      row.classList.toggle('done', s.done); if (s.done) Motion.pop(row.querySelector('.tick'), row); syncPr(row); saveDraft();
+      if (s.done) { const nx = [...$('gymLog').querySelectorAll('.setrow:not(.done)')].find(r => r.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_PRECEDING);   // `2026-12-06.20` next set, clear of the rest bar
+        if (nx) setTimeout(() => { const v = $('view-gym'), r = nx.getBoundingClientRect(); v.scrollBy({ top: r.top - innerHeight * 0.4, behavior: 'smooth' }); }, 250); }
+      return;
     }
     if (t.dataset.addset != null) {
       const i = +t.dataset.addset, sets = d.exercises[i].sets, p = sets[sets.length - 1] || { kg: '', reps: '' };
