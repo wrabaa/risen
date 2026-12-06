@@ -449,7 +449,7 @@
 #prayerSheet{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px}
 #prayerSheet .sheet{max-height:calc(100vh - env(safe-area-inset-top) - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:20px}
 #prayerSheet .saved{top:62px;right:20px;font-size:12px}
-.prtopdone{position:absolute;top:14px;right:14px;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--volt);color:#0B0B0B;font:600 14px Oswald,sans-serif;letter-spacing:.08em;cursor:pointer}
+.prtopdone{position:absolute;top:14px;right:14px;height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--volt);color:var(--bg);font:600 14px Oswald,sans-serif;letter-spacing:.08em;cursor:pointer}
 .prtopdone:active{background:var(--volt-press)}
 
 /* MUSIC card (.112, me.html only) */
@@ -465,7 +465,7 @@
 .mbtn .icon{width:22px;height:22px}
 .mbtn:active{background:var(--line)}
 .mbtn.sh{color:var(--muted)}.mbtn.sh.on{color:var(--volt);border-color:var(--volt)}
-.mbtn.big{width:64px;height:64px;background:var(--volt);border-color:var(--volt);color:#0B0B0B}
+.mbtn.big{width:64px;height:64px;background:var(--volt);border-color:var(--volt);color:var(--bg)}
 .mbtn.big .icon{width:28px;height:28px}
 .mbtn.big:active{background:var(--volt-press)}
 .mbar{height:4px;border-radius:2px;background:var(--off);margin-top:14px;overflow:hidden}

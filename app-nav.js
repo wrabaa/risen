@@ -1,6 +1,9 @@
 // RISEN app shell, part 2 of 3 (`2026-12-06.31` split of the old app.js, same code, same order: app.js → app-nav.js → app-settings.js).
 // The three files share one global scope (classic scripts), so a name made in one is seen by the next.
 // Part 2: tabs, swipe between tabs, pull to refresh, Home taps, ENTER / intro, role switch.
+  // `2026-12-06.34` ONE copy of these two checks, used by the tab swipe and the pull to refresh (each had its own)
+  const typing=()=>{ const a=document.activeElement; return document.body.classList.contains('typing')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+  const overlay=()=>!!document.querySelector('.subpage.open,#settings.open,.sheet-wrap:not([hidden]),.pviewer.open');
   // ---- Tabs ----
   const TAB_TITLES={home:'Home',gym:'Gym',meals:'Meals',meds:'Supplements',classes:'Classes',deen:'Qiyam'};
   let tabSlide=false;                      // true while a tab swipe changes the page (it slides the pages itself, so show() adds no fade)
@@ -66,8 +69,6 @@
     const BLOCK='input,textarea,select,[contenteditable],[data-noswipe]';
     let st=null, busyUntil=0;
     const current=()=>{ const t=document.querySelector('.tab[aria-selected="true"]'); return t?t.dataset.view:null; };
-    const typing=()=>{ const a=document.activeElement; return document.body.classList.contains('typing')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
-    const overlay=()=>!!document.querySelector('.subpage.open,#settings.open,.sheet-wrap:not([hidden]),.pviewer.open');
     const hscroll=(el,root)=>{ for(;el&&el!==root;el=el.parentElement){ if(el.scrollWidth>el.clientWidth+1){ const o=getComputedStyle(el).overflowX; if(o==='auto'||o==='scroll') return true; } } return false; };
     function start(e){
       st=null; if(Date.now()<busyUntil||e.touches.length!==1||app.classList.contains('hidden')) return;
@@ -121,8 +122,6 @@
     let st=null, busy=false, timer=0;
     const put=s=>{ el.dataset.s=s; txt.textContent=SAY[s]; };
     const place=(y,o)=>{ el.style.setProperty('--py',y+'px'); el.style.setProperty('--po',o); };
-    const typing=()=>{ const a=document.activeElement; return document.body.classList.contains('typing')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
-    const overlay=()=>!!document.querySelector('.subpage.open,#settings.open,.sheet-wrap:not([hidden]),.pviewer.open');
     const hide=()=>{ el.classList.add('snap'); place(0,0); clearTimeout(timer); timer=setTimeout(()=>{ el.classList.remove('snap'); if(!busy) put('pull'); },320); };
     function start(e){
       st=null; if(busy||e.touches.length!==1||app.classList.contains('hidden')) return;
