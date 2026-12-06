@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.26)
+## Status (release 2026-12-06.27)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -454,6 +454,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.24` audit Release A, last item: TAKE BACK a mistake. Today's day page: under "Workout done" a "Delete this workout" link (asks; the session AND all its exercise entries go in one transaction, `RisenDB.deleteSession()`; START comes back), under "Skipped today" an "Undo skip" link. Exercise page: "Wrong? Delete" next to "Last time" deletes that one entry (`RisenDB.deleteLog()`), so a typo like 800 kg never sticks as "Last time". Tested: finish → delete → 0 sessions, 0 logs, START back, no errors.
 - `2026-12-06.25` (Siza) GYM WEEK cards: the weekday sits alone in the TOP-left corner (36 px italic), the day name / muscles at the BOTTOM-left (named 40 px, unnamed 30 px), rest days 28 px. SUPPS: the NEXT UP card has a lime ✓ TAKE button for the dose it shows (`.nu-take`, same `data-dose` tap as the dose cards), so taking the next dose never needs a scroll under the tab bar. Tested: TAKE logs the dose, card turns All done, no errors.
 - `2026-12-06.26` audit Release B: a saved recipe opens to READ (`readRecipe()` in `meals.js`): photo, name big in italic, kcal / serves / P·C·F, health line, ingredients as a list and steps numbered (lime markers), and an EDIT RECIPE button that turns the same page into the old form (`openRecipe(id, true)`). Nothing can be changed by a stray touch while cooking, and a RISEN recipe stays a pack recipe (not marked his) unless he really edits it. New recipes still open straight in the form. Tested: read view has no fields, EDIT shows them, no errors.
+- `2026-12-06.27` audit Release C: Siza's 31 Home portraits (`assets/hero*`, ~3 MB) no longer download on friends' phones. `sw.js` install skips them (`isPortrait()`, `syncAssets(withMe)`); me.html sends the service worker 'portraits' (downloads them), index.html sends 'dropPortraits' (deletes any copy already there); end of `app.js`. They stay in `ASSETS` (same numbering rules). Tested: index.html 0 portraits cached, me.html 31, no errors.
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST

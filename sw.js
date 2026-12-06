@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.26';
+const VERSION = '2026-12-06.27';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -112,13 +112,17 @@ const SCOPE = self.registration.scope;
 const abs = path => SCOPE + path;
 const INDEX = abs('__asset-index');            // remembers which number of each file this phone has
 
-async function syncAssets() {
+// `2026-12-06.27` Siza's Home portraits (`assets/hero*`) are shown ONLY on me.html: the install skips them; me.html asks for them ('portraits'),
+// the friends' Home asks to drop any copy already on the phone ('dropPortraits').
+const isPortrait = p => p.startsWith('assets/hero');
+async function syncAssets(withMe = false) {
   const cache = await caches.open(ASSET_CACHE);
   const idxRes = await cache.match(INDEX);
   const idx = idxRes ? await idxRes.json().catch(() => ({})) : {};
   const firstRun = !Object.keys(idx).length;   // moving from the old single cache: copy what is already on the phone
   await Promise.allSettled(Object.entries(ASSETS).map(async ([path, rev]) => {
     const url = abs(path);
+    if (isPortrait(path) && !withMe) return;             // left as it is: downloaded only when me.html asks
     let have = idx[path] === rev ? await cache.match(url) : null;
     if (have) {                                // replaced without raising the number? the size gives it away
       try {
@@ -165,6 +169,8 @@ self.addEventListener('install', e => {
 
 // The page asks "which version are you?" (Settings shows the answer). Answers on the message port, or straight back to the sender.
 self.addEventListener('message', e => {
+  if (e.data === 'portraits') { e.waitUntil(syncAssets(true).catch(() => {})); return; }
+  if (e.data === 'dropPortraits') { e.waitUntil(caches.open(ASSET_CACHE).then(async c => { for (const p of Object.keys(ASSETS)) if (isPortrait(p)) await c.delete(abs(p)); }).catch(() => {})); return; }
   if (e.data !== 'version') return;
   if (e.ports && e.ports[0]) e.ports[0].postMessage({ version: VERSION });
   else if (e.source) e.source.postMessage({ version: VERSION });

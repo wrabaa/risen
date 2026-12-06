@@ -806,3 +806,5 @@ if('serviceWorker' in navigator){
   showVersion();
 // `2026-12-06.20` the page is never left shifted sideways (off-screen sub-pages make it wider than the screen; taps then land beside the finger)
 addEventListener('scroll',()=>{ if(scrollX) scrollTo(0,scrollY); },{passive:true});
+// `2026-12-06.27` portraits only on Siza's Home: me.html asks the service worker for them, the friends' Home lets go of any copy
+if('serviceWorker' in navigator) navigator.serviceWorker.ready.then(r=>{ if(r.active) r.active.postMessage(window.RISEN_HOME==='me'?'portraits':'dropPortraits'); }).catch(()=>{});
