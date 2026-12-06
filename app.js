@@ -709,7 +709,7 @@
   }
   async function buildBackup(){ // the file is put together piece by piece (db.js), so many photos don't overload the phone
     const blob=await RisenDB.exportBlob();
-    return {blob, file:new File([blob],'risen-backup-'+dayKey(new Date())+'.json',{type:'application/json'})};
+    return {blob, file:new File([blob],'RISEN-backup.json',{type:'application/json'})};
   }
   const canShareFile=f=>{ try{ return !!(navigator.canShare&&navigator.canShare({files:[f]})); }catch(e){ return false; } };
   // Weekly "Back up now?" when the app is opened: only if there is something to lose, the last backup is a week old (or
