@@ -151,7 +151,7 @@ const Classes = (() => {
       const parts = []; let nowDone = !isToday;                   // the NOW line sits between the classes that have started and the ones still to come
       for (const c of list) {
         if (!nowDone && toMin(c.time) > nowM) { parts.push(nowLine(nowM)); nowDone = true; }
-        parts.push(classCard(c, isToday, att, k, nowM));
+        parts.push(classCard(c, isToday, att, k, nowM, list.indexOf(c)));
       }
       if (!nowDone) parts.push(nowLine(nowM));
       body = `<div class="gstack">${parts.join('')}</div>`;
@@ -159,15 +159,18 @@ const Classes = (() => {
     return h + `<div class="dlist${slide ? ' ' + slide : ''}">${body}</div><button class="primary" type="button" data-act="add" style="margin-top:18px">+ ADD CLASS</button>`;
   }
   const nowLine = m => `<div class="nowline"><span>NOW · ${pad(Math.floor(m / 60))}:${pad(m % 60)}</span></div>`;
-  function classCard(c, today, att, k, nowM) {
+  function classCard(c, today, att, k, nowM, idx = 0) {
     const i = inst(c.instructorId), done = today && att.has(attId(c.id, k)), s = toMin(c.time), e = s + (c.duration || 60);
     const st = !today ? '' : nowM >= e ? 'past' : nowM >= s ? 'live' : 'soon';       // live timing: only for today
     const status = st === 'live' ? '<div class="stat"><span class="livepill">LIVE NOW</span></div>' : st === 'soon' ? `<div class="stat starts">Starts in ${inText(s - nowM)}</div>` : '';
-    // the instructor photo is a square flush with the row's left, top and bottom edges (the card's corners clip it); without a photo the initial sits on a plain card-coloured square of the same size
-    const av = i ? `<button class="avbtn cpic" type="button" data-instview="${esc(i.id)}" aria-label="${esc(i.name)}: classes this week">${avatar(i)}</button>` : `<div class="cpic">${avatar(i)}</div>`;
+    // `2026-12-06.9` photo card (Siza: 50% taller, eye candy): the instructor's photo fills the right of the card in B&W and fades into it, the class name big in italic on the left.
+    // No instructor photo (or TBA) = a class photo of the Classes set. Tapping the photo (an instructor's) still opens the instructor page.
+    const src = photoSrc(i) || pagePic('classes', idx % 7 + 1) || '';
+    const img = src ? `<img class="cpimg" alt="" src="${esc(src)}">` : '';
+    const av = i ? `<button class="cpic" type="button" data-instview="${esc(i.id)}" aria-label="${esc(i.name)}: classes this week">${img}</button>` : `<div class="cpic">${img}</div>`;
     return `<div class="card cls ccard${st ? ' ' + st : ''}${c.star ? ' mine' : ''}"><div class="clsrow">${av}
       <button class="wmain" data-open="${esc(c.id)}"><div class="xt"><div class="t">${esc(c.name)}</div><div class="s">${range(c)}</div>${status}
-        <div class="s ctag">${tagHtml(c.studio)}<span class="ctn">${i ? esc(i.name) : 'TBA'}</span></div></div>${CHEV}</button>
+        <div class="s ctag">${tagHtml(c.studio)}<span class="ctn">${i ? esc(i.name) : 'TBA'}</span></div></div></button>
       <button class="starbtn${c.star ? ' on' : ''}" type="button" data-star="${esc(c.id)}" aria-pressed="${!!c.star}" aria-label="${c.star ? 'Unstar' : 'Add to my classes'}">${STAR}</button></div>
       ${today ? `<button class="attbtn${done ? ' on' : ''}" data-att="${esc(c.id)}">✓ ATTENDED</button>` : ''}</div>`;
   }

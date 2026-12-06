@@ -1407,3 +1407,16 @@ body.deenon #tbar{display:none}
 .greet.withhero{display:flex;flex-direction:column}
 .greet.withhero .gtxt{flex:1;display:flex;flex-direction:column;padding-top:4px;padding-bottom:66px}
 .greet.withhero .gtxt>.date{margin-bottom:auto}
+
+/* `2026-12-06.9` CLASS ROWS = photo cards (Siza: 50% taller, eye candy): 180 px, the instructor's photo in B&W on the right fading into the card, the class name big in italic.
+   The photo stays a button (instructor page); the name side opens the class; the star sits on the photo, top right. Replaces the .86 square. */
+.ccard .clsrow{position:relative;height:180px;gap:0;padding:0;align-items:stretch}
+.cpic{position:absolute;right:0;top:0;width:60%;height:100%;padding:0;border:0;border-radius:0;background:none;overflow:hidden;z-index:0}
+.cpic .cpimg{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.08);opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.ccard .wmain{position:relative;z-index:1;flex:0 1 66%;max-width:66%;padding:16px 0 16px 18px;align-items:flex-end}
+.ccard .xt .t{font-family:var(--ital);font-style:italic;font-weight:800;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:0;
+  -webkit-line-clamp:2;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.ccard .xt .s{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.ccard .starbtn{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;margin:0;background:var(--chip);border-radius:50%}
+.cls.past .clsrow{opacity:.5}
