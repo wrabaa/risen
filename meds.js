@@ -22,10 +22,6 @@ const Meds = (() => {
     for (const m of S.meds) if (dueOn(m, d)) for (const t of m.times || []) out.push({ m, t, id: logId(m.id, k, t) });
     return out.sort((a, b) => a.t.localeCompare(b.t) || a.m.name.localeCompare(b.m.name));
   }
-  function summary() {    // for the Home tile
-    const lm = logMap(), doses = dosesOn(new Date());
-    return { hasMeds: S.meds.length > 0, total: doses.length, taken: doses.filter(x => lm.has(x.id)).length, next: doses.find(x => !lm.has(x.id)) };
-  }
   // ONE rule for "due now / overdue" (NOW card on Home, NEXT UP card and the TIME TO TAKE highlight all use it): the dose's time has been reached today,
   // unless the supplement was added today AFTER that time (it could not be late for something that did not exist yet). Whether it is ticked is the caller's job.
   const hmOf = dt => pad(dt.getHours()) + ':' + pad(dt.getMinutes());
@@ -41,9 +37,6 @@ const Meds = (() => {
     let pick = due || later || open[0], kind = due ? 'due' : later ? 'later' : open[0] ? 'earlier' : null;
     if (!pick && doses.length) { const tm = new Date(now); tm.setDate(tm.getDate() + 1); pick = dosesOn(tm)[0] || null; if (pick) kind = 'tomorrow'; }
     return { hasMeds: S.meds.length > 0, total: doses.length, taken: doses.length - open.length, pick, kind };
-  }
-  async function takeDoses(doses) {       // ticks them (same as the ✓ in the Supps tab)
-    for (const d of doses) { const [medId, date, time] = d.id.split('|'); S.medlogs.push(await RisenDB.logDose(medId, date, time)); }
   }
   function week() {       // for Home's week summary: doses due from Monday up to today, and how many were taken
     const lm = logMap(), today = dayKey(new Date()); let total = 0, taken = 0;
@@ -328,5 +321,5 @@ const Meds = (() => {
   $('medBack').onclick = closeEditor;
   $('medDone').onclick = closeEditor;
 
-  return { open, render, summary, homeInfo, thumbHtml, loadThumbs, takeDoses, week, flush };
+  return { open, render, homeInfo, thumbHtml, loadThumbs, week, flush };
 })();

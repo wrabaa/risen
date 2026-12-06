@@ -68,34 +68,24 @@ const Meals = (() => {
   const flashSaved = () => savedFlash('recipeSaved');
 
   // ================= LEVEL 1: MEALS =================
-  // .162 BAKING card at the top of Meals (Siza's me.html only; it used to be a Home card): one baking picture per opening (window.BakeCard, filled by app.js), opens baking.html
-  const BAKE_ICON = icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8M12 5.5v.01"/>');
-  const BAKE_PARKED = true;
-  function bakeHtml() {
-    if (BAKE_PARKED) return '';                    // `2026-12-05.3` parked with the old meals (Siza): baking.html is a separate page, so going there and back reloaded the whole app and stopped the music
-    const c = window.BakeCard; if ((window.RISEN_HOME || 'friends') !== 'me' || !c) return '';
-    return `<button class="mcat bake${c.url ? ' ph' : ''}" data-bake${c.url ? ` style="background-image:url('${esc(c.url)}')"` : ''}>
-        <div class="mtxt"><div class="rtag">${c.count ? c.count + ' recipes' : 'Your baking book'}</div><div class="mt">Baking</div></div>${c.url ? '<span class="rgo">›</span>' : `<span class="micon">${BAKE_ICON}</span>`}</button>`;
-  }
-  const bakeChanged = () => { if (!$('view-meals').hidden && !curCat) renderCats(); };
   function renderCats() {
     const t = tryInfo(), nR = S.recipes.filter(live).length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
     const hero = t ? pageHero({ pic: t.url, tag: "Today's pick", name: esc(t.name), sub: esc(t.cat) + (t.kcal ? ' · ' + t.kcal + ' kcal' : ''), go: 'TRY IT ›', act: 'try' })
       : pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
-    $('mealCats').innerHTML = hero + `<div class="gstack">${bakeHtml()}${CATS.map(c => {
+    $('mealCats').innerHTML = hero + `<div class="gstack">${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}</div>`;
   }
-  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } if (e.target.closest('[data-bake]')) { location.href = 'baking.html'; return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
+  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
   function open() {
     closeAll(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;      // `2026-12-05.4`: the pictures already shown are KEPT (no clearUrls): coming back to Meals shows them at once, nothing loads again
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });
     offerPack();
   }
 
-  // ================= The RISEN recipe pack (media.js: RecipePack; the text and pictures live in the repo folder assets/recipes/) =================
+  // ================= The RISEN recipe pack (media.js: RecipePack; the text and pictures live in the repo folder assets/RISEN-Meals/) =================
   // Setting `recipePack`: not set = not asked yet · 'yes' = wanted · 'no' = not wanted. Setting `recipePackGone` = pack ids this user deleted (they never come back by themselves).
   // A loaded recipe is a normal recipe in the `recipes` store with `pack` (its pack id) and `packSig` (the pack text it was made from):
   //   - untouched: it follows the pack (a correction arrives by itself; taken out of the pack = it goes);
@@ -316,5 +306,5 @@ const Meals = (() => {
 
   function reset() { closeAll(); closeSheet(); curCat = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
 
-  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry, bakeChanged, parked: false };
+  return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry };
 })();

@@ -178,7 +178,6 @@
     box-shadow:0 8px 24px var(--shadow);transition:opacity .25s ease,transform .25s ease}       /* no blur here: at most two blurred layers on screen */
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-
   /* ===== GYM ===== */
   .gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
   .gh h2{font-family:Oswald,sans-serif;font-weight:700;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
@@ -219,7 +218,7 @@
   .exthumb .icon{width:26px;height:26px}
   .xt{flex:1;min-width:0}
   .wrow .xt .t{font-size:18px}
-  @media (max-width:380px){.xrow{flex-wrap:wrap}.xrow .wmain{flex:1 1 100%}.wcard .xrow .tools{margin:2px -8px -6px auto}}
+
   .proglink{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;margin:22px 0 0;font-size:13px;color:var(--muted)}
   .proglink b{font-weight:500;color:var(--text)}
   .linkbtn{min-height:44px;padding:0 6px;border:0;background:none;color:var(--text);font:500 13px Inter,sans-serif;
@@ -250,7 +249,7 @@
   .setbtns .addset:disabled{opacity:.35;pointer-events:none}
   .ex .pslot-add{height:56px}
   .ex .pslot-img{max-height:200px}
-  .exbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+
   .finish{margin-top:24px}
   .elapsed{font-variant-numeric:tabular-nums}
 
@@ -293,13 +292,10 @@
   .dangerbtn{margin-top:10px;width:100%;min-height:54px;border-radius:999px;border:1.5px solid var(--danger);background:none;color:var(--danger);
     font-family:Oswald,sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;cursor:pointer}
   .dangerbtn:active{background:rgba(255,107,107,.12)}
-  .cta{margin-top:16px;width:100%;min-height:52px;border-radius:999px;border:1.5px solid var(--text);background:none;color:var(--text);
-    font-family:Oswald,sans-serif;font-weight:700;font-size:16px;letter-spacing:.12em;cursor:pointer}
-  .cta:active{background:var(--line)}
+
   .ghost.sm{min-height:38px;padding:0 14px;font-size:12px}
   .wmain{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:none;
     color:inherit;font:inherit;text-align:left;cursor:pointer}
-  .wcard .tools{margin:0 -8px 0 0}
 
   /* Sub-pages (workout editor, exercise library, archived routine) slide in from the right */
   .subpage{position:absolute;inset:0;z-index:12;background:var(--bg-grad),var(--bg);overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
@@ -389,10 +385,7 @@
   .card.paused{opacity:.55}
   .rtrack{fill:none;stroke:var(--line);stroke-width:10}
   .rfill{fill:none;stroke:var(--volt);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.32,.72,0,1)}
-  .rnum{position:absolute;inset:0;display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;font-size:54px;line-height:1}
-  .rnum small{margin-left:2px;font-size:.45em;font-weight:500;color:var(--muted)}
-  .rlabel{margin-top:14px;font-size:15px;color:var(--muted)}
-  .rlabel.ok{color:var(--volt);font-family:Oswald,sans-serif;font-weight:500;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+
   .dgroup{display:flex;flex-direction:column;gap:8px}
   .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 4px;margin-top:6px}
   .dh{font-family:Oswald,sans-serif;font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
@@ -450,8 +443,7 @@
   .mcat.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.1) 0%,rgba(11,11,11,.82) 100%)}
   .mcat>*{position:relative}
   .mcat .mt{font-family:Oswald,sans-serif;font-weight:700;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.04em}
-  .mcat .mn{margin-top:4px;font-size:14px;color:var(--muted)}
-  .mcat.ph .mn{color:var(--soft2)}
+
   .micon{color:var(--muted)}
   .micon .icon{width:44px;height:44px;stroke-width:1.5}
   .rcard{display:block;width:100%;padding:0;border:1px solid var(--hairline);border-radius:var(--r-card);box-shadow:var(--card-depth);overflow:hidden;background:var(--card);color:var(--text);text-align:left;cursor:pointer}
@@ -493,8 +485,7 @@
   .bigph b{font-family:Oswald,sans-serif;font-weight:700;font-size:96px;letter-spacing:.04em}
 
   /* ===== CLASSES: today's timeline ===== */
-  .gh-r{display:flex;align-items:center;gap:10px;flex:none}
-  .gh-r .ghost.sm{min-height:34px;padding:0 14px}
+
   .chips button svg{width:15px;height:15px;margin:-3px 5px 0 -2px;vertical-align:middle}
   .dstrip{display:flex;justify-content:space-between;margin:0 0 16px}
   .dsd{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
@@ -506,8 +497,7 @@
   @keyframes dayin-prev{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
   .clsrow{display:flex;align-items:center;gap:12px}
   .clsrow .wmain{width:auto}
-  .avbtn{flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
-  .avbtn:active{opacity:.7}
+
   .starbtn{flex:none;width:40px;height:44px;margin-right:-8px;border:0;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer}
   .starbtn svg,.starmark svg,.tstar svg{width:22px;height:22px}
   .starbtn.on{color:var(--volt)}
@@ -564,7 +554,6 @@
   .pviewer-x{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:44px;height:44px;border:0;border-radius:50%;
     display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
 
-
   /* First-launch name question */
   .sheet-wrap{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;
     padding:calc(env(safe-area-inset-top) + 14vh) 20px 20px;background:rgba(0,0,0,.6);transition:opacity .3s ease}       /* only dims: the sheet itself is the blurred glass */
@@ -610,11 +599,11 @@
   .view.enter{animation:viewin .25s var(--ease) both}
   @keyframes viewin{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
   /* press feel: scale .97 and a little darker, then a spring back */
-  .primary,.ghost,.play,.takeall,.attbtn,.dashed,.chips button,.starbtn,.donebtn,.dsd,.tick,.dtick,.stepper button,.avbtn,.profbtn,.textbtn,
+  .primary,.ghost,.play,.takeall,.attbtn,.dashed,.chips button,.starbtn,.donebtn,.dsd,.tick,.dtick,.stepper button,.profbtn,.textbtn,
   button.card,.tile[data-tap],.mcat,.rcard,.dayrow{
     transition:transform .45s var(--spring),background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease,opacity .2s ease}
   .primary:active,.ghost:active,.play:active,.takeall:active,.attbtn:active,.dashed:active,.chips button:active,.starbtn:active,.donebtn:active,.dsd:active,
-  .tick:active,.dtick:active,.stepper button:active,.avbtn:active,.profbtn:active,button.card:active,.tile[data-tap]:active,.mcat:active,.rcard:active,.dayrow:active{
+  .tick:active,.dtick:active,.stepper button:active,.profbtn:active,button.card:active,.tile[data-tap]:active,.mcat:active,.rcard:active,.dayrow:active{
     transform:scale(.97);transition-duration:.08s}
   .primary:active,.ghost:active,.play:active,.takeall:active,.attbtn:active,.chips button:active,.donebtn:active,.stepper button:active{filter:brightness(.9)}
   .iconbtn{transition:transform .45s var(--spring),background-color .2s ease}
@@ -637,7 +626,7 @@
     .sheet{animation:fade .2s ease both}
     .tick.pop,.dtick.pop,.attbtn.pop{animation:none}
     .primary:active,.ghost:active,.play:active,.takeall:active,.attbtn:active,.dashed:active,.chips button:active,.starbtn:active,.donebtn:active,.dsd:active,
-    .tick:active,.dtick:active,.stepper button:active,.avbtn:active,.profbtn:active,button.card:active,.tile[data-tap]:active,.mcat:active,.rcard:active,.dayrow:active,
+    .tick:active,.dtick:active,.stepper button:active,.profbtn:active,button.card:active,.tile[data-tap]:active,.mcat:active,.rcard:active,.dayrow:active,
     .iconbtn:active,.tab:active .icon{transform:none}
     .rfill{transition:none}
     .tabpill{transition:none}
@@ -700,7 +689,6 @@
 
   /* SE width: "SUPPLEMENTS" and the profile button leave no room for the weekday word next to the date, so only the date shows */
 
-
   /* THE SHARED TOP BAR (.66): the same bar on every tab: R mark · title (Oswald, same size everywhere) · profile button. Fixed, never scrolls,
      the same box on every tab (the touches pass through it to the page below). Under it, .subline = what each tab had at the top (date, WEEK...). */
   .tbar{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--topb);padding:calc(env(safe-area-inset-top) + 4px) 20px 0;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
@@ -724,7 +712,6 @@
   .setrow.pr .num{border-color:var(--volt)}
   .prtoday{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;background:var(--volt);color:var(--bg);font:700 10px/1.4 Oswald,sans-serif;letter-spacing:.1em;vertical-align:middle;white-space:nowrap}
 
-
   /* SUPPS NEXT UP card (.75): information only; a full-width 4:3 box photo on top (corners rounded by the card), name + "dose · time" under it */
   .card.nextup{position:relative;padding:0;overflow:hidden}
   .nu-media{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--card);display:grid;place-items:center;color:var(--dim)}
@@ -745,9 +732,7 @@
   .nextup.due{border-color:var(--volt)}
   .dose.due{border-color:var(--volt)}
   .dmain .livepill{margin-bottom:5px}
-  .lrow{justify-content:flex-start}
-  .lrow .ltxt{min-width:0;flex:1}
-  .lrow .dphoto{width:56px;height:56px}
+
   .card.paused .dphoto{opacity:.8}
 
   /* WATER (.74): the Home card (tap anywhere = a glass; the − and the gear are separate buttons) and its goal sheet */
@@ -1047,21 +1032,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .udel:active{filter:brightness(.9)}
 
 /* .127 role question: a floating glass card over a blurred Home (transform + opacity only move) */
-.rolewrap{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--chip);
-  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);animation:fade .35s ease both}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.rolewrap{background:var(--scrim)}}
-.rolewrap[hidden]{display:none}
-.rolecard{width:100%;max-width:360px;background:var(--glass-sheet);border:1px solid var(--hairline);border-radius:var(--r-card);padding:26px 20px 20px;
-  box-shadow:var(--shadow);text-align:center;animation:sheetin .55s cubic-bezier(.2,1.1,.3,1) both,rolefloat 6s ease-in-out .6s infinite}
-.rolecard h2{font-family:Oswald,sans-serif;font-size:28px;letter-spacing:.04em;margin:0 0 6px;color:var(--text)}
-.rolecard p{margin:0 0 18px;color:var(--muted);font-size:14px}
-.rolebtn{display:block;width:100%;margin:0 0 12px;padding:16px 14px;border-radius:var(--r-card);border:1px solid var(--hairline);background:var(--glass-tile);color:var(--text);text-align:center;cursor:pointer}
-.rolebtn:last-child{margin-bottom:0}
-.rolebtn b{display:block;font-family:Oswald,sans-serif;font-size:22px;letter-spacing:.06em;color:var(--volt)}
-.rolebtn span{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
-.rolebtn:active{transform:scale(.97);background:var(--press)}
-@keyframes rolefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.rolecard{animation:fade .3s ease both}}
+
 
 /* .144 DHIKR card (Siza's Home, dhikr.js): azkar on the left, a big invisible tap zone with the tasbih ring on the right */
 .tile.dhikr .tile-body{display:block}
@@ -1322,7 +1293,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .whero.ph{min-height:180px}
 .whero.ph.withpic{min-height:250px}
 .whero .dhname small{font-size:.5em;color:var(--muted);margin-left:2px}
-.whero.mono .dhimg{filter:grayscale(1) contrast(1.08)}
+
 .whero.ph .dhimg{object-position:center 25%}
 .mcat .mt{font-family:var(--ital);font-style:italic;font-weight:800;letter-spacing:0;font-size:34px;line-height:1}
 /* `2026-12-04.21` GYM week list in the A style: every day row = a photo card (its kind's B&W photo on the right, fading into the card), names in big italic */

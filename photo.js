@@ -202,7 +202,7 @@ const PhotoSlot = (() => {
         await RisenDB.deletePhoto(exerciseId); await again(); if (onChange) onChange();
       };
     } else if (built) {
-      // no photo of the user's own: the BUILT-IN picture / clip (media.js: an exercise's from assets/exercises/, a pack recipe's from assets/recipes/). `swap` (exercise page) adds a quiet way to put his own over it
+      // no photo of the user's own: the BUILT-IN picture / clip (media.js: an exercise's from assets/exercises/, a pack recipe's from assets/RISEN-Meals/). `swap` (exercise page) adds a quiet way to put his own over it
       const clip = isVideo(built.type);
       el.innerHTML = `<button class="pslot-img${video ? ' fix' : ''}" aria-label="${clip ? 'View video' : 'View photo'}">${clip && st && !isVideo(st.type) ? media(st.url, st.type) + media(built.url, built.type).replace('<video ', '<video class="clip" ') : media(built.url, built.type)}</button>` +
         (editable && swap ? `<label class="pslot-own"><span>${video ? '+ Use my own photo or video' : '+ Use my own photo'}</span><input type="file" accept="${video ? 'image/*,video/mp4,video/quicktime' : 'image/*'}" hidden></label>` : '');
@@ -219,5 +219,5 @@ const PhotoSlot = (() => {
     }
   }
 
-  return { mount, resize, prepare, media, kick, isVideo };
+  return { mount, prepare, media, kick };
 })();

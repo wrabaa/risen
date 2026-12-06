@@ -35,15 +35,6 @@
     const t=new Date(); t.setHours(0,0,0,0); const mon=new Date(t); mon.setDate(t.getDate()-isoDay(t)+1);
     return [...Array(7)].map((_,i)=>{const d=new Date(mon); d.setDate(mon.getDate()+i); return d});
   }
-  function streak(){ // planned sessions done in a row, counting back from today (today doesn't break it if not done yet)
-    let n=0; const d=new Date(); d.setHours(0,0,0,0);   // a skipped session (with a reason) neither counts nor breaks it
-    for(let i=0;i<730;i++,d.setDate(d.getDate()-1)){
-      const ids=doneIds(d), sk=skippedIds(d);
-      const list=plannedOn(d); n+=keptDone(list,ids);
-      for(const w of list.reverse()){ if(ids.has(w.id)) n++; else if(sk.has(w.id)) continue; else if(i>0) return n; }
-    }
-    return n;
-  }
 
   // ---- Water (Home only): one record per day in `waterlogs`, a glass = 250 ml, the goal (glasses) is the setting `waterGoal` ----
   const GLASS_L=.25, litres=L=>String(Math.round(L*100)/100);
@@ -63,36 +54,6 @@
   $('wgMinus').onclick=()=>stepGoal(-1); $('wgPlus').onclick=()=>stepGoal(1);
   $('wgDone').onclick=()=>{ $('waterSheet').hidden=true; renderHome(); };
 
-
-  // ---- Prayer times (.108, me.html only): the settings are `prayerOffsets` {fajr:+2,…} (minutes, any number), `prayerHijri` (±days), `prayerLat` / `prayerLon` (default Baabda) ----
-  const prayerOffs=()=>S.settings.prayerOffsets||{};
-  const prayerPlace=()=>({lat:S.settings.prayerLat!=null?S.settings.prayerLat:Prayer.DEF.lat,lon:S.settings.prayerLon!=null?S.settings.prayerLon:Prayer.DEF.lon});
-  const savePrayer=(k,v)=>{ S.settings[k]=v; RisenDB.setSetting(k,v).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); };
-  function paintPrayer(){
-    const o=prayerOffs(), t=Prayer.times(new Date(),prayerPlace(),o);
-    $('prList').innerHTML=Prayer.NAMES.map(n=>{ const v=Number(o[n])||0; return `<div class="prrow"><div class="prname"><b>${Prayer.LABEL[n]}</b><span>${Prayer.clock(t[n])}</span></div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="-1" aria-label="${Prayer.LABEL[n]} one minute earlier">&minus;</button><div class="prval${v?' on':''}">${v>0?'+':''}${v} min</div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="1" aria-label="${Prayer.LABEL[n]} one minute later">+</button></div>`; }).join('');
-    const a=Number(S.settings.prayerHijri)||0; $('prHijri').textContent=(a>0?'+':'')+a+' day'+(Math.abs(a)===1?'':'s');
-    $('prHijriDate').textContent=Prayer.hijri(new Date(),prayerPlace(),o,a);
-    const p=prayerPlace(); $('prPlace').textContent=(S.settings.prayerLat!=null?'Your location':'Baabda, Lebanon')+' · '+p.lat.toFixed(2)+', '+p.lon.toFixed(2);
-  }
-  function stepPrayer(n,d){ const o={...prayerOffs()}, v=Math.max(-120,Math.min(120,(Number(o[n])||0)+d)); if(v) o[n]=v; else delete o[n]; S.settings.prayerOffsets=o; paintPrayer(); clearTimeout(stepPrayer.t); stepPrayer.pend=o; stepPrayer.t=setTimeout(flushPrayer,350); }
-  function flushPrayer(){ clearTimeout(stepPrayer.t); if(stepPrayer.pend){ const o=stepPrayer.pend; stepPrayer.pend=null; savePrayer('prayerOffsets',o); } }       // a pending minute change is saved at once when the sheet closes or the app is hidden
-  function openPrayer(){ paintPrayer(); $('prayerSheet').hidden=false; }
-  (function(){                                                        // − / + : one tap = one minute, hold = repeats
-    let tm=null, iv=null; const stop=()=>{ clearTimeout(tm); clearInterval(iv); tm=iv=null; };
-    const L=$('prList'); L.addEventListener('pointerdown',e=>{ const b=e.target.closest('[data-pr]'); if(!b) return; stop(); const go=()=>stepPrayer(b.dataset.pr,+b.dataset.d); go(); tm=setTimeout(()=>{ iv=setInterval(go,90); },420); });
-    ['pointerup','pointercancel','pointerleave'].forEach(ev=>L.addEventListener(ev,stop)); L.addEventListener('contextmenu',e=>e.preventDefault());
-  })();
-  $('prHMinus').onclick=()=>{ savePrayer('prayerHijri',Math.max(-3,(Number(S.settings.prayerHijri)||0)-1)); paintPrayer(); };
-  $('prHPlus').onclick=()=>{ savePrayer('prayerHijri',Math.min(3,(Number(S.settings.prayerHijri)||0)+1)); paintPrayer(); };
-  $('prGps').onclick=()=>{ if(!navigator.geolocation) return toast('This phone cannot give a location'); $('prGps').disabled=true;
-    navigator.geolocation.getCurrentPosition(p=>{ $('prGps').disabled=false; S.settings.prayerLat=p.coords.latitude; S.settings.prayerLon=p.coords.longitude; RisenDB.setSetting('prayerLat',p.coords.latitude).then(()=>RisenDB.setSetting('prayerLon',p.coords.longitude)).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); paintPrayer(); },
-      ()=>{ $('prGps').disabled=false; toast('Could not get the location (needs internet and permission)'); },{timeout:15000,maximumAge:600000}); };
-  $('prBaabda').onclick=()=>{ delete S.settings.prayerLat; delete S.settings.prayerLon; Promise.all([RisenDB.setSetting('prayerLat',null),RisenDB.setSetting('prayerLon',null)]).then(()=>savedFlash('prSaved')); paintPrayer(); };
-  const closePrayer=()=>{ flushPrayer(); $('prayerSheet').hidden=true; renderHome(); };
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushPrayer(); }); addEventListener('pagehide',flushPrayer);
-  $('prDone').onclick=closePrayer; $('prDone2').onclick=closePrayer;
-  $('prayerSheet').addEventListener('click',e=>{ if(e.target===$('prayerSheet')) closePrayer(); });          // a tap on the dark area closes it too
 
   // ---- Music (.112, me.html only): player in music.js; the card redraws itself when the player changes, its bar moves without a redraw ----
   const fmtT=s=>{ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -152,7 +113,6 @@
 
   // ---- Tiles: add a new tile by adding an entry here ----
   const PLAY=ICONS.play;
-  const bakeCard=window.BakeCard={url:null,name:'',count:0,key:null};      // .141 the BAKING card's picture of this opening (filled further down, me.html only); since .162 the card sits at the TOP of the Meals tab (meals.js reads window.BakeCard), not on Home
   const TILES=[
     {title:'Training', label:"Today's workout", tap:'today', html(){          // the whole tile opens today's day in Gym
       const today=new Date(), day=`<div class="wname">${today.toLocaleDateString('en-GB',{weekday:'long'})}</div>`, go=`<span class="play" aria-hidden="true">${PLAY}</span>`;
@@ -166,16 +126,6 @@
       const n=(w.exercises||[]).length, lb=typeof dayLabel==='function'?dayLabel(w):'';          // `2026-12-04.6` a named day shows its name big ("PUSH A") instead of the weekday
       return `<div>${lb?`<div class="wname">${esc(lb)}</div>`:day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
-    {title:'Ramadan', only:'deen', cls:'ramadan', html(){ return typeof Ramadan!=='undefined'?Ramadan.tileHtml():''; }},       // .154 (Siza's Home only): days to Ramadan / day N and days left (ramadan.js)
-    {title:'Prayer', only:'deen', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
-      const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
-      const cols=Prayer.NAMES.map(n=>`<div class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${n==='sunrise'?' sun':''}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b></div>`).join('');
-      return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-        <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
-        <div class="prow">${cols}</div>${hj?`<div class="phij">${esc(hj)}</div>`:''}</div>`;
-    }},
-    {title:'Dhikr', only:'deen', cls:'dhikr', html(){ return typeof Dhikr!=='undefined'?Dhikr.tileHtml():''; }},       // .144 (Siza's Home only): azkar on the left, the tasbih counter on the right (dhikr.js)
-    {title:'Quran', only:'deen', cls:'quran', html(){ return typeof Quran!=='undefined'?Quran.tileHtml():''; }},       // .151 (Siza's Home only): where he stopped reading, by Mushaf page (quran.js)
     {title:'This week', label:'Weekly progress', cls:'weekp', stack:true, html(){          // `2026-12-04.7` (A style): one check circle per day + three real numbers (minutes trained this week, streak, today's exercises)
       const days=weekDays(), today=dayKey(new Date()); let plannedN=0, doneN=0;
       const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
@@ -190,7 +140,7 @@
       const tl=plannedOn(new Date()).find(w=>!(typeof onlyDayOff==='function'&&onlyDayOff(w))), nEx=tl?(tl.exercises||[]).filter(it=>exerciseInfo(it.exerciseId).muscle!=='Rest').length:0;
       const box=(ic,n,l)=>`<div class="wstat">${ic}<b data-count="${n}">${n}</b><span>${l}</span></div>`;
       return `<div class="wkcount"><b data-count="${doneN}">${doneN}</b>/${plannedN}</div><div class="wkdays">${cells}</div>
-        <div class="wstats">${box(ICONS.clock||'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
+        <div class="wstats">${box('<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
     }},
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
       const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
@@ -279,7 +229,7 @@
   const collapsed=t=>(S.settings.homeCollapsed||[]).includes(t.title);                     // .114: a card can be made small (only its title line) and back, per phone, remembered
   const MI={prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>',pause:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>'};
   const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  // .117 the PEEK: what a minimized card still says, in one short line at the right of its title (nothing for Try today / This week / Streak / Week summary)
+  // .117 the PEEK: what a minimized card still says, in one short line at the right of its title (nothing for Try today / This week / Week summary)
   function peekOf(t){
     try{
       const e=x=>esc(String(x));
@@ -292,10 +242,6 @@
         const lb=typeof dayLabel==='function'?dayLabel(w):''; if(lb) return {html:e(lb)};
         return {html:e(wTitle(w).split(' · ').slice(0,3).join(' · '))};
       }
-      if(t.title==='Prayer'&&typeof Prayer!=='undefined'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
-      if(t.title==='Ramadan'&&typeof Ramadan!=='undefined'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }   // .154 one number in the middle
-      if(t.title==='Dhikr'&&typeof Dhikr!=='undefined') return {html:e(Dhikr.peek())};
-      if(t.title==='Quran'&&typeof Quran!=='undefined') return {html:e(Quran.peek())};
       if(t.title==='Supplements'&&typeof Meds!=='undefined'){ const s=Meds.homeInfo(); if(!s.hasMeds||!s.total) return null; return s.pick?{html:e(s.pick.m.name)}:{html:'All done ✓'}; }
       if(t.title==='Water'){ const g=waterToday(), goal=waterGoal(); return g>=goal?{html:'Done ✓'}:{html:(goal-g)+' to go'}; }
       if(t.title==='Coffee'){ const total=coffeeMonth().reduce((n,c)=>n+(Number(c.price)||0),0); return {html:'$'+total.toFixed(2)}; }
@@ -342,7 +288,7 @@
   }
   // The minute timer: only the tiles that depend on the clock (SUPPLEMENTS, CLASSES, WATER) are looked at, and one is redrawn only when what it says has really
   // changed. A new day redraws the greeting and the tiles. It never touches the top bar or the profile photo.
-  const CLOCK_TILES=['Supplements','Classes','Water','Prayer','Dhikr','Quran','Ramadan'];
+  const CLOCK_TILES=['Supplements','Classes','Water'];
   function tickHome(){
     if(dayKey(new Date())!==homeDay) return drawHome();
     for(const name of CLOCK_TILES){
@@ -356,9 +302,6 @@
   function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return; art.outerHTML=tileHtml(TILES[i],i); if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
-
-  // `2026-12-06.13` the Baking card is parked (meals.js BAKE_PARKED): RISEN no longer syncs the 64 baking pictures or opens the baking database at every opening
-  // (it used up GitHub's hourly limit for nothing). baking.html keeps its own sync. The card code comes back with Baking inside the app.
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)
   const tryReady=()=>{ if(!app.classList.contains('hidden')&&!$('view-home').hidden) drawHome(); };       // (also under a pop-up: it only draws the tiles behind it)
@@ -493,7 +436,7 @@
       st=null; if(busy||e.touches.length!==1||app.classList.contains('hidden')) return;
       const view=e.currentTarget, sub=view.classList.contains('subpage');
       if(sub){                                                                                // .157 an inner page (not the Azkar page, not a coach's user pages)
-        if(!view.classList.contains('open')||view.id==='azkarPage'||document.body.classList.contains('usersopen')||!$('gymLog').hidden) return;
+        if(!view.classList.contains('open')||document.body.classList.contains('usersopen')||!$('gymLog').hidden) return;
         if(view.scrollTop>0||e.target.closest(BLOCK)||typing()||document.querySelector('.sheet-wrap:not([hidden]),.pviewer.open')) return;
       } else {
         if(view.hidden||view.scrollTop>0||e.target.closest(BLOCK)||typing()||overlay()) return;
@@ -536,7 +479,7 @@
       if(!$('view-home').hidden) drawHome();
       return true;
     }
-    document.querySelectorAll('.view,.subpage:not(#azkarPage)').forEach(v=>{
+    document.querySelectorAll('.view,.subpage').forEach(v=>{
       v.addEventListener('touchstart',start,{passive:true}); v.addEventListener('touchmove',move,{passive:false});
       v.addEventListener('touchend',end,{passive:true}); v.addEventListener('touchcancel',end,{passive:true});
     });
@@ -547,9 +490,6 @@
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
     if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev(); else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }        // a tap anywhere on a minimized card shows it again (never presses its buttons)
-    const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
-    const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }          // .151 the QURAN card (quran.js)          // .144 the DHIKR card (dhikr.js)
-    if(e.target.closest('[data-prayer]')){ openPrayer(); return; }                      // the gear on the PRAYER card
     const w=e.target.closest('[data-water]');                                        // the − and the gear never add a glass
     if(w){ if(w.dataset.water==='minus'&&waterToday()>0){ setWaterToday(waterToday()-1); renderHome(); Motion.count(document.querySelector('.tile.water'),380); } else if(w.dataset.water==='goal') openWaterGoal(); return; }
     const cf=e.target.closest('[data-coffee]');                                        // the − and the gear never add a drink
@@ -627,7 +567,7 @@
     paintRole(); if(typeof Coach!=='undefined') Coach.refresh();
     toast(S.settings.role==='instructor'?'Instructor mode on: Users added below':'Instructor mode off');
   };
-  function paintPack(){ if(typeof Meals!=='undefined'&&Meals.parked){ $('recipePackBtn').style.display='none'; return; } const on=S.settings.recipePack==='yes'; $('recipePackBtn').innerHTML='<span>RISEN recipes</span><span style="float:right;color:var(--muted)">'+(on?'Loaded':'Not loaded')+'</span>'; }
+  function paintPack(){ const on=S.settings.recipePack==='yes'; $('recipePackBtn').innerHTML='<span>RISEN recipes</span><span style="float:right;color:var(--muted)">'+(on?'Loaded':'Not loaded')+'</span>'; }
 
   // ---- Settings ----
   const fmtRest=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');

@@ -1,15 +1,15 @@
 // RISEN content that lives in the GitHub repo and reaches the phones BY ITSELF, without a release (.90 exercises, .91 recipes).
 //
-// HOW IT WORKS: a folder of the repo (assets/exercises/, assets/recipes/) is the source. Nothing in the code lists its files.
+// HOW IT WORKS: a folder of the repo (assets/exercises/, assets/RISEN-Meals/) is the source. Nothing in the code lists its files.
 // When the app is open and online it asks GitHub what is in the folder, downloads what is new or changed (by `sha`), deletes what
 // left the folder, and keeps the files on the phone for offline use. So: put a file in the folder and every phone has it the next
 // time RISEN is opened online; replace it (same name) and phones follow; delete it and it goes.
 // This is app content, not user data: it is NOT in Export / Import / Reset. If GitHub cannot be reached, nothing changes.
-// Each folder has its own cache (`risen.exmedia`, `risen.recipes`; the dot keeps them out of the app-version clean-up in sw.js,
+// Each folder has its own cache (`risen.exmedia`, `risen.meals`; the dot keeps them out of the app-version clean-up in sw.js,
 // which deletes `risen-…`), and sw.js lets requests for these folders pass, so there is never a second copy.
 //
 //   ExMedia    = built-in exercise pictures / clips: a file named after an exercise's `file` in library.js (chest-press.mp4).
-//   RecipePack = the RISEN recipes: assets/recipes/recipes.json (the text) + one picture per recipe named after its id (tabbouleh.jpg).
+//   RecipePack = the RISEN recipes: assets/RISEN-Meals/recipes.json (the text) + one picture per recipe named after its id (tabbouleh.jpg).
 // RepoFolder, MEDIA_TYPES and mediaName live in repofolder.js (`.138`), loaded before this file.
 
 // ---------- Exercises: assets/exercises/<file>.mp4 | .mov | .jpg | .png | .webp | .gif ----------
@@ -57,7 +57,7 @@ const ExMedia = (() => {
     const a = await F.sig('still/' + f); if (a) return 'S' + a;
     const b = await F.sig(f); return b ? 'C' + b : null;
   };
-  return { get, still, sigOf, sync, fileOf, set onChange(fn) { F.onChange = fn; } };
+  return { get, still, sigOf, sync, set onChange(fn) { F.onChange = fn; } };
 })();
 
 // ---------- Recipes (`2026-12-06.8`): assets/RISEN-Meals/recipes.json + one picture per recipe, named after its id, ANYWHERE in the folder ----------
@@ -67,8 +67,8 @@ const ExMedia = (() => {
 //   id: small letters, digits and dashes; NEVER change or reuse one (it ties the recipe on the phones to its picture and to updates).
 //   category: breakfast | lunch | dinner | salads | snacks | desserts | drinks. Pictures: <id>.jpg | .png | .webp (≤3 MB) in IMAGES/ or any subfolder
 //   (matched by FILE NAME wherever it sits, like the exercise clips). The text is always fetched (tiny); the pictures only when the user said YES
-//   to the recipes (setting `recipePack` = 'yes'). What a phone does with the list is in meals.js (applyPack). The OLD pack (`.91`) is parked in
-//   assets/_parked/recipes-old/ and is never read again (`2026-12-05.2`); its copies on the phones stay hidden (meals.js `live()`).
+//   to the recipes (setting `recipePack` = 'yes'). What a phone does with the list is in meals.js (applyPack). The OLD pack (`.91`) was deleted from the repo
+//   (`2026-12-06.11`); its copies on the phones stay hidden (meals.js `live()`).
 const RecipePack = (() => {
   const DIR = 'assets/RISEN-Meals', ID = /^[a-z0-9][a-z0-9-]*$/;
   const wanted = () => { try { return S.settings.recipePack === 'yes'; } catch (e) { return false; } };

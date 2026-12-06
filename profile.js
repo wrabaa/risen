@@ -168,5 +168,5 @@ const Profile = (() => {
   addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
-  return { avatars, showPane, flush, render };
+  return { avatars, showPane, flush };
 })();

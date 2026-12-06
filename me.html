@@ -125,26 +125,6 @@
       <div id="medBody"></div>
     </section>
     <!-- Instructor (.124): a USER's own pages. Nothing here ever reads or writes the owner's own program, supplements or history. -->
-    <!-- .144 Home > DHIKR card (Siza's Home): the Azkar page (dhikr.js) -->
-    <section class="subpage" id="azkarPage" aria-hidden="true">
-      <div class="subtop"><button class="iconbtn" id="azkarBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Azkar</h1><span class="azcount" id="azkarCount"></span></div>
-      <div class="azbody">
-        <div class="segs azseg" id="azkarSeg" role="tablist"><button type="button" role="tab" data-part="m">MORNING</button><button type="button" role="tab" data-part="e">EVENING</button><button type="button" role="tab" data-part="b">BBT</button><button type="button" role="tab" data-part="c">CUSTOM</button></div>
-        <div class="azbar"><i id="azkarBar"></i></div>
-        <p class="aznote" id="azkarNote">Tap a card each time you say it: it counts down and turns lime when done. Source: Hisn al-Muslim (Saeed al-Qahtani).</p>
-        <div class="zadd" id="azkarAdd" hidden>
-          <button class="primary" type="button" id="zaOpen">+ ADD DHIKR</button>
-          <form id="zaForm" autocomplete="off">
-            <textarea class="field" id="zaText" rows="3" maxlength="600" dir="auto" placeholder="Write your dhikr"></textarea>
-            <input class="field" id="zaTimes" type="text" inputmode="numeric" maxlength="4" placeholder="How many times (e.g. 3)" enterkeyhint="done">
-            <button class="primary" type="submit" id="zaSubmit">+ ADD</button>
-            <button class="textbtn" type="button" id="zaCancel" hidden>Cancel</button>
-          </form>
-          <p class="aznote">Your own azkar. Tap a card each time you say it; they start full again every day. The pencil edits one, the bin deletes one.</p>
-        </div>
-        <div id="azkarList"></div>
-      </div>
-    </section>
     <section class="subpage" id="userPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" id="uBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="uTitle">User</h1></div>
       <div id="userBody"></div>
@@ -321,49 +301,7 @@
       <button class="primary nogl" type="button" id="wgDone">DONE</button>
     </div>
   </div>
-  <!-- Home (me.html only) > PRAYER card: fine-tune every time by any number of minutes -->
-  <div class="sheet-wrap" id="prayerSheet" hidden>
-    <div class="sheet">
-      <h2>Prayer times</h2><span class="saved" id="prSaved" aria-live="polite">✓ Saved</span>
-      <button class="prtopdone" type="button" id="prDone2">DONE</button>
-      <p>Tap &minus; / + to move a time by one minute (hold to go faster). Everything saves by itself.</p>
-      <div id="prList"></div>
-      <div class="label" style="margin-top:14px">Islamic date</div>
-      <div class="prrow"><div class="prname"><b id="prHijriDate"></b><span>move it if your month starts a day off</span></div>
-        <button type="button" class="stepbtn sm" id="prHMinus" aria-label="One day earlier">&minus;</button><div class="prval" id="prHijri">0 days</div><button type="button" class="stepbtn sm" id="prHPlus" aria-label="One day later">+</button></div>
-      <div class="label" style="margin-top:14px">Place</div>
-      <p class="wgl" id="prPlace" style="margin:4px 0 8px"></p>
-      <div class="prbtns"><button class="ghost" type="button" id="prGps">USE MY LOCATION</button><button class="ghost" type="button" id="prBaabda">BAABDA</button></div>
-      <button class="primary nogl" type="button" id="prDone">DONE</button>
-    </div>
-  </div>
   <!-- Home (me.html only) > MUSIC card: the songs on this phone -->
-  <!-- .144 Home > DHIKR card: the tasabih list (the list button on the card) -->
-  <div class="sheet-wrap" id="tasbihSheet" hidden>
-    <div class="sheet" id="tsCard">
-      <h2>Tasbih</h2><span class="saved" id="tsSaved" aria-live="polite">✓ Saved</span>
-      <button class="prtopdone" type="button" id="tsDone">DONE</button>
-      <form id="tsForm" autocomplete="off">
-        <input class="field" id="tsText" type="text" maxlength="80" dir="auto" placeholder="New dhikr" enterkeyhint="next">
-        <input class="field" id="tsTarget" type="text" inputmode="numeric" maxlength="4" placeholder="Target (e.g. 100)" enterkeyhint="done">
-        <button class="primary nogl" type="submit">+ ADD</button>
-      </form>
-      <p class="tshint">Tap one to count it on Home. The number on the right is its target. Swipe right to close.</p>
-      <div class="tslist" id="tsList"></div>
-    </div>
-  </div>
-  <!-- .151 Home > QURAN card: go to a page, daily goal -->
-  <div class="sheet-wrap" id="quranSheet" hidden>
-    <div class="sheet">
-      <h2>Quran</h2>
-      <button class="prtopdone" type="button" id="qDone">DONE</button>
-      <div class="label" style="margin-top:14px">Page (1–604, Madinah Mushaf)</div>
-      <input class="field" id="qPage" type="text" inputmode="numeric" maxlength="3" enterkeyhint="done">
-      <p class="qwhere" id="qWhere" dir="rtl"></p>
-      <div class="label" style="margin-top:14px">Daily goal (pages, empty = none)</div>
-      <input class="field" id="qGoal" type="text" inputmode="numeric" maxlength="2" placeholder="e.g. 5" enterkeyhint="done">
-    </div>
-  </div>
   <div class="sheet-wrap" id="musicSheet" hidden>
     <div class="sheet">
       <h2>My songs</h2>
@@ -413,12 +351,8 @@
 <script src="db.js"></script>
 <script src="shared.js"></script>
 <script src="photo.js"></script>
-<script src="prayer.js"></script>
 <script src="music.js"></script>
 <script src="app.js"></script>
-<script src="dhikr.js"></script>
-<script src="quran.js"></script>
-<script src="ramadan.js"></script>
 <script src="library.js"></script>
 <script src="repofolder.js"></script>
 <script src="media.js"></script>

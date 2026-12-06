@@ -340,15 +340,9 @@ const RisenDB = (() => {
     parts.push(']}'); return parts;
   }
 
-  // ---- Backup: everything in one file (photos as base64 text) ----
-  async function exportAll() {
-    const stores = {};
-    for (const s of STORES) stores[s] = await all(s);
-    stores.photos = stores.photos.map(p => ({ ...p, data: toB64(p.data) }));
-    return { app: 'RISEN', format: 2, schema: DB_VERSION, exported: now(), stores };
-  }
+  // ---- Backup ----
   // The backup FILE, built piece by piece (one store, one photo at a time) so a phone with many photos never has to hold
-  // the whole backup as one giant piece of text. Same content and format as exportAll().
+  // the whole backup as one giant piece of text. Format 2: {app:'RISEN', format, schema, exported, stores} (photos as base64 text).
   async function exportBlob() {
     const parts = ['{"app":"RISEN","format":2,"schema":' + DB_VERSION + ',"exported":' + JSON.stringify(now()) + ',"stores":{'];
     for (let i = 0; i < STORES.length; i++) {
@@ -602,5 +596,5 @@ const RisenDB = (() => {
   }
 
   return { DB_VERSION, init, all, uid, getSettings, setSetting, activeRoutine, createRoutine, renameRoutine, migrateWeekdays, migrateLibrary, adoptSeedClasses, saveWorkout, workoutsOf,
-    songs, addSong, songBlob, deleteSong, saveExercise, saveMed, deleteMed, saveStudent, deleteStudent, logDose, undoDose, moveDose, saveRecipe, deleteRecipe, saveClass, saveInstructor, deleteClass, deleteInstructor, attendClass, unattendClass, seedClasses, reloadSeedClasses, clearClasses, photoKeys, logSession, skipWorkouts, resetAll, historyOf, setPhoto, getPhoto, deletePhoto, saveBody, deleteBody, setWater, putCoffee, deleteCoffee, exportAll, exportBlob, importAll };
+    songs, addSong, songBlob, deleteSong, saveExercise, saveMed, deleteMed, saveStudent, deleteStudent, logDose, undoDose, moveDose, saveRecipe, deleteRecipe, saveClass, saveInstructor, deleteClass, deleteInstructor, attendClass, unattendClass, seedClasses, reloadSeedClasses, clearClasses, photoKeys, logSession, skipWorkouts, resetAll, historyOf, setPhoto, getPhoto, deletePhoto, saveBody, deleteBody, setWater, putCoffee, deleteCoffee, exportBlob, importAll };
 })();

@@ -133,11 +133,11 @@ const Classes = (() => {
     let h = '';
     if (!n.none) {          // `2026-12-04.20` the page hero: the class running now / next (class photos, B&W like the rest of the app)
       const dn = n.dayOffset ? (n.dayOffset === 1 ? 'Tomorrow' : DAYNAMES[n.day - 1]) : '';
-      h += pageHero({ pic: pagePic('classes', (d - tIso + 7) % 7) || photoSrc(n.i) || '', mono: true, date: meta, corner: weekBtn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
+      h += pageHero({ pic: pagePic('classes', (d - tIso + 7) % 7) || photoSrc(n.i) || '', date: meta, corner: weekBtn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
         sub: `${esc(n.c.time)}${n.i ? ' · ' + esc(n.i.name) : ''}` });
     } else if (S.classes.length) {   // `2026-12-06.6` (Siza) every day keeps the photo: another day (or today with nothing left) shows that day's FIRST class, or "No classes"
       const first = S.classes.filter(c => c.day === d).sort(byTime)[0], fi = first ? inst(first.instructorId) : null;
-      h += pageHero({ pic: pagePic('classes', (d - tIso + 7) % 7) || '', mono: true, date: meta, corner: weekBtn, tag: isToday ? 'Today' : DAYNAMES[d - 1], name: first ? esc(first.name) : 'No classes',
+      h += pageHero({ pic: pagePic('classes', (d - tIso + 7) % 7) || '', date: meta, corner: weekBtn, tag: isToday ? 'Today' : DAYNAMES[d - 1], name: first ? esc(first.name) : 'No classes',
         sub: first ? `First class ${esc(first.time)}${fi ? ' · ' + esc(fi.name) : ''}` : 'Rest · recharge · come back stronger' });
     } else h += `<div class="subline"><span class="meta">${meta}</span>${weekBtn}</div>`;      // no schedule loaded at all: the plain line
     h += chipsHtml();
@@ -492,5 +492,5 @@ const Classes = (() => {
     return { ...res, total: (seed.classes || []).length, gym: seed.gym || 'gym' };
   }
 
-  return { open, openToday, next, avatar, reset, flush, matchSeed, reloadSchedule };
+  return { open, openToday, next, avatar, reset, matchSeed, reloadSchedule };
 })();

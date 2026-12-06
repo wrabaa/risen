@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.13';
+const VERSION = '2026-12-06.14';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles.css', 'shared.js', 'prayer.js', 'music.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles.css', 'shared.js', 'music.js', 'app.js', 'db.js', 'photo.js', 'library.js', 'repofolder.js', 'media.js', 'baking.html', 'baking.js', 'baking.css', 'manifest-baking.json', 'gym.js', 'meds.js', 'classes.js', 'meals.js', 'profile.js', 'coach.js', 'manifest.json', 'data/gym-classes.json'];
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.
@@ -172,10 +172,11 @@ self.addEventListener('message', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('risen-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => (k.startsWith('risen-') && k !== CACHE) || k === 'risen.recipes').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
+// (`2026-12-06.14` also drops `risen.recipes`, the pictures of the old recipe pack, which nothing reads any more)
 // Cache-first: instant and fully offline. Fresh app files arrive when VERSION changes, fresh images when their number changes.
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -193,7 +194,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   const rel = req.url.split(/[?#]/)[0].slice(SCOPE.length);
-  if (rel.startsWith('assets/exercises/') || rel.startsWith('assets/recipes/') || rel.startsWith('assets/RISEN-Meals/') || rel.startsWith('assets/intro/') || rel.startsWith('assets/baking/')) return;      // exercise pictures / clips and the recipe pack: media.js downloads and keeps them itself (caches `risen.exmedia`, `risen.recipes`), never a second copy here
+  if (rel.startsWith('assets/exercises/') || rel.startsWith('assets/RISEN-Meals/') || rel.startsWith('assets/intro/') || rel.startsWith('assets/baking/')) return;      // exercise pictures / clips and the recipe pack: media.js downloads and keeps them itself (caches `risen.exmedia`, `risen.recipes`), never a second copy here
   if (ASSETS[rel] != null) {
     e.respondWith(caches.open(ASSET_CACHE).then(c => c.match(abs(rel)).then(async hit => {
       if (hit && req.headers.has('range')) {      // a video asks for a slice (iPhone always does): answer with just that slice, or it will not play
