@@ -383,7 +383,7 @@ const Gym = (() => {
   $('exBody').addEventListener('click', async e => {
     const dl = e.target.closest('[data-dellog]');                  // `2026-12-06.24` delete a wrong "Last time" entry
     if (dl) { if (await ask({ title: 'Delete this entry?', text: 'The ' + fmtDate(dl.dataset.when) + ' entry of this exercise is deleted. "Last time" goes back to the one before.', ok: 'DELETE', danger: true })) {
-      await RisenDB.deleteLog(dl.dataset.dellog); toast('Entry deleted'); if (curDay != null && curEx != null) openExercise(curEx); } return; }
+      const gone = await RisenDB.deleteLog(dl.dataset.dellog); if (gone) S.sessions = S.sessions.filter(x => x.id !== gone); toast(gone ? 'Entry deleted (that workout had nothing else)' : 'Entry deleted'); if (curDay != null && curEx != null) openExercise(curEx); } return; }
     const t = e.target.closest('button'); if (!t || !t.dataset.xm) return;
     const id = dayRec(curDay).exercises[curEx].exerciseId, x = S.exercises.find(z => z.id === id); if (!x) return;
     x.muscle = t.dataset.xm; await RisenDB.saveExercise(x); flashSaved();
@@ -394,7 +394,7 @@ const Gym = (() => {
   // ================= The workout in progress (logger) =================
   const draft = () => S.settings.activeSession || null;
   // `2026-12-06.16` a failed save is never silent: the app shows a message (app.js 'risen-db' savefail)
-  const saveDraft = () => (S.settings.activeSession && (S.settings.activeSession.lastAt = new Date().toISOString()), RisenDB.setSetting('activeSession', S.settings.activeSession || null)
+  const saveDraft = () => (RisenDB.setSetting('activeSession', S.settings.activeSession || null)
     .catch(e => { console.error(e); try { dispatchEvent(new CustomEvent('risen-db', { detail: 'savefail' })); } catch (x) {} }));
   const saveDraftSoon = debounce(saveDraft, 400);
 
@@ -539,6 +539,7 @@ const Gym = (() => {
         if (num(s.kg) == null) { s.kg = '0'; row.querySelector('[data-f="kg"]').value = '0'; }
         s.done = true; document.activeElement.blur(); Rest.start();
       } else s.done = false;
+      if (s.done) d.lastAt = new Date().toISOString();         // `2026-12-06.29` the time of the last TICK (overnight check), not of any edit
       row.classList.toggle('done', s.done); if (s.done) Motion.pop(row.querySelector('.tick'), row); syncPr(row); saveDraft();
       if (s.done) { const nx = [...$('gymLog').querySelectorAll('.setrow:not(.done)')].find(r => r.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_PRECEDING);   // `2026-12-06.20` next set, clear of the rest bar
         if (nx) setTimeout(() => { const v = $('view-gym'), r = nx.getBoundingClientRect(); v.scrollBy({ top: r.top - innerHeight * 0.4, behavior: 'smooth' }); }, 250); }
@@ -629,7 +630,7 @@ const Gym = (() => {
     switch (t.dataset.sheet) {
       case 'cancel': return closeSheet();
       case 'home': closeSheet(); renderHome(); return show('home');
-      case 'backup': if (typeof doExport === 'function') await doExport(); return;
+      case 'backup': if (typeof doExport === 'function') doExport(); return;          // `2026-12-06.29` not awaited: BACK TO HOME stays free while the share sheet is open
       case 'doskip': {
         const chip = $('gymSheetBody').querySelector('[data-chip][aria-pressed="true"]'), note = $('skipNote').value.trim();
         const reason = [chip && chip.dataset.chip, note].filter(Boolean).join(': ');

@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-06.28';
+const VERSION = '2026-12-06.29';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -123,8 +123,9 @@ async function syncAssets(withMe = false) {
   await Promise.allSettled(Object.entries(ASSETS).map(async ([path, rev]) => {
     const url = abs(path);
     if (isPortrait(path) && !withMe) return;             // left as it is: downloaded only when me.html asks
+    if (withMe && !isPortrait(path)) return;             // `2026-12-06.29` the portraits pass touches nothing else
     let have = idx[path] === rev ? await cache.match(url) : null;
-    if (have) {                                // replaced without raising the number? the size gives it away
+    if (have && !withMe) {                                // replaced without raising the number? the size gives it away
       try {
         const head = await fetch(url, { method: 'HEAD', cache: 'no-store' });
         const a = head.ok && head.headers.get('content-length'), b = have.headers.get('content-length');
@@ -139,6 +140,11 @@ async function syncAssets(withMe = false) {
     }
     await cache.put(url, res); idx[path] = rev;
   }));
+  if (withMe) {                                // merge into the index as it is NOW (a release install may have written it meanwhile)
+    const cur = await cache.match(INDEX), now = cur ? await cur.json().catch(() => ({})) : {};
+    for (const p of Object.keys(idx)) if (isPortrait(p)) now[p] = idx[p];
+    return cache.put(INDEX, new Response(JSON.stringify(now), { headers: { 'content-type': 'application/json' } }));
+  }
   for (const req of await cache.keys()) {      // files taken off the list
     const rel = req.url.slice(SCOPE.length);
     if (req.url !== INDEX && ASSETS[rel] == null) { await cache.delete(req); delete idx[rel]; }

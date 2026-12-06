@@ -295,7 +295,13 @@ const RisenDB = (() => {
     logs.index('sessionId').getAllKeys(id).onsuccess = e => { for (const k of e.target.result) logs.delete(k); };
     await done(t);
   }
-  async function deleteLog(id) { const db = await open(), t = db.transaction('logs', 'readwrite'); t.objectStore('logs').delete(id); await done(t); }
+  async function deleteLog(id) {                 // `2026-12-06.29` a workout left with no entries goes too (no empty DONE day); returns that session's id
+    const db = await open(), t = db.transaction(['logs', 'sessions'], 'readwrite'), logs = t.objectStore('logs');
+    let gone = null;
+    logs.get(id).onsuccess = e => { const l = e.target.result; if (!l) return; logs.delete(id);
+      if (l.sessionId) logs.index('sessionId').getAllKeys(l.sessionId).onsuccess = ev => { if (!ev.target.result.filter(k => k !== id).length) { t.objectStore('sessions').delete(l.sessionId); gone = l.sessionId; } }; };
+    await done(t); return gone;
+  }
   // Newest first
   const historyOf = async exerciseId => (await byIndex('logs', 'exerciseId', exerciseId))
     .sort((a, b) => (b.at || b.date).localeCompare(a.at || a.date));

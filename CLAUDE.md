@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
-## Status (release 2026-12-06.28)
+## Status (release 2026-12-06.29)
 - ✅ Intro, Home, Settings, backup, full-screen fix.
 - ✅ SUPPS (was MEDS) — done.
 - ✅ CLASSES — done (new instructor portraits since `.45`; Cesar still has none).
@@ -456,6 +456,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
 - `2026-12-06.26` audit Release B: a saved recipe opens to READ (`readRecipe()` in `meals.js`): photo, name big in italic, kcal / serves / P·C·F, health line, ingredients as a list and steps numbered (lime markers), and an EDIT RECIPE button that turns the same page into the old form (`openRecipe(id, true)`). Nothing can be changed by a stray touch while cooking, and a RISEN recipe stays a pack recipe (not marked his) unless he really edits it. New recipes still open straight in the form. Tested: read view has no fields, EDIT shows them, no errors.
 - `2026-12-06.27` audit Release C: Siza's 31 Home portraits (`assets/hero*`, ~3 MB) no longer download on friends' phones. `sw.js` install skips them (`isPortrait()`, `syncAssets(withMe)`); me.html sends the service worker 'portraits' (downloads them), index.html sends 'dropPortraits' (deletes any copy already there); end of `app.js`. They stay in `ASSETS` (same numbering rules). Tested: index.html 0 portraits cached, me.html 31, no errors.
 - `2026-12-06.28` (Siza: a hard vertical line on the LEFT of the Home portrait, e.g. the sofa photo) the portrait's fade is `radial-gradient(ellipse 62% 70% at 62% 36%, #000 45%, transparent 100%)` (was 72% / 52%), so it reaches nothing exactly at the photo's left edge.
+- `2026-12-06.29` review of tonight's releases (one reviewer, no 🔴, four 🟡 fixed): (1) the me.html 'portraits' pass touches ONLY the portraits (no size checks on the ~90 other files, its index entries are merged into the index as it is now, so it can never undo a release's write) · (2) `lastAt` (overnight "Workout left open" check) is stamped only by a ✓, not by any edit · (3) BACK UP NOW on the Workout done sheet is not awaited, so BACK TO HOME never waits on the share sheet · (4) "Wrong? Delete" removing a workout's LAST entry also deletes that now-empty workout (no empty DONE day; toast says so).
 - **REMINDER (Siza, 25 Nov):** when ALL the current exercise videos / stills are finished, remind him and ask to ADD MORE FREE-WEIGHT exercises for every body part (Glutes is thinnest, then Triceps, Core, Back; see the count by group). The proposed list (41, with the folder of each clip / still) is in its own file `assets/exercises/PLANNED.md` (Siza, 2 Dec: HOLD, add soon); he picks, then add with new ids and file names. Do not add to `library.js` before he says GO.
 
 ## WHERE WE STOPPED (6 Dec 2026, afternoon) — READ THIS FIRST
