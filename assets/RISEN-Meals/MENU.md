@@ -2,14 +2,14 @@
 
 Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**103 recipes · 103 with a picture · target about 28 per category (~200).**
+**119 recipes · 103 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
 | Breakfast | 14 | 14 | 28 |
-| Lunch | 21 | 21 | 28 |
-| Dinner | 26 | 26 | 28 |
-| Salads & Soups | 17 | 17 | 28 |
+| Lunch | 25 | 21 | 28 |
+| Dinner | 34 | 26 | 28 |
+| Salads & Soups | 21 | 17 | 28 |
 | Snacks | 12 | 12 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 6 | 6 | 28 |
@@ -22,6 +22,7 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 4: The Taste of Beirut (Joumana Accad) (27 recipes)
 - Book 5: Lebanese Home Cooking (Kamal Mouzawak) (26 recipes)
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
+- Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
 
 ## Breakfast (14)
 
@@ -42,7 +43,7 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 
-## Lunch (21)
+## Lunch (25)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -67,8 +68,12 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 75 | Fish Kibbeh (Kebbet Samak) | 680 | 40.8 / 90.7 / 20.0 | 5 | ✅ |
 | 96 | Banadoura Mahshi (Stuffed Tomatoes) | 257 | 20.9 / 15.7 / 13.4 | 6 | ✅ |
 | 97 | Kafta Mahshi bil Bayd (Kafta Loaf with Eggs) | 273 | 27.9 / 3.8 / 15.5 | 6 | ✅ |
+| 106 | Djaj w Riz (Chicken with Spiced Rice) | 487 | 37.3 / 56.6 / 11.0 | 7 | ❌ |
+| 107 | Kafta w Batata (Kafta & Potato Tray) | 439 | 30.2 / 54.3 / 12.1 | 7 | ❌ |
+| 108 | Beef Shawarma Plate with Tahini | 429 | 45.6 / 11.2 / 23.5 | 7 | ❌ |
+| 109 | Yakhnet Batata w Djaj (Chicken & Potato Stew) | 382 | 29.4 / 49.7 / 7.6 | 7 | ❌ |
 
-## Dinner (26)
+## Dinner (34)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -98,8 +103,16 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 100 | Djaj bil Toum (Garlic Chicken, Light Toum) | 462 | 45.1 / 14.5 / 24.2 | 6 | ✅ |
 | 101 | Samak bi Tahini (Baked Fish with Tahini) | 415 | 45.7 / 8.3 / 22.6 | 6 | ✅ |
 | 102 | Lahm Mishwi (Meat Kabobs) | 365 | 41.7 / 14.7 / 16.4 | 6 | ✅ |
+| 110 | Baked Salmon with Leek & Carrots | 320 | 26.3 / 6.8 / 20.3 | 7 | ❌ |
+| 111 | Mloukhieh bil Djaj (Jute Leaves with Chicken & Rice) | 624 | 44.1 / 92.4 / 9.8 | 7 | ❌ |
+| 112 | Dawood Basha (Kafta Meatballs in Tomato) | 219 | 19.6 / 7.8 / 12.1 | 7 | ❌ |
+| 113 | Fatteh Djaj (Chicken Fatteh with Yogurt) | 468 | 34.9 / 63.3 / 7.7 | 7 | ❌ |
+| 114 | Sheikh el Mehshi (Beef-Stuffed Eggplants) | 207 | 15.4 / 16.2 / 10.0 | 7 | ❌ |
+| 115 | Yakhnet Ardi Shawki (Artichoke & Beef Stew) | 171 | 17.1 / 15.3 / 5.9 | 7 | ❌ |
+| 116 | Laban Emmo (Beef in Yogurt Sauce) | 216 | 22.4 / 20.0 / 5.2 | 7 | ❌ |
+| 117 | Djaj bil Kizbara (Lemon Chicken with Cilantro & Garlic) | 244 | 26.1 / 4.3 / 13.2 | 7 | ❌ |
 
-## Salads & Soups (17)
+## Salads & Soups (21)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -120,6 +133,10 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 92 | Hendbeh b'Zeit (Wilted Greens with Onions) | 320 | 7.6 / 29.7 / 22.1 | 5 | ✅ |
 | 103 | Shourabit Silq bi Laban (Chard & Yogurt Soup) | 224 | 13.2 / 36.7 / 3.9 | 6 | ✅ |
 | 104 | Shourabit Adas (Red Lentil Soup) | 243 | 11.8 / 32.9 / 7.8 | 6 | ✅ |
+| 118 | Rishta (Lentil Soup with Noodles) | 268 | 13.3 / 44.2 / 5.0 | 7 | ❌ |
+| 119 | Shorbet Djaj (Chicken & Vegetable Soup) | 353 | 33.3 / 37.5 / 6.6 | 7 | ❌ |
+| 120 | Salatet Batinjan (Eggplant Salad) | 177 | 2.2 / 13.1 / 14.0 | 7 | ❌ |
+| 121 | Salatet Loubieh (Green Bean Salad) | 147 | 3.4 / 14.9 / 8.5 | 7 | ❌ |
 
 ## Snacks (12)
 
