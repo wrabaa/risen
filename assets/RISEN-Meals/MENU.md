@@ -2,15 +2,15 @@
 
 Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**132 recipes · 129 with a picture · target about 28 per category (~200).**
+**132 recipes · 132 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
 | Breakfast | 15 | 15 | 28 |
-| Lunch | 26 | 25 | 28 |
+| Lunch | 26 | 26 | 28 |
 | Dinner | 36 | 36 | 28 |
 | Salads & Soups | 25 | 25 | 28 |
-| Snacks | 17 | 15 | 28 |
+| Snacks | 17 | 17 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 6 | 6 | 28 |
 
@@ -74,7 +74,7 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 107 | Kafta w Batata (Kafta & Potato Tray) | 439 | 30.2 / 54.3 / 12.1 | 7 | ✅ |
 | 108 | Beef Shawarma Plate with Tahini | 429 | 45.6 / 11.2 / 23.5 | 7 | ✅ |
 | 109 | Yakhnet Batata w Djaj (Chicken & Potato Stew) | 382 | 29.4 / 49.7 / 7.6 | 7 | ✅ |
-| 124 | Warak Inab (Stuffed Vine Leaves) | 535 | 14.2 / 87.8 / 16.9 | 8 | ❌ |
+| 124 | Warak Inab (Stuffed Vine Leaves) | 535 | 14.2 / 87.8 / 16.9 | 8 | ✅ |
 
 ## Dinner (36)
 
@@ -163,10 +163,10 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 93 | Moutabal (Smoky Eggplant Dip) | 255 | 6.7 / 28.6 / 15.5 | 5 | ✅ |
 | 94 | Lahm b'Ajin (Meat Pies) | 527 | 29.1 / 64.3 / 16.4 | 5 | ✅ |
 | 95 | Falafel Sandwich (Air-Fried) | 569 | 25.4 / 84.7 / 16.0 | 5 | ✅ |
-| 131 | Arayes (Kafta-Stuffed Pita, Baked) | 423 | 28.0 / 39.4 / 16.8 | 8 | ❌ |
+| 131 | Arayes (Kafta-Stuffed Pita, Baked) | 423 | 28.0 / 39.4 / 16.8 | 8 | ✅ |
 | 132 | Sambousak (Baked Meat Crescents) | 474 | 16.4 / 43.7 / 25.8 | 8 | ✅ |
 | 133 | Rakakat Jibneh (Feta & Filo Squares) | 231 | 6.1 / 19.9 / 14.1 | 8 | ✅ |
-| 134 | Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked) | 302 | 24.5 / 2.3 / 21.1 | 8 | ❌ |
+| 134 | Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked) | 302 | 24.5 / 2.3 / 21.1 | 8 | ✅ |
 | 135 | Karnabeet ma Tahini (Roasted Cauliflower with Tahini) | 264 | 8.5 / 16.9 / 20.6 | 8 | ✅ |
 
 ## Desserts (7)
