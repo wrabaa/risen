@@ -6030,6 +6030,665 @@
     "page": "22"
    },
    "alcohol": null
+  },
+  {
+   "no": 122,
+   "id": "labneh",
+   "category": "breakfast",
+   "name": "Labneh (Homemade Yogurt Cheese)",
+   "serves": 4,
+   "kcal": 120,
+   "macros": {
+    "p": 10.7,
+    "c": 7.7,
+    "f": 5.5
+   },
+   "health": "Per serving: 120 kcal · 10.7 g protein · 7.7 g carbs (5.8 g sugar, 0.9 g fibre) · 5.5 g fat (1.7 g saturated) · 329 mg sodium · 342 mg potassium · 127 mg calcium · 0.3 mg iron · 23 mg magnesium · 10 mg vitamin C · 0 µg vitamin D · 0.5 µg vitamin B12. Recipe after Labneh (Homemade Yogurt Cheese) in Everyday Lebanese Cooking (Mona Hamadeh), \"Yoghurt Cream Cheese (Labneh)\". Changed: Labneh is not in USDA: counted as low-fat Greek yogurt (strained yogurt is the same thing). Make it from low-fat yogurt. Olive oil and vegetables counted; bread not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 litre low-fat plain yogurt (makes about 400 g labneh)",
+    "½ tsp salt (3 g)",
+    "1 tbsp olive oil to drizzle (13.5 g)",
+    "To serve: 1 cucumber, sliced (150 g)",
+    "2 tomatoes, sliced (250 g)",
+    "Fresh mint leaves",
+    "Pita bread (not counted)"
+   ],
+   "method": "1. Stir the salt into the yogurt until it dissolves.\n2. Line a sieve with a clean cloth or muslin, pour in the yogurt and leave it to drain about 5 hours, until thick like whipped cream.\n3. Take it out of the cloth and keep it in a closed box in the fridge (about a week).\n4. Serve with a drizzle of olive oil, cucumber, tomato, mint and bread.",
+   "nutrition": {
+    "kcal": 120,
+    "protein_g": 10.7,
+    "carbs_g": 7.7,
+    "fat_g": 5.5,
+    "sat_fat_g": 1.7,
+    "fiber_g": 0.9,
+    "sugar_g": 5.8,
+    "sodium_mg": 329,
+    "potassium_mg": 342,
+    "cholesterol_mg": 10,
+    "calcium_mg": 127,
+    "iron_mg": 0.3,
+    "magnesium_mg": 23,
+    "vitamin_c_mg": 10,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.5
+   },
+   "portion": "about 4 tbsp labneh with vegetables",
+   "time": "5 min + 5 hours draining",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Yoghurt Cream Cheese (Labneh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 124,
+   "id": "warak-inab",
+   "category": "lunch",
+   "name": "Warak Inab (Stuffed Vine Leaves)",
+   "serves": 4,
+   "kcal": 535,
+   "macros": {
+    "p": 14.2,
+    "c": 87.8,
+    "f": 16.9
+   },
+   "health": "Per serving: 535 kcal · 14.2 g protein · 87.8 g carbs (11.6 g sugar, 17.2 g fibre) · 16.9 g fat (2.4 g saturated) · 627 mg sodium · 1152 mg potassium · 510 mg calcium · 7.7 mg iron · 174 mg magnesium · 94 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Warak Inab (Stuffed Vine Leaves) in Everyday Lebanese Cooking (Mona Hamadeh), \"Stuffed Vine Leaves (Warak Inab)\". Changed: Vegetarian version (the book's). Leaves counted as raw vine leaves. Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g vine leaves (fresh, or from a jar rinsed of brine)",
+    "1 potato, sliced, for the bottom of the pot (210 g)",
+    "140 g flat-leaf parsley, chopped",
+    "30 g fresh mint, chopped",
+    "450 g tomatoes, chopped",
+    "1 bunch spring onions, chopped (100 g)",
+    "250 g short-grain (Egyptian) rice",
+    "2 tbsp lemon juice (30 g)",
+    "4 tbsp olive oil (54 g)",
+    "1 tsp salt (6 g)"
+   ],
+   "method": "1. Dip fresh leaves in boiling water for 1 minute to soften (leaves from a jar: just rinse off the salt).\n2. Line the bottom of a pot with the potato slices so the rolls do not stick.\n3. Mix the parsley, mint, tomatoes, spring onions, rice, lemon juice, salt and 2 tbsp of the oil; leave 15 minutes.\n4. Lay a leaf shiny side down, put 1–2 tsp filling near the stem, fold in the sides and roll up firmly. Pack the rolls tightly on the potatoes.\n5. Add water almost to the top of the rolls. Boil a few minutes, add the last 2 tbsp oil, cover and simmer about 1 hour until the water is gone and the rice is soft.\n6. Let it cool and turn out onto a plate. Served cold; even better the next day.",
+   "nutrition": {
+    "kcal": 535,
+    "protein_g": 14.2,
+    "carbs_g": 87.8,
+    "fat_g": 16.9,
+    "sat_fat_g": 2.4,
+    "fiber_g": 17.2,
+    "sugar_g": 11.6,
+    "sodium_mg": 627,
+    "potassium_mg": 1152,
+    "cholesterol_mg": 0,
+    "calcium_mg": 510,
+    "iron_mg": 7.7,
+    "magnesium_mg": 174,
+    "vitamin_c_mg": 94,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": null,
+   "time": "1 hour 30 min + 1 hour cooking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Stuffed Vine Leaves (Warak Inab)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 125,
+   "id": "mehshi-malfoof",
+   "category": "dinner",
+   "name": "Mehshi Malfoof (Stuffed Cabbage Rolls)",
+   "serves": 4,
+   "kcal": 500,
+   "macros": {
+    "p": 28.9,
+    "c": 72.8,
+    "f": 10.8
+   },
+   "health": "Per serving: 500 kcal · 28.9 g protein · 72.8 g carbs (11 g sugar, 8.1 g fibre) · 10.8 g fat (4.1 g saturated) · 704 mg sodium · 1084 mg potassium · 154 mg calcium · 4.8 mg iron · 80 mg magnesium · 109 mg vitamin C · 0.1 µg vitamin D · 2.2 µg vitamin B12. Recipe after Mehshi Malfoof (Stuffed Cabbage Rolls) in Everyday Lebanese Cooking (Mona Hamadeh), \"Rolled Cabbage Leaves (Mehshi Malfoof)\". Changed: Lamb in the book: 90% lean ground beef instead (less saturated fat, good for LDL). Salt cut from 1½ tsp to 1 tsp. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 kg cabbage leaves",
+    "250 g short-grain (Egyptian) rice",
+    "400 g lean ground beef (90% lean)",
+    "2 tomatoes, chopped (250 g)",
+    "1 tsp cinnamon",
+    "½ tsp black pepper",
+    "1 tsp salt (6 g)",
+    "1 head garlic, cloves peeled and halved (40 g)",
+    "2 tbsp tomato paste (32 g)",
+    "2 tsp dried mint",
+    "Juice of 1 lemon (46 g)",
+    "Fresh mint to garnish"
+   ],
+   "method": "1. Blanch the cabbage leaves in boiling water a few minutes until soft; drain and cool.\n2. Rinse the rice and mix with the beef, tomatoes, cinnamon, pepper and half the salt.\n3. Cut out the hard middle stalk (keep it) so each leaf becomes 2 or 4 pieces. Put about 3 tsp filling on each piece and roll up firmly.\n4. Line a heavy pot with the stalks, add half the rolls, half the garlic, then the rest of the rolls and garlic.\n5. Mix the tomato paste, mint and the rest of the salt with 300 ml water and pour over; add water just to cover. Boil, then cover and simmer gently 1 hour.\n6. Check that the rice is cooked (add a little boiling water if not), then add the lemon juice. Turn out onto a plate and sprinkle with fresh mint.",
+   "nutrition": {
+    "kcal": 500,
+    "protein_g": 28.9,
+    "carbs_g": 72.8,
+    "fat_g": 10.8,
+    "sat_fat_g": 4.1,
+    "fiber_g": 8.1,
+    "sugar_g": 11.0,
+    "sodium_mg": 704,
+    "potassium_mg": 1084,
+    "cholesterol_mg": 65,
+    "calcium_mg": 154,
+    "iron_mg": 4.8,
+    "magnesium_mg": 80,
+    "vitamin_c_mg": 109,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 2.2
+   },
+   "portion": null,
+   "time": "40 min + 1 hour cooking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Rolled Cabbage Leaves (Mehshi Malfoof)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 126,
+   "id": "makloubeh",
+   "category": "dinner",
+   "name": "Makloubeh (Upside-Down Chicken, Eggplant & Rice)",
+   "serves": 4,
+   "kcal": 549,
+   "macros": {
+    "p": 35.2,
+    "c": 69.0,
+    "f": 14.3
+   },
+   "health": "Per serving: 549 kcal · 35.2 g protein · 69 g carbs (9.6 g sugar, 7.5 g fibre) · 14.3 g fat (2.4 g saturated) · 648 mg sodium · 987 mg potassium · 69 mg calcium · 3.9 mg iron · 83 mg magnesium · 11 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. Recipe after Makloubeh (Upside-Down Chicken, Eggplant & Rice) in Everyday Lebanese Cooking (Mona Hamadeh), \"Chicken with Aubergines and Rice (Makloubeh)\". Changed: Eggplant roasted with 2 tbsp olive oil instead of fried (the book offers this too). Salt for the eggplant counted as 1 tsp (most is rinsed away). Yogurt and salad on the side not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "600 g eggplants, in 4 cm thick slices",
+    "Salt to draw out the water (mostly rinsed away; 1 tsp counted)",
+    "250 g long-grain rice, soaked 1 hour",
+    "2 tbsp olive oil for roasting the eggplant (27 g)",
+    "1 tbsp olive oil for the onions (13.5 g)",
+    "400 g onions, halved and sliced",
+    "500 g skinless chicken breast, in cubes",
+    "1 tsp cinnamon",
+    "½ tsp grated nutmeg",
+    "½ tsp black pepper",
+    "500 ml boiling water",
+    "To garnish: parsley, 1 small chopped tomato, pine nuts (not counted)"
+   ],
+   "method": "1. Salt the eggplant slices in a sieve for a couple of hours, then squeeze lightly. Soak the rice 1 hour.\n2. Heat the oven to 220°C. Toss the eggplant with 2 tbsp oil and roast until brown on both sides (no frying).\n3. Fry the onions in 1 tbsp oil until golden, add the chicken and brown it, then the spices.\n4. Add the boiling water, cover and simmer 20 minutes. Lay the eggplant on top, then the drained rice; the water should just reach the top of the rice.\n5. Boil, cover and simmer gently about 20 minutes until the water is absorbed and the rice is cooked. Rest 2 minutes off the heat.\n6. Put a flat plate on the pot and turn it upside down in one go. Lift the pot off and garnish. Serve with salad and plain yogurt.",
+   "nutrition": {
+    "kcal": 549,
+    "protein_g": 35.2,
+    "carbs_g": 69.0,
+    "fat_g": 14.3,
+    "sat_fat_g": 2.4,
+    "fiber_g": 7.5,
+    "sugar_g": 9.6,
+    "sodium_mg": 648,
+    "potassium_mg": 987,
+    "cholesterol_mg": 91,
+    "calcium_mg": 69,
+    "iron_mg": 3.9,
+    "magnesium_mg": 83,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.3
+   },
+   "portion": null,
+   "time": "15 min + 1 hour soaking + 1 hour 15 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Chicken with Aubergines and Rice (Makloubeh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 127,
+   "id": "salata-laban",
+   "category": "salads",
+   "name": "Salata Laban (Yogurt & Cucumber)",
+   "serves": 4,
+   "kcal": 70,
+   "macros": {
+    "p": 4.3,
+    "c": 7.1,
+    "f": 2.9
+   },
+   "health": "Per serving: 70 kcal · 4.3 g protein · 7.1 g carbs (6 g sugar, 0.2 g fibre) · 2.9 g fat (1 g saturated) · 346 mg sodium · 240 mg potassium · 149 mg calcium · 0.3 mg iron · 19 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0.4 µg vitamin B12. Recipe after Salata Laban (Yogurt & Cucumber) in Everyday Lebanese Cooking (Mona Hamadeh), \"Yoghurt and Cucumber Salad (Salata Laban)\". Changed: Low-fat yogurt (the book allows whole or low-fat). Nutrition: USDA SR28.",
+   "ingredients": [
+    "150 g cucumber, chopped",
+    "300 ml low-fat plain yogurt (305 g)",
+    "1 garlic clove, crushed (3 g)",
+    "½ tsp salt (3 g)",
+    "1 tsp dried mint (or 1 tbsp fresh)",
+    "½ tbsp olive oil (7 g)"
+   ],
+   "method": "1. Stir the cucumber into the yogurt.\n2. Add the garlic and salt and mix well.\n3. Spoon into a bowl, sprinkle with mint and drizzle with the oil.",
+   "nutrition": {
+    "kcal": 70,
+    "protein_g": 4.3,
+    "carbs_g": 7.1,
+    "fat_g": 2.9,
+    "sat_fat_g": 1.0,
+    "fiber_g": 0.2,
+    "sugar_g": 6.0,
+    "sodium_mg": 346,
+    "potassium_mg": 240,
+    "cholesterol_mg": 5,
+    "calcium_mg": 149,
+    "iron_mg": 0.3,
+    "magnesium_mg": 19,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.4
+   },
+   "portion": null,
+   "time": "10 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Yoghurt and Cucumber Salad (Salata Laban)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 128,
+   "id": "salata-malfoof",
+   "category": "salads",
+   "name": "Salata Malfoof (Lemony Cabbage Salad)",
+   "serves": 4,
+   "kcal": 88,
+   "macros": {
+    "p": 1.4,
+    "c": 6.8,
+    "f": 6.9
+   },
+   "health": "Per serving: 88 kcal · 1.4 g protein · 6.8 g carbs (3.5 g sugar, 2.6 g fibre) · 6.9 g fat (1 g saturated) · 309 mg sodium · 185 mg potassium · 42 mg calcium · 0.5 mg iron · 13 mg magnesium · 41 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Salata Malfoof (Lemony Cabbage Salad) in Everyday Lebanese Cooking (Mona Hamadeh), \"Cabbage Salad (Salata Malfoof)\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "Juice of 1 lemon (46 g)",
+    "2 tbsp olive oil (27 g)",
+    "1 garlic clove, crushed (3 g)",
+    "½ tsp salt (3 g)",
+    "400 g tender white cabbage, finely shredded"
+   ],
+   "method": "1. Whisk the lemon juice, oil, garlic and salt.\n2. Pour over the cabbage and mix just before serving.\n3. Taste: it should be strongly lemony, so add more lemon if needed.",
+   "nutrition": {
+    "kcal": 88,
+    "protein_g": 1.4,
+    "carbs_g": 6.8,
+    "fat_g": 6.9,
+    "sat_fat_g": 1.0,
+    "fiber_g": 2.6,
+    "sugar_g": 3.5,
+    "sodium_mg": 309,
+    "potassium_mg": 185,
+    "cholesterol_mg": 0,
+    "calcium_mg": 42,
+    "iron_mg": 0.5,
+    "magnesium_mg": 13,
+    "vitamin_c_mg": 41,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": null,
+   "time": "15 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Cabbage Salad (Salata Malfoof)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 129,
+   "id": "salata-tarator",
+   "category": "salads",
+   "name": "Salata Tarator (Tahini, Tomato & Parsley Salad)",
+   "serves": 4,
+   "kcal": 166,
+   "macros": {
+    "p": 5.2,
+    "c": 9.4,
+    "f": 13.5
+   },
+   "health": "Per serving: 166 kcal · 5.2 g protein · 9.4 g carbs (1.9 g sugar, 2.2 g fibre) · 13.5 g fat (1.9 g saturated) · 308 mg sodium · 323 mg potassium · 57 mg calcium · 1.9 mg iron · 36 mg magnesium · 27 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Salata Tarator (Tahini, Tomato & Parsley Salad) in Everyday Lebanese Cooking (Mona Hamadeh), \"Tahini Salad (Salata Tarator)\". Changed: Tahini 100 ml counted as 100 g. Nutrition: USDA SR28.",
+   "ingredients": [
+    "100 ml tahini (100 g)",
+    "1 garlic clove, crushed (3 g)",
+    "50 ml lemon juice (51 g)",
+    "½ tsp salt (3 g)",
+    "120 ml cold water",
+    "230 g tomatoes, chopped",
+    "40 g parsley, finely chopped"
+   ],
+   "method": "1. Mix the tahini, garlic, lemon juice and salt; it will look stiff.\n2. Add the water a little at a time, stirring, until smooth and thick like cream.\n3. Stir in the tomatoes and parsley. Great with any fish.",
+   "nutrition": {
+    "kcal": 166,
+    "protein_g": 5.2,
+    "carbs_g": 9.4,
+    "fat_g": 13.5,
+    "sat_fat_g": 1.9,
+    "fiber_g": 2.2,
+    "sugar_g": 1.9,
+    "sodium_mg": 308,
+    "potassium_mg": 323,
+    "cholesterol_mg": 0,
+    "calcium_mg": 57,
+    "iron_mg": 1.9,
+    "magnesium_mg": 36,
+    "vitamin_c_mg": 27,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": null,
+   "time": "20 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Tahini Salad (Salata Tarator)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 130,
+   "id": "fetteh-khudra",
+   "category": "salads",
+   "name": "Fetteh Khudra (Vegetable Fatteh with Garlic Yogurt)",
+   "serves": 4,
+   "kcal": 321,
+   "macros": {
+    "p": 11.7,
+    "c": 50.7,
+    "f": 9.2
+   },
+   "health": "Per serving: 321 kcal · 11.7 g protein · 50.7 g carbs (12.5 g sugar, 10.2 g fibre) · 9.2 g fat (1.8 g saturated) · 432 mg sodium · 1178 mg potassium · 194 mg calcium · 3.3 mg iron · 82 mg magnesium · 29 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. Recipe after Fetteh Khudra (Vegetable Fatteh with Garlic Yogurt) in Everyday Lebanese Cooking (Mona Hamadeh), \"Vegetable and Garlic Yoghurt Salad (Fetteh Khudra)\". Changed: Potatoes and eggplant roasted with 1½ tbsp olive oil instead of fried in 3 tbsp oil. The book says 50 ml yogurt, too little to cover the salad: 1 cup used. Low-fat yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1½ tbsp olive oil for roasting (20 g)",
+    "2 potatoes, peeled, in small cubes (430 g)",
+    "1 eggplant, in small cubes (460 g)",
+    "1 small onion, very thinly sliced (70 g)",
+    "2 tsp sumac (not counted)",
+    "1 pita bread (60 g)",
+    "½ tbsp olive oil (7 g)",
+    "2 small garlic cloves (4 g)",
+    "½ tsp salt (3 g)",
+    "1 cup low-fat plain yogurt (245 g)",
+    "1 small romaine lettuce, thinly sliced (300 g)",
+    "120 g cooked chickpeas",
+    "Pinch of dried mint"
+   ],
+   "method": "1. Heat the oven to 220°C. Toss the potato and eggplant cubes with 1½ tbsp oil and roast about 20 minutes until brown (no frying).\n2. Rub the onion with the sumac.\n3. Split the pita, cut into small pieces, drizzle with ½ tbsp oil and toast in the oven a few minutes.\n4. Crush the garlic with the salt and mix into the yogurt.\n5. Layer in a glass dish: lettuce, onion, potato and eggplant, chickpeas, then the pita croutons.\n6. Pour the garlic yogurt over, sprinkle with mint and serve at once.",
+   "nutrition": {
+    "kcal": 321,
+    "protein_g": 11.7,
+    "carbs_g": 50.7,
+    "fat_g": 9.2,
+    "sat_fat_g": 1.8,
+    "fiber_g": 10.2,
+    "sugar_g": 12.5,
+    "sodium_mg": 432,
+    "potassium_mg": 1178,
+    "cholesterol_mg": 4,
+    "calcium_mg": 194,
+    "iron_mg": 3.3,
+    "magnesium_mg": 82,
+    "vitamin_c_mg": 29,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.3
+   },
+   "portion": null,
+   "time": "45 min + 20 min roasting",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Vegetable and Garlic Yoghurt Salad (Fetteh Khudra)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 131,
+   "id": "arayes",
+   "category": "snacks",
+   "name": "Arayes (Kafta-Stuffed Pita, Baked)",
+   "serves": 4,
+   "kcal": 423,
+   "macros": {
+    "p": 28.0,
+    "c": 39.4,
+    "f": 16.8
+   },
+   "health": "Per serving: 423 kcal · 28 g protein · 39.4 g carbs (2.2 g sugar, 2.7 g fibre) · 16.8 g fat (4.9 g saturated) · 688 mg sodium · 533 mg potassium · 98 mg calcium · 4.9 mg iron · 53 mg magnesium · 15 mg vitamin C · 0.1 µg vitamin D · 2.2 µg vitamin B12. Recipe after Arayes (Kafta-Stuffed Pita, Baked) in Everyday Lebanese Cooking (Mona Hamadeh), \"Kafta and Tahini Toasties (Arayes)\". Changed: Lamb in the book: 90% lean ground beef instead (less saturated fat, good for LDL). Book uses 6 loaves: 4 are enough for this much meat. Tahini sauce written out (book points to its sauce recipe). Nutrition: USDA SR28.",
+   "ingredients": [
+    "400 g lean ground beef (90% lean)",
+    "1 onion, finely chopped (110 g)",
+    "30 g parsley, finely chopped",
+    "¼ tsp cinnamon",
+    "½ tsp salt (3 g)",
+    "Black pepper",
+    "4 Lebanese pita loaves (240 g)",
+    "Tahini sauce: 3 tbsp tahini (45 g)",
+    "…juice of ½ lemon (23 g)",
+    "…1 small garlic clove and water to thin"
+   ],
+   "method": "1. Heat the oven to 200°C.\n2. Knead the beef with the onion, parsley, cinnamon, salt and pepper until well mixed.\n3. Cut each pita into quarters, open them and spread a thin layer of kafta inside.\n4. Mix the tahini, lemon, crushed garlic and enough water to make a pourable sauce; drizzle 2 tsp inside each piece.\n5. Bake 10–15 minutes until the meat is cooked and the bread is crisp. Serve hot.",
+   "nutrition": {
+    "kcal": 423,
+    "protein_g": 28.0,
+    "carbs_g": 39.4,
+    "fat_g": 16.8,
+    "sat_fat_g": 4.9,
+    "fiber_g": 2.7,
+    "sugar_g": 2.2,
+    "sodium_mg": 688,
+    "potassium_mg": 533,
+    "cholesterol_mg": 65,
+    "calcium_mg": 98,
+    "iron_mg": 4.9,
+    "magnesium_mg": 53,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 2.2
+   },
+   "portion": "4 pieces",
+   "time": "20 min + 15 min baking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Kafta and Tahini Toasties (Arayes)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 132,
+   "id": "sambousak-baked",
+   "category": "snacks",
+   "name": "Sambousak (Baked Meat Crescents)",
+   "serves": 4,
+   "kcal": 474,
+   "macros": {
+    "p": 16.4,
+    "c": 43.7,
+    "f": 25.8
+   },
+   "health": "Per serving: 474 kcal · 16.4 g protein · 43.7 g carbs (2.4 g sugar, 2.6 g fibre) · 25.8 g fat (4.6 g saturated) · 327 mg sodium · 318 mg potassium · 29 mg calcium · 3.9 mg iron · 39 mg magnesium · 4 mg vitamin C · 0.1 µg vitamin D · 1.1 µg vitamin B12. Recipe after Sambousak (Baked Meat Crescents) in Everyday Lebanese Cooking (Mona Hamadeh), \"Minced Beef or Lamb Pastry Crescents (Sambousak)\". Changed: Baked instead of fried. Lamb in the book: 90% lean ground beef instead (less saturated fat, good for LDL). Filling oil cut from 2–4 tbsp to 1 tbsp. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Pastry: 200 g plain flour",
+    "½ tsp salt (3 g)",
+    "3 tbsp olive oil (40 g)",
+    "About 100 ml water",
+    "Filling: 1 tbsp olive oil (13.5 g)",
+    "20 g pine nuts",
+    "1 large onion, chopped (200 g)",
+    "200 g lean ground beef (90% lean)",
+    "½ tsp cinnamon",
+    "Salt and black pepper to taste",
+    "1 tbsp olive oil to brush (13.5 g)"
+   ],
+   "method": "1. Mix the flour and salt, rub in the oil, then add water little by little to a smooth dough. Wrap and rest in the fridge.\n2. Toast the pine nuts in the oil, lift out, then soften the onion, add the beef and brown it. Stir in the cinnamon, pine nuts, salt and pepper.\n3. Heat the oven to 200°C. Roll the dough thin and cut 8 cm circles.\n4. Put 1 tsp filling on each, fold over and pinch the edge, twisting all round for a pretty border.\n5. Brush lightly with oil and bake 15–20 minutes until golden. They freeze well before baking.",
+   "nutrition": {
+    "kcal": 474,
+    "protein_g": 16.4,
+    "carbs_g": 43.7,
+    "fat_g": 25.8,
+    "sat_fat_g": 4.6,
+    "fiber_g": 2.6,
+    "sugar_g": 2.4,
+    "sodium_mg": 327,
+    "potassium_mg": 318,
+    "cholesterol_mg": 32,
+    "calcium_mg": 29,
+    "iron_mg": 3.9,
+    "magnesium_mg": 39,
+    "vitamin_c_mg": 4,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.1
+   },
+   "portion": "about 6 pieces",
+   "time": "1 hour 30 min + 20 min baking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Minced Beef or Lamb Pastry Crescents (Sambousak)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 133,
+   "id": "rakakat-jibneh",
+   "category": "snacks",
+   "name": "Rakakat Jibneh (Feta & Filo Squares)",
+   "serves": 8,
+   "kcal": 231,
+   "macros": {
+    "p": 6.1,
+    "c": 19.9,
+    "f": 14.1
+   },
+   "health": "Per serving: 231 kcal · 6.1 g protein · 19.9 g carbs (1.5 g sugar, 0.9 g fibre) · 14.1 g fat (5.2 g saturated) · 394 mg sodium · 69 mg potassium · 133 mg calcium · 1.5 mg iron · 12 mg magnesium · 4 mg vitamin C · 0.1 µg vitamin D · 0.4 µg vitamin B12. Recipe after Rakakat Jibneh (Feta & Filo Squares) in Everyday Lebanese Cooking (Mona Hamadeh), \"Feta Cheese and Filo Slices (Rakakat Jibneh)\". Changed: Olive oil instead of 80 g butter (much less saturated fat, good for LDL). Book gives no serving count: counted as 8. Feta is salty and still has saturated fat: a snack, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "270 g filo pastry",
+    "4 tbsp olive oil to brush (54 g)",
+    "200 g feta cheese",
+    "80 g onion, finely chopped",
+    "20 g parsley, chopped",
+    "Black pepper to taste"
+   ],
+   "method": "1. Heat the oven to 180°C. Cut the filo sheets in half; keep them under a damp towel.\n2. Brush a 25 cm square tin with oil, lay in a sheet, brush, and repeat with half the filo.\n3. Crumble the feta and mix with the onion, parsley and pepper; spread evenly.\n4. Layer the rest of the filo on top, brushing each sheet with oil.\n5. Cut through into small squares and bake about 45 minutes until golden. Serve hot.",
+   "nutrition": {
+    "kcal": 231,
+    "protein_g": 6.1,
+    "carbs_g": 19.9,
+    "fat_g": 14.1,
+    "sat_fat_g": 5.2,
+    "fiber_g": 0.9,
+    "sugar_g": 1.5,
+    "sodium_mg": 394,
+    "potassium_mg": 69,
+    "cholesterol_mg": 22,
+    "calcium_mg": 133,
+    "iron_mg": 1.5,
+    "magnesium_mg": 12,
+    "vitamin_c_mg": 4,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.4
+   },
+   "portion": "2–3 squares",
+   "time": "30 min + 45 min baking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Feta Cheese and Filo Slices (Rakakat Jibneh)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 134,
+   "id": "jawaneh-djaj",
+   "category": "snacks",
+   "name": "Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked)",
+   "serves": 4,
+   "kcal": 302,
+   "macros": {
+    "p": 24.5,
+    "c": 2.3,
+    "f": 21.1
+   },
+   "health": "Per serving: 302 kcal · 24.5 g protein · 2.3 g carbs (0.4 g sugar, 0.3 g fibre) · 21.1 g fat (5.3 g saturated) · 410 mg sodium · 323 mg potassium · 28 mg calcium · 0.9 mg iron · 26 mg magnesium · 8 mg vitamin C · 0.1 µg vitamin D · 0.3 µg vitamin B12. Recipe after Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked) in Everyday Lebanese Cooking (Mona Hamadeh), \"Citrus Chicken Wings (Jawaneh Djaj)\". Changed: Baked with 1 tbsp oil instead of pan-fried in 2 tbsp. Wings with skin are fatty (about 5 g saturated fat a plate): an occasional snack. Nutrition: USDA SR28.",
+   "ingredients": [
+    "10–12 chicken wings, tips cut off, excess skin trimmed (about 550 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "4–5 garlic cloves, finely chopped (15 g)",
+    "30 g fresh coriander, chopped",
+    "Juice of 1 lemon (46 g)",
+    "½ tsp salt (3 g)"
+   ],
+   "method": "1. Heat the oven to 220°C. Cut each wing in two at the joint and trim off loose skin.\n2. Toss with the oil and bake on a tray 30–35 minutes, turning once, until golden and cooked through.\n3. Toss the hot wings in a pan with the garlic and coriander for 2 minutes.\n4. Add the lemon juice and salt and stir 2 minutes until glazed. Serve hot.",
+   "nutrition": {
+    "kcal": 302,
+    "protein_g": 24.5,
+    "carbs_g": 2.3,
+    "fat_g": 21.1,
+    "sat_fat_g": 5.3,
+    "fiber_g": 0.3,
+    "sugar_g": 0.4,
+    "sodium_mg": 410,
+    "potassium_mg": 323,
+    "cholesterol_mg": 153,
+    "calcium_mg": 28,
+    "iron_mg": 0.9,
+    "magnesium_mg": 26,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.3
+   },
+   "portion": null,
+   "time": "10 min + 40 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Citrus Chicken Wings (Jawaneh Djaj)\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 135,
+   "id": "karnabeet-tahini",
+   "category": "snacks",
+   "name": "Karnabeet ma Tahini (Roasted Cauliflower with Tahini)",
+   "serves": 4,
+   "kcal": 264,
+   "macros": {
+    "p": 8.5,
+    "c": 16.9,
+    "f": 20.6
+   },
+   "health": "Per serving: 264 kcal · 8.5 g protein · 16.9 g carbs (4.3 g sugar, 5.4 g fibre) · 20.6 g fat (3.1 g saturated) · 460 mg sodium · 759 mg potassium · 84 mg calcium · 2.1 mg iron · 56 mg magnesium · 107 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Karnabeet ma Tahini (Roasted Cauliflower with Tahini) in Everyday Lebanese Cooking (Mona Hamadeh), \"Roasted Cauliflower with Tahini Sauce (Karnabeet ma Tahini)\". Changed: Roasted, not fried (the book gives both). Tahini 100 ml counted as 100 g. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 large cauliflower, in florets (840 g)",
+    "½ tsp salt (3 g)",
+    "2 tbsp olive oil (27 g)",
+    "Tahini sauce: 100 ml tahini (100 g)",
+    "50 ml lemon juice (51 g)",
+    "1 garlic clove, crushed (3 g)",
+    "Pinch of salt (1 g)",
+    "120 ml cold water"
+   ],
+   "method": "1. Heat the oven to 200°C. Toss the florets with salt and oil on a tray.\n2. Roast about 40 minutes, until well browned.\n3. Mix the tahini, lemon, garlic and salt; it goes thick, then add water a little at a time until it is like cream.\n4. Serve the cauliflower with the tahini sauce for dipping. Add parsley and tomato to the sauce to make it a salad.",
+   "nutrition": {
+    "kcal": 264,
+    "protein_g": 8.5,
+    "carbs_g": 16.9,
+    "fat_g": 20.6,
+    "sat_fat_g": 3.1,
+    "fiber_g": 5.4,
+    "sugar_g": 4.3,
+    "sodium_mg": 460,
+    "potassium_mg": 759,
+    "cholesterol_mg": 0,
+    "calcium_mg": 84,
+    "iron_mg": 2.1,
+    "magnesium_mg": 56,
+    "vitamin_c_mg": 107,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": null,
+   "time": "15 min + 40 min roasting",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "\"Roasted Cauliflower with Tahini Sauce (Karnabeet ma Tahini)\""
+   },
+   "alcohol": null
   }
  ]
 }

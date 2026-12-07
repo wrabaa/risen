@@ -2,15 +2,15 @@
 
 Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**119 recipes · 119 with a picture · target about 28 per category (~200).**
+**132 recipes · 129 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 14 | 14 | 28 |
-| Lunch | 25 | 25 | 28 |
-| Dinner | 34 | 34 | 28 |
-| Salads & Soups | 21 | 21 | 28 |
-| Snacks | 12 | 12 | 28 |
+| Breakfast | 15 | 15 | 28 |
+| Lunch | 26 | 25 | 28 |
+| Dinner | 36 | 36 | 28 |
+| Salads & Soups | 25 | 25 | 28 |
+| Snacks | 17 | 15 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 6 | 6 | 28 |
 
@@ -23,8 +23,9 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 5: Lebanese Home Cooking (Kamal Mouzawak) (26 recipes)
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 - Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
+- Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
 
-## Breakfast (14)
+## Breakfast (15)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -42,8 +43,9 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 47 | Labneh & Veggie Roll-Up (Arooss Labneh) | 607 | 18.3 / 47.9 / 39.3 | 4 | ✅ |
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
+| 122 | Labneh (Homemade Yogurt Cheese) | 120 | 10.7 / 7.7 / 5.5 | 8 | ✅ |
 
-## Lunch (25)
+## Lunch (26)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -72,8 +74,9 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 107 | Kafta w Batata (Kafta & Potato Tray) | 439 | 30.2 / 54.3 / 12.1 | 7 | ✅ |
 | 108 | Beef Shawarma Plate with Tahini | 429 | 45.6 / 11.2 / 23.5 | 7 | ✅ |
 | 109 | Yakhnet Batata w Djaj (Chicken & Potato Stew) | 382 | 29.4 / 49.7 / 7.6 | 7 | ✅ |
+| 124 | Warak Inab (Stuffed Vine Leaves) | 535 | 14.2 / 87.8 / 16.9 | 8 | ❌ |
 
-## Dinner (34)
+## Dinner (36)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -111,8 +114,10 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 115 | Yakhnet Ardi Shawki (Artichoke & Beef Stew) | 171 | 17.1 / 15.3 / 5.9 | 7 | ✅ |
 | 116 | Laban Emmo (Beef in Yogurt Sauce) | 216 | 22.4 / 20.0 / 5.2 | 7 | ✅ |
 | 117 | Djaj bil Kizbara (Lemon Chicken with Cilantro & Garlic) | 244 | 26.1 / 4.3 / 13.2 | 7 | ✅ |
+| 125 | Mehshi Malfoof (Stuffed Cabbage Rolls) | 500 | 28.9 / 72.8 / 10.8 | 8 | ✅ |
+| 126 | Makloubeh (Upside-Down Chicken, Eggplant & Rice) | 549 | 35.2 / 69.0 / 14.3 | 8 | ✅ |
 
-## Salads & Soups (21)
+## Salads & Soups (25)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -137,8 +142,12 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 119 | Shorbet Djaj (Chicken & Vegetable Soup) | 353 | 33.3 / 37.5 / 6.6 | 7 | ✅ |
 | 120 | Salatet Batinjan (Eggplant Salad) | 177 | 2.2 / 13.1 / 14.0 | 7 | ✅ |
 | 121 | Salatet Loubieh (Green Bean Salad) | 147 | 3.4 / 14.9 / 8.5 | 7 | ✅ |
+| 127 | Salata Laban (Yogurt & Cucumber) | 70 | 4.3 / 7.1 / 2.9 | 8 | ✅ |
+| 128 | Salata Malfoof (Lemony Cabbage Salad) | 88 | 1.4 / 6.8 / 6.9 | 8 | ✅ |
+| 129 | Salata Tarator (Tahini, Tomato & Parsley Salad) | 166 | 5.2 / 9.4 / 13.5 | 8 | ✅ |
+| 130 | Fetteh Khudra (Vegetable Fatteh with Garlic Yogurt) | 321 | 11.7 / 50.7 / 9.2 | 8 | ✅ |
 
-## Snacks (12)
+## Snacks (17)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -154,6 +163,11 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 93 | Moutabal (Smoky Eggplant Dip) | 255 | 6.7 / 28.6 / 15.5 | 5 | ✅ |
 | 94 | Lahm b'Ajin (Meat Pies) | 527 | 29.1 / 64.3 / 16.4 | 5 | ✅ |
 | 95 | Falafel Sandwich (Air-Fried) | 569 | 25.4 / 84.7 / 16.0 | 5 | ✅ |
+| 131 | Arayes (Kafta-Stuffed Pita, Baked) | 423 | 28.0 / 39.4 / 16.8 | 8 | ❌ |
+| 132 | Sambousak (Baked Meat Crescents) | 474 | 16.4 / 43.7 / 25.8 | 8 | ✅ |
+| 133 | Rakakat Jibneh (Feta & Filo Squares) | 231 | 6.1 / 19.9 / 14.1 | 8 | ✅ |
+| 134 | Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked) | 302 | 24.5 / 2.3 / 21.1 | 8 | ❌ |
+| 135 | Karnabeet ma Tahini (Roasted Cauliflower with Tahini) | 264 | 8.5 / 16.9 / 20.6 | 8 | ✅ |
 
 ## Desserts (7)
 
