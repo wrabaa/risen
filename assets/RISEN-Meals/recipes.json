@@ -4663,6 +4663,521 @@
    },
    "alcohol": null,
    "portion": "1 sandwich (a quarter of the falafel batch)"
+  },
+  {
+   "no": 96,
+   "id": "banadoura-mahshi",
+   "category": "lunch",
+   "name": "Banadoura Mahshi (Stuffed Tomatoes)",
+   "serves": 4,
+   "kcal": 257,
+   "macros": {
+    "p": 20.9,
+    "c": 15.7,
+    "f": 13.4
+   },
+   "health": "Per serving: 257 kcal · 20.9 g protein · 15.7 g carbs (9.5 g sugar, 4.6 g fibre) · 13.4 g fat (3.8 g saturated) · 548 mg sodium · 1039 mg potassium · 70 mg calcium · 4.1 mg iron · 70 mg magnesium · 34 mg vitamin C · 0.1 µg vitamin D · 1.9 µg vitamin B12. Recipe after Banadoura Mahshi (Stuffed Tomatoes) in Cooking the Lebanese Way (Suad Amari), p. 32–33. Changed: Lamb or beef in the book: we use 90% lean ground beef (less saturated fat, good for LDL). Meat raised from ½ lb to 340 g for a real protein lunch. Pine nuts cut from ¼ cup to 2 tbsp. Salt cut to ½ tsp (canned tomatoes are already salty). Meat fat poured off; pine nuts toasted in 1 tsp olive oil instead. Pine nuts are pricey in Lebanon: slivered almonds work the same (counted as pine nuts). The same filling stuffs zucchini or eggplant. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 large ripe tomatoes (730 g)",
+    "340 g lean ground beef (90% lean)",
+    "2 tbsp pine nuts (17 g)",
+    "1 tsp olive oil (5 g)",
+    "½ tsp salt (3 g)",
+    "¼ tsp black pepper",
+    "¼ tsp ground ginger",
+    "½ tsp cinnamon",
+    "¼ tsp allspice",
+    "¼ tsp ground cumin",
+    "1 can crushed tomatoes (410 g)",
+    "⅔ cup water"
+   ],
+   "method": "1. Heat the oven to 180°C. Lightly oil a 23 cm square baking dish.\n2. Cut the tops off the tomatoes and keep them. Scoop out the pulp with a spoon without tearing the skins; keep the pulp. Stand the tomatoes in the dish.\n3. Brown the beef in a dry pan on medium-high heat, breaking it up. Lift it out with a slotted spoon and pour off the fat.\n4. Toast the pine nuts in the oil 2–3 minutes until golden. Mix into the beef with the salt and all the spices.\n5. Push the tomato pulp through a sieve into the beef and mix.\n6. Fill the tomatoes, put their tops back on, pour the crushed tomatoes over and add the water to the dish.\n7. Bake uncovered 20–30 minutes. Serve hot.",
+   "nutrition": {
+    "kcal": 257,
+    "protein_g": 20.9,
+    "carbs_g": 15.7,
+    "fat_g": 13.4,
+    "sat_fat_g": 3.8,
+    "fiber_g": 4.6,
+    "sugar_g": 9.5,
+    "sodium_mg": 548,
+    "potassium_mg": 1039,
+    "cholesterol_mg": 55,
+    "calcium_mg": 70,
+    "iron_mg": 4.1,
+    "magnesium_mg": 70,
+    "vitamin_c_mg": 34,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.9
+   },
+   "portion": "1 stuffed tomato",
+   "time": "45 min + 25 min baking",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "32–33"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 97,
+   "id": "kafta-mahshi-bayd",
+   "category": "lunch",
+   "name": "Kafta Mahshi bil Bayd (Kafta Loaf with Eggs)",
+   "serves": 4,
+   "kcal": 273,
+   "macros": {
+    "p": 27.9,
+    "c": 3.8,
+    "f": 15.5
+   },
+   "health": "Per serving: 273 kcal · 27.9 g protein · 3.8 g carbs (1.6 g sugar, 0.9 g fibre) · 15.5 g fat (5.7 g saturated) · 706 mg sodium · 478 mg potassium · 53 mg calcium · 3.7 mg iron · 33 mg magnesium · 6 mg vitamin C · 0.9 µg vitamin D · 2.9 µg vitamin B12. Recipe after Kafta Mahshi bil Bayd (Kafta Loaf with Eggs) in Cooking the Lebanese Way (Suad Amari), p. 58–59. Changed: Lamb or beef in the book: we use 90% lean ground beef (less saturated fat, good for LDL). 3 eggs + beef = about 215 mg cholesterol per slice: fine once or twice a week. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 eggs, hard-boiled (150 g)",
+    "450 g lean ground beef (90% lean)",
+    "1 medium onion, finely chopped (110 g)",
+    "½ tsp cinnamon",
+    "½ tsp za'atar (counted as dried thyme)",
+    "½ tsp ground cumin",
+    "1 tsp salt (6 g)",
+    "½ tsp black pepper",
+    "3 tbsp chopped parsley (11 g)"
+   ],
+   "method": "1. Heat the oven to 190°C. Boil the eggs 15 minutes, cool in cold water and peel.\n2. Knead the beef with the onion, cinnamon, za'atar, cumin, salt and pepper.\n3. On a 35 cm sheet of foil, pat the meat with wet hands into a 9 × 20 cm oblong about 1 cm thick. Sprinkle with parsley.\n4. Lay the eggs end to end down the middle and fold the meat over them to make a loaf.\n5. Wrap tightly in the foil and bake 40 minutes. Open carefully (steam). If the juices are still pink, wrap and bake 15 minutes more.\n6. Cool, chill until cold, slice and serve with salad. Good for picnics and lunch boxes.",
+   "nutrition": {
+    "kcal": 273,
+    "protein_g": 27.9,
+    "carbs_g": 3.8,
+    "fat_g": 15.5,
+    "sat_fat_g": 5.7,
+    "fiber_g": 0.9,
+    "sugar_g": 1.6,
+    "sodium_mg": 706,
+    "potassium_mg": 478,
+    "cholesterol_mg": 214,
+    "calcium_mg": 53,
+    "iron_mg": 3.7,
+    "magnesium_mg": 33,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 0.9,
+    "vitamin_b12_ug": 2.9
+   },
+   "portion": "¼ of the loaf",
+   "time": "45 min + 45 min baking + chilling",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "58–59"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 98,
+   "id": "kibbeh-bil-sanieh",
+   "category": "dinner",
+   "name": "Kibbeh bil Sanieh (Baked Tray Kibbeh)",
+   "serves": 6,
+   "kcal": 362,
+   "macros": {
+    "p": 21.6,
+    "c": 38.3,
+    "f": 14.8
+   },
+   "health": "Per serving: 362 kcal · 21.6 g protein · 38.3 g carbs (1.1 g sugar, 6.6 g fibre) · 14.8 g fat (3.9 g saturated) · 447 mg sodium · 494 mg potassium · 37 mg calcium · 3.2 mg iron · 103 mg magnesium · 2 mg vitamin C · 0.1 µg vitamin D · 1.7 µg vitamin B12. Recipe after Kibbeh bil Sanieh (Baked Tray Kibbeh) in Cooking the Lebanese Way (Suad Amari), p. 37–39. Changed: Lamb or beef in the book: we use 90% lean ground beef (less saturated fat, good for LDL). Book spreads it in two trays for 8; one tray = 6 real plates, counted as 6. Pine nuts cut from ½ cup to 2 tbsp, oil from ¼ cup to 2 tbsp. Pine nuts are pricey in Lebanon: slivered almonds work the same (counted as pine nuts). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups fine bulgur (280 g)",
+    "450 g lean ground beef (90% lean)",
+    "1 medium onion, finely chopped (110 g)",
+    "1 tsp cayenne pepper (or less)",
+    "1 tsp salt (6 g)",
+    "½ tsp black pepper",
+    "½ tsp cinnamon",
+    "½ tsp allspice",
+    "½ tsp ground ginger",
+    "¼ tsp ground coriander",
+    "¼ tsp ground cumin",
+    "Ice water",
+    "2 tbsp pine nuts (17 g)",
+    "2 tbsp olive oil (27 g)"
+   ],
+   "method": "1. Soak the bulgur in 6 cups cold water for 1 hour. Rinse in a sieve and squeeze out the water with your hands.\n2. Knead the beef with the onion and all the spices until smooth like a paste.\n3. Knead in the bulgur, adding a little ice water when needed to keep it smooth. Cover and chill overnight.\n4. Heat the oven to 200°C. Oil a 23 × 33 cm tray and spread the kibbeh evenly in it.\n5. Score the top into diamonds with a knife (not all the way through), press a pine nut into each and drizzle the oil over.\n6. Bake on the bottom rack 30 minutes, then on the top rack 10 minutes. Cut along the lines; serve hot or cold with salad.",
+   "nutrition": {
+    "kcal": 362,
+    "protein_g": 21.6,
+    "carbs_g": 38.3,
+    "fat_g": 14.8,
+    "sat_fat_g": 3.9,
+    "fiber_g": 6.6,
+    "sugar_g": 1.1,
+    "sodium_mg": 447,
+    "potassium_mg": 494,
+    "cholesterol_mg": 49,
+    "calcium_mg": 37,
+    "iron_mg": 3.2,
+    "magnesium_mg": 103,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 1.7
+   },
+   "portion": "⅙ of the tray",
+   "time": "1 hour 30 min + overnight chilling + 40 min baking",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "37–39"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 99,
+   "id": "sayadieh-fish-rice",
+   "category": "dinner",
+   "name": "Sayadieh (Fish & Rice)",
+   "serves": 4,
+   "kcal": 462,
+   "macros": {
+    "p": 44.8,
+    "c": 41.4,
+    "f": 11.8
+   },
+   "health": "Per serving: 462 kcal · 44.8 g protein · 41.4 g carbs (1.8 g sugar, 1.5 g fibre) · 11.8 g fat (1.6 g saturated) · 416 mg sodium · 1099 mg potassium · 79 mg calcium · 2.9 mg iron · 100 mg magnesium · 9 mg vitamin C · 2 µg vitamin D · 2.1 µg vitamin B12. Recipe after Sayadieh (Fish & Rice) in Cooking the Lebanese Way (Suad Amari), p. 40–41. Changed: Vegetable oil swapped for olive oil. Pine nuts are pricey in Lebanon: slivered almonds work the same (counted as pine nuts). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tbsp olive oil (27 g)",
+    "2 tbsp pine nuts (17 g)",
+    "1 onion, quartered (110 g)",
+    "900 g firm white fish fillets (cod, haddock, sea bass)",
+    "1 cup long-grain parboiled rice (185 g)",
+    "½ tsp ground cumin",
+    "½ tsp salt (3 g)",
+    "Juice of 1 lemon (46 g)",
+    "Parsley sprigs to garnish"
+   ],
+   "method": "1. Toast the pine nuts in 1 tbsp oil about 2 minutes until golden; drain on paper.\n2. Boil the onion in 6 cups water 15–20 minutes until soft. Lift it out (keep the water) and mash it to a paste.\n3. Put the fish and mashed onion in the onion water, bring back to a boil, then cover and simmer 10–15 minutes until the fish is tender. Lift the fish out; keep the broth.\n4. In another pan heat the last 1 tbsp oil, add the rice and cumin and stir 3 minutes. Add the salt and 2 cups of the fish broth, cover and cook on low about 20 minutes until fluffy.\n5. Add the lemon juice to the rest of the broth and reheat.\n6. Spread the rice on a deep platter, lay the fish on top, pour the hot broth over and finish with pine nuts and parsley.",
+   "nutrition": {
+    "kcal": 462,
+    "protein_g": 44.8,
+    "carbs_g": 41.4,
+    "fat_g": 11.8,
+    "sat_fat_g": 1.6,
+    "fiber_g": 1.5,
+    "sugar_g": 1.8,
+    "sodium_mg": 416,
+    "potassium_mg": 1099,
+    "cholesterol_mg": 98,
+    "calcium_mg": 79,
+    "iron_mg": 2.9,
+    "magnesium_mg": 100,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 2.1
+   },
+   "portion": null,
+   "time": "1 hour 30 min",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "40–41"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 100,
+   "id": "djaj-bil-toum",
+   "category": "dinner",
+   "name": "Djaj bil Toum (Garlic Chicken, Light Toum)",
+   "serves": 4,
+   "kcal": 462,
+   "macros": {
+    "p": 45.1,
+    "c": 14.5,
+    "f": 24.2
+   },
+   "health": "Per serving: 462 kcal · 45.1 g protein · 14.5 g carbs (3.1 g sugar, 1 g fibre) · 24.2 g fat (4.3 g saturated) · 747 mg sodium · 833 mg potassium · 92 mg calcium · 1.6 mg iron · 67 mg magnesium · 14 mg vitamin C · 0 µg vitamin D · 1 µg vitamin B12. Recipe after Djaj bil Toum (Garlic Chicken, Light Toum) in Cooking the Lebanese Way (Suad Amari), p. 52. Changed: Chicken skinless (book: chicken pieces), half breast half thigh. Marinade oil cut from ¼ cup to 2 tbsp (all counted, though some stays in the bowl). Toum made light: 3 tbsp olive oil plus yogurt instead of 1 cup oil. The book toum alone would add about 480 kcal and 54 g fat per plate. Toum keeps 3–4 days in the fridge. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Marinade: 4 garlic cloves, finely chopped (12 g)",
+    "½ tsp salt (3 g)",
+    "Juice of 1 lemon (46 g)",
+    "2 tbsp olive oil (27 g)",
+    "400 g skinless chicken breast, in pieces",
+    "400 g skinless chicken thighs, in pieces",
+    "Light toum: 1 head garlic, peeled (30 g)",
+    "½ tsp salt (3 g)",
+    "3 tbsp olive oil (40 g)",
+    "2 tbsp lemon juice (30 g)",
+    "1 medium potato, boiled and peeled (150 g)",
+    "½ cup low-fat plain yogurt (120 g)"
+   ],
+   "method": "1. Mix the chopped garlic, salt, lemon juice and oil. Coat the chicken, cover and chill overnight.\n2. Heat the oven to 190°C. Put the chicken in a roasting pan (leave the marinade behind) and roast 40–45 minutes until no pink is left inside.\n3. Toum: crush the garlic with the salt into a paste. Beat in the oil a spoon at a time with a few drops of lemon.\n4. Blend with the rest of the lemon, the potato and the yogurt until shiny and smooth.\n5. Serve the chicken hot with the toum for dipping.",
+   "nutrition": {
+    "kcal": 462,
+    "protein_g": 45.1,
+    "carbs_g": 14.5,
+    "fat_g": 24.2,
+    "sat_fat_g": 4.3,
+    "fiber_g": 1.0,
+    "sugar_g": 3.1,
+    "sodium_mg": 747,
+    "potassium_mg": 833,
+    "cholesterol_mg": 169,
+    "calcium_mg": 92,
+    "iron_mg": 1.6,
+    "magnesium_mg": 67,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 1.0
+   },
+   "portion": null,
+   "time": "45 min + overnight marinating + 45 min roasting",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "52"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 101,
+   "id": "samak-bi-tahini",
+   "category": "dinner",
+   "name": "Samak bi Tahini (Baked Fish with Tahini)",
+   "serves": 4,
+   "kcal": 415,
+   "macros": {
+    "p": 45.7,
+    "c": 8.3,
+    "f": 22.6
+   },
+   "health": "Per serving: 415 kcal · 45.7 g protein · 8.3 g carbs (0.6 g sugar, 1.5 g fibre) · 22.6 g fat (3.2 g saturated) · 715 mg sodium · 1102 mg potassium · 82 mg calcium · 2.3 mg iron · 103 mg magnesium · 13 mg vitamin C · 2 µg vitamin D · 2.1 µg vitamin B12. Recipe after Samak bi Tahini (Baked Fish with Tahini) in Cooking the Lebanese Way (Suad Amari), p. 53. Changed: Any firm white fish works: cod, haddock, sea bass, hammour. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 skinless white fish fillets or steaks (900 g)",
+    "Salt for the fish (½ tsp counted, 3 g)",
+    "1½ tbsp olive oil (20 g)",
+    "Sauce: 1 garlic clove (3 g)",
+    "½ tsp salt (3 g)",
+    "½ cup tahini (120 g)",
+    "Juice of 2 lemons (95 g)",
+    "Water to thin",
+    "Parsley and lemon wedges to serve (not counted)"
+   ],
+   "method": "1. Sprinkle the fish with salt and chill 1 hour.\n2. Heat the oven to 200°C. Brush the fish with oil on both sides, lay it in a lightly oiled dish and bake uncovered 20–35 minutes until it flakes and is white all through.\n3. Mix the crushed garlic, salt, tahini and lemon juice; add water until it pours like thick cream.\n4. Let the fish cool a little, pour the sauce over and garnish with parsley and lemon wedges. Served slightly warm.",
+   "nutrition": {
+    "kcal": 415,
+    "protein_g": 45.7,
+    "carbs_g": 8.3,
+    "fat_g": 22.6,
+    "sat_fat_g": 3.2,
+    "fiber_g": 1.5,
+    "sugar_g": 0.6,
+    "sodium_mg": 715,
+    "potassium_mg": 1102,
+    "cholesterol_mg": 98,
+    "calcium_mg": 82,
+    "iron_mg": 2.3,
+    "magnesium_mg": 103,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 2.1
+   },
+   "portion": null,
+   "time": "15 min + 1 hour salting + 30 min baking",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "53"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 102,
+   "id": "lahm-mishwi-kabobs",
+   "category": "dinner",
+   "name": "Lahm Mishwi (Meat Kabobs)",
+   "serves": 4,
+   "kcal": 365,
+   "macros": {
+    "p": 41.7,
+    "c": 14.7,
+    "f": 16.4
+   },
+   "health": "Per serving: 365 kcal · 41.7 g protein · 14.7 g carbs (6.1 g sugar, 3.3 g fibre) · 16.4 g fat (3.7 g saturated) · 679 mg sodium · 835 mg potassium · 69 mg calcium · 3.5 mg iron · 42 mg magnesium · 57 mg vitamin C · 0 µg vitamin D · 3.1 µg vitamin B12. Recipe after Lahm Mishwi (Meat Kabobs) in Cooking the Lebanese Way (Suad Amari), p. 57. Changed: Marinade oil cut from ½ cup to 3 tbsp. Meat cut from 2 lb to 680 g (170 g raw per plate is plenty); lean beef instead of lamb. Chicken breast cubes work the same (not counted). Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 tbsp olive oil (40 g)",
+    "4 garlic cloves, crushed (12 g)",
+    "1 tsp ground cumin",
+    "1 tsp ground coriander",
+    "1 tsp salt (6 g)",
+    "½ tsp black pepper",
+    "680 g lean beef (sirloin or round), in 5 cm cubes",
+    "4 onions, quartered (440 g)",
+    "2 green peppers, in 5 cm squares (240 g)"
+   ],
+   "method": "1. Mix the oil, garlic, spices, salt and pepper. Coat the meat, cover and chill at least 2 hours or overnight. Soak wooden skewers 30 minutes.\n2. Take the meat out 1 hour before cooking. Thread meat, onion and pepper in turn onto the skewers.\n3. Grill or broil 10 minutes, turn and cook 10 minutes more until browned, brushing with the marinade a few times.\n4. Serve hot with rice or bread and salad.",
+   "nutrition": {
+    "kcal": 365,
+    "protein_g": 41.7,
+    "carbs_g": 14.7,
+    "fat_g": 16.4,
+    "sat_fat_g": 3.7,
+    "fiber_g": 3.3,
+    "sugar_g": 6.1,
+    "sodium_mg": 679,
+    "potassium_mg": 835,
+    "cholesterol_mg": 102,
+    "calcium_mg": 69,
+    "iron_mg": 3.5,
+    "magnesium_mg": 42,
+    "vitamin_c_mg": 57,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 3.1
+   },
+   "portion": "2 skewers",
+   "time": "1 hour + 2 hours marinating + 20 min grilling",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "57"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 103,
+   "id": "shourabit-silq-laban",
+   "category": "salads",
+   "name": "Shourabit Silq bi Laban (Chard & Yogurt Soup)",
+   "serves": 6,
+   "kcal": 224,
+   "macros": {
+    "p": 13.2,
+    "c": 36.7,
+    "f": 3.9
+   },
+   "health": "Per serving: 224 kcal · 13.2 g protein · 36.7 g carbs (9.3 g sugar, 6.8 g fibre) · 3.9 g fat (1.4 g saturated) · 734 mg sodium · 668 mg potassium · 244 mg calcium · 2.6 mg iron · 128 mg magnesium · 23 mg vitamin C · 0.2 µg vitamin D · 0.6 µg vitamin B12. Recipe after Shourabit Silq bi Laban (Chard & Yogurt Soup) in Cooking the Lebanese Way (Suad Amari), p. 34–35. Changed: Low-fat yogurt (book: plain yogurt). Canned chickpeas drained (book adds the liquid; less salt this way). Book says 4 to 8; counted as 6 bowls. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup coarse bulgur (140 g)",
+    "450 g fresh chard (or spinach)",
+    "8 cups water",
+    "1 can chickpeas, drained (250 g)",
+    "1 tsp salt (6 g)",
+    "2½ cups low-fat plain yogurt, room temperature (570 g)",
+    "1 egg, room temperature (50 g)",
+    "Fresh or dried mint to garnish"
+   ],
+   "method": "1. Rinse and drain the bulgur. Cut the tough stems off the chard and wash the leaves.\n2. Bring 3 cups water to a boil, add the chard, cover and cook 3 minutes until wilted. Lift it out and let it cool.\n3. Add the bulgur, chickpeas and 5 more cups of water to the same pot. Boil, then cover and simmer 1½ hours.\n4. Chop the chard finely. Beat the salt, yogurt and egg together, add the chard and 1 cup of the hot soup; stir always in the same direction so it does not curdle.\n5. Take the soup off the heat and slowly stir in the yogurt mix. Sprinkle with mint and serve at once (do not reheat, it will curdle).",
+   "nutrition": {
+    "kcal": 224,
+    "protein_g": 13.2,
+    "carbs_g": 36.7,
+    "fat_g": 3.9,
+    "sat_fat_g": 1.4,
+    "fiber_g": 6.8,
+    "sugar_g": 9.3,
+    "sodium_mg": 734,
+    "potassium_mg": 668,
+    "cholesterol_mg": 37,
+    "calcium_mg": 244,
+    "iron_mg": 2.6,
+    "magnesium_mg": 128,
+    "vitamin_c_mg": 23,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 0.6
+   },
+   "portion": "1 big bowl",
+   "time": "20 min + 1 hour 45 min cooking",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "34–35"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 104,
+   "id": "shourabit-adas",
+   "category": "salads",
+   "name": "Shourabit Adas (Red Lentil Soup)",
+   "serves": 4,
+   "kcal": 243,
+   "macros": {
+    "p": 11.8,
+    "c": 32.9,
+    "f": 7.8
+   },
+   "health": "Per serving: 243 kcal · 11.8 g protein · 32.9 g carbs (1.2 g sugar, 5.7 g fibre) · 7.8 g fat (1.1 g saturated) · 586 mg sodium · 361 mg potassium · 30 mg calcium · 3.6 mg iron · 31 mg magnesium · 3 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Shourabit Adas (Red Lentil Soup) in Cooking the Lebanese Way (Suad Amari), p. 66. Changed: A pinch of cumin is a nice Lebanese touch (not counted). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup red lentils (190 g)",
+    "6 cups water",
+    "2 tbsp olive oil (27 g)",
+    "1 medium onion, chopped (110 g)",
+    "1 tsp salt (6 g)",
+    "Black pepper to taste",
+    "Lemon wedges and bread to serve (not counted)"
+   ],
+   "method": "1. Rinse the lentils, put them in a big pot with the water and bring to a boil. Lower the heat, cover and simmer.\n2. Meanwhile fry the onion in the oil until golden brown and add it to the lentils with salt and pepper.\n3. Simmer 25–35 minutes more until the lentils are soft. Serve hot with lemon wedges.",
+   "nutrition": {
+    "kcal": 243,
+    "protein_g": 11.8,
+    "carbs_g": 32.9,
+    "fat_g": 7.8,
+    "sat_fat_g": 1.1,
+    "fiber_g": 5.7,
+    "sugar_g": 1.2,
+    "sodium_mg": 586,
+    "potassium_mg": 361,
+    "cholesterol_mg": 0,
+    "calcium_mg": 30,
+    "iron_mg": 3.6,
+    "magnesium_mg": 31,
+    "vitamin_c_mg": 3,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": null,
+   "time": "50 min",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "66"
+   },
+   "alcohol": null
+  },
+  {
+   "no": 105,
+   "id": "limoonada",
+   "category": "drinks",
+   "name": "Limoonada (Blender Lemonade)",
+   "serves": 4,
+   "kcal": 20,
+   "macros": {
+    "p": 0.3,
+    "c": 5.8,
+    "f": 0.1
+   },
+   "health": "Per serving: 20 kcal · 0.3 g protein · 5.8 g carbs (3.7 g sugar, 0.8 g fibre) · 0.1 g fat (0 g saturated) · 1 mg sodium · 41 mg potassium · 8 mg calcium · 0.2 mg iron · 2 mg magnesium · 16 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Limoonada (Blender Lemonade) in Cooking the Lebanese Way (Suad Amari), p. 48. Changed: Sugar cut from 2 tbsp to 1 tbsp (about 3 g sugar per glass). Taste first; a little stevia works too. No blender: grate the peel, squeeze the juice, shake everything in a jar and strain. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 lemons, in pieces (flesh counted, 120 g)",
+    "1 tbsp sugar (12 g)",
+    "6 ice cubes",
+    "3 cups cold water",
+    "2 tsp orange blossom water (optional, not counted)",
+    "4 lemon slices to garnish"
+   ],
+   "method": "1. If the lemons have thick skin, cut off the two ends. Cut each lemon into 4–6 pieces and put them in the blender with any juice.\n2. Blend on top speed for only 3–5 seconds (longer makes it bitter).\n3. Add the sugar, ice, water and orange blossom water and blend 30 seconds more. Pour through a sieve into a jug.\n4. Serve in tall glasses with extra ice and lemon slices.",
+   "nutrition": {
+    "kcal": 20,
+    "protein_g": 0.3,
+    "carbs_g": 5.8,
+    "fat_g": 0.1,
+    "sat_fat_g": 0.0,
+    "fiber_g": 0.8,
+    "sugar_g": 3.7,
+    "sodium_mg": 1,
+    "potassium_mg": 41,
+    "cholesterol_mg": 0,
+    "calcium_mg": 8,
+    "iron_mg": 0.2,
+    "magnesium_mg": 2,
+    "vitamin_c_mg": 16,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 tall glass",
+   "time": "5 min",
+   "source": {
+    "book": "Cooking the Lebanese Way (Suad Amari)",
+    "page": "48"
+   },
+   "alcohol": null
   }
  ]
 }

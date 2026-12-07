@@ -1,18 +1,18 @@
 # RISEN Meals — the menu
 
-Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
+Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**93 recipes · 93 with a picture · target about 28 per category (~200).**
+**103 recipes · 103 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
 | Breakfast | 14 | 14 | 28 |
-| Lunch | 19 | 19 | 28 |
-| Dinner | 21 | 21 | 28 |
-| Salads & Soups | 15 | 15 | 28 |
+| Lunch | 21 | 21 | 28 |
+| Dinner | 26 | 26 | 28 |
+| Salads & Soups | 17 | 17 | 28 |
 | Snacks | 12 | 12 | 28 |
 | Desserts | 7 | 7 | 28 |
-| Drinks | 5 | 5 | 28 |
+| Drinks | 6 | 6 | 28 |
 
 ## Books used
 
@@ -21,6 +21,7 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 3: Super Seeds (Kim Lutz) (14 recipes)
 - Book 4: The Taste of Beirut (Joumana Accad) (27 recipes)
 - Book 5: Lebanese Home Cooking (Kamal Mouzawak) (26 recipes)
+- Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 
 ## Breakfast (14)
 
@@ -41,7 +42,7 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 
-## Lunch (19)
+## Lunch (21)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -64,8 +65,10 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 73 | Frikeh with Grilled Vegetables | 404 | 9.1 / 48.0 / 21.9 | 5 | ✅ |
 | 74 | Armenian Lentil Kibbeh (Vospov Kofte) | 375 | 16.3 / 56.6 / 11.1 | 5 | ✅ |
 | 75 | Fish Kibbeh (Kebbet Samak) | 680 | 40.8 / 90.7 / 20.0 | 5 | ✅ |
+| 96 | Banadoura Mahshi (Stuffed Tomatoes) | 257 | 20.9 / 15.7 / 13.4 | 6 | ✅ |
+| 97 | Kafta Mahshi bil Bayd (Kafta Loaf with Eggs) | 273 | 27.9 / 3.8 / 15.5 | 6 | ✅ |
 
-## Dinner (21)
+## Dinner (26)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -90,8 +93,13 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 82 | Msaqa'a (Eggplant & Chickpeas in Tomato) | 456 | 12.4 / 57.7 / 23.1 | 5 | ✅ |
 | 83 | Mfaraket Koussa (Zucchini & Chickpea Stew) | 480 | 17.8 / 68.6 / 18.0 | 5 | ✅ |
 | 84 | Masbahet el Darwish (Slow Vegetable & Bean Stew) | 490 | 24.1 / 85.5 / 8.5 | 5 | ✅ |
+| 98 | Kibbeh bil Sanieh (Baked Tray Kibbeh) | 362 | 21.6 / 38.3 / 14.8 | 6 | ✅ |
+| 99 | Sayadieh (Fish & Rice) | 462 | 44.8 / 41.4 / 11.8 | 6 | ✅ |
+| 100 | Djaj bil Toum (Garlic Chicken, Light Toum) | 462 | 45.1 / 14.5 / 24.2 | 6 | ✅ |
+| 101 | Samak bi Tahini (Baked Fish with Tahini) | 415 | 45.7 / 8.3 / 22.6 | 6 | ✅ |
+| 102 | Lahm Mishwi (Meat Kabobs) | 365 | 41.7 / 14.7 / 16.4 | 6 | ✅ |
 
-## Salads & Soups (15)
+## Salads & Soups (17)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -110,6 +118,8 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 90 | Makhlouta (Thick Mixed Bean Soup) | 456 | 22.9 / 74.3 / 9.2 | 5 | ✅ |
 | 91 | Batata Harra (Baked) | 221 | 3.7 / 30.4 / 10.2 | 5 | ✅ |
 | 92 | Hendbeh b'Zeit (Wilted Greens with Onions) | 320 | 7.6 / 29.7 / 22.1 | 5 | ✅ |
+| 103 | Shourabit Silq bi Laban (Chard & Yogurt Soup) | 224 | 13.2 / 36.7 / 3.9 | 6 | ✅ |
+| 104 | Shourabit Adas (Red Lentil Soup) | 243 | 11.8 / 32.9 / 7.8 | 6 | ✅ |
 
 ## Snacks (12)
 
@@ -140,7 +150,7 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ✅ |
 | 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ✅ |
 
-## Drinks (5)
+## Drinks (6)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -149,3 +159,4 @@ Built 06 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 26 | Coffee Avocado Milkshake | 276 | 5.7 / 36.0 / 12.4 | 2 | ✅ |
 | 39 | Mango Pineapple Smoothie | 104 | 1.8 / 21.2 / 2.0 | 3 | ✅ |
 | 40 | Beet & Strawberry Yogurt Smoothie | 248 | 8.8 / 43.4 / 4.7 | 3 | ✅ |
+| 105 | Limoonada (Blender Lemonade) | 20 | 0.3 / 5.8 / 0.1 | 6 | ✅ |
