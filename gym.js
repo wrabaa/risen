@@ -753,21 +753,55 @@ const Gym = (() => {
   function pick(id) { const cb = onPick; onPick = null; closePage('libPage'); if (cb) cb(id); }
   function renderLibrary() {
     const q = $('libSearch').value.trim().toLowerCase();
-    const custom = S.exercises.filter(x => x.custom).sort((a, b) => a.name.localeCompare(b.name));
-    const groups = [['My exercises', custom], ...LIBRARY.groups.map(g => [g, LIBRARY.list.filter(x => x.muscle === g)])];
+    const hid = new Set(S.exercises.filter(x => x.hidden).map(x => x.id));          // `2026-12-08.3` deleted from the list (swipe left → red bin)
+    const custom = S.exercises.filter(x => x.custom && !x.hidden).sort((a, b) => a.name.localeCompare(b.name));
+    const groups = [['My exercises', custom], ...LIBRARY.groups.map(g => [g, LIBRARY.list.filter(x => x.muscle === g && !hid.has(x.id))])];
     let h = `<button class="dashed" data-act="custom" style="margin:6px 0 4px">+ Custom exercise</button>`;
     for (const [g, items] of groups) {
       const list = items.filter(x => !q || x.name.toLowerCase().includes(q) || g.toLowerCase().includes(q));
       if (!list.length) continue;
-      h += `<div class="label">${esc(g)}</div><div class="group libgroup">${list.map(x => `<button class="row" data-pick="${esc(x.id)}">${esc(x.name)}${x.notes ? ` <small>${esc(x.notes)}</small>` : ''}</button>`).join('')}</div>`;
+      h += `<div class="label">${esc(g)}</div><div class="group libgroup">${list.map(x => `<div class="urow"><button class="udel" type="button" data-hide="${esc(x.id)}" aria-label="Delete ${esc(x.name)}">${ICONS.trash}</button><button class="row" data-pick="${esc(x.id)}">${esc(x.name)}${x.notes ? ` <small>${esc(x.notes)}</small>` : ''}</button></div>`).join('')}</div>`;
     }
     if (q && !h.includes('data-pick')) h += `<p class="note" style="text-align:center;margin-top:24px">No match. Add it as a custom exercise.</p>`;
     $('libBody').innerHTML = h;
   }
   $('libSearch').addEventListener('input', renderLibrary);
-  $('libBody').addEventListener('click', e => {
+  // `2026-12-08.3` swipe an exercise row to the LEFT: a red bin shows (same as the Users list, coach.js); tap it = the exercise leaves the list.
+  // Nothing is lost: it is only hidden (`hidden:true` on its small record), so days that use it, its history and its photo stay.
+  const LBIN = 80;
+  function lslide(row, x, dragging) {
+    const b = row.querySelector('.row'); b.style.transition = dragging ? 'none' : ''; b.style.transform = x ? `translateX(${x}px)` : '';
+    row.classList.toggle('open', !dragging && x <= -LBIN);
+  }
+  const lcloseRows = except => document.querySelectorAll('#libBody .urow.open').forEach(r => { if (r !== except) lslide(r, 0); });
+  let ltr = null, lswiped = 0;
+  $('libBody').addEventListener('touchstart', e => {
+    const row = e.target.closest('.urow'); if (!row) { ltr = null; return; }
+    lcloseRows(row); const t = e.touches[0];
+    ltr = { row, x: t.clientX, y: t.clientY, base: row.classList.contains('open') ? -LBIN : 0, dir: null, cx: 0 };
+  }, { passive: true });
+  $('libBody').addEventListener('touchmove', e => {
+    if (!ltr) return; const t = e.touches[0], dx = t.clientX - ltr.x, dy = t.clientY - ltr.y;
+    if (!ltr.dir) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; ltr.dir = Math.abs(dx) > Math.abs(dy) && (dx < 0 || ltr.base) ? 'h' : 'v'; }      // only a swipe LEFT (or closing an open row): a swipe right is still "back"
+    if (ltr.dir !== 'h') return;
+    if (e.cancelable) e.preventDefault();
+    ltr.cx = Math.max(-LBIN, Math.min(0, ltr.base + dx)); lslide(ltr.row, ltr.cx, true);
+  }, { passive: false });
+  const lendTouch = () => { if (ltr && ltr.dir === 'h') { lslide(ltr.row, ltr.cx <= -LBIN / 2 ? -LBIN : 0); lswiped = Date.now(); } ltr = null; };
+  $('libBody').addEventListener('touchend', lendTouch); $('libBody').addEventListener('touchcancel', lendTouch);
+  $('libBody').addEventListener('click', async e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.pick) return pick(t.dataset.pick);
+    if (t.dataset.hide) {
+      const id = t.dataset.hide, x = exerciseInfo(id);
+      if (!(await ask({ title: 'Delete exercise?', text: `${x.name} leaves the exercise list. Days that use it, its history and its photo are kept.`, ok: 'DELETE', danger: true }))) return lcloseRows();
+      let rec = S.exercises.find(z => z.id === id); if (!rec) { rec = { id }; S.exercises.push(rec); }
+      rec.hidden = true; await RisenDB.saveExercise(rec); renderLibrary(); return toast('Exercise deleted');
+    }
+    if (t.dataset.pick) {
+      if (Date.now() - lswiped < 350) return;                                   // the end of a swipe is not a tap
+      const row = t.closest('.urow'); if (row && row.classList.contains('open')) return lslide(row, 0);       // an open row only closes
+      return pick(t.dataset.pick);
+    }
     if (t.dataset.act === 'custom') {
       openSheet(`<h2>Custom exercise</h2><p>For a machine or move that isn't in the list.</p>
         <input class="field" id="cxName" type="text" maxlength="40" placeholder="Name" value="${esc($('libSearch').value.trim())}" autocapitalize="sentences">
