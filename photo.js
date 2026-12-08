@@ -189,8 +189,10 @@ const PhotoSlot = (() => {
     if (p) {
       el.innerHTML = `<button class="pslot-img${video ? ' fix' : ''}" aria-label="${isVideo(p.type) ? 'View video' : 'View photo'}">${media(urlFor(exerciseId, p.blob), p.type)}</button>` +
         (editable ? `<span class="pslot-size" aria-label="Stored size">${kindText(p.type)} · ${sizeText(p.blob.size)}</span><button class="pslot-del" aria-label="Delete photo">${TRASH}</button>` : '') +
+        (editable && !crop ? `<label class="pslot-rep" aria-label="${video ? 'Replace with another photo or video' : 'Replace with another photo'}"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" accept="${video ? 'image/*,video/mp4,video/quicktime' : 'image/*'}" hidden></label>` : '') +      // `2026-12-08.7` + = pick another one, it replaces this one
         (editable && crop && !isVideo(p.type) && !KEEP.includes(p.type) ? `<button class="pslot-adj" type="button">${ADJ}<span>Adjust</span></button>` : '');       // what this photo costs
       kick(el);
+      const rep = el.querySelector('.pslot-rep input'); if (rep) rep.onchange = pick;
       el.querySelector('.pslot-img').onclick = () => openViewer(urls.get(exerciseId), p.type);
       const adj = el.querySelector('.pslot-adj');
       if (adj) adj.onclick = async () => {                    // the stored photo in the frame again (move / zoom in further)

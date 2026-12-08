@@ -29,7 +29,7 @@ const Gym = (() => {
     up: '<svg class="icon" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',
     down: '<svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
     bar: '<svg class="icon" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
-    pic: '<svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+    plus: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   };
   let curDay = null, curEx = null;            // which day / exercise is open (levels 2 and 3)
   let lastDay = dayKey(new Date());
@@ -265,7 +265,7 @@ const Gym = (() => {
     }
     if (n && onlyDayOff(w)) {                         // Day Off: the day page IS the picture / clip (his own first, else assets/exercises/day-off.*), vertical, nothing to open or fill in; swipe right = back like any day
       const own = !LIBRARY.byId[list[0].exerciseId];      // `2026-12-08.2` his own picture-only item: a small button to change its picture / video
-      h += `<div class="dayoff"><div class="dayoffm" data-xph="${esc(list[0].exerciseId)}">${DAYOFF_PH}</div>${own ? `<label class="dayoff-add" aria-label="Change picture or video">${I.pic}<input type="file" accept="image/*,video/mp4,video/quicktime" hidden data-noswipe></label>` : ''}<button class="dayoff-del" data-del="0" aria-label="Delete">${I.trash}</button></div>`;
+      h += `<div class="dayoff"><div class="dayoffm" data-xph="${esc(list[0].exerciseId)}">${DAYOFF_PH}</div>${own ? `<label class="dayoff-add" aria-label="Change picture or video">${I.plus}<input type="file" accept="image/*,video/mp4,video/quicktime" hidden data-noswipe></label>` : ''}<button class="dayoff-del" data-del="0" aria-label="Delete">${I.trash}</button></div>`;
       $('gymPageBody').innerHTML = h; loadThumbs();
       const inp = own && document.querySelector('#gymPageBody .dayoff-add input');
       if (inp) inp.onchange = async e => {
