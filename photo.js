@@ -36,10 +36,10 @@ const PhotoSlot = (() => {
       img.src = src;
     });
   }
-  async function prepare(file, { video = false } = {}) {
+  async function prepare(file, { video = false, anySize = false } = {}) {          // anySize (`2026-12-08.5`): his own custom items take a video of any size
     if (isVideo(file.type)) {
       if (!video) throw new Error('A video only works on an exercise');
-      if (file.size > MAX_VIDEO) throw new Error(VIDEO_TOO_BIG);
+      if (!anySize && file.size > MAX_VIDEO) throw new Error(VIDEO_TOO_BIG);
       const { width, height } = await videoSize(file);
       return { blob: file, width, height };
     }
@@ -168,17 +168,17 @@ const PhotoSlot = (() => {
   const ADJ = '<svg class="icon" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg>';
   const CAMERA = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
-  async function mount(el, exerciseId, { editable = false, onChange, video = false, swap = false, builtIn = null, still = null, crop = false } = {}) {          // builtIn: async () => ({url, type}) | null = the app's own picture for this slot (exercise clip, pack recipe), shown when the user has none          // video:true (exercises) = a short clip may be chosen instead of a photo
+  async function mount(el, exerciseId, { editable = false, onChange, video = false, swap = false, builtIn = null, still = null, crop = false, anySize = false } = {}) {          // builtIn: async () => ({url, type}) | null = the app's own picture for this slot (exercise clip, pack recipe), shown when the user has none          // video:true (exercises) = a short clip may be chosen instead of a photo
     const p = await RisenDB.getPhoto(exerciseId);
     let built = null, st = null;
     if (!p && builtIn) [built, st] = await Promise.all([builtIn(), still ? still() : null]);          // `.123` still: async () => ({url, type}) | null = the built-in still, drawn at once under a clip that is still starting
-    const again = () => mount(el, exerciseId, { editable, onChange, video, swap, builtIn, still, crop });          // crop:true (profile photo) = a chosen photo goes through the MOVE AND SCALE frame first
+    const again = () => mount(el, exerciseId, { editable, onChange, video, swap, builtIn, still, crop, anySize });          // crop:true (profile photo) = a chosen photo goes through the MOVE AND SCALE frame first
     async function pick(e) {                          // a file was chosen: store it, then draw the slot again
       const f = e.target.files[0]; if (!f) return;
       const s = el.querySelector('span'); if (s) s.textContent = 'Saving…';
       try {
         const cut = crop && !isVideo(f.type) && !KEEP.includes(f.type);          // an animated picture is kept as it is (a crop would flatten it)
-        const r = cut ? await cropOpen(f) : await prepare(f, { video });
+        const r = cut ? await cropOpen(f) : await prepare(f, { video, anySize });
         if (!r) { e.target.value = ''; return again(); }                           // CANCEL: nothing stored
         await RisenDB.setPhoto(exerciseId, r.blob, r.width, r.height);
       }

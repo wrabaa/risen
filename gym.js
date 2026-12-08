@@ -270,7 +270,7 @@ const Gym = (() => {
       const inp = own && document.querySelector('#gymPageBody .dayoff-add input');
       if (inp) inp.onchange = async e => {
         const f = e.target.files[0]; if (!f) return;
-        try { const r = await PhotoSlot.prepare(f, { video: true }); await RisenDB.setPhoto(list[0].exerciseId, r.blob, r.width, r.height); toast('Picture changed'); }
+        try { const r = await PhotoSlot.prepare(f, { video: true, anySize: true }); await RisenDB.setPhoto(list[0].exerciseId, r.blob, r.width, r.height); toast('Picture changed'); }
         catch (err) { toast(err.message || 'Could not read that photo'); }
         dropThumb(list[0].exerciseId); renderDay();
       };
@@ -359,7 +359,7 @@ const Gym = (() => {
       <div class="last" id="exLast" style="margin-top:12px"></div>
       <div class="label">Notes</div><textarea class="field" id="exNotes" rows="2" maxlength="300" placeholder="Seat, machine, settings…">${esc(x.notes || '')}</textarea>
       ${x.custom ? `<div class="label">Muscle group</div><div class="chips" style="margin-top:0" id="exMuscle">${LIBRARY.groups.map(g => `<button type="button" data-xm="${g}" aria-pressed="${x.muscle === g}">${g}</button>`).join('')}</div>` : ''}`;
-    PhotoSlot.mount($('exPhoto'), it.exerciseId, { editable: true, video: true, swap: true, builtIn: () => ExMedia.get(it.exerciseId), still: () => ExMedia.still(it.exerciseId) });
+    PhotoSlot.mount($('exPhoto'), it.exerciseId, { editable: true, video: true, anySize: !!exInfo(it.exerciseId).custom, swap: true, builtIn: () => ExMedia.get(it.exerciseId), still: () => ExMedia.still(it.exerciseId) });
     const idx = curEx;
     RisenDB.historyOf(it.exerciseId).then(hs => {
       const cardio = isCardio(it.exerciseId), l = cardio ? cardioLastOf(hs) : hs.find(h => h.sets && h.sets.length), el = $('exLast'); if (!el || curEx !== idx) return;
@@ -684,7 +684,7 @@ const Gym = (() => {
       case 'custom': {
         const name = $('cxName').value.trim(); if (!name) return $('cxName').focus();
         const m = $('gymSheetBody').querySelector('[data-mchip][aria-pressed="true"]'), f = $('cxFile').files[0];
-        let r = null; if (f) { try { r = await PhotoSlot.prepare(f, { video: true }); } catch (err) { return toast(err.message || 'Could not read that photo'); } }
+        let r = null; if (f) { try { r = await PhotoSlot.prepare(f, { video: true, anySize: true }); } catch (err) { return toast(err.message || 'Could not read that photo'); } }
         // `2026-12-08.2` a photo / video and no group = "Picture only" (group Rest): no sets or reps, the day shows it big like Day Off
         const ex = await RisenDB.saveExercise({ name, muscle: m ? m.dataset.mchip : (r ? 'Rest' : 'Custom'), notes: $('cxNotes').value.trim(), custom: true });
         if (r) await RisenDB.setPhoto(ex.id, r.blob, r.width, r.height);
