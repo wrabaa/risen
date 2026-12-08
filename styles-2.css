@@ -67,8 +67,9 @@
   .dayoffm img,.dayoffm video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
   .dayoff-del{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text);cursor:pointer}
   .dayoff-del .icon{width:20px;height:20px}
-  .dayoff-add{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text);cursor:pointer}      /* `2026-12-08.1` the small + : add his own Day Off pictures */
+  .dayoff-add{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text);cursor:pointer}      /* `2026-12-08.2` change the picture of his own picture-only item */
   .dayoff-add .icon{width:20px;height:20px}
+  .cxfile{display:block;margin-top:12px}
   .pviewer-ph{display:grid;place-items:center;width:100%;height:100%;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:44px;color:var(--volt);text-align:center;padding:0 24px}
   .pviewer-x{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:44px;height:44px;border:0;border-radius:50%;
     display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}

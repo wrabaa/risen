@@ -35,35 +35,16 @@ const ExMedia = (() => {
   } });
   const fileOf = id => { const x = typeof LIBRARY !== 'undefined' && LIBRARY.byId[id]; return x && x.file || null; };
   // The built-in picture / clip of an exercise: { url, type } or null (none in the folder, not downloaded yet, or a custom exercise)
-  let dayPick = null;                      // the Day Off picture / clip of this opening of the app ('own:<key>' = one of HIS OWN, `2026-12-08.1`)
-  // `2026-12-08.1` his own Day Off pictures / clips (the small + on the Day Off page) live in `photos` as 'dayoff-<id>' (so they ride in every backup)
-  // and join the shuffle with the built-in ones. An older single own Day Off photo (key 'lib-fz-day-off') joins it too.
-  const ownKeys = async () => { try { return (await RisenDB.photoKeys()).map(String).filter(k => k.startsWith('dayoff-') || k === 'lib-fz-day-off'); } catch (e) { return []; } };
-  const ownUrls = new Map();               // key -> object URL (kept for the whole opening: the page may show it again)
-  async function ownGet(key) {
-    if (ownUrls.has(key)) return ownUrls.get(key);
-    const p = await RisenDB.getPhoto(key); if (!p) return null;
-    const r = { url: URL.createObjectURL(p.blob), type: p.type }; ownUrls.set(key, r); return r;
-  }
-  const pool = async () => [...(await F.keys()).filter(k => /^day-off(-\d+)?$/.test(k)).sort(), ...(await ownKeys()).sort().map(k => 'own:' + k)];
-  async function dayOff() {                // built-in day-off, day-off-2, … + his own: one at random, never the same as the last opening, the same one all through this opening
-    const ks = await pool(); if (!ks.length) return null;
+  let dayPick = null;                      // the Day Off clip of this opening of the app
+  async function dayOff() {                // day-off, day-off-2, … : one at random, never the same as the last opening, the same one all through this opening
+    const ks = (await F.keys()).filter(k => /^day-off(-\d+)?$/.test(k)).sort(); if (!ks.length) return null;
     if (!dayPick || !ks.includes(dayPick)) {
       let last = ''; try { last = localStorage.getItem('risen.dayoff') || ''; } catch (e) {}
-      const p = ks.length > 1 ? ks.filter(k => k !== last) : ks;
-      dayPick = p[Math.floor(Math.random() * p.length)];
+      const pool = ks.length > 1 ? ks.filter(k => k !== last) : ks;
+      dayPick = pool[Math.floor(Math.random() * pool.length)];
       try { localStorage.setItem('risen.dayoff', dayPick); } catch (e) {}
     }
-    return dayPick.startsWith('own:') ? ownGet(dayPick.slice(4)) : F.get(dayPick);
-  }
-  async function addDayOff(files) {        // the + : store each chosen picture / clip (same rules as an exercise photo), and show the last one now
-    let key = null;
-    for (const [i, f] of [...files].entries()) {
-      const r = await PhotoSlot.prepare(f, { video: true });
-      key = 'dayoff-' + Date.now().toString(36) + i;
-      await RisenDB.setPhoto(key, r.blob, r.width, r.height);
-    }
-    if (key) { dayPick = 'own:' + key; try { localStorage.setItem('risen.dayoff', dayPick); } catch (e) {} }
+    return F.get(dayPick);
   }
   const get = async exerciseId => fileOf(exerciseId) === 'day-off' ? dayOff() : ((await F.get(fileOf(exerciseId))) || F.get('still/' + fileOf(exerciseId)));      // the clip, else (.115) the still as the picture
   const still = exerciseId => { const f = fileOf(exerciseId); return f && f !== 'day-off' ? F.get('still/' + f) : Promise.resolve(null); };         // Day Off has no still: its page plays a (shuffled) clip, `.121`         // .115: the small still of the day list
@@ -72,11 +53,11 @@ const ExMedia = (() => {
   // (before, EVERY finished file redrew every built-in row, so a playing Day Off clip started over at each of the ~20 downloads).
   const sigOf = async exerciseId => {
     const f = fileOf(exerciseId); if (!f) return null;
-    if (f === 'day-off') { const ks = await pool(); return dayPick && ks.includes(dayPick) ? dayPick + (dayPick.startsWith('own:') ? '' : await F.sig(dayPick)) : null; }
+    if (f === 'day-off') { const ks = (await F.keys()).filter(k => /^day-off(-\d+)?$/.test(k)); return dayPick && ks.includes(dayPick) ? dayPick + (await F.sig(dayPick)) : null; }
     const a = await F.sig('still/' + f); if (a) return 'S' + a;
     const b = await F.sig(f); return b ? 'C' + b : null;
   };
-  return { get, still, sigOf, sync, addDayOff, set onChange(fn) { F.onChange = fn; } };
+  return { get, still, sigOf, sync, set onChange(fn) { F.onChange = fn; } };
 })();
 
 // ---------- Recipes (`2026-12-06.8`): assets/RISEN-Meals/recipes.json + one picture per recipe, named after its id, ANYWHERE in the folder ----------
