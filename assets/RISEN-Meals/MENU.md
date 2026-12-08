@@ -2,15 +2,15 @@
 
 Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**153 recipes · 153 with a picture · target about 28 per category (~200).**
+**181 recipes · 181 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 15 | 15 | 28 |
-| Lunch | 26 | 26 | 28 |
-| Dinner | 36 | 36 | 28 |
-| Salads & Soups | 25 | 25 | 28 |
-| Snacks | 17 | 17 | 28 |
+| Breakfast | 16 | 16 | 28 |
+| Lunch | 35 | 35 | 28 |
+| Dinner | 47 | 47 | 28 |
+| Salads & Soups | 30 | 30 | 28 |
+| Snacks | 19 | 19 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 27 | 27 | 28 |
 
@@ -26,8 +26,9 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
 - Book 9: The Big Book of Juicing (13 recipes)
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
+- Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
 
-## Breakfast (15)
+## Breakfast (16)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -46,8 +47,9 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 | 122 | Labneh (Homemade Yogurt Cheese) | 120 | 10.7 / 7.7 / 5.5 | 8 | ✅ |
+| 180 | Spanish Tortilla (Potato Omelet) with Garlic Yogurt | 271 | 12.6 / 25.0 / 13.6 | 11 | ✅ |
 
-## Lunch (26)
+## Lunch (35)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -77,8 +79,17 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 108 | Beef Shawarma Plate with Tahini | 429 | 45.6 / 11.2 / 23.5 | 7 | ✅ |
 | 109 | Yakhnet Batata w Djaj (Chicken & Potato Stew) | 382 | 29.4 / 49.7 / 7.6 | 7 | ✅ |
 | 124 | Warak Inab (Stuffed Vine Leaves) | 535 | 14.2 / 87.8 / 16.9 | 8 | ✅ |
+| 158 | Thin-Crust Pizza (Margherita) | 690 | 30.9 / 95.1 / 20.0 | 11 | ✅ |
+| 159 | Cheesy Broccoli Calzones | 631 | 32.1 / 69.8 / 24.6 | 11 | ✅ |
+| 160 | Portobello Mushroom Burgers | 453 | 12.8 / 40.8 / 27.4 | 11 | ✅ |
+| 161 | Turkey Burgers with Avocado Relish | 634 | 32.4 / 39.6 / 39.5 | 11 | ✅ |
+| 162 | Garlicky Spaghetti with Lemon & Pine Nuts | 637 | 18.5 / 89.0 / 23.1 | 11 | ✅ |
+| 163 | Fusilli with Spinach & Ricotta | 453 | 19.4 / 63.3 / 13.6 | 11 | ✅ |
+| 164 | Pasta with Basil Pesto | 659 | 17.5 / 87.5 / 26.6 | 11 | ✅ |
+| 165 | Fried Rice with Peas & Egg | 351 | 8.8 / 55.9 / 9.7 | 11 | ✅ |
+| 166 | Thai Stir-Fried Noodles with Chicken & Broccoli | 512 | 30.2 / 58.3 / 16.6 | 11 | ✅ |
 
-## Dinner (36)
+## Dinner (47)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -118,8 +129,19 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 117 | Djaj bil Kizbara (Lemon Chicken with Cilantro & Garlic) | 244 | 26.1 / 4.3 / 13.2 | 7 | ✅ |
 | 125 | Mehshi Malfoof (Stuffed Cabbage Rolls) | 500 | 28.9 / 72.8 / 10.8 | 8 | ✅ |
 | 126 | Makloubeh (Upside-Down Chicken, Eggplant & Rice) | 549 | 35.2 / 69.0 / 14.3 | 8 | ✅ |
+| 167 | Spinach Lasagna | 376 | 24.1 / 36.5 / 15.2 | 11 | ✅ |
+| 168 | Mushroom Bolognese | 418 | 17.0 / 73.1 / 7.6 | 11 | ✅ |
+| 169 | Pasta alla Norma (Eggplant & Tomato) | 455 | 15.8 / 74.1 / 11.6 | 11 | ✅ |
+| 170 | Eggplant Parmesan (Baked, Not Fried) | 275 | 11.7 / 23.7 / 16.7 | 11 | ✅ |
+| 171 | Lemon-Paprika Roast Chicken & Potatoes | 519 | 50.2 / 40.1 / 17.0 | 11 | ✅ |
+| 172 | One-Pan Chicken with Couscous & Carrots | 590 | 51.1 / 63.4 / 14.1 | 11 | ✅ |
+| 173 | Tandoori Chicken with Raita | 464 | 60.2 / 14.1 / 17.7 | 11 | ✅ |
+| 174 | Lemon-Herb Cod with Crispy Garlic Potatoes | 393 | 33.9 / 30.5 / 14.8 | 11 | ✅ |
+| 175 | Fish in Foil with Zucchini & Tomatoes | 228 | 32.1 / 5.8 / 8.3 | 11 | ✅ |
+| 176 | Steak with Chimichurri | 457 | 52.8 / 2.6 / 26.5 | 11 | ✅ |
+| 177 | Ground Beef Chili | 318 | 27.1 / 19.0 / 15.2 | 11 | ✅ |
 
-## Salads & Soups (25)
+## Salads & Soups (30)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -148,8 +170,13 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 128 | Salata Malfoof (Lemony Cabbage Salad) | 88 | 1.4 / 6.8 / 6.9 | 8 | ✅ |
 | 129 | Salata Tarator (Tahini, Tomato & Parsley Salad) | 166 | 5.2 / 9.4 / 13.5 | 8 | ✅ |
 | 130 | Fetteh Khudra (Vegetable Fatteh with Garlic Yogurt) | 321 | 11.7 / 50.7 / 9.2 | 8 | ✅ |
+| 181 | Greek Salad | 161 | 4.6 / 11.1 / 11.9 | 11 | ✅ |
+| 182 | Tomato & Mozzarella Salad (Caprese) | 270 | 14.5 / 9.7 / 19.8 | 11 | ✅ |
+| 183 | Carrot-Ginger Soup | 201 | 3.7 / 31.0 / 7.7 | 11 | ✅ |
+| 184 | Fresh Tomato Basil Soup | 164 | 4.8 / 22.7 / 7.7 | 11 | ✅ |
+| 185 | Carrot, Mint & Pomegranate Salad | 178 | 3.4 / 17.3 / 11.9 | 11 | ✅ |
 
-## Snacks (17)
+## Snacks (19)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -170,6 +197,8 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 133 | Rakakat Jibneh (Feta & Filo Squares) | 231 | 6.1 / 19.9 / 14.1 | 8 | ✅ |
 | 134 | Jawaneh Djaj (Lemon-Garlic Chicken Wings, Baked) | 302 | 24.5 / 2.3 / 21.1 | 8 | ✅ |
 | 135 | Karnabeet ma Tahini (Roasted Cauliflower with Tahini) | 264 | 8.5 / 16.9 / 20.6 | 8 | ✅ |
+| 186 | Thick-Cut Oven Fries | 287 | 4.7 / 45.1 / 10.3 | 11 | ✅ |
+| 187 | Grilled Corn with Lime & Cheese | 167 | 5.2 / 21.2 / 8.5 | 11 | ✅ |
 
 ## Desserts (7)
 
