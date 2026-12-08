@@ -6689,6 +6689,1012 @@
     "page": "\"Roasted Cauliflower with Tahini Sauce (Karnabeet ma Tahini)\""
    },
    "alcohol": null
+  },
+  {
+   "no": 136,
+   "id": "melon-berry-yogurt",
+   "category": "drinks",
+   "name": "Melon Berry Yogurt Smoothie",
+   "serves": 2,
+   "kcal": 175,
+   "macros": {
+    "p": 8.4,
+    "c": 32.5,
+    "f": 2.5
+   },
+   "health": "Per serving: 175 kcal · 8.4 g protein · 32.5 g carbs (26.8 g sugar, 3.5 g fibre) · 2.5 g fat (1.3 g saturated) · 109 mg sodium · 877 mg potassium · 250 mg calcium · 0.8 mg iron · 55 mg magnesium · 99 mg vitamin C · 0 µg vitamin D · 0.7 µg vitamin B12. Recipe after Melon Berry Yogurt Smoothie in The Big Book of Juicing, \"Melon Berry Yogurt Smoothie\". Changed: Low-fat yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cantaloupe, peeled and cubed (275 g)",
+    "1 cup strawberries (150 g)",
+    "½ banana (60 g)",
+    "1 cup low-fat plain yogurt (245 g)",
+    "Ice"
+   ],
+   "method": "1. Put everything in the blender and blend until smooth. Add ice to taste.",
+   "nutrition": {
+    "kcal": 175,
+    "protein_g": 8.4,
+    "carbs_g": 32.5,
+    "fat_g": 2.5,
+    "sat_fat_g": 1.3,
+    "fiber_g": 3.5,
+    "sugar_g": 26.8,
+    "sodium_mg": 109,
+    "potassium_mg": 877,
+    "cholesterol_mg": 7,
+    "calcium_mg": 250,
+    "iron_mg": 0.8,
+    "magnesium_mg": 55,
+    "vitamin_c_mg": 99,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.7
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Melon Berry Yogurt Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 137,
+   "id": "cinnamon-apple-smoothie",
+   "category": "drinks",
+   "name": "Cinnamon Apple Smoothie",
+   "serves": 2,
+   "kcal": 181,
+   "macros": {
+    "p": 3.6,
+    "c": 41.0,
+    "f": 2.2
+   },
+   "health": "Per serving: 181 kcal · 3.6 g protein · 41 g carbs (26.8 g sugar, 6.6 g fibre) · 2.2 g fat (0.3 g saturated) · 94 mg sodium · 517 mg potassium · 283 mg calcium · 0.9 mg iron · 36 mg magnesium · 14 mg vitamin C · 1.2 µg vitamin D · 0.1 µg vitamin B12. Recipe after Cinnamon Apple Smoothie in The Big Book of Juicing, \"Cinnamon Apple Smoothie\". Changed: Honey left out (good for blood sugar); add 1 tsp only if you really need it. Unsweetened almond milk (or water with a handful of almonds). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 apples, cored (360 g)",
+    "1 banana (120 g)",
+    "2 tbsp low-fat Greek yogurt (35 g)",
+    "1 tsp cinnamon",
+    "1 cup unsweetened almond milk (240 g)",
+    "Ice"
+   ],
+   "method": "1. Blend everything until smooth, adding a few ice cubes as you go until it is as thick as you like.",
+   "nutrition": {
+    "kcal": 181,
+    "protein_g": 3.6,
+    "carbs_g": 41.0,
+    "fat_g": 2.2,
+    "sat_fat_g": 0.3,
+    "fiber_g": 6.6,
+    "sugar_g": 26.8,
+    "sodium_mg": 94,
+    "potassium_mg": 517,
+    "cholesterol_mg": 2,
+    "calcium_mg": 283,
+    "iron_mg": 0.9,
+    "magnesium_mg": 36,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 1.2,
+    "vitamin_b12_ug": 0.1
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Cinnamon Apple Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 138,
+   "id": "watermelon-yogurt-smoothie",
+   "category": "drinks",
+   "name": "Watermelon Yogurt Smoothie",
+   "serves": 2,
+   "kcal": 140,
+   "macros": {
+    "p": 12.7,
+    "c": 18.7,
+    "f": 2.5
+   },
+   "health": "Per serving: 140 kcal · 12.7 g protein · 18.7 g carbs (14.7 g sugar, 1 g fibre) · 2.5 g fat (1.4 g saturated) · 42 mg sodium · 441 mg potassium · 153 mg calcium · 0.6 mg iron · 37 mg magnesium · 15 mg vitamin C · 0 µg vitamin D · 0.6 µg vitamin B12. Recipe after Watermelon Yogurt Smoothie in The Big Book of Juicing, \"Sweet Yogurt & Watermelon Smoothie\". Changed: Honey (1 tbsp) and dates left out: watermelon is sweet enough (good for blood sugar). Low-fat Greek yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups watermelon, cubed (300 g)",
+    "1 cup low-fat Greek yogurt (225 g)",
+    "½ cucumber (150 g)",
+    "Water if needed"
+   ],
+   "method": "1. Blend everything into a thick smoothie, adding a little water if it is too thick.",
+   "nutrition": {
+    "kcal": 140,
+    "protein_g": 12.7,
+    "carbs_g": 18.7,
+    "fat_g": 2.5,
+    "sat_fat_g": 1.4,
+    "fiber_g": 1.0,
+    "sugar_g": 14.7,
+    "sodium_mg": 42,
+    "potassium_mg": 441,
+    "cholesterol_mg": 11,
+    "calcium_mg": 153,
+    "iron_mg": 0.6,
+    "magnesium_mg": 37,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.6
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Sweet Yogurt & Watermelon Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 139,
+   "id": "pomegranate-strawberry-smoothie",
+   "category": "drinks",
+   "name": "Pomegranate & Strawberry Smoothie",
+   "serves": 2,
+   "kcal": 108,
+   "macros": {
+    "p": 1.6,
+    "c": 26.2,
+    "f": 0.7
+   },
+   "health": "Per serving: 108 kcal · 1.6 g protein · 26.2 g carbs (18.2 g sugar, 2.6 g fibre) · 0.7 g fat (0.2 g saturated) · 14 mg sodium · 444 mg potassium · 36 mg calcium · 0.4 mg iron · 28 mg magnesium · 35 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Pomegranate & Strawberry Smoothie in The Big Book of Juicing, \"Pomegranate & Strawberries Smoothie\". Changed: Honey left out (good for blood sugar); add 1 tsp only if you really need it. Low-fat yogurt instead of crème fraîche. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup fresh pomegranate juice (125 g)",
+    "1 banana (120 g)",
+    "A handful of strawberries (100 g)",
+    "1 heaped tbsp low-fat plain yogurt (20 g)",
+    "1 cup water",
+    "Ice"
+   ],
+   "method": "1. Blend everything until smooth.\n2. Fresh pomegranate juice: squeeze the seeds by hand through a sieve, or use bottled 100% juice.",
+   "nutrition": {
+    "kcal": 108,
+    "protein_g": 1.6,
+    "carbs_g": 26.2,
+    "fat_g": 0.7,
+    "sat_fat_g": 0.2,
+    "fiber_g": 2.6,
+    "sugar_g": 18.2,
+    "sodium_mg": 14,
+    "potassium_mg": 444,
+    "cholesterol_mg": 1,
+    "calcium_mg": 36,
+    "iron_mg": 0.4,
+    "magnesium_mg": 28,
+    "vitamin_c_mg": 35,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Pomegranate & Strawberries Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 140,
+   "id": "breakfast-green-smoothie",
+   "category": "drinks",
+   "name": "Breakfast Green Smoothie",
+   "serves": 1,
+   "kcal": 325,
+   "macros": {
+    "p": 5.7,
+    "c": 59.1,
+    "f": 11.6
+   },
+   "health": "Per serving: 325 kcal · 5.7 g protein · 59.1 g carbs (34.4 g sugar, 15 g fibre) · 11.6 g fat (1.8 g saturated) · 56 mg sodium · 1022 mg potassium · 93 mg calcium · 3.1 mg iron · 102 mg magnesium · 46 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Breakfast Green Smoothie in The Big Book of Juicing, \"Breakfast Filler Green Smoothie\". Changed: A full breakfast in a glass (1 big glass). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 apple, cored (180 g)",
+    "½ avocado (70 g)",
+    "1 cup blueberries, fresh or frozen (150 g)",
+    "2 handfuls spinach (60 g)",
+    "1 tsp cocoa powder (2 g)",
+    "1 tbsp oats (5 g)",
+    "1 cup water or cold green tea",
+    "Ice cubes"
+   ],
+   "method": "1. Blend everything except the ice until smooth, then add the ice and blend to crush it.",
+   "nutrition": {
+    "kcal": 325,
+    "protein_g": 5.7,
+    "carbs_g": 59.1,
+    "fat_g": 11.6,
+    "sat_fat_g": 1.8,
+    "fiber_g": 15.0,
+    "sugar_g": 34.4,
+    "sodium_mg": 56,
+    "potassium_mg": 1022,
+    "cholesterol_mg": 0,
+    "calcium_mg": 93,
+    "iron_mg": 3.1,
+    "magnesium_mg": 102,
+    "vitamin_c_mg": 46,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 big glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Breakfast Filler Green Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 141,
+   "id": "iron-smoothie",
+   "category": "drinks",
+   "name": "Parsley Apple Smoothie",
+   "serves": 2,
+   "kcal": 135,
+   "macros": {
+    "p": 3.5,
+    "c": 32.5,
+    "f": 1.1
+   },
+   "health": "Per serving: 135 kcal · 3.5 g protein · 32.5 g carbs (22.1 g sugar, 7.4 g fibre) · 1.1 g fat (0.2 g saturated) · 43 mg sodium · 791 mg potassium · 110 mg calcium · 4.3 mg iron · 57 mg magnesium · 109 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Parsley Apple Smoothie in The Big Book of Juicing, \"Iron Smoothie\". Changed: Called \"Iron Smoothie\" in the book: parsley is rich in iron and vitamin C. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups flat-leaf parsley (120 g)",
+    "2 cups water",
+    "2 apples, cored (360 g)",
+    "1 zucchini (200 g)",
+    "1 tbsp lemon juice (15 g)"
+   ],
+   "method": "1. Blend the parsley with the water.\n2. Add the apples and zucchini in pieces and the lemon juice and blend again.\n3. Add more water until it is as thin as you like.",
+   "nutrition": {
+    "kcal": 135,
+    "protein_g": 3.5,
+    "carbs_g": 32.5,
+    "fat_g": 1.1,
+    "sat_fat_g": 0.2,
+    "fiber_g": 7.4,
+    "sugar_g": 22.1,
+    "sodium_mg": 43,
+    "potassium_mg": 791,
+    "cholesterol_mg": 0,
+    "calcium_mg": 110,
+    "iron_mg": 4.3,
+    "magnesium_mg": 57,
+    "vitamin_c_mg": 109,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Iron Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 142,
+   "id": "mint-pear-fresh",
+   "category": "drinks",
+   "name": "Mint & Pear Fresh",
+   "serves": 2,
+   "kcal": 108,
+   "macros": {
+    "p": 1.0,
+    "c": 28.6,
+    "f": 0.3
+   },
+   "health": "Per serving: 108 kcal · 1 g protein · 28.6 g carbs (17.5 g sugar, 6.2 g fibre) · 0.3 g fat (0.1 g saturated) · 5 mg sodium · 261 mg potassium · 37 mg calcium · 1.5 mg iron · 19 mg magnesium · 11 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Mint & Pear Fresh in The Big Book of Juicing, \"Fresh!\". Changed: Mint is good for digestion. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup fresh mint leaves (20 g)",
+    "1–2 cups water",
+    "2 pears, cored (360 g)",
+    "1 tbsp lime juice (15 g)",
+    "Ice cubes"
+   ],
+   "method": "1. Blend the chopped mint with 1 cup water.\n2. Add the pears in pieces and the lime juice and blend again.\n3. Thin with more water and serve over ice.",
+   "nutrition": {
+    "kcal": 108,
+    "protein_g": 1.0,
+    "carbs_g": 28.6,
+    "fat_g": 0.3,
+    "sat_fat_g": 0.1,
+    "fiber_g": 6.2,
+    "sugar_g": 17.5,
+    "sodium_mg": 5,
+    "potassium_mg": 261,
+    "cholesterol_mg": 0,
+    "calcium_mg": 37,
+    "iron_mg": 1.5,
+    "magnesium_mg": 19,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Fresh!\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 143,
+   "id": "strawberry-basil",
+   "category": "drinks",
+   "name": "Strawberry Basil Smoothie",
+   "serves": 2,
+   "kcal": 55,
+   "macros": {
+    "p": 1.7,
+    "c": 12.9,
+    "f": 0.6
+   },
+   "health": "Per serving: 55 kcal · 1.7 g protein · 12.9 g carbs (7.6 g sugar, 3.4 g fibre) · 0.6 g fat (0 g saturated) · 2 mg sodium · 301 mg potassium · 61 mg calcium · 1.3 mg iron · 33 mg magnesium · 95 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Strawberry Basil Smoothie in The Big Book of Juicing, \"Strawberrylicious\". Changed: Honey left out (good for blood sugar); add 1 tsp only if you really need it. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups strawberries (300 g)",
+    "2 cups fresh basil leaves (40 g)",
+    "1 tbsp lime juice (15 g)",
+    "1 cup water",
+    "½ cup ice cubes"
+   ],
+   "method": "1. Blend the strawberries, basil, lime juice and water.\n2. Add the ice and blend again.",
+   "nutrition": {
+    "kcal": 55,
+    "protein_g": 1.7,
+    "carbs_g": 12.9,
+    "fat_g": 0.6,
+    "sat_fat_g": 0.0,
+    "fiber_g": 3.4,
+    "sugar_g": 7.6,
+    "sodium_mg": 2,
+    "potassium_mg": 301,
+    "cholesterol_mg": 0,
+    "calcium_mg": 61,
+    "iron_mg": 1.3,
+    "magnesium_mg": 33,
+    "vitamin_c_mg": 95,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Strawberrylicious\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 144,
+   "id": "melon-refresher",
+   "category": "drinks",
+   "name": "Melon & Mint Refresher",
+   "serves": 3,
+   "kcal": 94,
+   "macros": {
+    "p": 2.2,
+    "c": 23.2,
+    "f": 0.5
+   },
+   "health": "Per serving: 94 kcal · 2.2 g protein · 23.2 g carbs (19.6 g sugar, 2.1 g fibre) · 0.5 g fat (0.1 g saturated) · 19 mg sodium · 500 mg potassium · 36 mg calcium · 1.5 mg iron · 35 mg magnesium · 51 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Melon & Mint Refresher in The Big Book of Juicing, \"Melon Refresher\". Changed: Book quantity (¼ medium watermelon) made smaller: this serves 3. Juicer in the book: made in the blender. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ small watermelon, flesh only (600 g)",
+    "½ cantaloupe, flesh only (275 g)",
+    "1 cup mint leaves (20 g)",
+    "Ice"
+   ],
+   "method": "1. Blend the melons and mint until smooth (no water needed).\n2. Strain if you like it clear, or drink it as it is. Serve over ice.",
+   "nutrition": {
+    "kcal": 94,
+    "protein_g": 2.2,
+    "carbs_g": 23.2,
+    "fat_g": 0.5,
+    "sat_fat_g": 0.1,
+    "fiber_g": 2.1,
+    "sugar_g": 19.6,
+    "sodium_mg": 19,
+    "potassium_mg": 500,
+    "cholesterol_mg": 0,
+    "calcium_mg": 36,
+    "iron_mg": 1.5,
+    "magnesium_mg": 35,
+    "vitamin_c_mg": 51,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Melon Refresher\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 145,
+   "id": "green-clean",
+   "category": "drinks",
+   "name": "Green Clean (Cucumber, Mint & Lemon)",
+   "serves": 2,
+   "kcal": 46,
+   "macros": {
+    "p": 2.4,
+    "c": 11.1,
+    "f": 0.4
+   },
+   "health": "Per serving: 46 kcal · 2.4 g protein · 11.1 g carbs (3.7 g sugar, 2 g fibre) · 0.4 g fat (0.1 g saturated) · 29 mg sodium · 487 mg potassium · 78 mg calcium · 2 mg iron · 54 mg magnesium · 30 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Green Clean (Cucumber, Mint & Lemon) in The Big Book of Juicing, \"Green Clean\". Changed: No juicer needed: blend with the water, then pour through a fine sieve (press with a spoon). Counted as the whole fruit and vegetables, so straining makes the real fibre a little lower. Too sour? Blend in 1 apple. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Juice of 1 lime (45 g), squeezed by hand",
+    "Juice of 1 lemon (48 g), squeezed by hand",
+    "1 large cucumber (300 g)",
+    "1 handful basil (10 g)",
+    "1 handful mint (10 g)",
+    "2 handfuls spinach (60 g)",
+    "Small piece of ginger (5 g)",
+    "1 cup cold water"
+   ],
+   "method": "1. Squeeze the lime and lemon by hand.\n2. Blend the cucumber, herbs, spinach and ginger with the water, then strain.\n3. Stir in the citrus juice and serve over lots of ice.",
+   "nutrition": {
+    "kcal": 46,
+    "protein_g": 2.4,
+    "carbs_g": 11.1,
+    "fat_g": 0.4,
+    "sat_fat_g": 0.1,
+    "fiber_g": 2.0,
+    "sugar_g": 3.7,
+    "sodium_mg": 29,
+    "potassium_mg": 487,
+    "cholesterol_mg": 0,
+    "calcium_mg": 78,
+    "iron_mg": 2.0,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 30,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Green Clean\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 146,
+   "id": "lettuce-sleep",
+   "category": "drinks",
+   "name": "Lettuce Sleep (Evening Green Juice)",
+   "serves": 2,
+   "kcal": 93,
+   "macros": {
+    "p": 2.8,
+    "c": 21.1,
+    "f": 0.7
+   },
+   "health": "Per serving: 93 kcal · 2.8 g protein · 21.1 g carbs (12 g sugar, 6.3 g fibre) · 0.7 g fat (0.1 g saturated) · 15 mg sodium · 612 mg potassium · 72 mg calcium · 2 mg iron · 37 mg magnesium · 12 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Lettuce Sleep (Evening Green Juice) in The Big Book of Juicing, \"Lettuce Sleep\". Changed: No juicer needed: blend with the water, then pour through a fine sieve (press with a spoon). Counted as the whole fruit and vegetables, so straining makes the real fibre a little lower. Half a lettuce instead of a whole one (in the blender it would be too much). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 green apple (180 g)",
+    "½ cucumber (150 g)",
+    "½ head romaine lettuce (300 g)",
+    "4 mint sprigs (4 g)",
+    "Juice of ½ lime (22 g)",
+    "1 cup cold water"
+   ],
+   "method": "1. Blend the apple, cucumber, lettuce and mint with the water.\n2. Strain, add the lime juice and serve. A calm drink for the evening.",
+   "nutrition": {
+    "kcal": 93,
+    "protein_g": 2.8,
+    "carbs_g": 21.1,
+    "fat_g": 0.7,
+    "sat_fat_g": 0.1,
+    "fiber_g": 6.3,
+    "sugar_g": 12.0,
+    "sodium_mg": 15,
+    "potassium_mg": 612,
+    "cholesterol_mg": 0,
+    "calcium_mg": 72,
+    "iron_mg": 2.0,
+    "magnesium_mg": 37,
+    "vitamin_c_mg": 12,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Lettuce Sleep\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 147,
+   "id": "carrot-gold",
+   "category": "drinks",
+   "name": "Carrot Gold (Carrot, Apple & Ginger)",
+   "serves": 2,
+   "kcal": 111,
+   "macros": {
+    "p": 2.3,
+    "c": 25.6,
+    "f": 0.6
+   },
+   "health": "Per serving: 111 kcal · 2.3 g protein · 25.6 g carbs (15.1 g sugar, 6.3 g fibre) · 0.6 g fat (0.1 g saturated) · 110 mg sodium · 659 mg potassium · 76 mg calcium · 1.3 mg iron · 44 mg magnesium · 16 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Carrot Gold (Carrot, Apple & Ginger) in The Big Book of Juicing, \"4 Carrot Gold\". Changed: No juicer needed: blend with the water, then pour through a fine sieve (press with a spoon). Counted as the whole fruit and vegetables, so straining makes the real fibre a little lower. Spinach instead of kale and bok choy (easier to find in Lebanon). Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 carrots (245 g)",
+    "2 handfuls spinach (60 g)",
+    "1 yellow apple (180 g)",
+    "Ginger to taste (5 g)",
+    "1 cup cold water",
+    "Ice"
+   ],
+   "method": "1. Peel the ginger. Blend everything with the water until smooth.\n2. Strain and serve over ice.",
+   "nutrition": {
+    "kcal": 111,
+    "protein_g": 2.3,
+    "carbs_g": 25.6,
+    "fat_g": 0.6,
+    "sat_fat_g": 0.1,
+    "fiber_g": 6.3,
+    "sugar_g": 15.1,
+    "sodium_mg": 110,
+    "potassium_mg": 659,
+    "cholesterol_mg": 0,
+    "calcium_mg": 76,
+    "iron_mg": 1.3,
+    "magnesium_mg": 44,
+    "vitamin_c_mg": 16,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"4 Carrot Gold\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 148,
+   "id": "gazpacho-drink",
+   "category": "drinks",
+   "name": "Gazpacho (Savory Tomato Drink)",
+   "serves": 1,
+   "kcal": 59,
+   "macros": {
+    "p": 2.6,
+    "c": 12.3,
+    "f": 0.6
+   },
+   "health": "Per serving: 59 kcal · 2.6 g protein · 12.3 g carbs (6.8 g sugar, 3.8 g fibre) · 0.6 g fat (0.1 g saturated) · 20 mg sodium · 569 mg potassium · 47 mg calcium · 1.5 mg iron · 31 mg magnesium · 112 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Gazpacho (Savory Tomato Drink) in The Big Book of Juicing, \"Gazpacho\". Changed: No sugar at all: a savory drink, like a cold soup. Tarragon left out (hard to find). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 plum tomatoes (125 g)",
+    "½ red bell pepper (60 g)",
+    "1 garlic clove (3 g)",
+    "¼ small onion (20 g)",
+    "1 handful cilantro (10 g)",
+    "1 handful parsley (10 g)",
+    "Pinch of chilli or jalapeño, to taste",
+    "Ice"
+   ],
+   "method": "1. Blend everything with a few ice cubes until as thick as you like. Drink cold. A pinch of salt if you want.",
+   "nutrition": {
+    "kcal": 59,
+    "protein_g": 2.6,
+    "carbs_g": 12.3,
+    "fat_g": 0.6,
+    "sat_fat_g": 0.1,
+    "fiber_g": 3.8,
+    "sugar_g": 6.8,
+    "sodium_mg": 20,
+    "potassium_mg": 569,
+    "cholesterol_mg": 0,
+    "calcium_mg": 47,
+    "iron_mg": 1.5,
+    "magnesium_mg": 31,
+    "vitamin_c_mg": 112,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing",
+    "page": "\"Gazpacho\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 149,
+   "id": "berry-cinnamon-protein",
+   "category": "drinks",
+   "name": "Berry Cinnamon Protein Shake",
+   "serves": 1,
+   "kcal": 179,
+   "macros": {
+    "p": 14.2,
+    "c": 28.6,
+    "f": 2.0
+   },
+   "health": "Per serving: 179 kcal · 14.2 g protein · 28.6 g carbs (16.2 g sugar, 6.1 g fibre) · 2 g fat (0.9 g saturated) · 111 mg sodium · 510 mg potassium · 294 mg calcium · 1 mg iron · 70 mg magnesium · 53 mg vitamin C · 1.5 µg vitamin D · 1.1 µg vitamin B12. Recipe after Berry Cinnamon Protein Shake in Protein Drinks for Diabetics (Linda Nelson), \"Healing Low Sugar Protein Drink Recipe\". Changed: Low-fat milk instead of ½ cup heavy cream (that alone was 400 kcal and 28 g saturated fat, bad for LDL). Whey counted as USDA whey protein isolate (1 scoop = 30 g); check your own tub, brands differ. Frozen mixed berries counted as equal parts strawberries, blueberries and raspberries. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup very cold water",
+    "½ cup low-fat milk (120 g)",
+    "1 cup frozen mixed berries (150 g)",
+    "½ tsp cinnamon",
+    "½ scoop whey protein powder (15 g)",
+    "Stevia to taste (optional, no sugar)",
+    "¼ cup ice"
+   ],
+   "method": "1. Put everything in the blender and blend until smooth. Drink right away.",
+   "nutrition": {
+    "kcal": 179,
+    "protein_g": 14.2,
+    "carbs_g": 28.6,
+    "fat_g": 2.0,
+    "sat_fat_g": 0.9,
+    "fiber_g": 6.1,
+    "sugar_g": 16.2,
+    "sodium_mg": 111,
+    "potassium_mg": 510,
+    "cholesterol_mg": 8,
+    "calcium_mg": 294,
+    "iron_mg": 1.0,
+    "magnesium_mg": 70,
+    "vitamin_c_mg": 53,
+    "vitamin_d_ug": 1.5,
+    "vitamin_b12_ug": 1.1
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Healing Low Sugar Protein Drink Recipe\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 150,
+   "id": "pb-banana-protein-shake",
+   "category": "drinks",
+   "name": "Peanut Butter Banana Protein Shake",
+   "serves": 2,
+   "kcal": 253,
+   "macros": {
+    "p": 17.6,
+    "c": 25.2,
+    "f": 10.4
+   },
+   "health": "Per serving: 253 kcal · 17.6 g protein · 25.2 g carbs (17.3 g sugar, 2.3 g fibre) · 10.4 g fat (3 g saturated) · 427 mg sodium · 548 mg potassium · 209 mg calcium · 0.6 mg iron · 60 mg magnesium · 5 mg vitamin C · 1.5 µg vitamin D · 1 µg vitamin B12. Recipe after Peanut Butter Banana Protein Shake in Protein Drinks for Diabetics (Linda Nelson), \"BOOST Glucose Control Peanut Butter Banana Smoothie\". Changed: Low-fat milk instead of a bottle of BOOST Glucose Control (a US product). Peanut butter cut from 3 tbsp to 2. Low-fat cottage cheese (book: fat-free). Book says 1 serving; it makes 2 glasses. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup low-fat milk (245 g)",
+    "2 tbsp peanut butter (32 g)",
+    "⅔ cup low-fat cottage cheese (150 g)",
+    "1 ripe banana (120 g)",
+    "Ice"
+   ],
+   "method": "1. Put everything in the blender and blend until smooth.",
+   "nutrition": {
+    "kcal": 253,
+    "protein_g": 17.6,
+    "carbs_g": 25.2,
+    "fat_g": 10.4,
+    "sat_fat_g": 3.0,
+    "fiber_g": 2.3,
+    "sugar_g": 17.3,
+    "sodium_mg": 427,
+    "potassium_mg": 548,
+    "cholesterol_mg": 9,
+    "calcium_mg": 209,
+    "iron_mg": 0.6,
+    "magnesium_mg": 60,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 1.5,
+    "vitamin_b12_ug": 1.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"BOOST Glucose Control Peanut Butter Banana Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 151,
+   "id": "daily-protein-shake",
+   "category": "drinks",
+   "name": "Daily Shake (Yogurt, Seeds & Blueberries)",
+   "serves": 1,
+   "kcal": 259,
+   "macros": {
+    "p": 17.2,
+    "c": 19.1,
+    "f": 13.8
+   },
+   "health": "Per serving: 259 kcal · 17.2 g protein · 19.1 g carbs (8 g sugar, 7.9 g fibre) · 13.8 g fat (2.3 g saturated) · 134 mg sodium · 468 mg potassium · 489 mg calcium · 2.4 mg iron · 116 mg magnesium · 7 mg vitamin C · 1.2 µg vitamin D · 0.6 µg vitamin B12. Recipe after Daily Shake (Yogurt, Seeds & Blueberries) in Protein Drinks for Diabetics (Linda Nelson), \"Daily Shake\". Changed: 1 tbsp grapeseed oil left out (seeds and almonds already give good fats). Low-fat Greek yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup low-fat Greek yogurt (115 g)",
+    "½ cup unsweetened almond milk (120 g)",
+    "¼ cup fresh spinach (8 g)",
+    "¼ cup blueberries (35 g)",
+    "1 tbsp chia seeds, ground (12 g)",
+    "1 tbsp flax seeds, ground (7 g)",
+    "1 tbsp ground almonds (7 g)"
+   ],
+   "method": "1. Blend everything together until smooth. Any fruit can replace the blueberries.",
+   "nutrition": {
+    "kcal": 259,
+    "protein_g": 17.2,
+    "carbs_g": 19.1,
+    "fat_g": 13.8,
+    "sat_fat_g": 2.3,
+    "fiber_g": 7.9,
+    "sugar_g": 8.0,
+    "sodium_mg": 134,
+    "potassium_mg": 468,
+    "cholesterol_mg": 11,
+    "calcium_mg": 489,
+    "iron_mg": 2.4,
+    "magnesium_mg": 116,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 1.2,
+    "vitamin_b12_ug": 0.6
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Daily Shake\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 152,
+   "id": "strawberry-yogurt-protein",
+   "category": "drinks",
+   "name": "Strawberry Yogurt Protein Shake",
+   "serves": 2,
+   "kcal": 125,
+   "macros": {
+    "p": 15.3,
+    "c": 10.0,
+    "f": 2.7
+   },
+   "health": "Per serving: 125 kcal · 15.3 g protein · 10 g carbs (3.9 g sugar, 0.7 g fibre) · 2.7 g fat (0.8 g saturated) · 161 mg sodium · 346 mg potassium · 412 mg calcium · 0.8 mg iron · 54 mg magnesium · 27 mg vitamin C · 1.2 µg vitamin D · 0.8 µg vitamin B12. Recipe after Strawberry Yogurt Protein Shake in Protein Drinks for Diabetics (Linda Nelson), \"Strawberry Yogurt Protein Shake\". Changed: Whey counted as USDA whey protein isolate (1 scoop = 30 g); check your own tub, brands differ. Vanilla whey in the book; plain or vanilla, as you have. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup unsweetened almond milk (240 g)",
+    "½ cup low-fat Greek yogurt (115 g)",
+    "6 strawberries, fresh or frozen (70 g)",
+    "1 scoop whey protein powder (30 g)",
+    "6 ice cubes",
+    "Stevia to taste (optional, no sugar)"
+   ],
+   "method": "1. Blend everything until smooth.",
+   "nutrition": {
+    "kcal": 125,
+    "protein_g": 15.3,
+    "carbs_g": 10.0,
+    "fat_g": 2.7,
+    "sat_fat_g": 0.8,
+    "fiber_g": 0.7,
+    "sugar_g": 3.9,
+    "sodium_mg": 161,
+    "potassium_mg": 346,
+    "cholesterol_mg": 7,
+    "calcium_mg": 412,
+    "iron_mg": 0.8,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 27,
+    "vitamin_d_ug": 1.2,
+    "vitamin_b12_ug": 0.8
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Strawberry Yogurt Protein Shake\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 153,
+   "id": "oatmeal-breakfast-shake",
+   "category": "drinks",
+   "name": "Oatmeal Breakfast Shake",
+   "serves": 2,
+   "kcal": 424,
+   "macros": {
+    "p": 20.4,
+    "c": 75.4,
+    "f": 6.3
+   },
+   "health": "Per serving: 424 kcal · 20.4 g protein · 75.4 g carbs (33.6 g sugar, 9.1 g fibre) · 6.3 g fat (1 g saturated) · 160 mg sodium · 1235 mg potassium · 495 mg calcium · 2.6 mg iron · 159 mg magnesium · 10 mg vitamin C · 4.4 µg vitamin D · 1.8 µg vitamin B12. Recipe after Oatmeal Breakfast Shake in Protein Drinks for Diabetics (Linda Nelson), \"Diabetic Oatmeal Breakfast Smoothie\". Changed: A full breakfast in a glass: have it instead of breakfast, not with it. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup oats, ground in a blender (80 g)",
+    "2 frozen bananas, in chunks (235 g)",
+    "3 cups skim milk (735 g)",
+    "2 tbsp ground flax seed (14 g)",
+    "2 tsp instant coffee (optional, 2 g)",
+    "Stevia to taste (optional, no sugar)"
+   ],
+   "method": "1. Grind the oats to a powder in the blender first.\n2. Add everything else and blend until smooth.",
+   "nutrition": {
+    "kcal": 424,
+    "protein_g": 20.4,
+    "carbs_g": 75.4,
+    "fat_g": 6.3,
+    "sat_fat_g": 1.0,
+    "fiber_g": 9.1,
+    "sugar_g": 33.6,
+    "sodium_mg": 160,
+    "potassium_mg": 1235,
+    "cholesterol_mg": 7,
+    "calcium_mg": 495,
+    "iron_mg": 2.6,
+    "magnesium_mg": 159,
+    "vitamin_c_mg": 10,
+    "vitamin_d_ug": 4.4,
+    "vitamin_b12_ug": 1.8
+   },
+   "portion": "1 big glass (a meal)",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Diabetic Oatmeal Breakfast Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 154,
+   "id": "chocolate-protein-shake",
+   "category": "drinks",
+   "name": "Chocolate Protein Shake (No Sugar)",
+   "serves": 1,
+   "kcal": 223,
+   "macros": {
+    "p": 33.9,
+    "c": 18.4,
+    "f": 3.6
+   },
+   "health": "Per serving: 223 kcal · 33.9 g protein · 18.4 g carbs (3.6 g sugar, 4 g fibre) · 3.6 g fat (1.8 g saturated) · 615 mg sodium · 564 mg potassium · 410 mg calcium · 2.2 mg iron · 134 mg magnesium · 10 mg vitamin C · 0.6 µg vitamin D · 1.8 µg vitamin B12. Recipe after Chocolate Protein Shake (No Sugar) in Protein Drinks for Diabetics (Linda Nelson), \"High-protein, no-sugar-added, chocolate smoothie\". Changed: Whey counted as USDA whey protein isolate (1 scoop = 30 g); check your own tub, brands differ. Low-fat (1%) cottage cheese instead of 2%. Nutrition: USDA SR28.",
+   "ingredients": [
+    "¼ cup unsweetened almond milk (60 g)",
+    "½ cup low-fat cottage cheese (115 g)",
+    "2 tbsp cocoa powder (11 g)",
+    "1 scoop whey protein powder (30 g)",
+    "1 cup crushed ice",
+    "Stevia to taste (optional, no sugar)"
+   ],
+   "method": "1. Blend the almond milk, cottage cheese and cocoa first.\n2. Add the whey and the ice and blend again. Taste and sweeten if needed.",
+   "nutrition": {
+    "kcal": 223,
+    "protein_g": 33.9,
+    "carbs_g": 18.4,
+    "fat_g": 3.6,
+    "sat_fat_g": 1.8,
+    "fiber_g": 4.0,
+    "sugar_g": 3.6,
+    "sodium_mg": 615,
+    "potassium_mg": 564,
+    "cholesterol_mg": 8,
+    "calcium_mg": 410,
+    "iron_mg": 2.2,
+    "magnesium_mg": 134,
+    "vitamin_c_mg": 10,
+    "vitamin_d_ug": 0.6,
+    "vitamin_b12_ug": 1.8
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"High-protein, no-sugar-added, chocolate smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 155,
+   "id": "mixed-berry-recovery",
+   "category": "drinks",
+   "name": "Mixed Berry Recovery Shake",
+   "serves": 2,
+   "kcal": 143,
+   "macros": {
+    "p": 18.1,
+    "c": 17.2,
+    "f": 0.7
+   },
+   "health": "Per serving: 143 kcal · 18.1 g protein · 17.2 g carbs (5.2 g sugar, 2.7 g fibre) · 0.7 g fat (0.2 g saturated) · 112 mg sodium · 357 mg potassium · 221 mg calcium · 0.7 mg iron · 80 mg magnesium · 34 mg vitamin C · 0 µg vitamin D · 1 µg vitamin B12. Recipe after Mixed Berry Recovery Shake in Protein Drinks for Diabetics (Linda Nelson), \"Mixed Berry Protein Smoothie\". Changed: Whipped cream topping and Crystal Light drops left out (sugar, saturated fat, US product). Whey counted as USDA whey protein isolate (1 scoop = 30 g); check your own tub, brands differ. Frozen mixed berries counted as equal parts strawberries, blueberries and raspberries. Best right after the gym. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup very cold water",
+    "1 cup frozen mixed berries (150 g)",
+    "2 ice cubes",
+    "2 scoops whey protein powder (60 g)"
+   ],
+   "method": "1. Blend the water, berries and ice until slushy.\n2. Add the whey and blend again. Drink one glass now; the other keeps in the freezer.",
+   "nutrition": {
+    "kcal": 143,
+    "protein_g": 18.1,
+    "carbs_g": 17.2,
+    "fat_g": 0.7,
+    "sat_fat_g": 0.2,
+    "fiber_g": 2.7,
+    "sugar_g": 5.2,
+    "sodium_mg": 112,
+    "potassium_mg": 357,
+    "cholesterol_mg": 4,
+    "calcium_mg": 221,
+    "iron_mg": 0.7,
+    "magnesium_mg": 80,
+    "vitamin_c_mg": 34,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 1.0
+   },
+   "portion": "1 glass",
+   "time": "5 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Mixed Berry Protein Smoothie\""
+   },
+   "alcohol": null
+  },
+  {
+   "no": 156,
+   "id": "chocolate-chia-smoothie",
+   "category": "drinks",
+   "name": "Chocolate Chia Smoothie",
+   "serves": 2,
+   "kcal": 207,
+   "macros": {
+    "p": 8.6,
+    "c": 32.4,
+    "f": 7.4
+   },
+   "health": "Per serving: 207 kcal · 8.6 g protein · 32.4 g carbs (11.4 g sugar, 9.7 g fibre) · 7.4 g fat (0.9 g saturated) · 185 mg sodium · 689 mg potassium · 575 mg calcium · 2.9 mg iron · 130 mg magnesium · 8 mg vitamin C · 2.4 µg vitamin D · 0 µg vitamin B12. Recipe after Chocolate Chia Smoothie in Protein Drinks for Diabetics (Linda Nelson), \"Diabetes-Friendly Chocolate Chia Smoothie Recipe\". Changed: Peanut butter powder counted as USDA defatted peanut flour. No powder? Use 1 tbsp peanut butter. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Chia layer: ½ cup unsweetened almond milk (120 g)",
+    "2 tbsp chia seeds (24 g)",
+    "½ tsp cinnamon",
+    "Smoothie: 1½ frozen bananas, in chunks (175 g)",
+    "1½ cups unsweetened almond milk (360 g)",
+    "2 tbsp cocoa powder (11 g)",
+    "2 tbsp peanut butter powder (12 g)"
+   ],
+   "method": "1. Whisk the almond milk, chia and cinnamon and leave at least 10 minutes to thicken.\n2. Blend the banana, almond milk, cocoa and peanut powder until smooth.\n3. Spoon the chia pudding into 2 glasses and pour the smoothie on top.",
+   "nutrition": {
+    "kcal": 207,
+    "protein_g": 8.6,
+    "carbs_g": 32.4,
+    "fat_g": 7.4,
+    "sat_fat_g": 0.9,
+    "fiber_g": 9.7,
+    "sugar_g": 11.4,
+    "sodium_mg": 185,
+    "potassium_mg": 689,
+    "cholesterol_mg": 0,
+    "calcium_mg": 575,
+    "iron_mg": 2.9,
+    "magnesium_mg": 130,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 2.4,
+    "vitamin_b12_ug": 0.0
+   },
+   "portion": "1 glass",
+   "time": "15 min",
+   "source": {
+    "book": "Protein Drinks for Diabetics (Linda Nelson)",
+    "page": "\"Diabetes-Friendly Chocolate Chia Smoothie Recipe\""
+   },
+   "alcohol": null
   }
  ]
 }

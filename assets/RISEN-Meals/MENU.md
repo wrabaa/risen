@@ -1,8 +1,8 @@
 # RISEN Meals — the menu
 
-Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
+Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**132 recipes · 132 with a picture · target about 28 per category (~200).**
+**153 recipes · 153 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | Salads & Soups | 25 | 25 | 28 |
 | Snacks | 17 | 17 | 28 |
 | Desserts | 7 | 7 | 28 |
-| Drinks | 6 | 6 | 28 |
+| Drinks | 27 | 27 | 28 |
 
 ## Books used
 
@@ -24,6 +24,8 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 - Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
 - Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
+- Book 9: The Big Book of Juicing (13 recipes)
+- Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
 
 ## Breakfast (15)
 
@@ -181,7 +183,7 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ✅ |
 | 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ✅ |
 
-## Drinks (6)
+## Drinks (27)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -191,3 +193,24 @@ Built 07 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 39 | Mango Pineapple Smoothie | 104 | 1.8 / 21.2 / 2.0 | 3 | ✅ |
 | 40 | Beet & Strawberry Yogurt Smoothie | 248 | 8.8 / 43.4 / 4.7 | 3 | ✅ |
 | 105 | Limoonada (Blender Lemonade) | 20 | 0.3 / 5.8 / 0.1 | 6 | ✅ |
+| 136 | Melon Berry Yogurt Smoothie | 175 | 8.4 / 32.5 / 2.5 | 9 | ✅ |
+| 137 | Cinnamon Apple Smoothie | 181 | 3.6 / 41.0 / 2.2 | 9 | ✅ |
+| 138 | Watermelon Yogurt Smoothie | 140 | 12.7 / 18.7 / 2.5 | 9 | ✅ |
+| 139 | Pomegranate & Strawberry Smoothie | 108 | 1.6 / 26.2 / 0.7 | 9 | ✅ |
+| 140 | Breakfast Green Smoothie | 325 | 5.7 / 59.1 / 11.6 | 9 | ✅ |
+| 141 | Parsley Apple Smoothie | 135 | 3.5 / 32.5 / 1.1 | 9 | ✅ |
+| 142 | Mint & Pear Fresh | 108 | 1.0 / 28.6 / 0.3 | 9 | ✅ |
+| 143 | Strawberry Basil Smoothie | 55 | 1.7 / 12.9 / 0.6 | 9 | ✅ |
+| 144 | Melon & Mint Refresher | 94 | 2.2 / 23.2 / 0.5 | 9 | ✅ |
+| 145 | Green Clean (Cucumber, Mint & Lemon) | 46 | 2.4 / 11.1 / 0.4 | 9 | ✅ |
+| 146 | Lettuce Sleep (Evening Green Juice) | 93 | 2.8 / 21.1 / 0.7 | 9 | ✅ |
+| 147 | Carrot Gold (Carrot, Apple & Ginger) | 111 | 2.3 / 25.6 / 0.6 | 9 | ✅ |
+| 148 | Gazpacho (Savory Tomato Drink) | 59 | 2.6 / 12.3 / 0.6 | 9 | ✅ |
+| 149 | Berry Cinnamon Protein Shake | 179 | 14.2 / 28.6 / 2.0 | 10 | ✅ |
+| 150 | Peanut Butter Banana Protein Shake | 253 | 17.6 / 25.2 / 10.4 | 10 | ✅ |
+| 151 | Daily Shake (Yogurt, Seeds & Blueberries) | 259 | 17.2 / 19.1 / 13.8 | 10 | ✅ |
+| 152 | Strawberry Yogurt Protein Shake | 125 | 15.3 / 10.0 / 2.7 | 10 | ✅ |
+| 153 | Oatmeal Breakfast Shake | 424 | 20.4 / 75.4 / 6.3 | 10 | ✅ |
+| 154 | Chocolate Protein Shake (No Sugar) | 223 | 33.9 / 18.4 / 3.6 | 10 | ✅ |
+| 155 | Mixed Berry Recovery Shake | 143 | 18.1 / 17.2 / 0.7 | 10 | ✅ |
+| 156 | Chocolate Chia Smoothie | 207 | 8.6 / 32.4 / 7.4 | 10 | ✅ |
