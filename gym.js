@@ -29,6 +29,7 @@ const Gym = (() => {
     up: '<svg class="icon" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',
     down: '<svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
     bar: '<svg class="icon" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+    plus: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   };
   let curDay = null, curEx = null;            // which day / exercise is open (levels 2 and 3)
   let lastDay = dayKey(new Date());
@@ -208,7 +209,7 @@ const Gym = (() => {
   function clearThumbs() { for (const id of [...thumbs.keys()]) dropThumb(id); }
   async function loadThumbs() {
     const els = [...document.querySelectorAll('#gymPageBody [data-xph]')];
-    for (const el of els) { const id = el.dataset.xph; if (thumbs.has(id)) continue; const p = await RisenDB.getPhoto(id);
+    for (const el of els) { const id = el.dataset.xph; if (thumbs.has(id)) continue; const p = el.classList.contains('dayoffm') ? null : await RisenDB.getPhoto(id);      // Day Off: his own pictures are in the shuffle (media.js `dayOff()`, `2026-12-08.1`)
       if (p) { thumbs.set(id, URL.createObjectURL(p.blob)); thumbKind.set(id, p.type); continue; }
       const b = (await ExMedia.still(id)) || (await ExMedia.get(id));      // no photo of his own: the built-in STILL (.115: light, so the list opens fast), else the built-in picture / clip from assets/exercises/
       thumbs.set(id, b ? b.url : null); if (b) { thumbKind.set(id, b.type); thumbBuiltIn.add(id); thumbSig.set(id, await ExMedia.sigOf(id)); } }
@@ -263,8 +264,16 @@ const Gym = (() => {
       else if (skippedIds(today).has(w.id)) h += `<div class="card" style="margin-bottom:14px"><div class="wrow"><div><div class="t">Skipped today</div><div class="s">${esc(S.sessions.find(x => x.date === dayKey(today) && x.skipped && x.workoutId === w.id).reason)}</div></div><span class="status">SKIPPED</span></div></div><button class="textbtn" data-act="undoskip" data-sid="${sOf(1) ? sOf(1).id : ''}" style="margin:-8px 0 14px">Undo skip</button>`;
     }
     if (n && onlyDayOff(w)) {                         // Day Off: the day page IS the picture / clip (his own first, else assets/exercises/day-off.*), vertical, nothing to open or fill in; swipe right = back like any day
-      h += `<div class="dayoff"><div class="dayoffm" data-xph="${esc(list[0].exerciseId)}">${DAYOFF_PH}</div><button class="dayoff-del" data-del="0" aria-label="Delete">${I.trash}</button></div>`;
-      $('gymPageBody').innerHTML = h; loadThumbs(); return;
+      h += `<div class="dayoff"><div class="dayoffm" data-xph="${esc(list[0].exerciseId)}">${DAYOFF_PH}</div><label class="dayoff-add" aria-label="Add my own picture or video">${I.plus}<input type="file" accept="image/*,video/mp4,video/quicktime" multiple hidden data-noswipe></label><button class="dayoff-del" data-del="0" aria-label="Delete">${I.trash}</button></div>`;
+      $('gymPageBody').innerHTML = h; loadThumbs();
+      // `2026-12-08.1` the small + : his own pictures / clips from the iPhone join the Day Off shuffle (the one just added shows now)
+      document.querySelector('#gymPageBody .dayoff-add input').onchange = async e => {
+        const fs = e.target.files; if (!fs || !fs.length) return;
+        try { await ExMedia.addDayOff(fs); toast(fs.length > 1 ? fs.length + ' added to Day Off' : 'Added to Day Off'); }
+        catch (err) { toast(err.message || 'Could not read that photo'); }
+        dropThumb(list[0].exerciseId); renderDay();
+      };
+      return;
     }
     h += `<div class="gstack">${list.map((it, i) => {
       const x = exInfo(it.exerciseId);
