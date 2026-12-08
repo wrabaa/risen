@@ -358,7 +358,7 @@ const Gym = (() => {
       <div class="targets" style="margin-top:0">${['sets', 'kg', 'reps'].map(f => `<label>${f.toUpperCase()}<input class="num" data-t="${f}" inputmode="${f === 'kg' ? 'decimal' : 'numeric'}" value="${esc(fmtN(it[f]))}" placeholder="0"></label>`).join('')}</div>`}
       <div class="last" id="exLast" style="margin-top:12px"></div>
       <div class="label">Notes</div><textarea class="field" id="exNotes" rows="2" maxlength="300" placeholder="Seat, machine, settings…">${esc(x.notes || '')}</textarea>
-      ${x.custom ? `<div class="label">Muscle group</div><div class="chips" style="margin-top:0" id="exMuscle">${LIBRARY.groups.map(g => `<button type="button" data-xm="${g}" aria-pressed="${x.muscle === g}">${g}</button>`).join('')}</div>` : ''}`;
+      ${x.custom ? `<div class="label">Muscle group</div><div class="chips" style="margin-top:0" id="exMuscle">${LIBRARY.groups.map(g => `<button type="button" data-xm="${g}" aria-pressed="${x.muscle === g}">${g === 'Rest' ? 'Mine' : g}</button>`).join('')}</div>` : ''}`;
     PhotoSlot.mount($('exPhoto'), it.exerciseId, { editable: true, video: true, anySize: !!exInfo(it.exerciseId).custom, swap: true, builtIn: () => ExMedia.get(it.exerciseId), still: () => ExMedia.still(it.exerciseId) });
     const idx = curEx;
     RisenDB.historyOf(it.exerciseId).then(hs => {
@@ -685,7 +685,7 @@ const Gym = (() => {
         const name = $('cxName').value.trim(); if (!name) return $('cxName').focus();
         const m = $('gymSheetBody').querySelector('[data-mchip][aria-pressed="true"]'), f = $('cxFile').files[0];
         let r = null; if (f) { try { r = await PhotoSlot.prepare(f, { video: true, anySize: true }); } catch (err) { return toast(err.message || 'Could not read that photo'); } }
-        // `2026-12-08.2` a photo / video and no group = "Picture only" (group Rest): no sets or reps, the day shows it big like Day Off
+        // `2026-12-08.2` a photo / video and no group = "Mine" (group Rest; was "Picture only" until .6; its picture stays out of the backup, db.js): no sets or reps, the day shows it big like Day Off
         const ex = await RisenDB.saveExercise({ name, muscle: m ? m.dataset.mchip : (r ? 'Rest' : 'Custom'), notes: $('cxNotes').value.trim(), custom: true });
         if (r) await RisenDB.setPhoto(ex.id, r.blob, r.width, r.height);
         S.exercises.push(ex); closeSheet(); return pick(ex.id);
@@ -806,7 +806,7 @@ const Gym = (() => {
       openSheet(`<h2>Custom exercise</h2><p>For a machine or move that isn't in the list.</p>
         <input class="field" id="cxName" type="text" maxlength="40" placeholder="Name" value="${esc($('libSearch').value.trim())}" autocapitalize="sentences">
         <label class="pslot-own cxfile"><span id="cxFileTxt">+ Photo or video (optional)</span><input id="cxFile" type="file" accept="image/*,video/mp4,video/quicktime" hidden></label>
-        <div class="chips" style="margin-top:14px">${LIBRARY.groups.map(g => `<button type="button" data-mchip="${g}" aria-pressed="false">${g === 'Rest' ? 'Picture only' : g}</button>`).join('')}</div>
+        <div class="chips" style="margin-top:14px">${LIBRARY.groups.map(g => `<button type="button" data-mchip="${g}" aria-pressed="false">${g === 'Rest' ? 'Mine' : g}</button>`).join('')}</div>
         <textarea class="field" id="cxNotes" rows="2" maxlength="300" placeholder="Notes: machine, seat setting…"></textarea>
         <button class="primary" data-sheet="custom">SAVE</button><button class="textbtn" data-sheet="cancel">Cancel</button>`);
       $('cxFile').onchange = () => { const f = $('cxFile').files[0]; $('cxFileTxt').textContent = f ? '✓ ' + (f.type.startsWith('video/') ? 'Video' : 'Photo') + ' chosen' : '+ Photo or video (optional)'; };

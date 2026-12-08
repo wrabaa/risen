@@ -374,7 +374,10 @@ const RisenDB = (() => {
       parts.push((i ? ',' : '') + JSON.stringify(s) + ':[');
       if (s === 'photos') {
         let n = 0;
+        // `2026-12-08.6` the picture / video of his own "Mine" items (custom, group Rest: Day Off kind of things) stays on this phone only, never in the backup
+        const mine = new Set((await all('exercises')).filter(x => x.custom && x.muscle === 'Rest').map(x => x.id));
         for (const key of await photoKeys()) {
+          if (mine.has(key)) continue;
           const p = await get('photos', key); if (!p) continue;
           parts.push(new Blob([(n++ ? ',' : '') + JSON.stringify({ ...p, data: toB64(p.data) })]));   // each photo becomes its own piece
         }
