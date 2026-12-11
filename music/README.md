@@ -1,6 +1,6 @@
 # RISEN · gym songs
 
-Drop your own songs here (Suno, mp3 / m4a / wav) and they appear in RISEN's **Music** card with a ☁ mark.
+Drop your own songs here (Suno: mp3 best; also m4a, wav, aac, flac, mp4) and they appear in RISEN's **Music** card with a ☁ mark.
 
 **How:** on github.com open this folder → **Add file → Upload files** → drag the songs → **Commit changes**.
 About 1–2 minutes later: open RISEN (or pull down to refresh on Home) and the songs are in the list.

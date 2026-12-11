@@ -12,7 +12,7 @@ const Music=(()=>{
   // (api.github.com, asked at most every 10 minutes, kept in localStorage for offline) tells which exist; they STREAM from the site when online and can
   // be SAVED one by one (or all) for offline in Cache Storage (`cfg.repo.cache`, keyed by url + git sha, so a replaced file is fetched again). Offline,
   // only saved ones are in the list. Songs added from the phone are unchanged. A song deleted on GitHub disappears here (and its saved copy too).
-  const AUD=/\.(mp3|m4a|aac|wav|ogg|flac)$/i, TEN=10*60*1000;
+  const AUD=/\.(mp3|m4a|aac|wav|ogg|flac|mp4)$/i, TEN=10*60*1000;
   let phone=[], repo=[], saved=new Set(), saving=new Set(), repoAt=0, repoBusy=null;
   const R=()=>cfg.repo||null, online=()=>navigator.onLine!==false;
   const rKey=s=>new URL(s.url+'?sha='+s.sha,location.href).href;
