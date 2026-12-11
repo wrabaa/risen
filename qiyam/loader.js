@@ -35,9 +35,13 @@
     hideWithLabel(document.getElementById('langSeg'));
     const bk = document.getElementById('bkExport'); if (bk) { const box = bk.closest('.bkbtns'); hideWithLabel(box); if (box && box.previousElementSibling) { box.previousElementSibling.classList.add('rq-off'); const l = box.previousElementSibling.previousElementSibling; if (l && l.classList.contains('label')) l.classList.add('rq-off'); } }
     // run the code in order; after RISEN's db.js, rename the three keys that RISEN's own Home also uses
+    // `2026-12-11.2` and QIYAM's MUSIC card (its own player, music.js from /noor/) sees only its own songs: they are kept in RISEN's song stores with kind:'qiyam'
     const SHIM = `(()=>{const M={homeOrder:'qHomeOrder',homeCollapsed:'qHomeCollapsed',lang:'qLang'},g=RisenDB.getSettings,s=RisenDB.setSetting;
       RisenDB.getSettings=async()=>{const o=await g(),r={...o};for(const[k,q] of Object.entries(M)){delete r[k];delete r[q];if(q in o) r[k]=o[q];}return r;};
-      RisenDB.setSetting=(k,v)=>s(M[k]||k,v);})();`;
+      RisenDB.setSetting=(k,v)=>s(M[k]||k,v);
+      const sg=RisenDB.songs,ad=RisenDB.addSong;
+      RisenDB.songs=async()=>(await sg()).filter(x=>x.kind==='qiyam');
+      RisenDB.addSong=(m,b)=>ad(Object.assign({},m,{kind:'qiyam'}),b);})();`;
     files.forEach((f, i) => {
       const el = document.createElement('script');
       el.textContent = code[i] + (f === '../db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;

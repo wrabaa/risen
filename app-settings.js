@@ -140,6 +140,7 @@ if('serviceWorker' in navigator){
   function quietNow(){
     if(!intro.classList.contains('hidden')) return true;
     if(typeof Music!=='undefined'&&Music.state().playing) return false;      // `2026-12-06.12` never cut the music on the lock screen
+    try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.musicPlaying&&f.contentWindow.musicPlaying()) return false; }catch(e){}      // `2026-12-11.2` nor QIYAM's music
     if(app.classList.contains('resting')) return false;                      // nor a running rest timer
     if($('view-home').hidden) return false;
     if(document.querySelector('.subpage.open,#settings.open,.sheet-wrap:not([hidden]),.pviewer.open')) return false;

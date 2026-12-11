@@ -14,7 +14,7 @@ const Music=(()=>{
   }
   async function load(){
     if(loading) return; loading=true;
-    try{ list=(await RisenDB.songs()).sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ list=[]; }
+    try{ list=(await RisenDB.songs()).filter(s=>s.kind!=='qiyam').sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ list=[]; }
     ready=true; loading=false; if(!cur()){ order=[]; idx=-1; } emit();
   }
   async function start(){                                      // load the song at `idx` into the player and play it
@@ -133,6 +133,10 @@ const Music=(()=>{
     order=[]; idx=-1; await load(); emit();
   }
   audio.addEventListener('play',emit); audio.addEventListener('pause',emit);
+  // `2026-12-11.2` two players, two kinds of music (Siza): the gym songs here, QIYAM's own songs in the Deen page (qiyam/, a frame). Their songs never mix
+  // (QIYAM's carry kind:'qiyam', skipped by load() above) and only ONE plays at a time: each pauses the other when it starts.
+  window.musicPause=()=>{ if(!audio.paused) audio.pause(); };
+  audio.addEventListener('play',()=>{ try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.musicPause) f.contentWindow.musicPause(); }catch(e){} });
   audio.addEventListener('ended',()=>next());
   audio.addEventListener('timeupdate',()=>tickSubs.forEach(f=>{ try{f();}catch(e){} }));
   return {
