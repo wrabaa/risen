@@ -32,7 +32,7 @@
       deenFrame.addEventListener('load',()=>{ try{ const d=deenFrame.contentDocument;        // `2026-12-06.13` its focus changes reach the page (tab bar steps aside, no jump back while typing)
         for(const ev of ['focusin','focusout']) d.addEventListener(ev,()=>document.dispatchEvent(new Event(ev))); }catch(e){} });
       $('view-deen').appendChild(deenFrame); }
-    else { try{ const w=deenFrame.contentWindow; if(w.rqShuffle) w.rqShuffle(); }catch(e){} }   // `2026-12-11.1` a new background at every tap
+    else { try{ const w=deenFrame.contentWindow; if(w.rqShuffle) w.rqShuffle(); if(w.rqCheck) w.rqCheck(); }catch(e){} }   // `2026-12-11.1` a new background at every tap; `.3` and a look for a new QIYAM
     show('deen');
   }
   if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
@@ -166,6 +166,7 @@
       const jobs=[];
       if(window.RepoNow) jobs.push(window.RepoNow());
       if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(r=>r&&r.update()));
+      try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.rqCheck) jobs.push(f.contentWindow.rqCheck()); }catch(e){}      // `2026-12-11.3` a new QIYAM for the Deen page too
       await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,12000))]);
       if(typeof Meals!=='undefined') await Meals.tryPrep();
       if(!$('view-home').hidden) drawHome();

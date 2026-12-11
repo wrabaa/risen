@@ -47,6 +47,24 @@
       el.textContent = code[i] + (f === '../db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;
       document.body.appendChild(el);
     });
+    // `2026-12-11.3` NEW QIYAM RELEASES (Siza: the red months and the Music card never showed). This page is made once and kept while RISEN is open
+    // (days on an iPhone), and a QIYAM-only release does not change RISEN's own number, so nothing ever reloaded it. Now it looks at /noor/version.js
+    // at every tap on the crescent, every return to the app, every pull to refresh in RISEN and every 10 minutes; a newer number = this page reloads
+    // itself (never while a QIYAM song plays, a sheet is open or the cards are being arranged: then at the next look).
+    const RUN = self.QIYAM_VERSION;
+    window.rqCheck = async () => {
+      try {
+        const t = await fetch(NOOR + 'version.js?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '');
+        const v = (t.match(/QIYAM_VERSION\s*=\s*'([^']+)'/) || [])[1];
+        if (!v || !RUN || v === RUN) return false;
+        const busy = (window.musicPlaying && window.musicPlaying()) || document.querySelector('.sheet-wrap:not([hidden])') || (document.getElementById('arrBar') && !document.getElementById('arrBar').hidden);
+        if (busy) return false;
+        location.reload(); return true;
+      } catch (_) { return false; }
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) rqCheck(); });
+    setInterval(() => rqCheck(), 10 * 60 * 1000);
+    setTimeout(() => rqCheck(), 4000);
     const back = () => { try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (_) {} location.href = '../me.html'; };
     if (!EMBED) document.getElementById('rqBack').onclick = back;
     if (EMBED) return;                     // the rest = RISEN's menu for the page opened on its own
