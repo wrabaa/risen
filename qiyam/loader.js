@@ -13,6 +13,7 @@
   // `2026-12-11.4` right after a new QIYAM was found (rqCheck below), every file is fetched FRESH (`?fresh=1`: sw.js then waits for the internet instead of
   // falling back to its kept copy after 3 s), so new and old QIYAM files are never mixed (that broke the card drag on Siza's iPhone)
   let FRESH = false; try { FRESH = sessionStorage.getItem('rq.fresh') === '1'; sessionStorage.removeItem('rq.fresh'); } catch (_) {}
+  if (FRESH) document.querySelectorAll('link[href^="/noor/"]').forEach(l => { l.href = l.getAttribute('href') + '?fresh=1'; });      // QIYAM's shared stylesheet too
   const get = u => fetch(FRESH && u.startsWith(NOOR) ? u + '?fresh=1' : u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
   try {
     const doc = new DOMParser().parseFromString(await get(NOOR + 'index.html'), 'text/html');
