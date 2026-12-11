@@ -3,7 +3,7 @@
 const Music=(()=>{
   const MAX=30*1024*1024, EXT=/\.(mp3|m4a|aac|wav|ogg|flac|mp4)$/i;
   const audio=new Audio(); audio.preload='auto';
-  let list=[], order=[], idx=-1, url=null, ready=false, loading=false, startSeq=0, pre=null, cfg={shuffle:()=>true,setShuffle:()=>{}};
+  let list=[], order=[], idx=-1, url=null, ready=false, loading=false, startSeq=0, pre=null, cfg={shuffle:()=>true,setShuffle:()=>{},repeat:()=>false,setRepeat:()=>{}};
   const subs=[], tickSubs=[];
   const emit=()=>subs.forEach(f=>{ try{f();}catch(e){} });
   const cur=()=>list.find(s=>s.id===order[idx])||null;
@@ -109,6 +109,23 @@ const Music=(()=>{
     idx=ni; return start();
   }
   function prev(){ if(!list.length) return; if(audio.currentTime>3&&cur()){ audio.currentTime=0; return; } if(!order.length||idx<0) build(); else idx=(idx-1+order.length)%order.length; return start(); }
+  // `2026-12-11` (Siza) REPEAT ONE: the same song again and again until it is turned off; off = the whole list plays on (shuffled or in order)
+  function setRepeat(on){ cfg.setRepeat(on); emit(); }
+  function back(){ if(!list.length) return; if(!order.length||idx<0) build(); else idx=(idx-1+order.length)%order.length; return start(); }      // always the song before (the ⏮ button restarts a song first)
+  // SWIPE THE COVER (Siza): on the open Music card, drag the cover / song name left = next song, right = the song before. The card's buttons stay as they are.
+  function swipe(root){
+    let s=null;
+    root.addEventListener('pointerdown',e=>{ const h=e.target.closest('.tile.music:not(.min) .mhead'); if(!h||!list.length) return; s={h,x:e.clientX,y:e.clientY,id:e.pointerId,on:false}; });
+    root.addEventListener('pointermove',e=>{
+      if(!s||e.pointerId!==s.id) return; const dx=e.clientX-s.x, dy=e.clientY-s.y;
+      if(!s.on){ if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){ s=null; return; } if(Math.abs(dx)<=10) return; s.on=true; try{ s.h.setPointerCapture(s.id); }catch(_){} }
+      s.h.style.transition='none'; s.h.style.transform='translateX('+dx+'px)'; s.h.style.opacity=String(Math.max(.35,1-Math.abs(dx)/320));
+    });
+    const end=e=>{ if(!s||e.pointerId!==s.id) return; const t=s; s=null; if(!t.on) return; const dx=e.clientX-t.x;
+      t.h.style.transition='transform .25s ease,opacity .25s ease'; t.h.style.transform=''; t.h.style.opacity='';
+      if(e.type==='pointerup'&&Math.abs(dx)>60) (dx<0?next:back)(); };
+    root.addEventListener('pointerup',end); root.addEventListener('pointercancel',end);
+  }
   function setShuffle(on){ cfg.setShuffle(on); const c=cur(); if(c){ build(c.id); dropPre(); prefetch(); } emit(); }
   async function add(files){
     let added=0, skipped=0, failed=0;
@@ -137,11 +154,11 @@ const Music=(()=>{
   // (QIYAM's carry kind:'qiyam', skipped by load() above) and only ONE plays at a time: each pauses the other when it starts.
   window.musicPause=()=>{ if(!audio.paused) audio.pause(); };
   audio.addEventListener('play',()=>{ try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.musicPause) f.contentWindow.musicPause(); }catch(e){} });
-  audio.addEventListener('ended',()=>next());
+  audio.addEventListener('ended',()=>{ if(cfg.repeat()&&cur()){ audio.currentTime=0; audio.play().catch(()=>{}); } else next(); });
   audio.addEventListener('timeupdate',()=>tickSubs.forEach(f=>{ try{f();}catch(e){} }));
   return {
-    init(c){ cfg=c; }, load, reset, toggle, next, prev, setShuffle, add, remove, removeAll,
+    init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
+    state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
 })();

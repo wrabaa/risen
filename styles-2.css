@@ -470,6 +470,8 @@
 .mbtn .icon{width:22px;height:22px}
 .mbtn:active{background:var(--line)}
 .mbtn.sh{color:var(--muted)}.mbtn.sh.on{color:var(--volt);border-color:var(--volt)}
+.mbtn.rp{color:var(--muted)}.mbtn.rp.on{color:var(--volt);border-color:var(--volt)}      /* `2026-12-11.6` repeat one */
+.tile.music .mhead{touch-action:pan-y;will-change:transform}                                /* the cover swipes sideways */
 .mbtn.big{width:64px;height:64px;background:var(--volt);border-color:var(--volt);color:var(--bg)}
 .mbtn.big .icon{width:28px;height:28px}
 .mbtn.big:active{background:var(--volt-press)}
