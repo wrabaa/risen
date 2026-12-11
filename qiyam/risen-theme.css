@@ -21,3 +21,5 @@ body{padding-bottom:var(--tabspace)}
 /* `2026-12-06.4` inside RISEN (frame): QIYAM's moon stays, room under the content for RISEN's floating menu (the frame has no safe-area inset of its own) */
 .rq-embed .tbar .nmark{display:block}
 .rq-embed body{padding-bottom:calc(var(--tabspace) + 40px)}
+/* `2026-12-11.1` (Siza): a black & white picture behind the page (picked in loader.js), darkened more towards the bottom so the cards stay easy to read */
+#app{background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,.5) 40%,rgba(11,11,11,.82) 100%),var(--rq-bg,none) center top/cover no-repeat,var(--bg)}

@@ -17,6 +17,16 @@
     doc.querySelectorAll('script').forEach(s => s.remove());
     const files = srcs.map(s => s === 'db.js' ? '../db.js' : NOOR + s);
     const code = await Promise.all(files.map(get));
+    // `2026-12-11.1` (Siza): black & white backgrounds, a different one each time the page opens (and each tap on the crescent, from app-nav.js).
+    // To keep only some of them: delete their numbers here (and their lines in ASSETS in ../sw.js).
+    const BGS = [1, 2, 3, 4].map(n => `../assets/qiyam/bg-${n}.jpg`);
+    window.rqShuffle = () => {
+      let last = -1; try { const v = localStorage.getItem('rq.bg'); if (v != null) last = +v; } catch (_) {}
+      let n; do n = Math.floor(Math.random() * BGS.length); while (BGS.length > 1 && n === last);
+      try { localStorage.setItem('rq.bg', n); } catch (_) {}
+      document.documentElement.style.setProperty('--rq-bg', `url("${BGS[n]}")`);
+    };
+    rqShuffle();
     // the page: QIYAM's markup, RISEN's top bar touches
     document.body.innerHTML = doc.body.innerHTML;
     const tbar = document.getElementById('tbar');

@@ -32,6 +32,7 @@
       deenFrame.addEventListener('load',()=>{ try{ const d=deenFrame.contentDocument;        // `2026-12-06.13` its focus changes reach the page (tab bar steps aside, no jump back while typing)
         for(const ev of ['focusin','focusout']) d.addEventListener(ev,()=>document.dispatchEvent(new Event(ev))); }catch(e){} });
       $('view-deen').appendChild(deenFrame); }
+    else { try{ const w=deenFrame.contentWindow; if(w.rqShuffle) w.rqShuffle(); }catch(e){} }   // `2026-12-11.1` a new background at every tap
     show('deen');
   }
   if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
