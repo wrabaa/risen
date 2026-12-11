@@ -165,6 +165,7 @@
       if(!navigator.onLine) return false;
       const jobs=[];
       if(window.RepoNow) jobs.push(window.RepoNow());
+      if(typeof Music!=='undefined'&&Music.refreshRepo) jobs.push(Music.refreshRepo(true));          // `2026-12-11` new songs in the GitHub music folder
       if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(r=>r&&r.update()));
       try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.rqCheck) jobs.push(f.contentWindow.rqCheck()); }catch(e){}      // `2026-12-11.3` a new QIYAM for the Deen page too
       await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,12000))]);

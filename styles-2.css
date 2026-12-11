@@ -491,3 +491,8 @@
 #musicSheet .primary{margin-top:14px}
 .mudone2{width:100%;margin-top:10px}
 
+/* `2026-12-11` GitHub songs in the songs sheet: ⬇ save for offline, ✓ saved, SAVE ALL */
+.musave{flex:none;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;font:600 18px Inter,sans-serif}
+.musave .icon{width:20px;height:20px}
+.musave.on{color:var(--volt)}
+.musaveall{width:100%;margin:2px 0 6px}

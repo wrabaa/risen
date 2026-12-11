@@ -8,25 +8,70 @@ const Music=(()=>{
   const emit=()=>subs.forEach(f=>{ try{f();}catch(e){} });
   const cur=()=>list.find(s=>s.id===order[idx])||null;
   const shuffled=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  // ---- GITHUB SONGS (`2026-12-11`, Siza): songs he uploads himself to the repo's `music/` folder (his own Suno songs). GitHub's public file list
+  // (api.github.com, asked at most every 10 minutes, kept in localStorage for offline) tells which exist; they STREAM from the site when online and can
+  // be SAVED one by one (or all) for offline in Cache Storage (`cfg.repo.cache`, keyed by url + git sha, so a replaced file is fetched again). Offline,
+  // only saved ones are in the list. Songs added from the phone are unchanged. A song deleted on GitHub disappears here (and its saved copy too).
+  const AUD=/\.(mp3|m4a|aac|wav|ogg|flac)$/i, TEN=10*60*1000;
+  let phone=[], repo=[], saved=new Set(), saving=new Set(), repoAt=0, repoBusy=null;
+  const R=()=>cfg.repo||null, online=()=>navigator.onLine!==false;
+  const rKey=s=>new URL(s.url+'?sha='+s.sha,location.href).href;
+  const isSaved=s=>!!(s&&s.repo&&saved.has(rKey(s)));
+  const nice=n=>n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||'Song';
+  const toSongs=files=>files.filter(f=>f&&AUD.test(f.name||'')).map(f=>({id:'gh:'+f.name,name:nice(f.name),size:Number(f.size)||0,sha:String(f.sha||'p'+f.size),url:R().base+encodeURIComponent(f.name),repo:true,added:'~'+f.name}));
+  function keptList(){ try{ const j=JSON.parse(localStorage.getItem(R().key)||'null'); if(j&&Array.isArray(j.files)){ repoAt=j.at||0; return j.files; } }catch(e){} return []; }
+  async function readSaved(){ saved=new Set(); if(!R()||typeof caches==='undefined') return; try{ const c=await caches.open(R().cache); for(const k of await c.keys()) saved.add(k.url); }catch(e){} }
+  function merge(){                                            // the list = phone songs + GitHub songs (offline: only the saved ones)
+    const c=cur(), was=list.map(s=>s.id).join();
+    list=phone.concat(online()?repo:repo.filter(isSaved));
+    if(list.map(s=>s.id).join()!==was){ if(c&&list.some(s=>s.id===c.id)) build(c.id); else if(!c||!list.length){ order=[]; idx=-1; } else build(); dropPre(); }
+  }
+  async function refreshRepo(force){
+    if(!R()||!online()) return; if(!force&&Date.now()-repoAt<TEN) return; if(repoBusy) return repoBusy;
+    repoBusy=(async()=>{
+      let files=null;
+      try{ const r=await fetch(R().api+'?t='+Date.now(),{cache:'no-store',headers:{accept:'application/vnd.github+json'}}); if(r.ok){ const j=await r.json(); if(Array.isArray(j)) files=j.filter(f=>f.type==='file').map(f=>({name:f.name,sha:f.sha,size:f.size})); } else if(r.status===404) files=[]; }catch(e){}
+      if(!files){ try{ const r=await fetch(R().base+'list.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); if(j&&Array.isArray(j.files)) files=j.files; } }catch(e){} }      // backup list (GitHub's 60 asks an hour used up)
+      if(!files) return;
+      repoAt=Date.now(); try{ localStorage.setItem(R().key,JSON.stringify({at:repoAt,files})); }catch(e){}
+      repo=toSongs(files);
+      try{ const keep=new Set(repo.map(rKey)), c=await caches.open(R().cache); for(const k of await c.keys()) if(!keep.has(k.url)){ await c.delete(k); saved.delete(k.url); } }catch(e){}      // gone or replaced on GitHub: drop the old copy
+      merge(); emit();
+    })().finally(()=>{ repoBusy=null; });
+    return repoBusy;
+  }
+  async function repoBlob(s){ try{ const h=await (await caches.open(R().cache)).match(rKey(s)); return h?await h.blob():null; }catch(e){ return null; } }
+  async function save(id){
+    const s=repo.find(x=>x.id===id); if(!s||isSaved(s)||saving.has(id)||!online()) return false;
+    saving.add(id); emit(); let ok=false;
+    try{ const r=await fetch(s.url,{cache:'no-store'}); if(r.ok){ await (await caches.open(R().cache)).put(rKey(s),new Response(await r.blob(),{headers:{'content-type':r.headers.get('content-type')||'audio/mpeg'}})); saved.add(rKey(s)); ok=true; } }catch(e){}
+    saving.delete(id); emit(); return ok;
+  }
+  async function saveAll(){ let n=0; for(const s of repo.slice()) if(!isSaved(s)&&await save(s.id)) n++; return n; }
+  async function unsave(id){ const s=repo.find(x=>x.id===id); if(!s) return; try{ await (await caches.open(R().cache)).delete(rKey(s)); }catch(e){} saved.delete(rKey(s)); merge(); emit(); }
+  addEventListener('online',()=>{ merge(); emit(); refreshRepo(); }); addEventListener('offline',()=>{ merge(); emit(); });
   function build(firstId){                                    // the play order; the current song (or the one asked for) goes first
     const ids=list.map(s=>s.id), rest=ids.filter(i=>i!==firstId);
     order=firstId?[firstId].concat(cfg.shuffle()?shuffled(rest):rest):(cfg.shuffle()?shuffled(ids):ids); idx=order.length?0:-1;
   }
   async function load(){
     if(loading) return; loading=true;
-    try{ list=(await RisenDB.songs()).filter(s=>s.kind!=='qiyam').sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ list=[]; }
-    ready=true; loading=false; if(!cur()){ order=[]; idx=-1; } emit();
+    try{ phone=(await RisenDB.songs()).filter(s=>s.kind!=='qiyam').sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ phone=[]; }
+    if(R()){ repo=toSongs(keptList()); await readSaved(); }
+    list=[]; merge(); ready=true; loading=false; if(!cur()){ order=[]; idx=-1; } emit();
+    refreshRepo();
   }
   async function start(){                                      // load the song at `idx` into the player and play it
     const s=cur(); if(!s) return;
     const my=++startSeq;                                       // two quick taps: only the LAST one may start a song
-    let blob=null; try{ blob=await RisenDB.songBlob(s.id); }catch(e){}
+    if(s.repo&&!isSaved(s)){ if(online()) playUrl(s,s.url); else emit(); return; }        // a GitHub song not saved: streams straight away
+    let blob=null; try{ blob=s.repo?await repoBlob(s):await RisenDB.songBlob(s.id); }catch(e){}
     if(my!==startSeq) return;
-    if(!blob){ emit(); return; }
+    if(!blob){ if(s.repo&&online()) return playUrl(s,s.url); emit(); return; }
     playUrl(s,URL.createObjectURL(blob));
   }
   function playUrl(s,u){                                       // everything here runs at once (no waiting): the phone only lets a locked screen go on with the next song if play() is called straight away
-    if(url) URL.revokeObjectURL(url); url=u; audio.src=u; audio.play().catch(()=>{});
+    if(url&&url.startsWith('blob:')) URL.revokeObjectURL(url); url=u; audio.src=u; audio.play().catch(()=>{});
     media(s); emit(); prefetch(); loadArt(s,u);
   }
   // `2026-12-04.12` COVER ART: the picture saved INSIDE the song file (Mac Music app: Get Info → Artwork; MP3 = an ID3 "APIC" frame, M4A = a "covr" atom). Read after the song
@@ -74,21 +119,23 @@ const Music=(()=>{
   }
   async function loadArt(s,u){
     if(!s||covers.has(s.id)){ media(s); return; }
-    let art=null; try{ const blob=await (await fetch(u)).blob(); const c=await coverOf(blob); if(c) art=URL.createObjectURL(c); }catch(e){}
+    let art=null; try{ const blob=await (await fetch(u,u.startsWith('blob:')?{}:{headers:{Range:'bytes=0-1572863'}})).blob(); const c=await coverOf(blob); if(c) art=URL.createObjectURL(c); }catch(e){}
     covers.set(s.id,art); if(cur()&&cur().id===s.id){ media(s); emit(); }
   }
   const nextIdx=()=>order.length?(idx+1)%order.length:-1;
-  function dropPre(){ if(pre){ URL.revokeObjectURL(pre.url); pre=null; } }
+  function dropPre(){ if(pre){ if(pre.url.startsWith('blob:')) URL.revokeObjectURL(pre.url); pre=null; } }
   async function prefetch(){                                   // while a song plays, the NEXT one is already read from the database
     const ni=nextIdx(); if(ni<0) return; const id=order[ni];
     if(pre&&pre.id===id) return; dropPre();
-    let blob=null; try{ blob=await RisenDB.songBlob(id); }catch(e){}
+    const ns=list.find(x=>x.id===id);
+    if(ns&&ns.repo&&!isSaved(ns)){ if(online()) pre={id,url:ns.url}; return; }         // a streamed song: its address is all the next start needs
+    let blob=null; try{ blob=ns&&ns.repo?await repoBlob(ns):await RisenDB.songBlob(id); }catch(e){}
     const again=nextIdx(); if(!blob||again<0||order[again]!==id) return;           // the order changed meanwhile: forget it
     dropPre(); pre={id,url:URL.createObjectURL(blob)};
   }
   async function reset(){                                      // after "Reset all data": stop, forget the songs, read the (now empty) list
     startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
-    list=[]; order=[]; idx=-1; ready=false; await load();
+    phone=[]; list=[]; order=[]; idx=-1; ready=false; await load();
   }
   function media(s){                                           // the lock-screen / control-centre card (where the phone allows it)
     if(!('mediaSession' in navigator)) return;
@@ -137,6 +184,7 @@ const Music=(()=>{
     await load(); const c=cur(); build(c?c.id:undefined); if(!c) idx=-1; emit(); return {added,skipped,failed};
   }
   async function remove(id){
+    if(String(id).startsWith('gh:')){ await unsave(id); return; }                // a GitHub song: only its saved copy goes (delete the song itself on GitHub)
     const c=cur(), wasCur=c&&c.id===id;
     dropPre(); if(wasCur){ audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; } }
     await RisenDB.deleteSong(id); if(covers.get(id)) URL.revokeObjectURL(covers.get(id)); covers.delete(id); await load();
@@ -145,7 +193,7 @@ const Music=(()=>{
   }
   async function removeAll(){                                  // `2026-12-04.14` DELETE ALL SONGS (the Music sheet): stop, delete every song from this phone
     startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
-    for(const s of list.slice()){ try{ await RisenDB.deleteSong(s.id); }catch(e){} }
+    for(const s of phone.slice()){ try{ await RisenDB.deleteSong(s.id); }catch(e){} }
     for(const u of covers.values()) if(u) URL.revokeObjectURL(u); covers.clear();
     order=[]; idx=-1; await load(); emit();
   }
@@ -157,8 +205,8 @@ const Music=(()=>{
   audio.addEventListener('ended',()=>{ if(cfg.repeat()&&cur()){ audio.currentTime=0; audio.play().catch(()=>{}); } else next(); });
   audio.addEventListener('timeupdate',()=>tickSubs.forEach(f=>{ try{f();}catch(e){} }));
   return {
-    init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
+    init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, refreshRepo, save, saveAll, unsave, isSaved, saving:id=>saving.has(id), reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
+    state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
 })();

@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-11.6';
+const VERSION = '2026-12-11.7';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -197,6 +197,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (/\/music\//.test(new URL(req.url).pathname)) return;          // `2026-12-11` songs from the GitHub music folders: streamed by the player, saved for offline by music.js itself, never copied here
   if (req.url.startsWith(NOOR)) {                // QIYAM's files for the Deen page: newest when online, kept copy when offline
     const key = req.url.split(/[?#]/)[0];
     const kept = () => caches.open(NOOR_CACHE).then(c => c.match(key));
