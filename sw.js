@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-11.3';
+const VERSION = '2026-12-11.4';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -204,7 +204,7 @@ self.addEventListener('fetch', e => {
     // slow mountain internet: after 3 s use the kept copy (the download still finishes and is kept for next time)
     e.respondWith(new Promise(done => {
       let over = false; const finish = r => { if (!over) { over = true; done(r); } };
-      const t = setTimeout(() => kept().then(hit => hit && finish(hit)), 3000);
+      const t = /[?&]fresh=1/.test(req.url) ? 0 : setTimeout(() => kept().then(hit => hit && finish(hit)), 3000);      // `2026-12-11.4` ?fresh=1 (a new QIYAM was just found): wait for the internet, never mix old and new files
       net.then(r => { clearTimeout(t); finish(r); }).catch(() => { clearTimeout(t); kept().then(hit => finish(hit || Response.error())); });
     }));
     return;

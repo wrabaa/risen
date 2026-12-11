@@ -10,7 +10,10 @@
   if (EMBED) document.documentElement.classList.add('rq-embed');
   // QIYAM's own update code (its service worker + "reload when a new version takes over") must not run here: RISEN's releases made this page RESTART by itself
   try { const sw = navigator.serviceWorker; if (sw) { const add = sw.addEventListener.bind(sw); sw.addEventListener = (t, f, o) => { if (t !== 'controllerchange') add(t, f, o); }; sw.register = () => Promise.reject(new Error('RISEN runs QIYAM')); } } catch (_) {}
-  const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
+  // `2026-12-11.4` right after a new QIYAM was found (rqCheck below), every file is fetched FRESH (`?fresh=1`: sw.js then waits for the internet instead of
+  // falling back to its kept copy after 3 s), so new and old QIYAM files are never mixed (that broke the card drag on Siza's iPhone)
+  let FRESH = false; try { FRESH = sessionStorage.getItem('rq.fresh') === '1'; sessionStorage.removeItem('rq.fresh'); } catch (_) {}
+  const get = u => fetch(FRESH && u.startsWith(NOOR) ? u + '?fresh=1' : u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
   try {
     const doc = new DOMParser().parseFromString(await get(NOOR + 'index.html'), 'text/html');
     const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
@@ -59,6 +62,7 @@
         if (!v || !RUN || v === RUN) return false;
         const busy = (window.musicPlaying && window.musicPlaying()) || document.querySelector('.sheet-wrap:not([hidden])') || (document.getElementById('arrBar') && !document.getElementById('arrBar').hidden);
         if (busy) return false;
+        try { sessionStorage.setItem('rq.fresh', '1'); } catch (_) {}
         location.reload(); return true;
       } catch (_) { return false; }
     };
