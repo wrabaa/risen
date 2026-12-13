@@ -715,20 +715,3 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .pinin.shake{animation:pinshake .4s var(--ease)}
 @keyframes pinshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.pinin.shake{animation:none}}
-
-/* `2026-12-14.10` (Siza's mockup) THE HALF-ARC "THIS WEEK n% · d / p WORKOUTS" over the bottom of his Home photo (app.js paintArc). Thin lime arc on a faint
-   track, one soft glow, a white dot at its end; the greeting area grows a little so the first card never covers it */
-.greet.withhero.witharc{min-height:428px}
-.harc{position:absolute;z-index:2;left:50%;bottom:66px;width:236px;transform:translateX(-50%);pointer-events:none}
-.harc[hidden]{display:none}
-.harc svg{display:block;width:100%;height:auto;overflow:visible}
-.harc path{fill:none;stroke-linecap:round;stroke-width:6}
-.harc .atrack{stroke:rgba(255,255,255,.1)}
-.harc .afill{stroke:var(--volt);filter:drop-shadow(0 0 6px var(--volt-glow))}
-.harc .adot{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.8));animation:fade .4s .5s ease both}
-.harc .atxt{position:absolute;left:0;right:0;bottom:-4px;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-.harc .awk{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
-.harc b{font:italic 800 52px/1 var(--ital);color:var(--text);margin-top:2px}
-.harc .asub{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:2px}
-@media (max-width:360px){.harc{width:208px}.harc b{font-size:46px}}
-.greet.withhero.witharc .gtxt>.date{margin-bottom:22px}       /* with the arc: the greeting goes up under the date (like the mockup), the arc takes the bottom */

@@ -320,22 +320,6 @@
     lastTiles=''; art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); if(typeof Meds!=='undefined') Meds.loadThumbs(n); Motion.count(n,380); }
   }
-  // `2026-12-14.10` (Siza's mockup) THE HALF-ARC over the bottom of his photo: THIS WEEK n% · done / planned WORKOUTS, the SAME numbers as the
-  // Weekly progress card (planned this week, skipped ones left out, a finished planned day always counts). Only on his Home, only with a program and
-  // at least one workout planned this week. The arc and the % fill from empty when it first shows or its numbers change (Motion.count).
-  function weekStat(){ let p=0, d=0; for(const day of weekDays()){ const sk=skippedIds(day), list=plannedOn(day).filter(w=>!sk.has(w.id)), ids=doneIds(day), kept=keptDone(list,ids);
-      p+=list.length+kept; d+=list.filter(w=>ids.has(w.id)).length+kept; } return {p,d}; }
-  function paintArc(test){
-    const el=$('harc'); if(!el) return;
-    const st=test||(HOME_VARIANT==='me'&&activeRoutine()?weekStat():{p:0,d:0});
-    if(!st.p){ el.hidden=true; el.dataset.k=''; $('greet').classList.remove('witharc'); return; }
-    const f=Math.min(1,st.d/st.p), pct=Math.round(f*100), R=84, C=+(Math.PI*R).toFixed(1), a=Math.PI*(1-f), dx=100+R*Math.cos(a), dy=100-R*Math.sin(a), k=st.d+'/'+st.p;
-    el.hidden=false; $('greet').classList.add('witharc'); if(el.dataset.k===k) return; el.dataset.k=k;
-    el.innerHTML=`<svg viewBox="0 0 200 108" aria-hidden="true"><path class="atrack" d="M16 100A84 84 0 0 1 184 100"/>
-      <path class="afill" d="M16 100A84 84 0 0 1 184 100" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" data-ring="${f}"/>${f>0?`<circle class="adot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4"/>`:''}</svg>
-      <div class="atxt" role="img" aria-label="This week ${pct}%, ${st.d} of ${st.p} workouts"><span class="awk">This week</span><b><span data-count="${pct}">${pct}</span>%</b><span class="asub">${st.d} / ${st.p} workouts</span></div>`;
-    if(typeof Motion!=='undefined') Motion.count(el);
-  }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
     renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
@@ -343,7 +327,6 @@
     if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-3.jpg','assets/hero-4.jpg','assets/hero-w1.jpg','assets/hero-w2.jpg','assets/hero-w3.jpg','assets/hero-w4.jpg','assets/hero-w5.jpg','assets/hero-w6.jpg','assets/hero-w7.jpg','assets/hero-w8.jpg','assets/hero-w9.jpg','assets/hero-w10.jpg','assets/hero-w11.jpg','assets/hero-w12.jpg','assets/hero-w13.jpg','assets/hero-w14.jpg','assets/hero-w15.jpg','assets/hero-w16.jpg','assets/hero-w17.jpg','assets/hero-w18.jpg','assets/hero-w19.jpg','assets/hero-w20.jpg','assets/hero-d1.jpg','assets/hero-d2.jpg','assets/hero-d3.jpg','assets/hero-m1.jpg','assets/hero-m2.jpg','assets/hero-m3.jpg','assets/hero-m4.jpg','assets/hero-m5.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one (all three framed alike: face on the right)
       const C=L.filter(x=>x!==last), pick=C[Math.floor(Math.random()*C.length)]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; $('hero').classList.toggle('c',/hero-w[12]\./.test(pick)); try{localStorage.setItem('risen.hero',pick);}catch(_){} }
     $('hero').hidden=HOME_VARIANT!=='me'; $('greet').classList.toggle('withhero',HOME_VARIANT==='me');        // the portrait is Siza's: only on his Home
-    paintArc();                                                            // `2026-12-14.10` the THIS WEEK half-arc on the photo (his Home)
     $('today').textContent=todayText();      // `2026-12-06.3` same date as every page
     homeDay=dayKey(new Date());
     if(!Music.state().ready) Music.load();                                 // (the songs, both Homes)
