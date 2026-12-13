@@ -651,3 +651,29 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
    Plain cards also get the metal-plate face. A card with its own edge or marker (Ready program, "mine" lime bar, a taken dose…) keeps it (those rules are stronger). */
 .card:not(.progcard),.group,.dose,.mcat,.rcard,.lcard,.zcard,.dhfacts{border-color:var(--edge-side);border-top-color:var(--edge-hi);border-bottom-color:var(--edge-lo);box-shadow:var(--plate-depth)}
 .card:not(.progcard):not(.ccard),.group,.dose,.lcard,.rcard{background-image:linear-gradient(180deg,var(--plate-top),var(--plate-bot))}
+
+/* `2026-12-13.15` (Siza, from his mockup) MINIMIZED MUSIC = a mini player: cover · NOW PLAYING / the song / RISEN Mix · back, play, next, song list · the music wave under it.
+   A tap on the cover or the words opens the card (like every minimized card); the buttons only do their job. */
+#tiles .tile.min.mclosed{padding:12px 12px 8px 12px;display:block}
+.mcl{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.mcov{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.mcov.ph{background:var(--field);border:1px solid var(--hairline)}
+.mcltxt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mnow{font:600 11px/1.2 Inter,sans-serif;color:var(--volt);letter-spacing:.02em}
+.mclname{font:italic 800 19px/1.1 var(--ital);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mclsub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mclctl{display:flex;align-items:center;gap:2px}
+.mbtn.bare{width:32px;height:40px;border:0;background:none;border-radius:10px;color:var(--text)}
+.mbtn.bare .icon{width:18px;height:18px}
+.mbtn.bare:active{background:var(--press)}
+.mclctl .mbtn.s.big{margin:0 2px;box-shadow:0 0 18px -4px var(--volt-glow)}
+/* THE WAVE: thin lime bars around a faint centre line, fading at both ends; they breathe only while a song plays */
+.mwave{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;height:22px;margin:6px 0 2px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.mwave::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--volt-edge)}
+.mwave i{position:relative;flex:none;width:2px;height:100%;border-radius:2px;background:var(--volt);opacity:.8;transform:scaleY(calc(var(--h) * .3))}
+.mwave.on i{animation:mwave .85s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes mwave{from{transform:scaleY(calc(var(--h) * .25))}to{transform:scaleY(var(--h))}}
+.tile.music:not(.min) .mwave{height:28px;margin:14px 0 8px}
+@media (prefers-reduced-motion:reduce){.mwave.on i{animation:none;transform:scaleY(var(--h))}}
+@media (max-width:380px){.mcl{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.mcov{width:48px;height:48px}.mbtn.bare{width:28px}.mclname{font-size:18px}}
