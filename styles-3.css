@@ -578,3 +578,9 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #tiles .tile.coffee.pic .wtools{z-index:2}
 #tiles .tile.coffee.pic .tile-head{gap:10px;letter-spacing:.01em}
 #tiles .tile.coffee .tchev{width:44px;margin:-14px -8px -14px -4px}
+/* `.8` (Siza) the logo stays whole and clean, top to bottom on the right; the dark fade sits to its LEFT; − and gear move to the left, under the price */
+#tiles .tile.coffee.pic:not(.min) .tpic{width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%)}
+#tiles .tile.coffee.pic:not(.min) .tpic img{position:absolute;top:12px;bottom:12px;right:12px;left:auto;width:auto!important;height:calc(100% - 24px)!important;max-width:none;object-fit:contain;padding:0}
+#tiles .tile.coffee.pic:not(.min) .wtools{flex-direction:row;gap:6px;top:auto;right:auto;left:14px;bottom:10px;z-index:2}
+#tiles .tile.coffee.pic:not(.min) .tcol{padding-right:0}
+#tiles .tile.coffee.pic:not(.min) .tile-body{padding-bottom:44px;max-width:60%}
