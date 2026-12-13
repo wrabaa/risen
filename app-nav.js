@@ -274,7 +274,7 @@
     $('pinIn').value=''; $('pinErr').textContent='Wrong code'; $('pinIn').classList.remove('shake'); void $('pinIn').offsetWidth; $('pinIn').classList.add('shake'); });
   $('roleBtn').onclick=()=>{
     if(RisenRole()==='instructor'){ setRole('student'); return; }
-    $('pinIn').value=''; $('pinErr').textContent=''; $('pinSheet').hidden=false; setTimeout(()=>$('pinIn').focus(),60);
+    $('pinIn').value=''; $('pinErr').textContent=''; $('pinSheet').hidden=false; $('pinIn').focus({preventScroll:true});      // focus IN the tap itself: iPhone only opens the keyboard then (a delayed focus is refused)
   };
   async function setRole(r){
     S.settings.role=r;
