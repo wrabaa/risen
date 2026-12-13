@@ -602,3 +602,5 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .pdate{fill:var(--muted);font:11px Inter,sans-serif}
 .ptip{position:absolute;transform:translate(-50%,-130%);background:var(--glass-solid,#1A1A1A);border:1px solid var(--hairline);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--soft);white-space:nowrap;pointer-events:none;box-shadow:var(--shadow)}
 .ptip b{color:var(--text)}
+/* `.12` (Siza) Coffee: the gear on the left, the − on the right, a little room between them (same place under the price) */
+#tiles .tile.coffee.pic:not(.min) .wtools{flex-direction:row-reverse;gap:18px}
