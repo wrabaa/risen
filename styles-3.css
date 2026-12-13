@@ -649,8 +649,9 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-13.14` (Siza: "apply it to all the pages and cards") THE SAME SOFT TOUCH ON EVERY CARD OF EVERY PAGE: the thin lime edge (bright on top, fading
    down the sides, almost gone at the bottom; drawn with border colours so a card's own photo or background is never touched) and the embossed depth.
    Plain cards also get the metal-plate face. A card with its own edge or marker (Ready program, "mine" lime bar, a taken dose…) keeps it (those rules are stronger). */
-.card:not(.progcard),.group,.dose,.mcat,.rcard,.lcard,.zcard,.dhfacts{border-color:var(--edge-side);border-top-color:var(--edge-hi);border-bottom-color:var(--edge-lo);box-shadow:var(--plate-depth)}
-.card:not(.progcard):not(.ccard),.group,.dose,.lcard,.rcard{background-image:linear-gradient(180deg,var(--plate-top),var(--plate-bot))}
+.card:where(:not(.progcard)),.group,.dose,.mcat,.rcard,.lcard,.zcard,.dhfacts{border-color:var(--edge-side);border-top-color:var(--edge-hi);border-bottom-color:var(--edge-lo);box-shadow:var(--plate-depth)}
+/* `.16` fix: weak selectors (:where) so a card's own state wins: TODAY's lime day card in Gym, a taken dose, a pressed card */
+.card:where(:not(.progcard):not(.ccard)),.group,.dose,.lcard,.rcard{background-image:linear-gradient(180deg,var(--plate-top),var(--plate-bot))}
 
 /* `2026-12-13.15` (Siza, from his mockup) MINIMIZED MUSIC = a mini player: cover · NOW PLAYING / the song / RISEN Mix · back, play, next, song list · the music wave under it.
    A tap on the cover or the words opens the card (like every minimized card); the buttons only do their job. */
