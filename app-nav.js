@@ -264,8 +264,20 @@
   window.RisenRole=()=>S.settings.role||(isMe()?'instructor':'');
   function paintRole(){ const inst=RisenRole()==='instructor'; $('loadCoachBtn').hidden=inst; $('loadCoachNote').hidden=inst;
     $('roleVal').textContent=inst?'On':'Off'; $('roleVal').style.color=inst?'var(--volt)':'var(--muted)'; }
-  $('roleBtn').onclick=async()=>{
-    S.settings.role=RisenRole()==='instructor'?'student':'instructor';
+  // `2026-12-14.8` (Siza) turning Instructor mode ON asks the code (soft lock for now: 0000, a real per-user code comes later); turning it OFF asks nothing
+  const PIN='0000';
+  const closePin=()=>{ $('pinIn').blur(); $('pinSheet').hidden=true; };
+  $('pinCancel').onclick=closePin;
+  $('pinSheet').addEventListener('click',e=>{ if(e.target===$('pinSheet')) closePin(); });
+  $('pinIn').addEventListener('input',()=>{ const v=$('pinIn').value.replace(/\D/g,'').slice(0,4); $('pinIn').value=v; $('pinErr').textContent=''; if(v.length<4) return;
+    if(v===PIN){ closePin(); setRole('instructor'); return; }
+    $('pinIn').value=''; $('pinErr').textContent='Wrong code'; $('pinIn').classList.remove('shake'); void $('pinIn').offsetWidth; $('pinIn').classList.add('shake'); });
+  $('roleBtn').onclick=()=>{
+    if(RisenRole()==='instructor'){ setRole('student'); return; }
+    $('pinIn').value=''; $('pinErr').textContent=''; $('pinSheet').hidden=false; setTimeout(()=>$('pinIn').focus(),60);
+  };
+  async function setRole(r){
+    S.settings.role=r;
     try{ await RisenDB.setSetting('role',S.settings.role); }catch(err){ toast('Could not save'); }
     paintRole(); if(typeof Coach!=='undefined') Coach.refresh();
     toast(RisenRole()==='instructor'?'Instructor mode on: Users added below':'Instructor mode off');

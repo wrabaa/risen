@@ -295,6 +295,17 @@
     </div>
   </div>
 
+  <!-- `2026-12-14.8` Settings > Coach > Instructor mode: turning it ON asks a 4-digit code (soft lock, 0000 for now) -->
+  <div class="sheet-wrap" id="pinSheet" hidden>
+    <div class="sheet">
+      <h2>Instructor mode</h2>
+      <p>Enter the instructor code.</p>
+      <input class="field pinin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" aria-label="Instructor code">
+      <p class="pinerr" id="pinErr" aria-live="polite"></p>
+      <button class="textbtn" type="button" id="pinCancel">Cancel</button>
+    </div>
+  </div>
+
   <!-- Home > WATER card: the daily goal (the small gear on the card) -->
   <div class="sheet-wrap" id="waterSheet" hidden>
     <div class="sheet">

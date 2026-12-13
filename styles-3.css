@@ -709,3 +709,9 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #view-deen.preload[hidden]{display:block;visibility:hidden;pointer-events:none}
 /* `2026-12-14.6` Coach / Users: each mode shows only its own rows (app-nav.js paintRole) */
 #loadCoachBtn[hidden],#loadCoachNote[hidden],#coachLabel[hidden],#coachBox[hidden],#roleBtn[hidden]{display:none}
+/* `2026-12-14.8` the instructor code sheet: one big field, 4 dots, shakes on a wrong code */
+.pinin{height:64px;margin-top:14px;text-align:center;font:600 30px/1 Inter,sans-serif;letter-spacing:.6em;text-indent:.6em}
+.sheet .pinerr,.pinerr{min-height:20px;margin:10px 0 0;text-align:center;color:var(--danger);font-size:14px}
+.pinin.shake{animation:pinshake .4s var(--ease)}
+@keyframes pinshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.pinin.shake{animation:none}}
