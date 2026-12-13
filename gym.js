@@ -410,22 +410,55 @@ const Gym = (() => {
     renderExercise(); openPage('exPage');
     onClose.exPage = async () => { await flush(); dropThumb(it.exerciseId); curEx = null; renderDay(); };
   }
+  // `2026-12-13.11` (Siza) PROGRESS CHART on every exercise: the last 12 workouts, oldest → newest, one lime line.
+  // Strength = the heaviest kg lifted that day (bodyweight exercises with 0 kg: the most reps). Cardio = minutes. The best one is marked,
+  // first / last dates sit under the line; tap a point = its date and value. Starts after 2 workouts.
+  function progressChart(hs, cardio) {
+    const box = $('exChart'); if (!box) return;
+    const rows = hs.slice().reverse().map(h => {
+      if (cardio) { const v = pos(h.min); return v == null ? null : { d: h.date, v }; }
+      const ss = (h.sets || []).filter(s => num(s.reps) > 0); if (!ss.length) return null;
+      return { d: h.date, kg: Math.max(...ss.map(s => num(s.kg) || 0)), reps: Math.max(...ss.map(s => num(s.reps) || 0)) };
+    }).filter(Boolean).slice(-12);
+    if (!cardio) { const kgMode = rows.some(r => r.kg > 0); rows.forEach(r => r.v = kgMode ? r.kg : r.reps); box.dataset.unit = kgMode ? 'kg' : 'reps'; } else box.dataset.unit = 'min';
+    const unit = box.dataset.unit, label = cardio ? 'Minutes' : unit === 'kg' ? 'Best kg' : 'Best reps';
+    if (rows.length < 2) { box.innerHTML = rows.length ? `<div class="label">Progress · ${label}</div><p class="note" style="margin:0 2px">Your chart starts after your next workout.</p>` : ''; return; }
+    const W = 320, H = 132, L = 14, R = 14, T = 26, B = 26, vs = rows.map(r => r.v), lo = Math.min(...vs), hi = Math.max(...vs), span = hi - lo || 1;
+    const X = i => L + i * (W - L - R) / (rows.length - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / span);
+    const best = vs.lastIndexOf(hi), d = rows.map((r, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(r.v).toFixed(1)}`).join(' ');
+    const fd = k => new Date(k + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), fv = v => `${fmtN(v)} ${unit}`;
+    const change = vs[vs.length - 1] - vs[0];
+    box.innerHTML = `<div class="label">Progress · ${label}<span class="pchg">${change > 0 ? '▲ +' : change < 0 ? '▼ ' : ''}${change ? fmtN(change) + ' ' + unit : 'steady'} since ${fd(rows[0].d)}</span></div>
+      <div class="pchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} over the last ${rows.length} workouts, from ${esc(fv(vs[0]))} to ${esc(fv(vs[vs.length - 1]))}">
+        <line class="pbase" x1="${L}" x2="${W - R}" y1="${H - B + 8}" y2="${H - B + 8}"/>
+        <path class="pline" d="${d}"/>
+        ${rows.map((r, i) => `<circle class="pdot${i === best ? ' best' : ''}${i === rows.length - 1 ? ' last' : ''}" cx="${X(i).toFixed(1)}" cy="${Y(r.v).toFixed(1)}" r="${i === best || i === rows.length - 1 ? 5 : 4}"/><circle class="phit" data-pi="${i}" cx="${X(i).toFixed(1)}" cy="${Y(r.v).toFixed(1)}" r="16"/>`).join('')}
+        <text class="pval" x="${X(best).toFixed(1)}" y="${(Y(hi) - 11).toFixed(1)}" text-anchor="${best === 0 ? 'start' : best === rows.length - 1 ? 'end' : 'middle'}">${esc(fv(hi))}</text>
+        <text class="pdate" x="${L}" y="${H - 2}">${esc(fd(rows[0].d))}</text><text class="pdate" x="${W - R}" y="${H - 2}" text-anchor="end">${esc(fd(rows[rows.length - 1].d))}</text>
+      </svg><div class="ptip" hidden></div></div>`;
+    box.querySelector('svg').addEventListener('click', e => {
+      const c = e.target.closest('[data-pi]'), tip = box.querySelector('.ptip'); if (!c) { tip.hidden = true; return; }
+      const i = +c.dataset.pi, r = rows[i]; tip.innerHTML = `<b>${esc(fv(r.v))}</b> · ${esc(fd(r.d))}`; tip.hidden = false;
+      tip.style.left = Math.min(88, Math.max(12, X(i) / W * 100)) + '%'; tip.style.top = (Y(r.v) / H * 100) + '%';
+    });
+  }
   function renderExercise() {
     const it = dayRec(curDay).exercises[curEx], x = exInfo(it.exerciseId);
     $('exTitle').textContent = x.name;
     $('exBody').innerHTML = `<div id="exPhoto"></div>
       ${isCardio(it.exerciseId)
-        ? `<div class="label">Min · Speed · Incline</div>
+        ? `<div class="label">${cardioFieldsOf(it.exerciseId).map(f => f[1].split(' ')[0].charAt(0) + f[1].split(' ')[0].slice(1).toLowerCase()).join(' · ')}</div>
       <div class="targets" style="margin-top:0">${cardioFieldsOf(it.exerciseId).map(([f, l, mode]) => `<label>${l}<input class="num" data-t="${f}" inputmode="${mode}" value="${esc(fmtN(it[f]))}" placeholder="–"></label>`).join('')}</div>`
         : `<div class="label">Sets · KG · Reps</div>
       <div class="targets" style="margin-top:0">${['sets', 'kg', 'reps'].map(f => `<label>${f.toUpperCase()}<input class="num" data-t="${f}" inputmode="${f === 'kg' ? 'decimal' : 'numeric'}" value="${esc(fmtN(it[f]))}" placeholder="0"></label>`).join('')}</div>`}
-      <div class="last" id="exLast" style="margin-top:12px"></div>
+      <div class="last" id="exLast" style="margin-top:12px"></div><div id="exChart"></div>
       <div class="label">Notes</div><textarea class="field" id="exNotes" rows="2" maxlength="300" placeholder="Seat, machine, settings…">${esc(x.notes || '')}</textarea>
       ${x.custom ? `<div class="label">Muscle group</div><div class="chips" style="margin-top:0" id="exMuscle">${LIBRARY.groups.map(g => `<button type="button" data-xm="${g}" aria-pressed="${x.muscle === g}">${g === 'Rest' ? 'Mine' : g}</button>`).join('')}</div>` : ''}`;
     PhotoSlot.mount($('exPhoto'), it.exerciseId, { editable: true, video: true, anySize: !!exInfo(it.exerciseId).custom, swap: true, builtIn: () => ExMedia.get(it.exerciseId), still: () => ExMedia.still(it.exerciseId) });
     const idx = curEx;
     RisenDB.historyOf(it.exerciseId).then(hs => {
       const cardio = isCardio(it.exerciseId), l = cardio ? cardioLastOf(hs) : hs.find(h => h.sets && h.sets.length), el = $('exLast'); if (!el || curEx !== idx) return;
+      progressChart(hs, cardio);
       if (cardio) { el.innerHTML = l ? `Last time: <b>${esc(cardioText(l))}</b>` : 'No history yet'; return; }       // no PR on cardio
       const s = l && topSet(l.sets);
       el.innerHTML = (l ? `Last time: <b>${fmtN(s.kg)} kg × ${fmtN(s.reps)}</b>` : 'No history yet') + (prToday(it.exerciseId) ? ' <span class="prtoday">▲ PR today</span>' : '')

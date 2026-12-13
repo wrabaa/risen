@@ -588,3 +588,17 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tile.music .mart.ph{display:block;background:var(--field)}
 .tile.music .mart.nofade{animation:none}
 .tile.music .mart+.mtxt .mname{min-height:2.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* a one-line or two-line song name: the card keeps one height */
+
+/* `2026-12-13.11` PROGRESS CHART on the exercise page: one lime line, recessive base line, best point marked, tap a point for its value */
+.label .pchg{float:right;letter-spacing:.06em;color:var(--soft);text-transform:none;font-family:Inter,sans-serif;font-size:13px}
+.pchart{position:relative;background:var(--card);border:1px solid var(--hairline);border-radius:var(--r-card);padding:6px 8px 4px}
+.pchart svg{display:block;width:100%;height:auto;overflow:visible}
+.pbase{stroke:var(--off);stroke-width:1}
+.pline{fill:none;stroke:var(--volt);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pdot{fill:var(--volt);stroke:var(--card);stroke-width:2}
+.pdot:not(.best):not(.last){fill:var(--card);stroke:var(--volt);stroke-width:2}
+.phit{fill:transparent;cursor:pointer}
+.pval{fill:var(--text);font:600 12px Inter,sans-serif}
+.pdate{fill:var(--muted);font:11px Inter,sans-serif}
+.ptip{position:absolute;transform:translate(-50%,-130%);background:var(--glass-solid,#1A1A1A);border:1px solid var(--hairline);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--soft);white-space:nowrap;pointer-events:none;box-shadow:var(--shadow)}
+.ptip b{color:var(--text)}
