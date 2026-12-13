@@ -520,3 +520,26 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .lcard.added .ladded{opacity:1}
 .lcard.added{border-color:var(--volt)}
 @media (prefers-reduced-motion:reduce){.lcard,.ladded{transition:none}.lcard:active{transform:none}}
+
+/* `2026-12-13.4` READY PROGRAMS: the first card of the Gym week + its page (level / days chips, summary, the week; a day opens to picture cards) */
+.progcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:16px 18px;text-align:left;color:var(--text);border-color:var(--volt-edge);background:linear-gradient(var(--volt-tint),var(--volt-tint)),var(--card);cursor:pointer}
+.progcard .pctxt{flex:1;min-width:0}
+.pctag{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--volt)}
+.pcname{font-family:Oswald,sans-serif;font-weight:700;font-style:italic;font-size:24px;line-height:1.1;text-transform:uppercase;margin:4px 0 4px}
+.progcard .icon{width:22px;height:22px;color:var(--muted);flex:none}
+.psum{margin-top:14px}
+.psum .s,.progcard .s,.pday .s{margin-top:4px;font-size:14px;color:var(--muted)}
+.pdhead .s,.pday.rest .s{margin:0}
+.pday{padding:0;overflow:hidden}
+.pday.rest{padding:14px 18px;opacity:.6}
+.pdhead{display:flex;align-items:center;gap:10px;width:100%;padding:14px 18px;border:0;background:none;color:var(--text);text-align:left;cursor:pointer}
+.pdn{font-family:Oswald,sans-serif;font-weight:700;font-style:italic;font-size:20px;min-width:52px}
+.pdl{flex:1;min-width:0;font-family:Oswald,sans-serif;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdhead .icon{width:20px;height:20px;color:var(--muted);transition:transform .2s var(--ease)}
+.pday.open .pdhead .icon{transform:rotate(90deg)}
+.pdbody{padding:0 12px 14px}
+.lcard.pv{cursor:default}
+.lcard.pv:active{transform:none}
+.lcard.pv .lname{height:44px}
+.lcard.pv .lplay{bottom:84px}
+.lsets{padding:0 12px 12px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.04em;color:var(--volt)}

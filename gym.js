@@ -95,7 +95,7 @@ const Gym = (() => {
   }
   function closeSheet() { document.activeElement.blur(); $('gymSheet').hidden = true; $('gymSheetBody').innerHTML = ''; }
   $('gymSheet').addEventListener('click', e => { if (e.target === $('gymSheet') && $('gymSheet').dataset.dismiss) closeSheet(); });
-  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
+  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage', 'progPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
 
   // ================= Plan data: one record per weekday in the active program =================
   function dayRec(d) {
@@ -155,7 +155,8 @@ const Gym = (() => {
     lastDay = dayKey(new Date());
     const el = $('gymWeek'), r = activeRoutine(), tIso = isoDay(new Date()), today = new Date(), wk = weekDays();
     const ids = doneIds(today), sk = skippedIds(today), fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = weekHero(tIso) + `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
+    let h = weekHero(tIso) + `<button type="button" class="card progcard" data-act="programs"><div class="pctxt"><div class="pctag">Ready programs</div><div class="pcname">Pick a program</div><div class="s">9 programs · beginner to advanced · 3 to 5 days</div></div>${I.chev}</button>`;      // `2026-12-13.4` (Siza) READY PROGRAMS = the first card, above the week
+    h += `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
     let pending = false;
     for (let d = 1; d <= 7; d++) {
       const w = dayRec(d), n = w ? w.exercises.length : 0, nx = exCount(w), isToday = d === tIso;
@@ -183,6 +184,7 @@ const Gym = (() => {
       case 'extra': return extraSheet();
       case 'skip': return skipSheet();
       case 'rename': return routineSheet('rename');
+      case 'programs': return openPrograms();
       case 'newprogram': {
         const r = activeRoutine();
         ask({ title: 'Start a new program?', text: `“${r.name}” will be archived (read-only). Your history, including “Last time”, is kept.`, ok: 'CONTINUE' }).then(y => { if (y) routineSheet('new'); });
@@ -190,6 +192,65 @@ const Gym = (() => {
       }
     }
   });
+  // ================= READY PROGRAMS (`2026-12-13.4`, Mission 01 Stage 3; data in programs.js) =================
+  // One page: pick the level and the days a week → the whole week shows under it (tap a day = its exercises as picture cards with ▶, sets × reps)
+  // → ADD PROGRAM TO MY SCHEDULE. A week that already has exercises is replaced only after "Replace your program?" (no archive, Siza's call);
+  // history, "Last time" and photos hang on the exercises and are never touched. Rest days get the built-in Day Off. kg is never filled in.
+  const LEVELS = [['beginner', 'Beginner'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']];
+  let progLvl = 'beginner', progDays = 3;
+  const progOf = () => PROGRAMS.find(p => p.level === progLvl && p.days === progDays);
+  const progTitle = p => `${LEVELS.find(l => l[0] === p.level)[1]} · ${p.days} days`;
+  function openPrograms() { renderPrograms(); openPage('progPage'); onClose.progPage = () => libStopAll(); }
+  function progCard(it) {
+    const x = exerciseInfo(it.exerciseId), dose = isCardio(it.exerciseId) ? cardioText(it) : `${it.sets} × ${it.reps}`;
+    return `<div class="lcard pv"><div class="lmedia" data-lmedia="${esc(it.exerciseId)}"><span class="lph">${I.bar}</span></div><button class="lplay" type="button" data-lplay="${esc(it.exerciseId)}" aria-label="Play ${esc(x.name)}">${LPLAY}</button><div class="lname">${esc(x.name)}</div><div class="lsets">${esc(dose)}</div></div>`;
+  }
+  function renderPrograms() {
+    libStopAll();
+    const p = progOf();
+    let h = `<div class="label" style="margin-top:6px">1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
+      + `<div class="label">2 · Days a week</div><div class="chips" style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`
+      + `<div class="card psum"><div class="pcname">${esc(progTitle(p))}</div><div class="s">${esc(p.split)}</div><div class="s">${esc(p.why)}</div><div class="s">${[1, 2, 3, 4, 5, 6, 7].filter(d => p.week[d]).map(d => DAYS[d - 1]).join(' · ')}</div></div>`
+      + `<div class="label">3 · Your week</div><div class="gstack">`;
+    for (let d = 1; d <= 7; d++) {
+      const list = p.week[d];
+      if (!list) { h += `<div class="card pday rest"><div class="wrow"><span class="pdn">${DAYS[d - 1].toUpperCase()}</span><span class="s">Day off</span></div></div>`; continue; }
+      h += `<div class="card pday" data-pday="${d}"><button type="button" class="wrow pdhead" data-popen="${d}" aria-expanded="false"><span class="pdn">${DAYS[d - 1].toUpperCase()}</span><span class="pdl">${esc(p.labels[d] || '')}</span><span class="s">${list.length} ex</span>${I.chev}</button><div class="pdbody" hidden><div class="lgrid">${list.map(progCard).join('')}</div></div></div>`;
+    }
+    h += `</div><button class="primary" data-act="addprog" style="margin:22px 0 8px">ADD PROGRAM TO MY SCHEDULE</button><p class="note" style="text-align:center;margin:0 0 10px">You can change any day or exercise afterwards.</p>`;
+    $('progBody').innerHTML = h;
+  }
+  async function addProgram() {
+    const p = progOf(); if (!p) return;
+    if (draft()) return toast('Finish today’s workout first');
+    const has = [1, 2, 3, 4, 5, 6, 7].some(d => exCount(dayRec(d)) || (dayRec(d) && dayRec(d).exercises.length));
+    if (has && !(await ask({ title: 'Replace your program?', text: `Your current week will be replaced by ${progTitle(p)}. Your history and “Last time” stay.`, ok: 'REPLACE' }))) return;
+    const days = {}, labels = {};
+    for (let d = 1; d <= 7; d++) {
+      const list = p.week[d];
+      if (list) { days[d] = list.map(it => ({ ...it, kg: 0 })); labels[d] = p.labels[d] || ''; }
+      else days[d] = [{ exerciseId: 'lib-fz-day-off', sets: 1, kg: 0, reps: 0 }];
+    }
+    try {
+      await loadDays(days, labels);
+      const r = activeRoutine(); if (r && (!has || r.name === 'My program' || PROGRAMS.some(x => progTitle(x) === r.name))) { await RisenDB.renameRoutine(r.id, progTitle(p)); r.name = progTitle(p); }
+    } catch (err) { return toast('Could not add it: ' + err.message); }
+    libStopAll(); closePage('progPage'); clearThumbs(); renderWeek(); renderHome(); toast(progTitle(p) + ' added');
+  }
+  $('progBody').addEventListener('click', e => {
+    const pl = e.target.closest('[data-lplay]'); if (pl) return libPlay(pl.closest('.lcard'), pl.dataset.lplay);
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.plvl) { progLvl = t.dataset.plvl; return renderPrograms(); }
+    if (t.dataset.pdays) { progDays = +t.dataset.pdays; return renderPrograms(); }
+    if (t.dataset.popen) {
+      const card = t.closest('.pday'), body = card.querySelector('.pdbody'), open = body.hidden;
+      if (!open) libStopAll(); body.hidden = !open; t.setAttribute('aria-expanded', String(open)); card.classList.toggle('open', open);
+      if (open) body.querySelectorAll('[data-lmedia]').forEach(libFill);
+      return;
+    }
+    if (t.dataset.act === 'addprog') return addProgram();
+  });
+
   function routineSheet(mode) {
     const r = activeRoutine();
     openSheet(`<h2>${mode === 'rename' ? 'Rename program' : 'New program'}</h2>
@@ -778,7 +839,7 @@ const Gym = (() => {
     } catch (e) { /* the placeholder stays */ }
   }
   function libStopAll(except) {
-    document.querySelectorAll('#libBody .lcard.playing').forEach(c => { if (c === except) return; c.classList.remove('playing');
+    document.querySelectorAll('.lcard.playing').forEach(c => { if (c === except) return; c.classList.remove('playing');
       const m = c.querySelector('.lmedia'), v = m.querySelector('video'); if (v) { v.pause(); v.remove(); } const im = m.querySelector('img'); if (im) im.hidden = false;
       const b = c.querySelector('.lplay'); if (b) { b.innerHTML = LPLAY; b.setAttribute('aria-label', 'Play ' + c.querySelector('.lname').textContent); } });
   }
