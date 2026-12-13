@@ -649,7 +649,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-13.14` (Siza: "apply it to all the pages and cards") THE SAME SOFT TOUCH ON EVERY CARD OF EVERY PAGE: the thin lime edge (bright on top, fading
    down the sides, almost gone at the bottom; drawn with border colours so a card's own photo or background is never touched) and the embossed depth.
    Plain cards also get the metal-plate face. A card with its own edge or marker (Ready program, "mine" lime bar, a taken dose…) keeps it (those rules are stronger). */
-.card:where(:not(.progcard)),.group,.dose,.mcat,.rcard,.lcard,.zcard,.dhfacts{border-color:var(--edge-side);border-top-color:var(--edge-hi);border-bottom-color:var(--edge-lo);box-shadow:var(--plate-depth)}
+.card:where(:not(.progcard)),.group,.dose,.mcat,.mcat.ph,.rcard,.lcard,.zcard,.dhfacts{border-color:var(--edge-side);border-top-color:var(--edge-hi);border-bottom-color:var(--edge-lo);box-shadow:var(--plate-depth)}
 /* `.16` fix: weak selectors (:where) so a card's own state wins: TODAY's lime day card in Gym, a taken dose, a pressed card */
 .card:where(:not(.progcard):not(.ccard)),.group,.dose,.lcard,.rcard{background-image:linear-gradient(180deg,var(--plate-top),var(--plate-bot))}
 
@@ -678,3 +678,5 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tile.music:not(.min) .mwave{height:28px;margin:14px 0 8px}
 @media (prefers-reduced-motion:reduce){.mwave.on i{animation:none;transform:scaleY(var(--h))}}
 @media (max-width:380px){.mcl{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.mcov{width:48px;height:48px}.mbtn.bare{width:28px}.mclname{font-size:18px}}
+/* `.17` the round › on the Meals category covers gets the same thin lime ring as Home's */
+.mcat .rgo{border-color:var(--edge-hi)}
