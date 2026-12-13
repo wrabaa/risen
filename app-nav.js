@@ -260,7 +260,10 @@
   // (me.html always has Users and no switch.) Setting `role`: 'instructor' = on, anything else = off. Switching off only hides Users: the users stay.
   window.RisenRole=()=>S.settings.role||'';
   const isMe=()=>window.RISEN_HOME==='me';
-  function paintRole(){ $('roleBtn').hidden=isMe(); $('roleVal').textContent=S.settings.role==='instructor'?'On':'Off'; $('roleVal').style.color=S.settings.role==='instructor'?'var(--volt)':'var(--muted)'; }
+  // `2026-12-14.6` (Siza) each mode shows only its own job: STUDENT (switch off) = "Load program from coach", no Users · INSTRUCTOR (switch on, and Siza's me.html)
+  // = Users, no "Load program from coach". On me.html (no switch) the whole Coach box goes, only Users stays.
+  function paintRole(){ const inst=isMe()||S.settings.role==='instructor'; $('loadCoachBtn').hidden=inst; $('loadCoachNote').hidden=inst; $('coachLabel').hidden=$('coachBox').hidden=isMe();
+    $('roleBtn').hidden=isMe(); $('roleVal').textContent=S.settings.role==='instructor'?'On':'Off'; $('roleVal').style.color=S.settings.role==='instructor'?'var(--volt)':'var(--muted)'; }
   $('roleBtn').onclick=async()=>{
     S.settings.role=S.settings.role==='instructor'?'student':'instructor';
     try{ await RisenDB.setSetting('role',S.settings.role); }catch(err){ toast('Could not save'); }

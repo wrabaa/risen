@@ -707,3 +707,5 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .dose.due,.nextup.due{border-color:rgba(204,255,0,.22);border-top-color:rgba(204,255,0,.6);border-bottom-color:rgba(204,255,0,.1)}
 /* `2026-12-13.20` the Deen page loading in the background: laid out in its real place but invisible and untouchable (app-nav.js makeDeen) */
 #view-deen.preload[hidden]{display:block;visibility:hidden;pointer-events:none}
+/* `2026-12-14.6` Coach / Users: each mode shows only its own rows (app-nav.js paintRole) */
+#loadCoachBtn[hidden],#loadCoachNote[hidden],#coachLabel[hidden],#coachBox[hidden],#roleBtn[hidden]{display:none}
