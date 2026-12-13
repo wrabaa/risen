@@ -81,12 +81,7 @@
       return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`; };
     const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
     $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
-    paintLooks();
   }
-  // `2026-12-14.1` the WAVE picker at the top of the song sheet: three live previews, tap one = the card shows it at once
-  function paintLooks(){ const cur=musicLook(); $('muLook').innerHTML=LOOKS.map(([k,n])=>`<button type="button" class="mulk${k===cur?' on':''}" data-look="${k}" aria-pressed="${k===cur}">${musicWave(true,k)}<span>${n}</span></button>`).join(''); }
-  $('muLook').addEventListener('click',e=>{ const b=e.target.closest('[data-look]'); if(!b||b.dataset.look===musicLook()) return;
-    S.settings.musicLook=b.dataset.look; RisenDB.setSetting('musicLook',b.dataset.look).catch(()=>{}); paintLooks(); redrawMusic(); });
   const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
   const closeSongs=()=>{ $('musicSheet').hidden=true; };
   $('muDone').onclick=closeSongs; $('muDone2').onclick=closeSongs;
@@ -267,37 +262,8 @@
   // `2026-12-13.15` THE MUSIC WAVE: thin lime bars, tall in the middle, low at the ends; they move only while a song plays (transform only, still under reduced motion)
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
   // still and almost flat when paused. Only transform moves. (The bar wave of `.15` is kept below as musicBars, to go back to if Siza prefers it.)
-  // `2026-12-14.1` (Siza, from his mockup) THREE LOOKS for the music wave, picked in the song sheet (setting `musicLook`, default 'fluid'):
-  //  fluid = a ribbon of thin lime + white lines · particles = a ribbon of glowing dots with sparks · mesh = lit nodes joined by thin lines and soft triangles.
-  //  Each is drawn ONCE; every pattern repeats after P units so sliding it sideways by P loops without a jump. Dots are zero-length round strokes that do
-  //  not scale (vector-effect), so they stay round on any card width. Only transform and opacity move.
-  const WLOOKS=(()=>{
-    let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, f=n=>n.toFixed(2), TAU=2*Math.PI;
-    const dots=pts=>pts.map(([x,y])=>`M${f(x)} ${f(y)}h.01`).join('');
-    // FLUID: 9 lime strands of one ribbon (same period, phase spread = the twist) + 5 faint white strands flowing the other way
-    const strand=(P,a,ph,h2)=>{ let d=''; for(let x=0;x<=200+P*2;x+=2){ const t=x/P*TAU; d+=(x?'L':'M')+x+' '+f(14+a*Math.sin(t+ph)+h2*Math.sin(2*t+ph*1.7)); } return d; };
-    let fl=`<g class="wl" style="--p:-160px;--t:3.4s">`;
-    for(let k=0;k<9;k++){ const c=k===4; fl+=`<path d="${strand(80,7+2.5*Math.sin(k*.7),k*.22,2.2)}" stroke-opacity="${c?.95:.22+.05*k%.3}" stroke-width="${c?1.6:.7}"/>`; }
-    fl+=`</g><g class="wl rev" style="--p:-220px;--t:5.2s">`;
-    for(let k=0;k<5;k++) fl+=`<path class="wh" d="${strand(110,6+k,k*.35,1.5)}" stroke-opacity="${.12+.04*k}" stroke-width=".6"/>`;
-    fl+='</g>';
-    // PARTICLES: 7 rows of dots along one sine whose thickness swells and narrows; the middle rows lime, the outer ones white; loose sparks around it
-    const PP=100; let rows=['','','']; for(let r=0;r<7;r++){ const pts=[]; for(let x=(r%2)*2.1;x<=200+PP*2;x+=4.2){ const t=x/PP*TAU, th=.25+.75*(.5+.5*Math.cos(t+1.1)); pts.push([x,14+6.5*Math.sin(t)+(r-3)*3*th]); } rows[r===3?0:(r===2||r===4)?1:2]+=dots(pts); }
-    const sp=[[],[]]; for(let k=0;k<26;k++){ const x=rnd()*PP, y=2+rnd()*24; for(let c=0;c<3;c++) sp[k%2].push([x+c*PP,y]); }
-    const pf=`<g class="wl" style="--p:-${PP}px;--t:3.6s"><path class="dt w" d="${rows[2]}" stroke-opacity=".55" stroke-width="1.3"/><path class="dt" d="${rows[1]}" stroke-opacity=".8" stroke-width="1.6"/><path class="dt" d="${rows[0]}" stroke-width="2.1"/>`
-      +`<path class="dt tw1" d="${dots(sp[0])}" stroke-opacity=".7" stroke-width="1.5"/><path class="dt tw2 w" d="${dots(sp[1])}" stroke-opacity=".5" stroke-width="1.2"/></g>`;
-    // MESH: 6 nodes per period, joined as a strip of triangles (each node to the next two); some triangles softly filled; the high nodes white and bigger
-    const MP=80, base=[]; for(let k=0;k<7;k++) base.push([k*MP/7+rnd()*MP/10, k%2?17+rnd()*9:1.5+rnd()*12]);
-    const N=[]; for(let c=0;c<5;c++) base.forEach(([x,y])=>N.push([x+c*MP,y]));
-    let tri='', ln='', hi=[], lo=[];
-    for(let i=0;i+2<N.length;i++){ const [a,b,c]=[N[i],N[i+1],N[i+2]]; if(i%3!==1) tri+=`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(c[0])} ${f(c[1])}Z" fill-opacity="${i%3?.07:.13}"/>`; ln+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}M${f(a[0])} ${f(a[1])}L${f(c[0])} ${f(c[1])}`; }
-    N.forEach(n=>(n[1]<7?hi:lo).push(n));
-    const ms=`<g class="wl" style="--p:-${MP}px;--t:6s"><g class="tri">${tri}</g><path d="${ln}" stroke-opacity=".45" stroke-width=".7"/><path class="dt tw1" d="${dots(lo)}" stroke-width="2.6"/><path class="dt tw2 w" d="${dots(hi)}" stroke-width="3"/></g>`;
-    return {fluid:fl, particles:pf, mesh:ms};
-  })();
-  const LOOKS=[['fluid','Fluid wave'],['particles','Particle flow'],['mesh','Neural mesh']];
-  const musicLook=()=>WLOOKS[S.settings.musicLook]?S.settings.musicLook:'fluid';
-  function musicWave(on,look){ look=look||musicLook(); return `<div class="mliq lk-${look}${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WLOOKS[look]}</svg></span></div>`; }
+  const WAVES=[[60,6,.95,1.6,'2.6s',''],[42,4.5,.55,1.2,'1.9s',' rev'],[95,8,.3,1,'4.2s','']].map(([P,A,o,w,t,r])=>{ let d=''; for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2); return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
+  function musicWave(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
   function musicBars(on){ let b=''; for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63)))); b+=`<i style="--h:${h.toFixed(2)};--d:-${((k*137)%900)/1000}s"></i>`; } return `<div class="mwave${on?' on':''}" aria-hidden="true">${b}</div>`; }
   const MI={list:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15 15.5v5l4.5-2.5z" fill="currentColor"/></svg>',prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>',pause:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>'};
   const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
