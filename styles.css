@@ -45,6 +45,13 @@
     --glass-tile:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 45%),rgba(26,26,26,.7);   /* Home tiles: frosted, no blur needed */
     --r-card:20px;
     --card-depth:inset 0 1px 0 var(--hilite),0 8px 24px var(--shadow);
+    /* `2026-12-13.13` (Siza) HOME CARDS, test: embossed metal plate + a very thin lime edge that is brighter at the top (Home only) */
+    --plate-top:#1C1C1C;               /* top of the card's face */
+    --plate-bot:#111111;               /* bottom of the card's face */
+    --edge-hi:rgba(204,255,0,.42);     /* the lime edge where the light catches it (top) */
+    --edge-lo:rgba(204,255,0,.07);     /* the lime edge at the bottom (almost gone) */
+    --plate-depth:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.55),0 10px 26px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4);
+    --train-glow:0 0 34px -6px rgba(204,255,0,.2);   /* the ONE soft card glow on Home: under TODAY'S WORKOUT */
     /* Studio tags in Classes (small and subtle; lime stays the only accent for actions) */
     --studio-energy:#D9A25E;   /* amber */
     --studio-balance:#7CB9AE;  /* sage */

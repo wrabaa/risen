@@ -604,3 +604,44 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .ptip b{color:var(--text)}
 /* `.12` (Siza) Coffee: the gear on the left, the − on the right, a little room between them (same place under the price) */
 #tiles .tile.coffee.pic:not(.min) .wtools{flex-direction:row-reverse;gap:18px}
+
+/* `2026-12-13.13` (Siza) HOME LOOK TEST, from the neon mockup but kept SOFT. Home only (#view-home), both Homes. Nothing moves, only the look:
+   1 a very thin lime edge, brighter at the top, fading at the bottom (a 1px transparent border painted with a gradient)
+   2 embossed cards: the face fades from --plate-top to --plate-bot, a faint light line inside the top, a dark line inside the bottom, a deep soft shadow
+   3 TODAY'S WORKOUT: small spaced-out capitals above the big day name
+   5 a round › in a thin ring on the cards that open a page (Supplements, Classes)
+   6 the ONE card glow on Home: a soft lime glow under TODAY'S WORKOUT
+   7 the weekly numbers in one row with thin dividers (no boxes)
+   8 the week as day pills: ✓ done in lime, – not done, today a filled lime pill
+   9 the tab bar gets the same thin lime rim while Home is showing */
+#view-home #tiles .tile:not(.tryit){border:1px solid transparent;
+  background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;
+  box-shadow:var(--plate-depth)}
+#view-home #tiles .tile.tryit{border:1px solid transparent;background:var(--card) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;box-shadow:var(--plate-depth)}
+#view-home #tiles .tile[data-tap]:active{filter:brightness(1.12)}
+#view-home #tiles .tile.train{box-shadow:var(--plate-depth),var(--train-glow)}
+/* 3 */
+#view-home #tiles .tile.train:not(.min) .tile-head{font:500 12px/1 Oswald,sans-serif;font-style:normal;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+#view-home #tiles .tile.train:not(.min) .tile-head b{font-size:12px;letter-spacing:.2em;color:var(--volt);opacity:.9}
+#view-home #tiles .tile.train:not(.min) .tile-body{margin-top:10px}
+/* 5 */
+#view-home .tgo{position:absolute;right:14px;bottom:14px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--edge-hi);background:var(--chip);display:grid;place-items:center;color:var(--text);pointer-events:none}
+#view-home #tiles .tile:has(.tgo):not(.pic) .tile-body{padding-right:44px}
+#view-home .tgo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 7 */
+#view-home #tiles .wstats{gap:0;margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)}
+#view-home #tiles .wstat{background:none;border:0;border-radius:0;padding:2px 4px}
+#view-home #tiles .wstat+.wstat{border-left:1px solid var(--hairline)}
+/* 8 */
+#view-home #tiles .wkdays{gap:5px}
+#view-home #tiles .wkd{gap:6px;padding:9px 0 8px;border-radius:14px;background:var(--field);border:1px solid var(--hairline)}
+#view-home #tiles .wkd span{font-size:11px;letter-spacing:.06em;color:var(--soft)}
+#view-home #tiles .wkd i{width:18px;height:18px;border:0;border-radius:0;background:none}
+#view-home #tiles .wkd:not(.done) i::before{content:"";width:12px;height:2px;border-radius:2px;background:var(--mid)}
+#view-home #tiles .wkd.done svg{stroke:var(--volt);width:18px;height:18px}
+#view-home #tiles .wkd.today{background:var(--volt);border-color:var(--volt)}
+#view-home #tiles .wkd.today span{color:var(--bg)}
+#view-home #tiles .wkd.today:not(.done) i::before{width:7px;height:7px;border-radius:50%;background:var(--bg)}
+#view-home #tiles .wkd.today.done svg{stroke:var(--bg)}
+/* 9 */
+body:has(#view-home:not([hidden])) .tabbar{border-color:var(--volt-edge)}

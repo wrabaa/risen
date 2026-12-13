@@ -288,8 +288,9 @@
       const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
     const h=t.html(), pic=h&&h.__pic, head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${pic&&h.tag||''}${chev}</div>`;
     const cls=`tile${pic?' pic':''}${t.title==='Training'?' train':''}${t.cls?' '+t.cls:''}`, attrs=`data-tile="${t.title}"${t.tap?` data-tap="${t.tap}" role="button" tabindex="0"`:''}`;
-    const html=pic?`<article class="${cls}" ${attrs}>${h.pic}<div class="tcol">${head}<div class="tile-body"><div class="ttxt">${h.text}</div>${h.extra||''}</div></div>${h.tools||''}</article>`
-      :`<article class="${cls}" ${attrs}>${head}<div class="tile-body${t.stack?' stack':''}">${h}</div></article>`;
+    const go=t.tap==='meds'||t.tap==='classes'?'<span class="tgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>':'';      // `2026-12-13.13` a round › on the cards that open a page
+    const html=pic?`<article class="${cls}" ${attrs}>${h.pic}<div class="tcol">${head}<div class="tile-body"><div class="ttxt">${h.text}</div>${h.extra||''}</div></div>${h.tools||''}${go}</article>`
+      :`<article class="${cls}" ${attrs}>${head}<div class="tile-body${t.stack?' stack':''}">${h}</div>${go}</article>`;
     tileSaid[t.title]=tileText(html); return html;
   }
   function toggleTile(title){                        // the small chevron on every card: minimize / show again
