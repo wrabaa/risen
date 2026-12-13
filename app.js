@@ -81,7 +81,12 @@
       return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`; };
     const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
     $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
+    paintLooks();
   }
+  // `2026-12-14.5` the WAVE choice at the top of the song sheet: two live previews, tap one = the card shows it at once
+  function paintLooks(){ const cur=musicLook(); $('muLook').innerHTML=LOOKS.map(([k,n])=>`<button type="button" class="mulk${k===cur?' on':''}" data-look="${k}" aria-pressed="${k===cur}">${musicWave(true,k)}<span>${n}</span></button>`).join(''); }
+  $('muLook').addEventListener('click',e=>{ const b=e.target.closest('[data-look]'); if(!b||b.dataset.look===musicLook()) return;
+    S.settings.musicLook=b.dataset.look; RisenDB.setSetting('musicLook',b.dataset.look).catch(()=>{}); paintLooks(); redrawMusic(); });
   const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
   const closeSongs=()=>{ $('musicSheet').hidden=true; };
   $('muDone').onclick=closeSongs; $('muDone2').onclick=closeSongs;
@@ -263,7 +268,10 @@
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
   // still and almost flat when paused. Only transform moves. (The bar wave of `.15` is kept below as musicBars, to go back to if Siza prefers it.)
   const WAVES=[[60,6,.95,1.6,'2.6s',''],[42,4.5,.55,1.2,'1.9s',' rev'],[95,8,.3,1,'4.2s','']].map(([P,A,o,w,t,r])=>{ let d=''; for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2); return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
-  function musicWave(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
+  // `2026-12-14.5` (Siza) he chooses: LIQUID wave (.18, default) or BARS (.15), in the song sheet; setting `musicLook`
+  const LOOKS=[['liquid','Liquid wave'],['bars','Bars']], musicLook=()=>S.settings.musicLook==='bars'?'bars':'liquid';
+  function musicWave(on,look){ return (look||musicLook())==='bars'?musicBars(on):musicLiquid(on); }
+  function musicLiquid(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
   function musicBars(on){ let b=''; for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63)))); b+=`<i style="--h:${h.toFixed(2)};--d:-${((k*137)%900)/1000}s"></i>`; } return `<div class="mwave${on?' on':''}" aria-hidden="true">${b}</div>`; }
   const MI={list:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15 15.5v5l4.5-2.5z" fill="currentColor"/></svg>',prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>',pause:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>'};
   const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
