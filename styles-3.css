@@ -695,6 +695,22 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 @keyframes mbreath{0%{transform:scaleY(.7)}50%{transform:scaleY(1.08)}100%{transform:scaleY(.85)}}
 .tile.music:not(.min) .mliq{height:34px;margin:14px 0 8px}
 @media (prefers-reduced-motion:reduce){.mliq.on g,.mliq.on>span{animation:none}}
+/* `2026-12-14.1` THE THREE WAVE LOOKS (fluid · particles · mesh) + the picker in the song sheet */
+.mliq .wh,.mliq path.w{stroke:#fff}
+.mliq .dt{stroke:var(--volt);stroke-linecap:round;fill:none}
+.mliq .tri path{fill:var(--volt);stroke:none}
+.mliq.lk-particles>span,.mliq.lk-mesh>span{transform:none;opacity:.32;transition:opacity .8s var(--ease)}   /* dots must stay round: these two dim when paused instead of flattening */
+.mliq.lk-particles.on>span,.mliq.lk-mesh.on>span{opacity:1;animation:none}
+.mliq.on .tw1{animation:mtwk 1.6s ease-in-out infinite alternate}
+.mliq.on .tw2{animation:mtwk 2.3s ease-in-out -.9s infinite alternate}
+@keyframes mtwk{from{opacity:.25}to{opacity:1}}
+.tile.music:not(.min) .mliq{height:40px}
+.mulooks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.mulk{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:64px;padding:8px 6px 7px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--muted);font:600 11px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mulk .mliq{height:26px;margin:0}
+.mulk.on{border-color:var(--volt);color:var(--text)}
+.mulk:active{background:var(--press)}
+@media (prefers-reduced-motion:reduce){.mliq.on .tw1,.mliq.on .tw2{animation:none}}
 /* `2026-12-13.19` (Siza: the Supps cards "are not following the rules") a dose that is due now no longer gets a full bright lime frame: it keeps the same soft
    edge as every card, only a little brighter (TIME TO TAKE already says it) */
 .dose.due,.nextup.due{border-color:rgba(204,255,0,.22);border-top-color:rgba(204,255,0,.6);border-bottom-color:rgba(204,255,0,.1)}
