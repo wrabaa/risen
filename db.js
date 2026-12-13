@@ -279,7 +279,7 @@ const RisenDB = (() => {
     if (prs && prs.length) session.prs = prs;                      // exercise ids where a set beat "Last time" (shows "PR today")
     t.objectStore('sessions').put(session);
     for (const e of entries || []) t.objectStore('logs').put({ id: uid(), exerciseId: e.exerciseId, sessionId: session.id, date, at, sets: e.sets,
-      ...(e.min != null || e.speed != null || e.incline != null ? { min: e.min ?? null, speed: e.speed ?? null, incline: e.incline ?? null } : {}) });       // cardio: min · speed · incline (strength saves exactly what it did)
+      ...(CARDIO_KEYS.some(k => e[k] != null) ? cardioPick(e) : {}) });       // cardio: min · speed · incline · level · meters · km (strength saves exactly what it did)
     await done(t); return session;
   }
   async function skipWorkouts({ date, workoutIds, routineId, reason }) {

@@ -179,7 +179,7 @@ const Coach = (() => {
       + `<div class="udays">${DAYS.map((d, i) => `<button type="button" data-d="${i + 1}" aria-pressed="${i + 1 === curDay}"${(cur.days[i + 1] || []).length ? ' class="has"' : ''}>${d}</button>`).join('')}</div>`
       + `<button class="primary" data-act="add" style="margin:16px 0 14px">+ ADD EXERCISE</button>`
       + (n ? `<div class="gstack">${l.map((it, i) => {
-        const x = exerciseInfo(it.exerciseId), fields = isCardio(it.exerciseId) ? CARDIO_FIELDS : STRENGTH_FIELDS;
+        const x = exerciseInfo(it.exerciseId), fields = isCardio(it.exerciseId) ? cardioFieldsOf(it.exerciseId) : STRENGTH_FIELDS;
         return `<div class="card uex"><div class="uexhead"><div class="uexname"><div class="t">${esc(x.name)}</div><div class="s">${esc(x.muscle || '')}</div></div>
           <div class="tools"><button data-mv="${i}" data-dir="-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}><svg class="icon" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
           <button data-mv="${i}" data-dir="1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}><svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -192,7 +192,7 @@ const Coach = (() => {
     if (t.dataset.d) { await flush(); curDay = +t.dataset.d; return renderEx(); }
     if (t.dataset.act === 'add') return Gym.openLibrary(id => {
       if (!cur) return;
-      dayList(curDay).push(isCardio(id) ? { exerciseId: id, min: null, speed: null, incline: null } : { exerciseId: id, sets: 3, kg: 0, reps: 10 });
+      dayList(curDay).push(isCardio(id) ? cardioBlank(id) : { exerciseId: id, sets: 3, kg: 0, reps: 10 });
       flashId = 'uxSaved'; persist(); renderEx();
     });
     if (t.dataset.mv != null) {

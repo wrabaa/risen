@@ -37,11 +37,12 @@ const Gym = (() => {
   const exInfo = exerciseInfo;
   const daysText = d => (d && d.length) ? [...d].sort().map(x => DAYS[x - 1]).join(' · ') : 'No days set';
   const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): MIN · SPEED (km/h) · INCLINE (%) instead of sets · kg · reps. Blank fields are fine.
+  // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): its own numbers per machine (`cardioFieldsOf` in shared.js) instead of sets · kg · reps. Blank fields are fine.
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
   const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg', 'assets/gym/gym-push-3.jpg', 'assets/gym/gym-push-4.jpg'], pull: ['assets/gym/gym-pull-1.jpg', 'assets/gym/gym-pull-2.jpg', 'assets/gym/gym-pull-3.jpg', 'assets/gym/gym-pull-4.jpg', 'assets/gym/gym-pull-5.jpg', 'assets/gym/gym-pull-6.jpg'], rest: ['assets/gym/gym-rest-1.jpg', 'assets/gym/gym-rest-2.jpg', 'assets/gym/gym-rest-3.jpg', 'assets/gym/gym-rest-4.jpg', 'assets/gym/gym-rest-5.jpg', 'assets/gym/gym-rest-6.jpg', 'assets/gym/gym-rest-7.jpg', 'assets/gym/gym-rest-8.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
   const pos = v => { const n = num(v); return n != null && n > 0 ? n : null; };       // a blank or 0 field counts as "left empty"
-  const cardioText = o => [pos(o.min) != null ? `${fmtN(pos(o.min))} min` : '', pos(o.speed) != null ? `${pos(o.speed).toFixed(1)} km/h` : '', pos(o.incline) != null ? `${fmtN(pos(o.incline))}%` : ''].filter(Boolean).join(' · ');
+  const CARDIO_SAY = { min: v => `${fmtN(v)} min`, speed: v => `${v.toFixed(1)} km/h`, incline: v => `${fmtN(v)}%`, level: v => `Level ${fmtN(v)}`, meters: v => `${fmtN(v)} m`, km: v => `${fmtN(v)} km` };
+  const cardioText = o => CARDIO_KEYS.map(k => pos(o[k]) != null ? CARDIO_SAY[k](pos(o[k])) : '').filter(Boolean).join(' · ');
   PAGE_PICS.supps = [...GYM_PICS.push, ...GYM_PICS.pull, ...GYM_PICS.rest];   // `.32` (Siza: every photo is for everywhere) the Supplements hero shuffles the whole set
   const cardioLastOf = hs => hs.find(h => pos(h.min) != null);                          // newest history entry that has minutes
   const targetText = it => exerciseInfo(it.exerciseId).muscle === 'Rest' ? 'Rest and enjoy it' : isCardio(it.exerciseId) ? (cardioText(it) || 'No target yet') : `${it.sets ?? 3} × ${fmtN(it.reps ?? 10)}${num(it.kg) > 0 ? ' · ' + fmtN(it.kg) + ' kg' : ''}`;
@@ -304,7 +305,7 @@ const Gym = (() => {
     }
     switch (t.dataset.act) {
       case 'addex': return openLibrary(async id => {
-        const rec = await ensureDay(curDay); rec.exercises.push(isCardio(id) ? { exerciseId: id, min: null, speed: null, incline: null } : { exerciseId: id, sets: 3, kg: 0, reps: 10 });
+        const rec = await ensureDay(curDay); rec.exercises.push(isCardio(id) ? cardioBlank(id) : { exerciseId: id, sets: 3, kg: 0, reps: 10 });
         await persistDay(curDay); renderDay();
       });
       case 'startw': return start(w.id);
@@ -354,7 +355,7 @@ const Gym = (() => {
     $('exBody').innerHTML = `<div id="exPhoto"></div>
       ${isCardio(it.exerciseId)
         ? `<div class="label">Min · Speed · Incline</div>
-      <div class="targets" style="margin-top:0">${CARDIO_FIELDS.map(([f, l, mode]) => `<label>${l}<input class="num" data-t="${f}" inputmode="${mode}" value="${esc(fmtN(it[f]))}" placeholder="–"></label>`).join('')}</div>`
+      <div class="targets" style="margin-top:0">${cardioFieldsOf(it.exerciseId).map(([f, l, mode]) => `<label>${l}<input class="num" data-t="${f}" inputmode="${mode}" value="${esc(fmtN(it[f]))}" placeholder="–"></label>`).join('')}</div>`
         : `<div class="label">Sets · KG · Reps</div>
       <div class="targets" style="margin-top:0">${['sets', 'kg', 'reps'].map(f => `<label>${f.toUpperCase()}<input class="num" data-t="${f}" inputmode="${f === 'kg' ? 'decimal' : 'numeric'}" value="${esc(fmtN(it[f]))}" placeholder="0"></label>`).join('')}</div>`}
       <div class="last" id="exLast" style="margin-top:12px"></div>
@@ -413,7 +414,7 @@ const Gym = (() => {
   async function newEntry(exerciseId, target) {
     if (isCardio(exerciseId)) {                // ONE row (min · speed · incline) in the same shape as a set, so ticking, saving and the finish check work unchanged
       const lc = cardioLastOf(await RisenDB.historyOf(exerciseId)), src = lc || target || {};
-      return { exerciseId, cardio: true, sets: [{ min: fmtN(pos(src.min)), speed: fmtN(pos(src.speed)), incline: fmtN(pos(src.incline)), done: false }], last: lc ? { min: lc.min, speed: lc.speed, incline: lc.incline } : null };
+      return { exerciseId, cardio: true, sets: [{ ...cardioPick(src, v => fmtN(pos(v))), done: false }], last: lc ? cardioPick(lc) : null };
     }
     const last = (await RisenDB.historyOf(exerciseId)).find(h => h.sets && h.sets.length);
     const n = Math.min(20, Math.max(1, Math.round(target && target.sets ? target.sets : (last ? last.sets.length : 3)) || 1));
@@ -437,12 +438,12 @@ const Gym = (() => {
   }
 
   // The cardio row: three labelled fields (each with − / + around the number) and the ✓, one row for the whole exercise
-  const cardioRow = (i, j, s, name) => `<div class="setrow cardio${s.done ? ' done' : ''}" data-ex="${i}" data-set="${j}">
-    ${CARDIO_FIELDS.map(([f, l, mode]) => `<div class="cfield"><span class="cl">${l}</span><div class="step">
+  const cardioRow = (i, j, s, name, id) => { const fs = cardioFieldsOf(id), lastF = fs[fs.length - 1][0]; return `<div class="setrow cardio${s.done ? ' done' : ''}" data-ex="${i}" data-set="${j}">
+    ${fs.map(([f, l, mode]) => `<div class="cfield"><span class="cl">${l}</span><div class="step">
       <button type="button" class="sbtn" data-step="-" data-f="${f}" aria-label="${l} minus">&minus;</button>
-      <input class="num" data-f="${f}" inputmode="${mode}" enterkeyhint="${f === 'incline' ? 'done' : 'next'}" autocomplete="off" value="${esc(s[f])}" placeholder="–" aria-label="${esc(name)} ${l}">
+      <input class="num" data-f="${f}" inputmode="${mode}" enterkeyhint="${f === lastF ? 'done' : 'next'}" autocomplete="off" value="${esc(s[f])}" placeholder="–" aria-label="${esc(name)} ${l}">
       <button type="button" class="sbtn" data-step="+" data-f="${f}" aria-label="${l} plus">+</button></div></div>`).join('')}
-    <button class="tick" data-tick aria-label="Confirm ${esc(name)}">${I.check}</button></div>`;
+    <button class="tick" data-tick aria-label="Confirm ${esc(name)}">${I.check}</button></div>`; };
   // The rows of one strength set, the rows of one exercise, and its "+ Add set / − Remove set" buttons. Kept separate so adding or removing a
   // set redraws only that exercise (the pictures and the scroll position stay as they are).
   const strengthRow = (e, i, j, s) => {
@@ -457,7 +458,7 @@ const Gym = (() => {
       <button class="tick" data-tick aria-label="Confirm set ${j + 1}">${I.check}</button>${pr ? '<span class="prbadge">▲ PR</span>' : ''}</div>`;
   };
   const setsHtml = (e, i) => (e.cardio ? '' : '<div class="setrow sethead"><span>KG</span><span>REPS</span><span></span></div>')
-    + e.sets.map((s, j) => e.cardio ? cardioRow(i, j, s, exerciseInfo(e.exerciseId).name) : strengthRow(e, i, j, s)).join('');
+    + e.sets.map((s, j) => e.cardio ? cardioRow(i, j, s, exerciseInfo(e.exerciseId).name, e.exerciseId) : strengthRow(e, i, j, s)).join('');
   const setBtnsHtml = (e, i) => e.cardio ? '' : `<div class="setbtns"><button class="dashed addset" data-addset="${i}">+ Add set</button>
     <button class="dashed addset" data-rmset="${i}"${e.sets.length <= 1 ? ' disabled' : ''}>&minus; Delete set</button></div>`;
   // A field that is redrawn away while it still has the focus leaves iPhone's keyboard half open and the page nudged, so the next taps land
@@ -512,8 +513,8 @@ const Gym = (() => {
   $('gymLog').addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target.matches('.num')) return;
     e.preventDefault(); const row = e.target.closest('.setrow');
-    const f = e.target.dataset.f, next = { kg: 'reps', min: 'speed', speed: 'incline' }[f];
-    if (next) row.querySelector(`.num[data-f="${next}"]`).focus(); else e.target.blur();
+    const f = e.target.dataset.f, d = draft(), ent = d && d.exercises[row.dataset.ex], ks = ent && ent.cardio ? cardioFieldsOf(ent.exerciseId).map(x => x[0]) : ['kg', 'reps'], next = ks[ks.indexOf(f) + 1];
+    const nx = next && row.querySelector(`.num[data-f="${next}"]`); if (nx) nx.focus(); else e.target.blur();
   });
   // The lime ▲ PR badge on a ticked set that beats last time (it follows the numbers and the tick); it pops when it appears
   function syncPr(row) {
@@ -524,7 +525,7 @@ const Gym = (() => {
     else if (!pr && badge) badge.remove();
   }
   // Big − / + on kg (±2.5) and reps (±1), never below 0. A tap steps once; holding repeats. Typing in the number still works.
-  const STEP = { kg: 2.5, reps: 1, min: 1, speed: .5, incline: .5 };
+  const STEP = { kg: 2.5, reps: 1, ...Object.fromEntries(CARDIO_KEYS.map(k => [k, CARDIO_ALL[k][2]])) };
   function stepSet(btn) {
     const d = draft(), row = btn.closest('.setrow'); if (!d || !row) return;
     const s = d.exercises[row.dataset.ex].sets[row.dataset.set], f = btn.dataset.f;
@@ -552,7 +553,7 @@ const Gym = (() => {
     const d = draft();
     if (t.hasAttribute('data-tick')) {
       const row = t.closest('.setrow'), ent = d.exercises[row.dataset.ex], s = ent.sets[row.dataset.set];
-      if (!s.done && ent.cardio) {             // cardio: minutes are needed, speed and incline may stay empty; no rest timer
+      if (!s.done && ent.cardio) {             // cardio: minutes are needed, the other numbers may stay empty; no rest timer
         if (!(num(s.min) > 0)) { row.querySelector('.num[data-f="min"]').focus(); toast('Enter the minutes first'); return; }
         s.done = true; document.activeElement.blur();
       } else if (!s.done) {
@@ -608,7 +609,7 @@ const Gym = (() => {
       endAt = d.lastAt;
     }
     const entries = d.exercises.map(e => e.cardio
-      ? (e.sets[0] && e.sets[0].done ? { exerciseId: e.exerciseId, sets: [], min: pos(e.sets[0].min), speed: pos(e.sets[0].speed), incline: pos(e.sets[0].incline) } : null)
+      ? (e.sets[0] && e.sets[0].done ? { exerciseId: e.exerciseId, sets: [], ...cardioPick(e.sets[0], pos) } : null)
       : { exerciseId: e.exerciseId, sets: e.sets.filter(s => s.done).map(s => ({ kg: num(s.kg) ?? 0, reps: num(s.reps) ?? 0 })) })
       .filter(e => e && (e.sets.length || e.min != null));
     const prs = d.exercises.filter(e => !e.cardio && e.sets.some(s => s.done && beats(e.last, s))).map(e => e.exerciseId);       // exercises where a ticked set beat last time
@@ -879,7 +880,7 @@ const Gym = (() => {
       const lb = labels && typeof labels[k] === 'string' ? labels[k].trim().toUpperCase().slice(0, 16) : '';
       if (lb) rec.label = lb; else if (labels && Object.keys(labels).length) delete rec.label;      // `2026-12-06.12` a file with no day names keeps yours
       rec.exercises = list.filter(x => x && x.exerciseId).map(x => isCardio(x.exerciseId)
-        ? { exerciseId: x.exerciseId, min: x.min ?? null, speed: x.speed ?? null, incline: x.incline ?? null }
+        ? { exerciseId: x.exerciseId, ...cardioPick(x) }
         : { exerciseId: x.exerciseId, sets: Math.max(1, Math.min(20, Math.round(Number(x.sets) || 3))), kg: Number(x.kg) || 0, reps: Math.max(0, Math.round(Number(x.reps) || 0)) });
       rec.name = workoutTitle(rec);
       if (!rec.exercises.length) delete rec.since; else if (!rec.since) rec.since = dayKey(new Date());

@@ -194,4 +194,12 @@ function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', 
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };   // "2,5" → 2.5, empty → null
 const fmtN = n => (n === '' || n == null) ? '' : String(Math.round(Number(n) * 100) / 100);
 const pad = n => String(n).padStart(2, '0');
-const CARDIO_FIELDS = [['min', 'MIN', 'numeric'], ['speed', 'SPEED KM/H', 'decimal'], ['incline', 'INCLINE %', 'decimal']];
+// CARDIO (`2026-12-13.3`): each machine logs its own numbers instead of sets · kg · reps. MIN is the only one that must be filled.
+//   Treadmill MIN · SPEED · INCLINE · Elliptical MIN · LEVEL · INCLINE · Stair Climber MIN · LEVEL · Rowing MIN · METERS · LEVEL ·
+//   Bike and any custom cardio MIN · LEVEL · KM. Every entry keeps all six keys (null = empty), so old treadmill-style history still shows.
+const CARDIO_ALL = { min: ['MIN', 'numeric', 1], speed: ['SPEED KM/H', 'decimal', .5], incline: ['INCLINE %', 'decimal', .5], level: ['LEVEL', 'numeric', 1], meters: ['METERS', 'numeric', 50], km: ['KM', 'decimal', .1] };
+const CARDIO_KEYS = Object.keys(CARDIO_ALL);
+const CARDIO_BY_FILE = { treadmill: ['min', 'speed', 'incline'], elliptical: ['min', 'level', 'incline'], 'stair-climber': ['min', 'level'], rowing: ['min', 'meters', 'level'], bike: ['min', 'level', 'km'] };
+const cardioFieldsOf = id => { const x = typeof LIBRARY !== 'undefined' && LIBRARY.byId[id]; return ((x && CARDIO_BY_FILE[x.file]) || ['min', 'level', 'km']).map(k => [k, CARDIO_ALL[k][0], CARDIO_ALL[k][1]]); };
+const cardioPick = (o, f = v => v ?? null) => Object.fromEntries(CARDIO_KEYS.map(k => [k, f((o || {})[k])]));      // all six numbers of a cardio entry
+const cardioBlank = id => ({ exerciseId: id, ...cardioPick({}) });
