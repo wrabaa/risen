@@ -5,7 +5,7 @@
 // Only the exercise LIST (library.js, the picker) is shared: it is a menu of exercises, not anyone's data.
 // Send (.130) builds the file; loading it on the user's phone (Load coach file) is the next release.
 const Coach = (() => {
-  const on = () => window.RISEN_HOME === 'me' || (window.RisenRole && window.RisenRole() === 'instructor');        // .124: Siza's own Home. (A later release also turns it on for the public app's "Instructor" choice.)
+  const on = () => !!(window.RisenRole && window.RisenRole() === 'instructor');        // `2026-12-14.7` the Instructor mode switch decides on both Homes (me.html starts On)        // .124: Siza's own Home. (A later release also turns it on for the public app's "Instructor" choice.)
   let list = [], cur = null, curDay = 1, supp = null, suppNew = false, flashId = 'uxSaved';
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
   const dayList = d => (cur.days[d] = cur.days[d] || []);

@@ -257,18 +257,18 @@
 
 
   // ---- Role (.164): never asked any more. Everyone is a student; the public app's Settings has ONE switch "Instructor mode" (Coach group) that adds Users. ----
-  // (me.html always has Users and no switch.) Setting `role`: 'instructor' = on, anything else = off. Switching off only hides Users: the users stay.
-  window.RisenRole=()=>S.settings.role||'';
+  // (`.14.7`: me.html has the switch too, starts On.) Setting `role`: 'instructor' = on, anything else = off. Switching off only hides Users: the users stay.
   const isMe=()=>window.RISEN_HOME==='me';
-  // `2026-12-14.6` (Siza) each mode shows only its own job: STUDENT (switch off) = "Load program from coach", no Users · INSTRUCTOR (switch on, and Siza's me.html)
-  // = Users, no "Load program from coach". On me.html (no switch) the whole Coach box goes, only Users stays.
-  function paintRole(){ const inst=isMe()||S.settings.role==='instructor'; $('loadCoachBtn').hidden=inst; $('loadCoachNote').hidden=inst; $('coachLabel').hidden=$('coachBox').hidden=isMe();
-    $('roleBtn').hidden=isMe(); $('roleVal').textContent=S.settings.role==='instructor'?'On':'Off'; $('roleVal').style.color=S.settings.role==='instructor'?'var(--volt)':'var(--muted)'; }
+  // `2026-12-14.7` (Siza) ONE rule on BOTH Homes, with the switch on both: OFF (student) = "Load program from coach", no Users · ON (instructor) = Users,
+  // no "Load program from coach". Siza's me.html starts ON when never set (he is the instructor); the friends' app starts OFF.
+  window.RisenRole=()=>S.settings.role||(isMe()?'instructor':'');
+  function paintRole(){ const inst=RisenRole()==='instructor'; $('loadCoachBtn').hidden=inst; $('loadCoachNote').hidden=inst;
+    $('roleVal').textContent=inst?'On':'Off'; $('roleVal').style.color=inst?'var(--volt)':'var(--muted)'; }
   $('roleBtn').onclick=async()=>{
-    S.settings.role=S.settings.role==='instructor'?'student':'instructor';
+    S.settings.role=RisenRole()==='instructor'?'student':'instructor';
     try{ await RisenDB.setSetting('role',S.settings.role); }catch(err){ toast('Could not save'); }
     paintRole(); if(typeof Coach!=='undefined') Coach.refresh();
-    toast(S.settings.role==='instructor'?'Instructor mode on: Users added below':'Instructor mode off');
+    toast(RisenRole()==='instructor'?'Instructor mode on: Users added below':'Instructor mode off');
   };
   function paintPack(){ const on=S.settings.recipePack==='yes'; $('recipePackBtn').innerHTML='<span>RISEN recipes</span><span style="float:right;color:var(--muted)">'+(on?'Loaded':'Not loaded')+'</span>'; }
 
