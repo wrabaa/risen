@@ -252,7 +252,7 @@
     el.hidden=!activeRoutine()||(days!=null&&days<7);
     el.innerHTML=(days==null?'No backup yet':`Last backup: ${days} days ago`)+' · <u>Back up</u>';
   }
-  let homeDrawn=false, homeDay=dayKey(new Date());
+  let homeDrawn=false, homeDay=dayKey(new Date()), lastTiles='';      // lastTiles: what the cards showed at the last full draw ('' = redraw next time)
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();       // what a tile SAYS (to tell whether it really changed)
   const tileSaid={};
   const HOME_VARIANT=window.RISEN_HOME||'friends';           // .107: index.html = 'friends', me.html = 'me' (Siza's own Home). A tile with `only:'me'` appears only on me.html
@@ -297,7 +297,7 @@
     const set=new Set(S.settings.homeCollapsed||[]); set.has(title)?set.delete(title):set.add(title);
     S.settings.homeCollapsed=[...set]; RisenDB.setSetting('homeCollapsed',S.settings.homeCollapsed).catch(e=>toast('Could not save: '+e.message));
     const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;
-    art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
+    lastTiles=''; art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); if(typeof Meds!=='undefined') Meds.loadThumbs(n); Motion.count(n,380); }
   }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
@@ -312,7 +312,9 @@
     if(!Music.state().ready) Music.load();                                 // (the songs, both Homes)
     $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;      // the entrance animation plays once, not at every refresh
     applyOrder();
-    $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join('');
+    const tilesHtml=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join('');
+    if(tilesHtml===lastTiles) return;           // `2026-12-13.7` (Siza: the app "popped" on coming back) nothing changed: the cards and their photos stay as they are, no flash
+    lastTiles=tilesHtml; $('tiles').innerHTML=tilesHtml;
     if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));                                  // the box photos on the SUPPLEMENTS tile (same loader as the Supps tab)
   }
   // `2026-12-06.40` (Siza) MOVE THE HOME CARDS: HOLD a card (0.45 s) until it lifts, drag it up / down, let go. The order is per phone (setting `homeOrder`,
@@ -348,7 +350,7 @@
       const vis=[...box.children].map(x=>x.dataset.tile); let k=0; const full=TILES.map(t=>vis.includes(t.title)?vis[k++]:t.title);
       el.style.transform=''; el.classList.remove('dragging'); el=null; document.body.classList.remove('tiledrag'); eatClick=true; setTimeout(()=>eatClick=false,400);
       S.settings.homeOrder=full; RisenDB.setSetting('homeOrder',full).catch(er=>toast('Could not save: '+er.message));
-      applyOrder(); $('tiles').classList.add('still'); $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join(''); if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));
+      applyOrder(); lastTiles=''; $('tiles').classList.add('still'); $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join(''); if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));
     };
     box.addEventListener('touchend',drop); box.addEventListener('touchcancel',drop);
     box.addEventListener('click',e=>{ if(eatClick){ e.stopPropagation(); e.preventDefault(); eatClick=false; } },true);
@@ -366,12 +368,12 @@
     for(const name of CLOCK_TILES){
       const i=TILES.findIndex(x=>x.title===name), art=document.querySelector('#tiles [data-tile="'+name+'"]'); if(i<0||!art) continue;
       const prev=tileSaid[name], html=tileHtml(TILES[i],i); if(tileSaid[name]===prev) continue;            // unchanged: leave the tile alone
-      art.outerHTML=html; if(name==='Supplements'&&typeof Meds!=='undefined') Meds.loadThumbs(document.querySelector('#tiles [data-tile="'+name+'"]'));
+      lastTiles=''; art.outerHTML=html; if(name==='Supplements'&&typeof Meds!=='undefined') Meds.loadThumbs(document.querySelector('#tiles [data-tile="'+name+'"]'));
     }
   }
 
   // the MUSIC card follows the player: redrawn when it changes (play / pause / song), its bar and time move on every tick without a redraw
-  function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return; art.outerHTML=tileHtml(TILES[i],i); if(!$('musicSheet').hidden) paintSongs(); }
+  function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return; lastTiles=''; art.outerHTML=tileHtml(TILES[i],i); if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
