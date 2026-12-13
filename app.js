@@ -263,10 +263,7 @@
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
   // still and almost flat when paused. Only transform moves. (The bar wave of `.15` is kept below as musicBars, to go back to if Siza prefers it.)
   const WAVES=[[60,6,.95,1.6,'2.6s',''],[42,4.5,.55,1.2,'1.9s',' rev'],[95,8,.3,1,'4.2s','']].map(([P,A,o,w,t,r])=>{ let d=''; for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2); return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
-  // `2026-12-14.3` the wave is now drawn LIVE from the song (wave.js); the liquid SVG of .18 stays below as musicLiquid, to go back to
-  function musicWave(on){ return `<div class="mliq fx${on?' on':''}" aria-hidden="true"><canvas class="mfx"></canvas></div>`; }
-  const waveGo=()=>{ if(window.RisenWave) RisenWave.start(()=>Music.now()); };
-  function musicLiquid(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
+  function musicWave(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
   function musicBars(on){ let b=''; for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63)))); b+=`<i style="--h:${h.toFixed(2)};--d:-${((k*137)%900)/1000}s"></i>`; } return `<div class="mwave${on?' on':''}" aria-hidden="true">${b}</div>`; }
   const MI={list:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15 15.5v5l4.5-2.5z" fill="currentColor"/></svg>',prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>',pause:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>'};
   const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -316,7 +313,6 @@
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); if(typeof Meds!=='undefined') Meds.loadThumbs(n); Motion.count(n,380); }
   }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
-    setTimeout(()=>{ if(typeof waveGo==='function') waveGo(); },0);        // `2026-12-14.3` the live music wave draws on the new card
     renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
@@ -397,8 +393,7 @@
     const oldSrc=(art.querySelector('img.mart')||{}).src||''; lastTiles=''; art.outerHTML=html;
     const n=document.querySelector('#tiles [data-tile="Music"]'), im=n&&n.querySelector('img.mart'); if(im&&im.src===oldSrc) im.classList.add('nofade');
     if(!$('musicSheet').hidden) paintSongs(); }
-  Music.on(()=>{ redrawMusic(); waveGo(); });
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) waveGo(); });
+  Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)

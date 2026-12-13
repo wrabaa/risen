@@ -230,7 +230,6 @@ const Music=(()=>{
   return {
     init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, refreshRepo, save, saveAll, unsave, isSaved, saving:id=>saving.has(id), reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    now:()=>({playing:!audio.paused&&!!cur(),id:cur()?cur().id:null,url,time:audio.currentTime||0}),      // `2026-12-14.3` for the live wave (wave.js), cheap enough to ask 60 times a second
     state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()?(covers.get(cur().id)||null):idleArt()})
   };
 })();
