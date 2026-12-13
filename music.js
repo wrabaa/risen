@@ -137,10 +137,11 @@ const Music=(()=>{
     if(!s) return; media(s); if(covers.has(s.id)) return;
     await findCover(s,u);
   }
+  const idleArt=()=>{ for(const s of list){ const u=covers.get(s.id); if(u) return u; } return null; };      // `.10` before the first play the card already shows a cover (the first one ready), so pressing play does not change its size
   let warming=null;
   function warmCovers(){                                       // every song's cover, in the background, one at a time (no internet: stored or local only)
     if(warming) return warming;
-    warming=(async()=>{ for(const s of list.slice()){ if(covers.has(s.id)) continue; const st=await storedCover(s); if(st!==undefined){ setCover(s,st); continue; } if(!s.repo||isSaved(s)) await findCover(s,null); } })().finally(()=>{ warming=null; });
+    warming=(async()=>{ for(const s of list.slice()){ if(covers.has(s.id)) continue; const st=await storedCover(s); if(st!==undefined){ setCover(s,st); continue; } if(!s.repo||isSaved(s)) await findCover(s,null); } if(!cur()) emit(); })().finally(()=>{ warming=null; });
     return warming;
   }
   const nextIdx=()=>order.length?(idx+1)%order.length:-1;
@@ -229,6 +230,6 @@ const Music=(()=>{
   return {
     init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, refreshRepo, save, saveAll, unsave, isSaved, saving:id=>saving.has(id), reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
+    state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()?(covers.get(cur().id)||null):idleArt()})
   };
 })();

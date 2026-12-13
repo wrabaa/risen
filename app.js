@@ -178,7 +178,7 @@
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
-      return gear+`<div class="mbody"><div class="mhead" data-noswipe>${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
+      return gear+`<div class="mbody"><div class="mhead" data-noswipe>${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:m.active?'<div class="mart ph" aria-hidden="true"></div>':''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
         <div class="msub">${m.count} song${m.count===1?'':'s'} · Shuffle ${m.shuffle?'on':'off'}</div></div></div>
         <div class="mctl"><button type="button" class="mbtn sh${m.shuffle?' on':''}" data-music="shuffle" aria-label="Shuffle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
           <button type="button" class="mbtn" data-music="prev" aria-label="Previous song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg></button>
@@ -373,7 +373,14 @@
   }
 
   // the MUSIC card follows the player: redrawn when it changes (play / pause / song), its bar and time move on every tick without a redraw
-  function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return; lastTiles=''; art.outerHTML=tileHtml(TILES[i],i); if(!$('musicSheet').hidden) paintSongs(); }
+  // `2026-12-13.10` (Siza: the card "popped" on play / next) the Music card is redrawn only when what it shows really changed, and the cover does not
+  // fade in again when it is the same picture (play / pause only swaps the button); while a new song's cover is looked up, an empty square keeps the card's size
+  let musicHtml='';
+  function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return;
+    const html=tileHtml(TILES[i],i); if(html===musicHtml&&art.isConnected) return; musicHtml=html;
+    const oldSrc=(art.querySelector('img.mart')||{}).src||''; lastTiles=''; art.outerHTML=html;
+    const n=document.querySelector('#tiles [data-tile="Music"]'), im=n&&n.querySelector('img.mart'); if(im&&im.src===oldSrc) im.classList.add('nofade');
+    if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
