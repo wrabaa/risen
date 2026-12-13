@@ -25,17 +25,23 @@
   let deenFrame=null;
   // `2026-12-06.12` after a restore or a reset the Deen frame is thrown away (it kept the old tasbih / azkar / prayer values in memory and wrote them back)
   function dropDeen(){ if(deenFrame){ deenFrame.remove(); deenFrame=null; } if(!$('view-deen').hidden) show('home'); }
-  function openDeen(){
-    // `2026-12-06.12` a release waiting to load: load it FIRST (straight onto the Deen tab), so the frame never runs newer code than the page around it
-    if(!deenFrame&&updateWaiting&&!reloading){ try{ sessionStorage.setItem('risen.toTab','deen'); }catch(e){} reloadToHome(); return; }
-    if(!deenFrame){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen';
+  // `2026-12-13.20` (Siza: the crescent showed LOADING… for a few seconds, "it's supposed to be one app") the Deen page is now prepared IN THE BACKGROUND
+  // a few seconds after RISEN opens (his Home only): the frame loads unseen in its real place (#view-deen.preload = laid out but invisible), so the first
+  // tap on the crescent shows it at once. Nothing else changes: same frame, kept for the whole opening.
+  function makeDeen(){ deenFrame=document.createElement('iframe'); deenFrame.className='deenframe'; deenFrame.title='Qiyam'; deenFrame.src='qiyam/?in=risen';
       deenFrame.addEventListener('load',()=>{ try{ const d=deenFrame.contentDocument;        // `2026-12-06.13` its focus changes reach the page (tab bar steps aside, no jump back while typing)
         for(const ev of ['focusin','focusout']) d.addEventListener(ev,()=>document.dispatchEvent(new Event(ev))); }catch(e){} });
       $('view-deen').appendChild(deenFrame); }
+  function openDeen(){
+    // `2026-12-06.12` a release waiting to load: load it FIRST (straight onto the Deen tab), so the frame never runs newer code than the page around it
+    if(!deenFrame&&updateWaiting&&!reloading){ try{ sessionStorage.setItem('risen.toTab','deen'); }catch(e){} reloadToHome(); return; }
+    $('view-deen').classList.remove('preload');
+    if(!deenFrame) makeDeen();
     else { try{ const w=deenFrame.contentWindow; if(w.rqShuffle) w.rqShuffle(); if(w.rqCheck) w.rqCheck(); }catch(e){} }   // `2026-12-11.1` a new background at every tap; `.3` and a look for a new QIYAM
     show('deen');
   }
-  if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6); } }
+  if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6);
+    setTimeout(()=>{ if(deenFrame||updateWaiting||reloading||!$('view-deen').hidden) return; $('view-deen').classList.add('preload'); makeDeen(); },4000); } }
   document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ openDeen(); return; } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
   // The floating tab bar steps aside while a text field is focused (keyboard up), and comes back as soon as none is.
   // The state is never trusted to "focus lost" alone: a field that is redrawn away while still focused (iPhone: tapping a button
