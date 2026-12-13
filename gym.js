@@ -163,7 +163,7 @@ const Gym = (() => {
       let stat = '';
       if (isToday && n && !onlyDayOff(w)) { if (ids.has(w.id)) stat = '<span class="status ok">DONE ✓</span>'; else if (sk.has(w.id)) stat = '<span class="status">SKIPPED</span>'; else pending = true; }
       const rp = isToday ? "" : pickPic(picKind(w), d + 3);        // `2026-12-04.21` each day row carries its kind's B&W photo on the right (a different one than the TODAY card when there are several)
-      h += `<button class="card dayrow${isToday ? ' today' : ''}${rp ? ' pic' : ''}${!n || onlyDayOff(w) ? ' rest' : ''}" data-day="${d}">${rp ? `<img class="drimg" alt="" src="${rp}" loading="lazy">` : ''}<div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
+      h += `<button class="card dayrow${isToday ? ' today' : ''}${rp ? ' pic' : ''}${!n || onlyDayOff(w) ? ' rest' : ''}" data-day="${d}">${rp ? `<img class="drimg" alt="" src="${rp}" decoding="async">` : ''}<div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
         <div class="wdm">${n && onlyDayOff(w) ? `<div class="m">Day off</div><div class="s">Rest and enjoy it</div>` : n ? (dayLabel(w) ? `<div class="m lbl">${esc(dayLabel(w))}</div><div class="s">${esc(workoutTitle(w))} · ${nx} ex</div>` : `<div class="m">${esc(workoutTitle(w))}</div><div class="s">${nx} exercise${nx === 1 ? '' : 's'}</div>`) : '<div class="s">Rest</div>'}</div>${stat}${I.chev}</div></button>`;
     }
     h += '</div>';

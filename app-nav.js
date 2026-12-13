@@ -269,3 +269,9 @@
   };
   function paintPack(){ const on=S.settings.recipePack==='yes'; $('recipePackBtn').innerHTML='<span>RISEN recipes</span><span style="float:right;color:var(--muted)">'+(on?'Loaded':'Not loaded')+'</span>'; }
 
+
+// `2026-12-13.21` (Siza: "I open the Gym and the images are loading, as if it was a surprise I came in") the page photos (Gym days, Supplements, Meals, Classes)
+// are warmed up quietly a few seconds after RISEN opens, one after another, so a page shows its photos at once. Nothing is kept in memory by this (each
+// picture is only read and decoded once, then let go); the files themselves already live in the phone's image cache (ASSETS in sw.js).
+setTimeout(async()=>{ const all=[...new Set([...(PAGE_PICS.supps||[]),...(PAGE_PICS.meals||[]),...(PAGE_PICS.classes||[])])];
+  for(const u of all){ try{ const i=new Image(); i.decoding='async'; i.src=u; await i.decode(); }catch(_){} } },2500);
