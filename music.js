@@ -45,7 +45,7 @@ const Music=(()=>{
     const s=repo.find(x=>x.id===id); if(!s||isSaved(s)||saving.has(id)||!online()) return false;
     saving.add(id); emit(); let ok=false;
     try{ const r=await fetch(s.url,{cache:'no-store'}); if(r.ok){ await (await caches.open(R().cache)).put(rKey(s),new Response(await r.blob(),{headers:{'content-type':r.headers.get('content-type')||'audio/mpeg'}})); saved.add(rKey(s)); ok=true; } }catch(e){}
-    saving.delete(id); emit(); return ok;
+    saving.delete(id); emit(); if(ok&&!covers.get(s.id)){ covers.delete(s.id); findCover(s,null); } return ok;
   }
   async function saveAll(){ let n=0; for(const s of repo.slice()) if(!isSaved(s)&&await save(s.id)) n++; return n; }
   async function unsave(id){ const s=repo.find(x=>x.id===id); if(!s) return; try{ await (await caches.open(R().cache)).delete(rKey(s)); }catch(e){} saved.delete(rKey(s)); merge(); emit(); }
@@ -59,7 +59,7 @@ const Music=(()=>{
     try{ phone=(await RisenDB.songs()).filter(s=>s.kind!=='qiyam').sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ phone=[]; }
     if(R()){ repo=toSongs(keptList()); await readSaved(); }
     list=[]; merge(); ready=true; loading=false; if(!cur()){ order=[]; idx=-1; } emit();
-    refreshRepo();
+    refreshRepo(); setTimeout(warmCovers,1500);
   }
   async function start(){                                      // load the song at `idx` into the player and play it
     const s=cur(); if(!s) return;
@@ -117,17 +117,38 @@ const Music=(()=>{
     }catch(e){}
     return null;
   }
+  // `2026-12-13.9` (Siza: no cover for ~30 s, again after every new song and every new opening) COVERS ARE KEPT FOR GOOD: once a song's picture is found it is
+  // stored on the phone (Cache Storage `risen.covers`, keyed by song + version), so the next time it shows AT ONCE, offline too. When the list loads, the
+  // covers of all downloaded / phone songs are read in the background (local, no internet), so the next song's picture is ready before it starts.
+  // A streamed song's cover is read once from the first 1.5 MB of the stream and then kept; "no picture" is only remembered for a song read in full.
+  const COVERS='risen.covers', coverKey=s=>new URL('cover/'+encodeURIComponent(s.id)+'?v='+encodeURIComponent(s.sha||s.size||'1'),location.href).href;
+  async function storedCover(s){ try{ const r=await (await caches.open(COVERS)).match(coverKey(s)); if(!r) return undefined; if(r.headers.get('x-none')) return null; return await r.blob(); }catch(e){ return undefined; } }
+  async function storeCover(s,blob){ try{ await (await caches.open(COVERS)).put(coverKey(s),blob?new Response(blob,{headers:{'content-type':blob.type||'image/jpeg'}}):new Response('',{headers:{'x-none':'1'}})); }catch(e){} }
+  const setCover=(s,blob)=>{ if(covers.has(s.id)) return; covers.set(s.id,blob?URL.createObjectURL(blob):null); if(cur()&&cur().id===s.id){ media(s); emit(); } };
+  async function localBlob(s){ try{ return s.repo?(isSaved(s)?await repoBlob(s):null):await RisenDB.songBlob(s.id); }catch(e){ return null; } }
+  async function findCover(s,u){                               // stored → the local file → (streamed song) the start of the stream
+    const st=await storedCover(s); if(st!==undefined) return setCover(s,st);
+    const lb=await localBlob(s);
+    if(lb){ const c=await coverOf(lb); await storeCover(s,c); return setCover(s,c); }
+    if(!u||u.startsWith('blob:')||!online()) return;
+    try{ const blob=await (await fetch(u,{headers:{Range:'bytes=0-1572863'}})).blob(); const c=await coverOf(blob); if(c){ await storeCover(s,c); setCover(s,c); } }catch(e){}
+  }
   async function loadArt(s,u){
-    if(!s||covers.has(s.id)){ media(s); return; }
-    let art=null; try{ const blob=await (await fetch(u,u.startsWith('blob:')?{}:{headers:{Range:'bytes=0-1572863'}})).blob(); const c=await coverOf(blob); if(c) art=URL.createObjectURL(c); }catch(e){}
-    covers.set(s.id,art); if(cur()&&cur().id===s.id){ media(s); emit(); }
+    if(!s) return; media(s); if(covers.has(s.id)) return;
+    await findCover(s,u);
+  }
+  let warming=null;
+  function warmCovers(){                                       // every song's cover, in the background, one at a time (no internet: stored or local only)
+    if(warming) return warming;
+    warming=(async()=>{ for(const s of list.slice()){ if(covers.has(s.id)) continue; const st=await storedCover(s); if(st!==undefined){ setCover(s,st); continue; } if(!s.repo||isSaved(s)) await findCover(s,null); } })().finally(()=>{ warming=null; });
+    return warming;
   }
   const nextIdx=()=>order.length?(idx+1)%order.length:-1;
   function dropPre(){ if(pre){ if(pre.url.startsWith('blob:')) URL.revokeObjectURL(pre.url); pre=null; } }
   async function prefetch(){                                   // while a song plays, the NEXT one is already read from the database
     const ni=nextIdx(); if(ni<0) return; const id=order[ni];
     if(pre&&pre.id===id) return; dropPre();
-    const ns=list.find(x=>x.id===id);
+    const ns=list.find(x=>x.id===id); if(ns&&!covers.has(ns.id)) findCover(ns,null);        // the next song's cover, ready before it starts
     if(ns&&ns.repo&&!isSaved(ns)){ if(online()) pre={id,url:ns.url}; return; }         // a streamed song: its address is all the next start needs
     let blob=null; try{ blob=ns&&ns.repo?await repoBlob(ns):await RisenDB.songBlob(id); }catch(e){}
     const again=nextIdx(); if(!blob||again<0||order[again]!==id) return;           // the order changed meanwhile: forget it
@@ -135,6 +156,7 @@ const Music=(()=>{
   }
   async function reset(){                                      // after "Reset all data": stop, forget the songs, read the (now empty) list
     startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
+    try{ await caches.delete(COVERS); }catch(e){} for(const u of covers.values()) if(u) URL.revokeObjectURL(u); covers.clear();
     phone=[]; list=[]; order=[]; idx=-1; ready=false; await load();
   }
   function media(s){                                           // the lock-screen / control-centre card (where the phone allows it)
