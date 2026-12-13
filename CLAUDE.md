@@ -22,6 +22,7 @@ Rule of thumb: **one screen, one job, one big button. No manual needed.**
   in their own cache that survives releases, driven by the `ASSETS` list at the top of `sw.js`:
   **add an image → new line with number 1 · replace an image (same name) → raise its number
   by 1 · remove an image → delete its line.** Forgetting this means phones keep the old image.
+- **Shared address (`2026-12-13`):** RISEN, QIYAM (`wrabaa/noor`), Green Eye and SilkSmith all live on `wrabaa.github.io` and share ONE Cache Storage. A service worker may only ever delete caches with ITS OWN prefix (RISEN: `risen-…` + `risen.recipes`). Green Eye and SilkSmith used to delete everything else (they wiped RISEN's saved songs, covers and clips); fixed in both repos on 2026-12-13. Several Home Screen web apps on one address also confuse the iPhone's lock-screen player (it may open the wrong app): only RISEN + QIYAM stay as icons.
 - Offline safety net (`.46`): a page request with no cached copy and no network serves the cached
   `index.html` instead of the browser's error (`sw.js`); non-page files are unchanged.
 - A new release never takes the screen away (`.135`): it loads when the intro is tapped (the app reloads straight onto Home, flag
