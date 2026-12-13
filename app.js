@@ -137,18 +137,25 @@
 
   // ---- Tiles: add a new tile by adding an entry here ----
   const PLAY=ICONS.play;
+  // `2026-12-13.5` (Siza) HOME CARDS IN THE INSIDE-PAGE STYLE: a B&W photo on the right that fades into the card, like the Gym day and Classes cards.
+  // One photo per card per app opening (OPEN_SEED), Training by the day's kind (push / pull / rest). Music, Try today and the Coffee logo keep their own look.
+  const OPEN_SEED=Math.floor(Math.random()*1000);
+  const tbg=(list,k=0)=>list&&list.length?`<img class="tbg" alt="" src="${list[(OPEN_SEED+k)%list.length]}" decoding="async">`:'';
+  const gymPics=kind=>(PAGE_PICS.supps||[]).filter(u=>u.includes('-'+kind+'-'));
+  const trainKind=w=>{ const lb=(w&&typeof dayLabel==='function'?dayLabel(w):'')||''; if(/PULL|BACK/.test(lb)) return 'pull'; if(/PUSH|CHEST/.test(lb)) return 'push';
+    let ps=0,pl=0; for(const it of (w&&w.exercises)||[]){ const m=exerciseInfo(it.exerciseId).muscle; if(/Chest|Shoulders|Triceps/.test(m)) ps++; else if(/Back|Biceps/.test(m)) pl++; } return pl>ps?'pull':'push'; };
   const TILES=[
     {title:'Training', label:"Today's workout", tap:'today', html(){          // the whole tile opens today's day in Gym
       const today=new Date(), day=`<div class="wname">${today.toLocaleDateString('en-GB',{weekday:'long'})}</div>`, go=`<span class="play" aria-hidden="true">${PLAY}</span>`;
-      if(S.settings.activeSession) return `<div>${day}<div class="sub">Workout in progress</div></div>${go}`;
-      if(!activeRoutine()) return `<div>${day}<div class="sub">No program yet · tap to build it</div></div>`;
-      const list=plannedOn(today), ids=doneIds(today), sk=skippedIds(today);
-      if(!list.length) return `<div>${day}<div class="sub">${S.workouts.some(w=>w.routineId===activeRoutine().id&&(w.days||[]).includes(isoDay(today))&&typeof onlyDayOff==='function'&&onlyDayOff(w))?'Day off':'Rest day'}</div></div>`;
+      const list=plannedOn(today), ids=doneIds(today), sk=skippedIds(today), bg=tbg(gymPics(list.length?trainKind(list[0]):'rest'));
+      if(S.settings.activeSession) return bg+`<div>${day}<div class="sub">Workout in progress</div></div>${go}`;
+      if(!activeRoutine()) return bg+`<div>${day}<div class="sub">No program yet · tap to build it</div></div>`;
+      if(!list.length) return bg+`<div>${day}<div class="sub">${S.workouts.some(w=>w.routineId===activeRoutine().id&&(w.days||[]).includes(isoDay(today))&&typeof onlyDayOff==='function'&&onlyDayOff(w))?'Day off':'Rest day'}</div></div>`;
       const w=list.find(x=>!ids.has(x.id)&&!sk.has(x.id));
       if(!w){ const doneL=list.filter(x=>ids.has(x.id));
-        return `<div>${day}<div class="sub">${doneL.length?'Done today ✓ · '+doneL.map(x=>esc(wTitle(x))).join(' · '):'Skipped today'}</div></div>`; }
+        return bg+`<div>${day}<div class="sub">${doneL.length?'Done today ✓ · '+doneL.map(x=>esc(wTitle(x))).join(' · '):'Skipped today'}</div></div>`; }
       const n=(w.exercises||[]).length, lb=typeof dayLabel==='function'?dayLabel(w):'';          // `2026-12-04.6` a named day shows its name big ("PUSH A") instead of the weekday
-      return `<div>${lb?`<div class="wname">${esc(lb)}</div>`:day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
+      return bg+`<div>${lb?`<div class="wname">${esc(lb)}</div>`:day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
     {title:'This week', label:'Weekly progress', cls:'weekp', stack:true, html(){          // `2026-12-04.7` (A style): one check circle per day + three real numbers (minutes trained this week, streak, today's exercises)
       const days=weekDays(), today=dayKey(new Date()); let plannedN=0, doneN=0;
@@ -198,12 +205,12 @@
     {title:'Supplements', tap:'meds', html(){ // the whole tile opens the SUPPLEMENTS tab (meds.js)
       if(typeof Meds==='undefined') return '';
       const s=Meds.homeInfo();
-      if(!s.hasMeds) return `<div><div class="wname">Nothing added yet</div><div class="sub">Add them in Supplements</div></div><button class="ghost" data-tab="meds">ADD</button>`;
-      if(!s.total) return `<div><div class="wname">No doses today</div><div class="sub">Nothing scheduled</div></div>`;
+      if(!s.hasMeds) return tbg(PAGE_PICS.supps,3)+`<div><div class="wname">Nothing added yet</div><div class="sub">Add them in Supplements</div></div><button class="ghost" data-tab="meds">ADD</button>`;
+      if(!s.total) return tbg(PAGE_PICS.supps,3)+`<div><div class="wname">No doses today</div><div class="sub">Nothing scheduled</div></div>`;
       // the next dose only: its box photo on the left (the shared picture layout), name and time, and the taken/total count
       const p=s.pick, when=!p?'':s.kind==='due'?p.t+' · due':s.kind==='later'?'At '+p.t:s.kind==='tomorrow'?'Tomorrow · '+p.t:'Earlier today · '+p.t;
       const count=`<div class="tcount"><span data-count="${s.taken}">${s.taken}</span><small>/${s.total}</small></div>`;
-      if(!p) return `<div><div class="wname ok">All done today ✓</div></div>${count}`;
+      if(!p) return tbg(PAGE_PICS.supps,3)+`<div><div class="wname ok">All done today ✓</div></div>${count}`;
       return picRow(`<div class="tpic" data-mphoto="${esc(p.m.id)}">${Meds.thumbHtml(p.m.id)}</div>`,`<div class="wname">${esc(p.m.name)}</div><div class="sub">${esc(when)}</div>`,count);
     }},
     {title:'Try today', tap:'try', cls:'tryit', show(){ return typeof Meals!=='undefined'&&!!Meals.tryInfo(); }, html(){      // one recipe with a picture, picked when the app opens; the whole card opens it (meals.js: tryInfo / openTry)
@@ -212,9 +219,9 @@
     }},
     {title:'Classes', tap:'classes', html(){        // the whole tile opens today's classes
       if(typeof Classes==='undefined') return '';
-      if(!S.classes.length) return `<div><div class="wname">No classes yet</div><div class="sub">Add them in Classes</div></div>`;
+      if(!S.classes.length) return tbg(PAGE_PICS.classes,5)+`<div><div class="wname">No classes yet</div><div class="sub">Add them in Classes</div></div>`;
       const n=Classes.next();
-      if(n.none) return `<div><div class="wname">${n.none==='today'?'No classes today':'No more classes today'}</div></div>`;
+      if(n.none) return tbg(PAGE_PICS.classes,5)+`<div><div class="wname">${n.none==='today'?'No classes today':'No more classes today'}</div></div>`;
       const star=n.star?`<span class="tstar" aria-label="My class">${ICONS.star}</span>`:'', who=esc(n.i?n.i.name.split(' ')[0]:'TBA');
       if(n.dayOffset){                                   // nothing left today: the next class on the next day that has one, with its day in front
         const when=new Date(); when.setDate(when.getDate()+n.dayOffset);              // Tomorrow, then the weekday for the next five days, then the date (so "Sat" never reads as today)

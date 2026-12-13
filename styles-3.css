@@ -543,3 +543,33 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .lcard.pv .lname{height:44px}
 .lcard.pv .lplay{bottom:84px}
 .lsets{padding:0 12px 12px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.04em;color:var(--volt)}
+
+/* `2026-12-13.5` (Siza) HOME CARDS = THE INSIDE-PAGE STYLE (Gym days, Classes): a solid card (no frosted glass), the card's name big in bold italic
+   with its small number in front, and a B&W photo on the right that fades into the card. Music, Try today and the Coffee logo keep their own look. */
+#tiles .tile:not(.music):not(.tryit){background:var(--card);overflow:hidden}
+#tiles .tile:not(.music):not(.tryit) .tile-head{font-family:var(--ital);font-style:italic;font-weight:800;font-size:26px;line-height:1;letter-spacing:.01em;align-items:center;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+#tiles .tile:not(.music):not(.tryit) .tile-head b{font-family:Oswald,sans-serif;font-style:normal;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--volt);opacity:.85;align-self:center}
+#tiles .tile:not(.music):not(.tryit).min .tile-head{font-size:22px}
+#tiles .tile.train{background:var(--card);border-color:var(--volt-edge)}
+#tiles .tile.train::after{display:none}
+#tiles .tile.train .tile-head{color:var(--volt)}
+#tiles .tile.train .tile-head b{color:var(--volt);opacity:.85}
+/* the photo: right 60 %, full height, fading to the left like .drimg on the Gym days */
+#tiles .tile .tbg{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);opacity:.9}
+#tiles .tile:not(.music):not(.tryit) .tile-head{position:relative;z-index:1}
+#tiles .tile .tile-body>:not(.tbg):not(.wtools):not(.wkcount){position:relative;z-index:1}
+#tiles .tile.pic:not(.coffee) .tcol{position:relative;z-index:1}
+#tiles .tile:has(.tbg) .tile-body{align-items:flex-end;margin-top:auto}
+#tiles .tile:has(.tbg){display:flex;flex-direction:column}
+#tiles .tile:has(.tbg) .tile-body .sub,#tiles .tile:has(.tbg) .tile-body .wname{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+/* Supplements / Classes with a picture (next dose's box, next class's instructor): the picture moves to the right and fades in the same way */
+#tiles .tile.pic:not(.coffee){display:block;height:auto;min-height:180px;padding:18px 20px 20px}
+#tiles .tile.pic:not(.coffee) .tpic{position:absolute;right:0;top:0;width:58%;height:100%;background:none;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 35%,#000 75%)}
+#tiles .tile.pic:not(.coffee) .tpic img,#tiles .tile.pic:not(.coffee) .tpic .avatar{width:100%;height:100%;border-radius:0;object-fit:cover;object-position:center 20%;display:block}
+#tiles .tile.pic:not(.coffee) .tpic .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:0}
+#tiles .tile.pic:not(.coffee) .tcol{padding:0;min-height:142px;display:flex;flex-direction:column}
+#tiles .tile.pic:not(.coffee) .tile-body{margin-top:auto;max-width:72%}
+#tiles .tile.pic:not(.coffee) .wname{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+#tiles .tile.weekp .wkcount{right:20px;top:20px;font-size:26px}
