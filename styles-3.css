@@ -493,3 +493,30 @@ body.tiledrag #view-home{overflow:hidden}
 #app::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;height:calc(var(--tabb) + var(--tabh) * .6 + 18px);
   background:linear-gradient(to bottom,rgba(11,11,11,0),var(--bg) calc(100% - var(--tabb)));transition:opacity .2s ease}
 body.typing #app::after,body.usersopen #app::after{opacity:0}
+
+/* `2026-12-13.2` ADD EXERCISE = a 2-column card grid (Mission 01, Stage 2): still on top (4:3), small ▶ plays the clip in the card, name under it.
+   Every card the same size: the name area always holds two lines. Tap = lime ✓ ADDED. */
+.lcustom{margin:6px 0 4px}
+.lcustom .icon{width:20px;height:20px;color:var(--volt)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lcard{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--hairline);border-radius:var(--r-card);
+  box-shadow:var(--card-depth);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s var(--ease)}
+.lcard:active{transform:scale(.97)}
+.lmedia{position:relative;aspect-ratio:4/3;background:var(--field);overflow:hidden}
+.lmedia img,.lmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lmedia img[hidden]{display:none}
+.lph{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.lph .icon{width:34px;height:34px}
+.lplay{position:absolute;right:8px;bottom:60px;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
+  background:var(--chip);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
+.lplay .icon{width:16px;height:16px;margin-left:2px}
+.lcard.playing .lplay .icon{margin-left:0}
+.lplay::after{content:"";position:absolute;inset:-6px}      /* a bigger finger target than it looks */
+.lname{height:52px;padding:8px 12px 0;font-size:15px;line-height:1.3;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ladded{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(11,11,11,.72);
+  color:var(--volt);opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.ladded .icon{width:40px;height:40px;stroke-width:2.6}
+.ladded b{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.16em;font-size:15px}
+.lcard.added .ladded{opacity:1}
+.lcard.added{border-color:var(--volt)}
+@media (prefers-reduced-motion:reduce){.lcard,.ladded{transition:none}.lcard:active{transform:none}}

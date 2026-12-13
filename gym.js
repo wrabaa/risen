@@ -227,6 +227,7 @@ const Gym = (() => {
       if (thumbs.get(id) && (await ExMedia.sigOf(id)) === thumbSig.get(id)) continue; // same built-in as before: keep it playing
       dropThumb(id); any = true;
     }
+    libRefresh();                                                                 // the Add exercise grid picks up new stills too
     if (any && !$('gymPage').hidden && curDay != null) { document.querySelectorAll('#gymPageBody [data-xph]').forEach(el => { if (!thumbs.has(el.dataset.xph)) el.innerHTML = I.bar; }); loadThumbs(); }
   };
 
@@ -749,59 +750,78 @@ const Gym = (() => {
 
   // ================= Exercise library =================
   let onPick = null;
-  function openLibrary(cb) { onPick = cb; $('libSearch').value = ''; renderLibrary(); openPage('libPage'); }
-  function pick(id) { const cb = onPick; onPick = null; closePage('libPage'); if (cb) cb(id); }
+  function openLibrary(cb) { onPick = cb; $('libSearch').value = ''; renderLibrary(); openPage('libPage'); onClose.libPage = libClosed; }
+  function pick(id) { const cb = onPick; onPick = null; libClosed(); closePage('libPage'); if (cb) cb(id); }
+  // `2026-12-13.2` (Mission 01, Stage 2) THE LIBRARY IS A 2-COLUMN CARD GRID: each card = the exercise's STILL (his own photo first), a small ▶ that plays
+  // its clip INSIDE the card only when pressed (one at a time, never autoplay), and the name under it (2 lines max, every card the same size).
+  // Tapping the card adds the exercise (lime ✓ ADDED, then back). The built-in list has NO delete any more (the `2026-12-08.3` swipe bin is gone);
+  // an exercise hidden back then stays hidden. Removing from a day = the 🗑 on the day page (only that day).
+  const LPLAY = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z" fill="currentColor" stroke="none"/></svg>';
+  const LSTOP = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+  const LTICK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const libOwn = new Map();                 // exerciseId -> object URL of his OWN photo / clip (made here, freed when the page closes)
+  let libSeen = null, libBusy = false;
+  function libCard(x) {
+    const custom = !!x.custom, play = custom ? '' : `<button class="lplay" type="button" data-lplay="${esc(x.id)}" aria-label="Play ${esc(x.name)}">${LPLAY}</button>`;
+    return `<div class="lcard" data-pick="${esc(x.id)}" role="button" tabindex="0" aria-label="Add ${esc(x.name)}"><div class="lmedia" data-lmedia="${esc(x.id)}"><span class="lph">${I.bar}</span></div>${play}<div class="lname">${esc(x.name)}</div><span class="ladded" aria-hidden="true">${LTICK}<b>ADDED</b></span></div>`;
+  }
+  async function libFill(el) {              // the picture of one card: his own photo (not a clip: nothing moves in the grid), else the built-in still, else the placeholder
+    const id = el.dataset.lmedia; if (el.dataset.done) return; el.dataset.done = '1';
+    try {
+      let url = null;
+      const own = await RisenDB.getPhoto(id);
+      if (own && !/^video\//.test(own.type || '')) { if (!libOwn.has(id)) libOwn.set(id, URL.createObjectURL(own.blob)); url = libOwn.get(id); }
+      if (!url) { const b = await ExMedia.still(id); if (b && !/^video\//.test(b.type || '')) url = b.url; }
+      if (!url) { const b = await ExMedia.get(id); if (b && !/^video\//.test(b.type || '')) url = b.url; }
+      if (url && !el.querySelector('video')) el.innerHTML = `<img src="${url}" alt="" decoding="async">`;
+    } catch (e) { /* the placeholder stays */ }
+  }
+  function libStopAll(except) {
+    document.querySelectorAll('#libBody .lcard.playing').forEach(c => { if (c === except) return; c.classList.remove('playing');
+      const m = c.querySelector('.lmedia'), v = m.querySelector('video'); if (v) { v.pause(); v.remove(); } const im = m.querySelector('img'); if (im) im.hidden = false;
+      const b = c.querySelector('.lplay'); if (b) { b.innerHTML = LPLAY; b.setAttribute('aria-label', 'Play ' + c.querySelector('.lname').textContent); } });
+  }
+  async function libPlay(card, id) {
+    if (card.classList.contains('playing')) return libStopAll();
+    libStopAll(card);
+    const b = await ExMedia.get(id), btn = card.querySelector('.lplay');
+    if (!b || !/^video\//.test(b.type || '')) return toast('No video for this exercise yet');
+    const m = card.querySelector('.lmedia'), im = m.querySelector('img'); if (im) im.hidden = true; const ph = m.querySelector('.lph'); if (ph) ph.remove();
+    m.insertAdjacentHTML('beforeend', `<video src="${b.url}" muted playsinline loop autoplay preload="auto"></video>`);
+    const v = m.querySelector('video'); v.muted = true; try { await v.play(); } catch (e) { /* iPhone may wait for the next tap */ }
+    card.classList.add('playing'); btn.innerHTML = LSTOP; btn.setAttribute('aria-label', 'Stop');
+  }
   function renderLibrary() {
     const q = $('libSearch').value.trim().toLowerCase();
-    const hid = new Set(S.exercises.filter(x => x.hidden).map(x => x.id));          // `2026-12-08.3` deleted from the list (swipe left → red bin)
+    const hid = new Set(S.exercises.filter(x => x.hidden).map(x => x.id));          // hidden with the old swipe bin (`2026-12-08.3`): they stay hidden
     const custom = S.exercises.filter(x => x.custom && !x.hidden).sort((a, b) => a.name.localeCompare(b.name));
     const groups = [['My exercises', custom], ...LIBRARY.groups.map(g => [g, LIBRARY.list.filter(x => x.muscle === g && !hid.has(x.id))])];
-    let h = `<button class="dashed" data-act="custom" style="margin:6px 0 4px">+ Custom exercise</button>`;
+    let h = `<button class="dashed lcustom" data-act="custom">${I.plus}<span>Custom exercise</span></button>`;
     for (const [g, items] of groups) {
       const list = items.filter(x => !q || x.name.toLowerCase().includes(q) || g.toLowerCase().includes(q));
       if (!list.length) continue;
-      h += `<div class="label">${esc(g)}</div><div class="group libgroup">${list.map(x => `<div class="urow"><button class="udel" type="button" data-hide="${esc(x.id)}" aria-label="Delete ${esc(x.name)}">${ICONS.trash}</button><button class="row" data-pick="${esc(x.id)}">${esc(x.name)}${x.notes ? ` <small>${esc(x.notes)}</small>` : ''}</button></div>`).join('')}</div>`;
+      h += `<div class="label">${esc(g)}</div><div class="lgrid">${list.map(libCard).join('')}</div>`;
     }
     if (q && !h.includes('data-pick')) h += `<p class="note" style="text-align:center;margin-top:24px">No match. Add it as a custom exercise.</p>`;
     $('libBody').innerHTML = h;
+    if (libSeen) libSeen.disconnect();
+    const els = [...$('libBody').querySelectorAll('[data-lmedia]')];
+    if ('IntersectionObserver' in window) { libSeen = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { libSeen.unobserve(en.target); libFill(en.target); } }), { root: $('libPage'), rootMargin: '400px 0px' }); els.forEach(el => libSeen.observe(el)); }
+    else els.forEach(libFill);
   }
-  $('libSearch').addEventListener('input', renderLibrary);
-  // `2026-12-08.3` swipe an exercise row to the LEFT: a red bin shows (same as the Users list, coach.js); tap it = the exercise leaves the list.
-  // Nothing is lost: it is only hidden (`hidden:true` on its small record), so days that use it, its history and its photo stay.
-  const LBIN = 80;
-  function lslide(row, x, dragging) {
-    const b = row.querySelector('.row'); b.style.transition = dragging ? 'none' : ''; b.style.transform = x ? `translateX(${x}px)` : '';
-    row.classList.toggle('open', !dragging && x <= -LBIN);
-  }
-  const lcloseRows = except => document.querySelectorAll('#libBody .urow.open').forEach(r => { if (r !== except) lslide(r, 0); });
-  let ltr = null, lswiped = 0;
-  $('libBody').addEventListener('touchstart', e => {
-    const row = e.target.closest('.urow'); if (!row) { ltr = null; return; }
-    lcloseRows(row); const t = e.touches[0];
-    ltr = { row, x: t.clientX, y: t.clientY, base: row.classList.contains('open') ? -LBIN : 0, dir: null, cx: 0 };
-  }, { passive: true });
-  $('libBody').addEventListener('touchmove', e => {
-    if (!ltr) return; const t = e.touches[0], dx = t.clientX - ltr.x, dy = t.clientY - ltr.y;
-    if (!ltr.dir) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; ltr.dir = Math.abs(dx) > Math.abs(dy) && (dx < 0 || ltr.base) ? 'h' : 'v'; }      // only a swipe LEFT (or closing an open row): a swipe right is still "back"
-    if (ltr.dir !== 'h') return;
-    if (e.cancelable) e.preventDefault();
-    ltr.cx = Math.max(-LBIN, Math.min(0, ltr.base + dx)); lslide(ltr.row, ltr.cx, true);
-  }, { passive: false });
-  const lendTouch = () => { if (ltr && ltr.dir === 'h') { lslide(ltr.row, ltr.cx <= -LBIN / 2 ? -LBIN : 0); lswiped = Date.now(); } ltr = null; };
-  $('libBody').addEventListener('touchend', lendTouch); $('libBody').addEventListener('touchcancel', lendTouch);
+  function libRefresh() { if ($('libPage').hidden || $('libPage').getAttribute('aria-hidden') === 'true') return; $('libBody').querySelectorAll('[data-lmedia]').forEach(el => { if (!el.querySelector('img,video')) { delete el.dataset.done; libFill(el); } }); }
+  function libClosed() { libStopAll(); if (libSeen) libSeen.disconnect(); for (const u of libOwn.values()) URL.revokeObjectURL(u); libOwn.clear(); }
+  $('libSearch').addEventListener('input', () => { libStopAll(); renderLibrary(); });
   $('libBody').addEventListener('click', async e => {
+    const pl = e.target.closest('[data-lplay]'); if (pl) { e.stopPropagation(); return libPlay(pl.closest('.lcard'), pl.dataset.lplay); }
+    const card = e.target.closest('.lcard');
+    if (card) {
+      if (libBusy) return; libBusy = true;                                   // one tap = one exercise (no double add)
+      libStopAll(); card.classList.add('added'); try { navigator.vibrate && navigator.vibrate(10); } catch (_) {}
+      setTimeout(() => { libBusy = false; card.classList.remove('added'); pick(card.dataset.pick); }, 520);
+      return;
+    }
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.hide) {
-      const id = t.dataset.hide, x = exerciseInfo(id);
-      if (!(await ask({ title: 'Delete exercise?', text: `${x.name} leaves the exercise list. Days that use it, its history and its photo are kept.`, ok: 'DELETE', danger: true }))) return lcloseRows();
-      let rec = S.exercises.find(z => z.id === id); if (!rec) { rec = { id }; S.exercises.push(rec); }
-      rec.hidden = true; await RisenDB.saveExercise(rec); renderLibrary(); return toast('Exercise deleted');
-    }
-    if (t.dataset.pick) {
-      if (Date.now() - lswiped < 350) return;                                   // the end of a swipe is not a tap
-      const row = t.closest('.urow'); if (row && row.classList.contains('open')) return lslide(row, 0);       // an open row only closes
-      return pick(t.dataset.pick);
-    }
     if (t.dataset.act === 'custom') {
       openSheet(`<h2>Custom exercise</h2><p>For a machine or move that isn't in the list.</p>
         <input class="field" id="cxName" type="text" maxlength="40" placeholder="Name" value="${esc($('libSearch').value.trim())}" autocapitalize="sentences">
