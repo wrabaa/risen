@@ -211,3 +211,34 @@ Incline bench press → Barbell Incline Bench Press · Dumbbell bench press → 
 Dumbbell Front Raise · Bulgarian split squat → Bulgarian Split Squat · Hip thrust → Barbell Hip Thrust · Step-up →
 Dumbbell Step-Up · Standing calf raise → Standing Calf Raise · Glute bridge → Glute Bridge · Close-grip bench press →
 Close-Grip Bench Press. (T-bar row and Preacher curl stay retired until confirmed at the gym.)
+
+## 2026-12-13 — FREE-WEIGHT ADDITIONS (+23, total 106)
+Built from Siza's own clips / stills (openart46). New ids `lib-fz-<file>`. Retired `lib-push-up`, `lib-pull-up`, `lib-chin-up`,
+`lib-overhead-press`, `lib-arnold-press`, `lib-russian-twist` now point to their new match (`aliases`).
+New clip + still for the existing Abductor and Cable Lateral Raise.
+
+| Name | muscle | equipment | file | clip | still |
+|------|--------|-----------|------|------|-------|
+| Incline Dumbbell Fly | Chest | Dumbbell | incline-db-fly | ✓ | ✓ |
+| Push-Up | Chest | Bodyweight | push-up | ✓ | ✓ |
+| Pull-Up | Back | Bodyweight | pull-up | — | ✓ |
+| Chin-Up | Back | Bodyweight | chin-up | ✓ | — |
+| Pendlay Row | Back | Barbell | pendlay-row | ✓ | ✓ |
+| Good Morning | Back | Barbell | good-morning | ✓ | ✓ |
+| Dumbbell Pullover | Back | Dumbbell | db-pullover | ✓ | ✓ |
+| Barbell Overhead Press | Shoulders | Barbell | barbell-overhead-press | ✓ | ✓ |
+| Arnold Press | Shoulders | Dumbbell | arnold-press | ✓ | ✓ |
+| Barbell Upright Row | Shoulders | Barbell | barbell-upright-row | ✓ | ✓ |
+| Barbell Shrug | Shoulders | Barbell | barbell-shrug | ✓ | ✓ |
+| Front Squat | Legs | Barbell | front-squat | ✓ | ✓ |
+| Walking Lunge | Legs | Dumbbell | walking-lunge | ✓ | ✓ |
+| Dumbbell Hip Thrust | Glutes | Dumbbell | db-hip-thrust | ✓ | ✓ |
+| Kettlebell Sumo Squat | Glutes | Dumbbell (kettlebell) | kettlebell-sumo-squat | ✓ | ✓ |
+| Incline Dumbbell Curl | Biceps | Dumbbell | incline-db-curl | ✓ | ✓ |
+| EZ-Bar Curl | Biceps | Barbell | ez-bar-curl | ✓ | ✓ |
+| Zottman Curl | Biceps | Dumbbell | zottman-curl | ✓ | ✓ |
+| Dumbbell Kickback | Triceps | Dumbbell | db-kickback | ✓ | ✓ |
+| Single-Arm Overhead Extension | Triceps | Dumbbell | one-arm-overhead-extension | — | ✓ |
+| Bench Dip | Triceps | Bodyweight | bench-dip | ✓ | ✓ |
+| Diamond Push-Up | Triceps | Bodyweight | diamond-push-up | ✓ | ✓ |
+| Russian Twist | Core | Dumbbell | russian-twist | ✓ | ✓ |

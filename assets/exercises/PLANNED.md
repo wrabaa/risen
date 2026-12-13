@@ -1,5 +1,7 @@
 # PLANNED exercises — HOLD (not in the app yet)
 
+**2026-12-13: 23 of these are now IN the app** (see `EXERCISES.md`, last section). Changes vs this plan: Upright Row is the BARBELL version (`barbell-upright-row`), the kettlebell item is a Kettlebell Sumo Squat (`kettlebell-sumo-squat`), Dumbbell Pullover sits under Back. Still waiting: Decline Dumbbell Press, Chest Dip, Rack Pull, Push Press, Dumbbell Reverse Lunge, Dumbbell Calf Raise, Dumbbell Sumo Squat, Single-Leg Glute Bridge, Single-Leg RDL, Curtsy Lunge, Kettlebell Swing, Preacher Curl, Reverse Curl, Hanging Leg Raise, Ab Wheel Rollout, Side Plank, Dead Bug, Farmer's Carry, Jump Rope.
+
 Siza, 2 Dec 2026: **hold these for now, add soon.** Nothing here is in `library.js` or in the app. When you say GO, each one gets a new fixed id `lib-fz-<file name>` and is added to the app; its clip and still then appear by themselves once uploaded.
 
 **Where each file goes** (same rules as the other exercises: clip = MP4, 3–5 s, no sound, under 8 MB · still = JPG, 640 px):
