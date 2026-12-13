@@ -680,3 +680,18 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 @media (max-width:380px){.mcl{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.mcov{width:48px;height:48px}.mbtn.bare{width:28px}.mclname{font-size:18px}}
 /* `.17` the round › on the Meals category covers gets the same thin lime ring as Home's */
 .mcat .rgo{border-color:var(--edge-hi)}
+
+/* `2026-12-13.18` THE LIQUID WAVE (replaces the bars on the Music card, both states; the bar styles above stay for going back) */
+.mliq{position:relative;height:26px;margin:6px 0 2px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.mliq>span{position:absolute;inset:0;display:block;transform:scaleY(.22);transition:transform .8s var(--ease)}
+.mliq svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px var(--volt-glow))}
+.mliq path{fill:none;stroke:var(--volt);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mliq g{transform:translateX(0)}
+.mliq.on>span{transform:scaleY(1);animation:mbreath 3.2s ease-in-out infinite alternate}
+.mliq.on g{animation:mflow var(--t) linear infinite}
+.mliq.on g.rev{animation-direction:reverse}
+@keyframes mflow{to{transform:translateX(var(--p))}}
+@keyframes mbreath{0%{transform:scaleY(.7)}50%{transform:scaleY(1.08)}100%{transform:scaleY(.85)}}
+.tile.music:not(.min) .mliq{height:34px;margin:14px 0 8px}
+@media (prefers-reduced-motion:reduce){.mliq.on g,.mliq.on>span{animation:none}}
