@@ -795,3 +795,46 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .ldot.ok{background:rgba(204,255,0,.16);color:var(--volt)}
 .ldot.on{background:var(--volt);color:#0B0B0B}
 @media (prefers-reduced-motion:reduce){#gymLog.flog .card.ex.slin-l,#gymLog.flog .card.ex.slin-r{animation:none}}
+/* `2026-12-14.21` THE NUMBER PILLS in the workout (no more − / +): tap = the wheel. The number is a read-only field inside (pointer-events off) */
+.setrow.pills{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 52px;gap:10px;margin-bottom:10px}
+.setrow.pills .n{position:static;font:500 15px Oswald,sans-serif;color:var(--faint);text-align:center}
+.setrow.pills.done .n{color:var(--volt)}
+.vpill{height:52px;border-radius:26px;background:var(--field);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s;min-width:0}
+.vpill:active{background:var(--press)}
+.vpill .num{pointer-events:none;height:auto;padding:0;border:0;background:none;width:3.1em;text-align:right;font:600 19px Inter,sans-serif;color:var(--text);box-shadow:none}
+.vpill .num[data-f="reps"]{width:1.7em}
+.vpill i{font-style:normal;font-size:13px;font-weight:500;color:var(--muted)}
+.setrow.pills .tick{width:52px;height:52px;border-radius:50%}
+.setrow.pills.done .vpill{border-color:rgba(204,255,0,.28)}
+.setrow.pills.done .vpill .num{color:var(--soft)}
+.setrow.pr .vpill{border-color:var(--volt)}
+.setrow.cardio .vpill{width:100%}
+.setrow.cardio .vpill .num{width:100%;text-align:center}
+.setrow.cardio .vpill i{display:none}
+/* the wheel sheet (shared.js Picker) */
+.pick-wrap{position:fixed;inset:0;z-index:200;background:rgba(11,11,11,.55);opacity:0;transition:opacity .22s var(--ease)}
+.pick-wrap.open{opacity:1}
+.pick-wrap[hidden]{display:none}
+.pick-sheet{position:absolute;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;
+  background:var(--glass-sheet,#1A1A1A);border-top:1px solid var(--edge-hi);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  transform:translateY(100%);transition:transform .26s var(--ease)}
+.pick-wrap.open .pick-sheet{transform:none}
+.pick-grab{width:40px;height:5px;border-radius:3px;background:var(--dash);margin:0 auto 14px}
+.pick-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pick-head b{font:600 13px Inter,sans-serif;letter-spacing:.2em;color:var(--soft);white-space:nowrap}
+.pick-head span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-wheel{position:relative;height:240px;margin-top:6px}
+.pick-lines{position:absolute;left:24%;right:24%;top:50%;height:56px;transform:translateY(-50%);border-top:1.5px solid var(--volt);border-bottom:1.5px solid var(--volt);pointer-events:none}
+.pick-list{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;
+  padding:96px 0;box-sizing:border-box;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent)}
+.pick-list::-webkit-scrollbar{display:none}
+.pick-it{height:48px;line-height:48px;text-align:center;scroll-snap-align:center;font:500 21px Inter,sans-serif;color:var(--faint);transition:color .15s,transform .15s}
+.pick-it small{font-size:14px;margin-left:5px;color:var(--muted)}
+.pick-it.near{color:var(--soft)}
+.pick-it.on{color:var(--volt);font-weight:700;transform:scale(1.45)}
+.pick-it.on small{color:var(--soft)}
+.pick-done{width:100%;height:56px;margin-top:10px;border:0;border-radius:28px;background:var(--volt);color:#0B0B0B;font:700 15px Inter,sans-serif;letter-spacing:.1em}
+.pick-done:active{background:var(--volt-press)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.pick-sheet{background:var(--glass-solid,#1A1A1A)}}
+@media (prefers-reduced-motion:reduce){.pick-wrap,.pick-sheet,.pick-it{transition:none}}

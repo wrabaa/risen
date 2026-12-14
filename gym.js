@@ -533,26 +533,19 @@ const Gym = (() => {
 
   // The cardio row: three labelled fields (each with − / + around the number) and the ✓, one row for the whole exercise
   const cardioRow = (i, j, s, name, id) => { const fs = cardioFieldsOf(id), lastF = fs[fs.length - 1][0]; return `<div class="setrow cardio${s.done ? ' done' : ''}" data-ex="${i}" data-set="${j}">
-    ${fs.map(([f, l, mode]) => `<div class="cfield"><span class="cl">${l}</span><div class="step">
-      <button type="button" class="sbtn" data-step="-" data-f="${f}" aria-label="${l} minus">&minus;</button>
-      <input class="num" data-f="${f}" inputmode="${mode}" enterkeyhint="${f === lastF ? 'done' : 'next'}" autocomplete="off" value="${esc(s[f])}" placeholder="–" aria-label="${esc(name)} ${l}">
-      <button type="button" class="sbtn" data-step="+" data-f="${f}" aria-label="${l} plus">+</button></div></div>`).join('')}
+    ${fs.map(([f, l]) => `<div class="cfield"><span class="cl">${l}</span>${pill(f, '', s[f], `${name} ${l}`)}</div>`).join('')}
     <button class="tick" data-tick aria-label="Confirm ${esc(name)}">${I.check}</button></div>`; };
   // The rows of one strength set, the rows of one exercise, and its "+ Add set / − Remove set" buttons. Kept separate so adding or removing a
   // set redraws only that exercise (the pictures and the scroll position stay as they are).
+  const pill = (f, unit, v, label) => `<div class="vpill" data-pick="${f}" role="button" tabindex="0" aria-label="${esc(label)}"><input class="num" data-f="${f}" readonly tabindex="-1" value="${esc(v)}" placeholder="0"><i>${unit}</i></div>`;
   const strengthRow = (e, i, j, s) => {
     const pr = s.done && beats(e.last, s);
-    return `<div class="setrow${s.done ? ' done' : ''}${pr ? ' pr' : ''}" data-ex="${i}" data-set="${j}"><span class="n">${j + 1}</span>
-      <div class="step"><button type="button" class="sbtn" data-step="-" data-f="kg" aria-label="Set ${j + 1} kg minus">&minus;</button>
-        <input class="num" data-f="kg" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${esc(s.kg)}" placeholder="0" aria-label="Set ${j + 1} kg">
-        <button type="button" class="sbtn" data-step="+" data-f="kg" aria-label="Set ${j + 1} kg plus">+</button></div>
-      <div class="step"><button type="button" class="sbtn" data-step="-" data-f="reps" aria-label="Set ${j + 1} reps minus">&minus;</button>
-        <input class="num" data-f="reps" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" value="${esc(s.reps)}" placeholder="0" aria-label="Set ${j + 1} reps">
-        <button type="button" class="sbtn" data-step="+" data-f="reps" aria-label="Set ${j + 1} reps plus">+</button></div>
+    // `2026-12-14.21` (Siza: the − / + "look from the 60s") clean pills: tap one = the wheel (Picker); the number lives in a read-only field so everything else works as before
+    return `<div class="setrow pills${s.done ? ' done' : ''}${pr ? ' pr' : ''}" data-ex="${i}" data-set="${j}"><span class="n">${j + 1}</span>
+      ${pill('kg', 'kg', s.kg, `Set ${j + 1} kg`)}${pill('reps', 'reps', s.reps, `Set ${j + 1} reps`)}
       <button class="tick" data-tick aria-label="Confirm set ${j + 1}">${I.check}</button>${pr ? '<span class="prbadge">▲ PR</span>' : ''}</div>`;
   };
-  const setsHtml = (e, i) => (e.cardio ? '' : '<div class="setrow sethead"><span>KG</span><span>REPS</span><span></span></div>')
-    + e.sets.map((s, j) => e.cardio ? cardioRow(i, j, s, exerciseInfo(e.exerciseId).name, e.exerciseId) : strengthRow(e, i, j, s)).join('');
+  const setsHtml = (e, i) => e.sets.map((s, j) => e.cardio ? cardioRow(i, j, s, exerciseInfo(e.exerciseId).name, e.exerciseId) : strengthRow(e, i, j, s)).join('');
   const setBtnsHtml = (e, i) => e.cardio ? '' : `<div class="setbtns"><button class="dashed addset" data-addset="${i}">+ Add set</button>
     <button class="dashed addset" data-rmset="${i}"${e.sets.length <= 1 ? ' disabled' : ''}>&minus; Delete set</button></div>`;
   // A field that is redrawn away while it still has the focus leaves iPhone's keyboard half open and the page nudged, so the next taps land
@@ -674,7 +667,21 @@ const Gym = (() => {
     });
     $('gymLog').addEventListener('contextmenu', e => { if (e.target.closest('.sbtn')) e.preventDefault(); });
   }
+  // `2026-12-14.21` tap a number pill = the wheel; the chosen number goes into the field and the usual 'input' runs (save, PR, set 1 fills the sets below)
+  const PMAX = { kg: 300, reps: 60, min: 240, speed: 25, incline: 20, level: 30, meters: 10000, km: 60 };
+  async function pickFor(p) {
+    const row = p.closest('.setrow'), inp = p.querySelector('.num'), d = draft(); if (!row || !inp || !d) return;
+    const ent = d.exercises[row.dataset.ex], f = inp.dataset.f, x = exerciseInfo(ent.exerciseId), st = STEP[f] || 1;
+    const lab = ent.cardio ? (CARDIO_ALL[f] || [f])[0] : f.toUpperCase(), lastV = ent.last && ent.last[f] != null && ent.last[f] !== '' ? ent.last[f] : null;
+    let v0 = num(inp.value); if (v0 == null) v0 = num(lastV) ?? (f === 'kg' ? 20 : f === 'reps' ? 10 : 0);
+    const v = await Picker.open({ title: ent.cardio ? lab : `SET ${+row.dataset.set + 1} · ${lab}`, sub: `${x.name}${lastV != null ? ' · last ' + fmtN(lastV) + (ent.cardio ? '' : ' ' + f) : ''}`,
+      value: v0, step: st, min: f === 'level' ? 1 : 0, max: PMAX[f] || 100, unit: ent.cardio ? '' : f });
+    if (v == null) return;
+    inp.value = fmtN(v); inp.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  $('gymLog').addEventListener('keydown', e => { const p = e.target.closest('.vpill'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickFor(p); } });
   $('gymLog').addEventListener('click', async e => {
+    const vp = e.target.closest('.vpill'); if (vp) { pickFor(vp); return; }
     const go = e.target.closest('[data-go]');                    // `2026-12-14.20` jump to an exercise from the bottom strip
     if (go) { const d0 = draft(); setFocus(+go.dataset.go, +go.dataset.go < (d0 ? d0.focus : 0) ? -1 : 1); return; }
     const uf = e.target.closest('[data-unfold]');               // `2026-12-06.35` open / close a folded (finished) exercise

@@ -203,3 +203,40 @@ const CARDIO_BY_FILE = { treadmill: ['min', 'speed', 'incline'], elliptical: ['m
 const cardioFieldsOf = id => { const x = typeof LIBRARY !== 'undefined' && LIBRARY.byId[id]; return ((x && CARDIO_BY_FILE[x.file]) || ['min', 'level', 'km']).map(k => [k, CARDIO_ALL[k][0], CARDIO_ALL[k][1]]); };
 const cardioPick = (o, f = v => v ?? null) => Object.fromEntries(CARDIO_KEYS.map(k => [k, f((o || {})[k])]));      // all six numbers of a cardio entry
 const cardioBlank = id => ({ exerciseId: id, ...cardioPick({}) });
+
+// `2026-12-14.21` (Siza's mockup) THE WHEEL PICKER: one shared piece for every number (first in the workout: kg, reps, cardio), so the app stays the same
+// everywhere. Picker.open({title, sub, value, step, min, max, unit}) → Promise(number | null). A sheet from the bottom: the numbers scroll (native momentum,
+// they snap), the picked one big lime between two lime lines, the others fade; DONE takes it, a tap outside / swipe down closes without a change.
+const Picker = (() => {
+  let wrap, list, res = null, cur = null, vals = [];
+  const IH = 48;
+  const fmt = v => (Math.round(v * 100) / 100).toString();
+  function build() {
+    wrap = document.createElement('div'); wrap.className = 'pick-wrap'; wrap.hidden = true;
+    wrap.innerHTML = `<div class="pick-sheet" role="dialog" aria-modal="true"><div class="pick-grab"></div><div class="pick-head"><b id="pickTitle"></b><span id="pickSub"></span></div>
+      <div class="pick-wheel"><div class="pick-lines" aria-hidden="true"></div><div class="pick-list" id="pickList" tabindex="0"></div></div>
+      <button type="button" class="pick-done" id="pickDone">DONE</button></div>`;
+    document.body.appendChild(wrap); list = wrap.querySelector('#pickList');
+    wrap.addEventListener('click', e => { if (e.target === wrap) close(null); });
+    wrap.querySelector('#pickDone').onclick = () => close(vals[idx()]);
+    list.addEventListener('click', e => { const it = e.target.closest('.pick-it'); if (it) list.scrollTo({ top: +it.dataset.i * IH, behavior: 'smooth' }); });
+    let raf = 0; list.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true });
+    let y0 = null; wrap.querySelector('.pick-grab').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+    wrap.querySelector('.pick-grab').addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 40) close(null); y0 = null; }, { passive: true });
+  }
+  const idx = () => Math.max(0, Math.min(vals.length - 1, Math.round(list.scrollTop / IH)));
+  function paint() { const i = idx(); if (cur === i) return; cur = i; list.querySelectorAll('.pick-it').forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('near', Math.abs(k - i) === 1); }); }
+  function open({ title = '', sub = '', value = 0, step = 1, min = 0, max = 100, unit = '' } = {}) {
+    if (!wrap) build();
+    if (res) res(null);
+    vals = []; for (let v = min; v <= max + 1e-9; v += step) vals.push(Math.round(v * 100) / 100);
+    const v0 = Number(value) || 0; let i0 = 0, best = Infinity; vals.forEach((v, k) => { const dd = Math.abs(v - v0); if (dd < best) { best = dd; i0 = k; } });
+    list.innerHTML = vals.map((v, k) => `<div class="pick-it" data-i="${k}">${fmt(v)}${unit ? `<small>${unit}</small>` : ''}</div>`).join('');
+    wrap.querySelector('#pickTitle').textContent = title; wrap.querySelector('#pickSub').textContent = sub;
+    wrap.hidden = false; cur = null; list.scrollTop = i0 * IH; paint();
+    requestAnimationFrame(() => { list.scrollTop = i0 * IH; paint(); wrap.classList.add('open'); });
+    return new Promise(r => { res = r; });
+  }
+  function close(v) { if (!wrap || wrap.hidden) return; wrap.classList.remove('open'); const r = res; res = null; setTimeout(() => { wrap.hidden = true; }, 220); if (r) r(v == null ? null : v); }
+  return { open, close, fmt };
+})();
