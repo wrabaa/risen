@@ -220,21 +220,33 @@ const Picker = (() => {
     wrap.addEventListener('click', e => { if (e.target === wrap) close(null); });
     wrap.querySelector('#pickDone').onclick = () => close(vals[idx()]);
     list.addEventListener('click', e => { const it = e.target.closest('.pick-it'); if (it) list.scrollTo({ top: +it.dataset.i * IH, behavior: 'smooth' }); });
-    let raf = 0; list.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true });
+    // `2026-12-14.24` our own snap (iPhone Safari's CSS snap stopped the number ~15 pt above the lines): when the scrolling stops, the item nearest
+    // the middle of the lime lines is measured on screen and the list is moved so its centre sits exactly between them
+    let raf = 0, tEnd = 0, touching = false;
+    list.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); clearTimeout(tEnd); tEnd = setTimeout(settle, 110); }, { passive: true });
+    list.addEventListener('touchstart', () => { touching = true; clearTimeout(tEnd); }, { passive: true });
+    list.addEventListener('touchend', () => { touching = false; clearTimeout(tEnd); tEnd = setTimeout(settle, 140); }, { passive: true });
     let y0 = null; wrap.querySelector('.pick-grab').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
     wrap.querySelector('.pick-grab').addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 40) close(null); y0 = null; }, { passive: true });
   }
-  const idx = () => Math.max(0, Math.min(vals.length - 1, Math.round(list.scrollTop / IH)));
+  const mid = () => { const r = wrap.querySelector('.pick-lines').getBoundingClientRect(); return r.top + r.height / 2; };
+  function nearest() {              // the item whose centre is closest to the middle of the lines, measured on screen
+    const m = mid(); let best = 0, bd = Infinity, off = 0;
+    list.querySelectorAll('.pick-it').forEach((el, k) => { const r = el.getBoundingClientRect(), c = r.top + r.height / 2, dd = Math.abs(c - m); if (dd < bd) { bd = dd; best = k; off = c - m; } });
+    return { i: best, off };
+  }
+  const idx = () => nearest().i;
+  function settle() { if (!wrap || wrap.hidden) return; const n = nearest(); if (Math.abs(n.off) > 0.5) list.scrollTo({ top: list.scrollTop + n.off, behavior: 'smooth' }); }
   function paint() { const i = idx(); if (cur === i) return; cur = i; list.querySelectorAll('.pick-it').forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('near', Math.abs(k - i) === 1); }); }
   function open({ title = '', sub = '', value = 0, step = 1, min = 0, max = 100, unit = '' } = {}) {
     if (!wrap) build();
     if (res) res(null);
     vals = []; for (let v = min; v <= max + 1e-9; v += step) vals.push(Math.round(v * 100) / 100);
     const v0 = Number(value) || 0; let i0 = 0, best = Infinity; vals.forEach((v, k) => { const dd = Math.abs(v - v0); if (dd < best) { best = dd; i0 = k; } });
-    list.innerHTML = vals.map((v, k) => `<div class="pick-it" data-i="${k}">${fmt(v)}${unit ? `<small>${unit}</small>` : ''}</div>`).join('');
+    list.innerHTML = '<div class="pick-pad"></div>' + vals.map((v, k) => `<div class="pick-it" data-i="${k}">${fmt(v)}${unit ? `<small>${unit}</small>` : ''}</div>`).join('') + '<div class="pick-pad"></div>';      // real blocks above / below (not padding): the first and last number can reach the middle on every phone
     wrap.querySelector('#pickTitle').textContent = title; wrap.querySelector('#pickSub').textContent = sub;
     wrap.hidden = false; cur = null; list.scrollTop = i0 * IH; paint();
-    requestAnimationFrame(() => { list.scrollTop = i0 * IH; paint(); wrap.classList.add('open'); });
+    requestAnimationFrame(() => { list.scrollTop = i0 * IH; paint(); wrap.classList.add('open'); setTimeout(() => { const n = nearest(); if (Math.abs(n.off) > 0.5) list.scrollTop += n.off; paint(); }, 280); });
     return new Promise(r => { res = r; });
   }
   function close(v) { if (!wrap || wrap.hidden) return; wrap.classList.remove('open'); const r = res; res = null; setTimeout(() => { wrap.hidden = true; }, 220); if (r) r(v == null ? null : v); }
