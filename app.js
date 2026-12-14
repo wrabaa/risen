@@ -216,7 +216,8 @@
       const p=s.pick, when=!p?'':s.kind==='due'?p.t+' · due':s.kind==='later'?'At '+p.t:s.kind==='tomorrow'?'Tomorrow · '+p.t:'Earlier today · '+p.t;
       const count=`<div class="tcount"><span data-count="${s.taken}">${s.taken}</span><small>/${s.total}</small></div>`;
       if(!p) return tbg(PAGE_PICS.supps,3)+`<div><div class="wname ok">All done today ✓</div></div>${count}`;
-      return picRow(`<div class="tpic" data-mphoto="${esc(p.m.id)}">${Meds.thumbHtml(p.m.id)}</div>`,`<div class="wname">${esc(p.m.name)}</div><div class="sub">${esc(when)}</div>`,count);
+      // `2026-12-14.13` (Siza) the taken/total count sits on the LEFT under the time (it floated over the box photo on the right and could not be read)
+      return picRow(`<div class="tpic" data-mphoto="${esc(p.m.id)}">${Meds.thumbHtml(p.m.id)}</div>`,`<div class="wname">${esc(p.m.name)}</div><div class="sub">${esc(when)}</div>${count.replace('class="tcount"','class="tcount tbelow"')}`);
     }},
     {title:'Try today', tap:'try', cls:'tryit', show(){ return typeof Meals!=='undefined'&&!!Meals.tryInfo(); }, html(){      // one recipe with a picture, picked when the app opens; the whole card opens it (meals.js: tryInfo / openTry)
       const t=Meals.tryInfo(); if(!t) return '';
