@@ -2037,53 +2037,6 @@
    "alcohol": null
   },
   {
-   "no": 44,
-   "id": "eggs-with-potato-mfarket-batata",
-   "category": "breakfast",
-   "name": "Eggs with Potato (Mfarket Batata)",
-   "serves": 4,
-   "kcal": 378,
-   "macros": {
-    "p": 16.5,
-    "c": 34.2,
-    "f": 19.7
-   },
-   "health": "Per serving: 378 kcal · 16.5 g protein · 34.2 g carbs (1.5 g sugar, 2.5 g fibre) · 19.7 g fat (4.6 g saturated) · 733 mg sodium · 910 mg potassium · 82 mg calcium · 3.4 mg iron · 55 mg magnesium · 11 mg vitamin C · 2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Eggs with Potato (Mfarket Batata) in The Taste of Beirut (Joumana Accad), \"Eggs with Potato (Mfarket el-Batata)\". Changed: The book DEEP-FRIES the potatoes in 1½ cups olive oil + 1½ cups corn oil; here they are pan-fried in 3 tbsp olive oil, so the numbers are real and the dish is much lighter. Nutrition: USDA SR28.",
-   "ingredients": [
-    "2 large potatoes, peeled and diced (740 g)",
-    "3 tbsp olive oil (40 g)",
-    "8 eggs",
-    "1 tsp salt (6 g)",
-    "½ tsp white pepper",
-    "½ tsp ground allspice"
-   ],
-   "method": "1. Soak the diced potatoes in water, then drain and pat dry.\n2. Heat the oil in a large non-stick pan on medium heat. Cook the potatoes, turning often, until golden and soft (about 15 minutes, lid on for the first 5).\n3. Whisk the eggs with the salt, pepper and allspice. Pour over the potatoes, turn the heat to medium-low and cook until the eggs are set. Serve.",
-   "nutrition": {
-    "kcal": 378,
-    "protein_g": 16.5,
-    "carbs_g": 34.2,
-    "fat_g": 19.7,
-    "sat_fat_g": 4.6,
-    "fiber_g": 2.5,
-    "sugar_g": 1.5,
-    "sodium_mg": 733,
-    "potassium_mg": 910,
-    "cholesterol_mg": 372,
-    "calcium_mg": 82,
-    "iron_mg": 3.4,
-    "magnesium_mg": 55,
-    "vitamin_c_mg": 11,
-    "vitamin_d_ug": 2.0,
-    "vitamin_b12_ug": 0.9
-   },
-   "time": "30 min",
-   "source": {
-    "book": "The Taste of Beirut (Joumana Accad)",
-    "page": "\"Eggs with Potato (Mfarket el-Batata)\""
-   },
-   "alcohol": null
-  },
-  {
    "no": 45,
    "id": "ejjeh-parsley-onion-omelet",
    "category": "breakfast",
@@ -2176,54 +2129,6 @@
    "source": {
     "book": "The Taste of Beirut (Joumana Accad)",
     "page": "\"Chickpea and Yogurt Casserole (Fattet al-Hummus)\""
-   },
-   "alcohol": null
-  },
-  {
-   "no": 47,
-   "id": "labneh-veggie-roll-up",
-   "category": "breakfast",
-   "name": "Labneh & Veggie Roll-Up (Arooss Labneh)",
-   "serves": 1,
-   "kcal": 607,
-   "macros": {
-    "p": 18.3,
-    "c": 47.9,
-    "f": 39.3
-   },
-   "health": "Per serving: 607 kcal · 18.3 g protein · 47.9 g carbs (10.7 g sugar, 4.4 g fibre) · 39.3 g fat (7.5 g saturated) · 901 mg sodium · 694 mg potassium · 218 mg calcium · 2.5 mg iron · 59 mg magnesium · 20 mg vitamin C · 0 µg vitamin D · 0.9 µg vitamin B12. Recipe after Labneh & Veggie Roll-Up (Arooss Labneh) in The Taste of Beirut (Joumana Accad), \"Yogurt Cheese and Veggie Roll-Ups (Arooss Labneh)\". Changed: Labneh counted with USDA whole-milk Greek yogurt (no labneh entry); real labneh is a little richer. Cucumber = 1 small Lebanese cucumber (100 g). Nutrition: USDA SR28.",
-   "ingredients": [
-    "1 large pita (60 g)",
-    "½ cup labneh (120 g)",
-    "¼ cup olives (34 g)",
-    "1 tomato, sliced (120 g)",
-    "1 small cucumber, sliced (100 g)",
-    "6 fresh mint leaves",
-    "2 tbsp olive oil (27 g)"
-   ],
-   "method": "1. Open the pita and spread the labneh over it.\n2. Scatter the olives, tomato, cucumber and mint on top and drizzle with the olive oil. Roll up and eat.",
-   "nutrition": {
-    "kcal": 607,
-    "protein_g": 18.3,
-    "carbs_g": 47.9,
-    "fat_g": 39.3,
-    "sat_fat_g": 7.5,
-    "fiber_g": 4.4,
-    "sugar_g": 10.7,
-    "sodium_mg": 901,
-    "potassium_mg": 694,
-    "cholesterol_mg": 16,
-    "calcium_mg": 218,
-    "iron_mg": 2.5,
-    "magnesium_mg": 59,
-    "vitamin_c_mg": 20,
-    "vitamin_d_ug": 0.0,
-    "vitamin_b12_ug": 0.9
-   },
-   "time": "5 min",
-   "source": {
-    "book": "The Taste of Beirut (Joumana Accad)",
-    "page": "\"Yogurt Cheese and Veggie Roll-Ups (Arooss Labneh)\""
    },
    "alcohol": null
   },
@@ -7867,62 +7772,6 @@
    "alcohol": null
   },
   {
-   "no": 161,
-   "id": "turkey-burgers-avocado",
-   "category": "lunch",
-   "name": "Turkey Burgers with Avocado Relish",
-   "serves": 4,
-   "kcal": 634,
-   "macros": {
-    "p": 32.4,
-    "c": 39.6,
-    "f": 39.5
-   },
-   "health": "Per serving: 634 kcal · 32.4 g protein · 39.6 g carbs (5.9 g sugar, 6.5 g fibre) · 39.5 g fat (9 g saturated) · 887 mg sodium · 779 mg potassium · 230 mg calcium · 4.3 mg iron · 69 mg magnesium · 12 mg vitamin C · 0.5 µg vitamin D · 1.6 µg vitamin B12. Recipe after Turkey Burgers with Avocado Relish in Vegetables Illustrated (America's Test Kitchen), \"Crispy Skillet Turkey Burgers with Charred Avocado Relish\". Changed: Red-wine / sherry vinegar swapped for apple cider vinegar (no alcohol). Light mayonnaise. Monterey Jack is rare in Lebanon: any mild cheese (counted as Monterey Jack). Relish oil cut from 3 to 2 tbsp. Cheat-day dish: enjoy it, just not every day. Nutrition: USDA SR28.",
-   "ingredients": [
-    "Relish: 2 tbsp olive oil (27 g)",
-    "1 tsp apple cider vinegar (5 g)",
-    "1 small garlic clove (2 g)",
-    "¼ tsp smoked paprika",
-    "2 avocados, sliced (270 g)",
-    "Burgers: 1 cup dry breadcrumbs or panko (50 g)",
-    "½ cup grated cheese (cheddar or akkawi) (55 g)",
-    "¼ cup light mayonnaise (60 g)",
-    "½ tsp salt (3 g)",
-    "450 g lean ground turkey (93% lean)",
-    "1 tbsp olive oil (13.5 g)",
-    "4 burger buns, toasted (170 g)",
-    "1 tomato, sliced (120 g)",
-    "4 lettuce leaves (60 g)"
-   ],
-   "method": "1. Relish: whisk 1 tbsp oil with the vinegar, garlic, paprika and a pinch of salt. Sear the avocado slices in 1 tbsp hot oil 1 minute a side, then chop and stir into the dressing.\n2. Mix the crumbs, cheese, mayonnaise and salt, then knead in the turkey. Shape 4 patties 2 cm thick.\n3. Fry the patties in 1 tbsp oil on medium heat about 5 minutes a side until cooked through.\n4. Build the burgers: bun, relish, tomato, lettuce, burger, bun.",
-   "nutrition": {
-    "kcal": 634,
-    "protein_g": 32.4,
-    "carbs_g": 39.6,
-    "fat_g": 39.5,
-    "sat_fat_g": 9.0,
-    "fiber_g": 6.5,
-    "sugar_g": 5.9,
-    "sodium_mg": 887,
-    "potassium_mg": 779,
-    "cholesterol_mg": 99,
-    "calcium_mg": 230,
-    "iron_mg": 4.3,
-    "magnesium_mg": 69,
-    "vitamin_c_mg": 12,
-    "vitamin_d_ug": 0.5,
-    "vitamin_b12_ug": 1.6
-   },
-   "time": "45 min",
-   "source": {
-    "book": "Vegetables Illustrated (America's Test Kitchen)",
-    "page": "\"Crispy Skillet Turkey Burgers with Charred Avocado Relish\""
-   },
-   "portion": "1 burger",
-   "alcohol": null
-  },
-  {
    "no": 162,
    "id": "garlicky-spaghetti-lemon",
    "category": "lunch",
@@ -8762,57 +8611,6 @@
     "book": "Vegetables Illustrated (America's Test Kitchen)",
     "page": "\"Best Ground Beef Chili\""
    },
-   "alcohol": null
-  },
-  {
-   "no": 180,
-   "id": "spanish-tortilla",
-   "category": "breakfast",
-   "name": "Spanish Tortilla (Potato Omelet) with Garlic Yogurt",
-   "serves": 6,
-   "kcal": 271,
-   "macros": {
-    "p": 12.6,
-    "c": 25.0,
-    "f": 13.6
-   },
-   "health": "Per serving: 271 kcal · 12.6 g protein · 25 g carbs (3.7 g sugar, 3.2 g fibre) · 13.6 g fat (3.3 g saturated) · 676 mg sodium · 675 mg potassium · 99 mg calcium · 2.4 mg iron · 43 mg magnesium · 31 mg vitamin C · 1.3 µg vitamin D · 0.7 µg vitamin B12. Recipe after Spanish Tortilla (Potato Omelet) with Garlic Yogurt in Vegetables Illustrated (America's Test Kitchen), \"Spanish Tortilla with Garlic Aioli\". Changed: Oil cut from 6½ tbsp to 3 tbsp. Garlic aïoli (raw egg yolks and ¾ cup oil) replaced with garlic yogurt. 8 eggs = about 250 mg cholesterol a wedge. Nutrition: USDA SR28.",
-   "ingredients": [
-    "3 tbsp olive oil (40.5 g)",
-    "680 g potatoes, peeled, in thin slices",
-    "1 small onion, thinly sliced (70 g)",
-    "1 tsp salt (6 g)",
-    "8 eggs (400 g)",
-    "½ cup jarred roasted red peppers, in pieces (70 g)",
-    "½ cup frozen peas, thawed (65 g)",
-    "Garlic yogurt: ½ cup low-fat yogurt (120 g)",
-    "1 garlic clove (3 g), 1 tsp lemon juice"
-   ],
-   "method": "1. Toss the potatoes and onion with 2 tbsp oil and salt. Cook in a 25 cm non-stick pan, covered, on medium-low, turning now and then, about 25 minutes until tender.\n2. Whisk the eggs with a pinch of salt and fold in the hot potatoes, red peppers and peas.\n3. Heat the last oil, pour in the eggs, stir 15 seconds, smooth the top, cover and cook on medium until the edges set, about 2 minutes.\n4. Slide onto a plate, flip back into the pan and cook the second side 2 minutes. Slide out and cut into wedges.\n5. Mix the yogurt, garlic and lemon and serve with the tortilla.",
-   "nutrition": {
-    "kcal": 271,
-    "protein_g": 12.6,
-    "carbs_g": 25.0,
-    "fat_g": 13.6,
-    "sat_fat_g": 3.3,
-    "fiber_g": 3.2,
-    "sugar_g": 3.7,
-    "sodium_mg": 676,
-    "potassium_mg": 675,
-    "cholesterol_mg": 249,
-    "calcium_mg": 99,
-    "iron_mg": 2.4,
-    "magnesium_mg": 43,
-    "vitamin_c_mg": 31,
-    "vitamin_d_ug": 1.3,
-    "vitamin_b12_ug": 0.7
-   },
-   "time": "50 min",
-   "source": {
-    "book": "Vegetables Illustrated (America's Test Kitchen)",
-    "page": "\"Spanish Tortilla with Garlic Aioli\""
-   },
-   "portion": "1 wedge",
    "alcohol": null
   },
   {

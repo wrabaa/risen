@@ -1,13 +1,13 @@
 # RISEN Meals — the menu
 
-Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
+Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**181 recipes · 181 with a picture · target about 28 per category (~200).**
+**177 recipes · 177 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 16 | 16 | 28 |
-| Lunch | 35 | 35 | 28 |
+| Breakfast | 13 | 13 | 28 |
+| Lunch | 34 | 34 | 28 |
 | Dinner | 47 | 47 | 28 |
 | Salads & Soups | 30 | 30 | 28 |
 | Snacks | 19 | 19 | 28 |
@@ -19,16 +19,16 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 1: Cooking with Avocados (Elizabeth Nyland) (15 recipes)
 - Book 2: The Ultimate Avocado Cookbook (Christina Tosch) (11 recipes)
 - Book 3: Super Seeds (Kim Lutz) (14 recipes)
-- Book 4: The Taste of Beirut (Joumana Accad) (27 recipes)
+- Book 4: The Taste of Beirut (Joumana Accad) (25 recipes)
 - Book 5: Lebanese Home Cooking (Kamal Mouzawak) (26 recipes)
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 - Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
 - Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
 - Book 9: The Big Book of Juicing (13 recipes)
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
-- Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
+- Book 11: Vegetables Illustrated (America's Test Kitchen) (26 recipes)
 
-## Breakfast (16)
+## Breakfast (13)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -40,16 +40,13 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 30 | Fruit-Sweetened Granola | 213 | 5.5 / 29.2 / 9.5 | 3 | ✅ |
 | 31 | Quinoa Veggie Scramble | 262 | 8.8 / 46.4 / 5.1 | 3 | ✅ |
 | 43 | Eggs in Tomato Stew (Beyd bel-Banadoora) | 348 | 16.1 / 19.8 / 23.7 | 4 | ✅ |
-| 44 | Eggs with Potato (Mfarket Batata) | 378 | 16.5 / 34.2 / 19.7 | 4 | ✅ |
 | 45 | Ejjeh (Baked Parsley & Onion Omelet) | 307 | 14.1 / 10.2 / 23.2 | 4 | ✅ |
 | 46 | Fattet Hummus | 519 | 24.0 / 75.5 / 14.1 | 4 | ✅ |
-| 47 | Labneh & Veggie Roll-Up (Arooss Labneh) | 607 | 18.3 / 47.9 / 39.3 | 4 | ✅ |
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 | 122 | Labneh (Homemade Yogurt Cheese) | 120 | 10.7 / 7.7 / 5.5 | 8 | ✅ |
-| 180 | Spanish Tortilla (Potato Omelet) with Garlic Yogurt | 271 | 12.6 / 25.0 / 13.6 | 11 | ✅ |
 
-## Lunch (35)
+## Lunch (34)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -82,7 +79,6 @@ Built 08 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 158 | Thin-Crust Pizza (Margherita) | 690 | 30.9 / 95.1 / 20.0 | 11 | ✅ |
 | 159 | Cheesy Broccoli Calzones | 631 | 32.1 / 69.8 / 24.6 | 11 | ✅ |
 | 160 | Portobello Mushroom Burgers | 453 | 12.8 / 40.8 / 27.4 | 11 | ✅ |
-| 161 | Turkey Burgers with Avocado Relish | 634 | 32.4 / 39.6 / 39.5 | 11 | ✅ |
 | 162 | Garlicky Spaghetti with Lemon & Pine Nuts | 637 | 18.5 / 89.0 / 23.1 | 11 | ✅ |
 | 163 | Fusilli with Spinach & Ricotta | 453 | 19.4 / 63.3 / 13.6 | 11 | ✅ |
 | 164 | Pasta with Basil Pesto | 659 | 17.5 / 87.5 / 26.6 | 11 | ✅ |
