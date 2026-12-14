@@ -748,3 +748,5 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tcol:has(.tbelow) .tile-body{flex:1;align-items:stretch}
 .ttxt:has(.tbelow){display:flex;flex-direction:column}
 .tcount.tbelow{margin-top:auto;padding-top:10px}
+.tile.music .mart+.mtxt .mname{min-height:0}      /* `2026-12-14.16` (Siza) no empty second line under a one-line song name */
+.tile.music .mart+.mtxt .msub{margin-top:6px}
