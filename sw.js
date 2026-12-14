@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-14.11';
+const VERSION = '2026-12-14.12';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -27,6 +27,7 @@ const ASSETS = {
   'assets/fonts/barlow-cond-700i.woff2': 1,
   'assets/fonts/barlow-cond-800i.woff2': 1,
   'assets/hero.jpg': 1,
+  'assets/home/arc-waves.png': 1,          // `2026-12-14.12` the neon THIS WEEK arc + waves on his Home (Siza's picture, black made see-through)
   'assets/hero-3.jpg': 3,
   'assets/hero-4.jpg': 1,
   'assets/qiyam/bg-1.jpg': 1,

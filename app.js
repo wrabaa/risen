@@ -320,6 +320,40 @@
     lastTiles=''; art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); if(typeof Meds!=='undefined') Meds.loadThumbs(n); Motion.count(n,380); }
   }
+  // `2026-12-14.12` (Siza's mockup "RISEN Neon Fitness Dashboard") THE NEON HALF-ARC over the bottom of his photo: THIS WEEK n% · done / planned
+  // WORKOUTS (same numbers as the Weekly progress card), drawn from Siza's own neon picture (arc + waves) with a white dot at the end of his share, and under it a row of 4 real numbers: minutes trained this week · exercises today · water glasses · supplements taken.
+  // Only on his Home, only with a program and at least one workout planned this week. Fills from empty when it first shows or its numbers change.
+  function weekStat(){ let p=0, d=0; const days=weekDays(); for(const day of days){ const sk=skippedIds(day), list=plannedOn(day).filter(w=>!sk.has(w.id)), ids=doneIds(day), kept=keptDone(list,ids);
+      p+=list.length+kept; d+=list.filter(w=>ids.has(w.id)).length+kept; }
+    const a=dayKey(days[0]), z=dayKey(days[6]);
+    const mins=Math.round(S.sessions.filter(x=>x.finishedAt&&x.startedAt&&x.date>=a&&x.date<=z).reduce((n,x)=>n+Math.max(0,Math.min(240,(new Date(x.finishedAt)-new Date(x.startedAt))/6e4)),0));
+    const tl=plannedOn(new Date()).find(w=>!(typeof onlyDayOff==='function'&&onlyDayOff(w))), ex=tl?(tl.exercises||[]).filter(it=>exerciseInfo(it.exerciseId).muscle!=='Rest').length:0;
+    const mi=typeof Meds!=='undefined'?Meds.homeInfo():{total:0,taken:0};
+    return {p,d,mins,ex,w:waterToday(),wg:waterGoal(),st:mi.taken,sg:mi.total}; }
+  const AI={min:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg>',
+    ex:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+    w:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
+    s:'<svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/></svg>'};
+  // the picture (assets/home/arc-waves.png, 1200 × 395, black made see-through): a full neon arc + waves. It shows twice: once faint (the empty track),
+  // once through a mask = the waves on both sides + only YOUR share of the arc (a thick stroke along the arc, revealed from the left foot).
+  // Arc in the picture: circle centre 597.8,354.2, radius 297.0; its feet sit 4.6° above the centre line.
+  const ARC={cx:597.8,cy:354.2,r:297.0,t0:0.0803,len:885.4,path:'M301.8 330.4A297.0 297.0 0 0 1 893.8 330.4'};
+  function paintArc(test){
+    const el=$('harc'); if(!el) return;
+    const st=test||(HOME_VARIANT==='me'&&activeRoutine()?weekStat():{p:0});
+    if(!st.p){ el.hidden=true; el.dataset.k=''; $('greet').classList.remove('witharc'); return; }
+    const f=Math.min(1,st.d/st.p), pct=Math.round(f*100), k=JSON.stringify(st), A=Math.PI-ARC.t0-f*(Math.PI-2*ARC.t0), dx=ARC.cx+ARC.r*Math.cos(A), dy=ARC.cy-ARC.r*Math.sin(A);
+    el.hidden=false; $('greet').classList.add('witharc'); if(el.dataset.k===k) return; el.dataset.k=k;
+    const img='<image href="assets/home/arc-waves.png" x="0" y="0" width="1200" height="395"/>';
+    const cell=(ic,n,small,lab)=>`<div class="ac"><i>${ic}</i><b>${n}${small?`<small> / ${small}</small>`:''}</b><span>${lab}</span></div>`;
+    el.innerHTML=`<div class="aw"><svg viewBox="0 0 1200 395" aria-hidden="true"><defs><mask id="amk" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="395">
+        <rect x="300" y="0" width="596" height="395" fill="#000"/><rect x="0" y="0" width="301" height="395" fill="#fff"/><rect x="895" y="0" width="305" height="395" fill="#fff"/>
+        <path d="${ARC.path}" fill="none" stroke="#fff" stroke-width="90" stroke-dasharray="${ARC.len}" stroke-dashoffset="${(ARC.len*(1-f)).toFixed(1)}" data-ring="${f}"/></mask></defs>
+        <g class="atrack">${img}</g><g mask="url(#amk)">${img}</g>${f>0&&f<1?`<circle class="adot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="13"/>`:''}</svg>
+      <div class="atxt" role="img" aria-label="This week ${pct}%, ${st.d} of ${st.p} workouts"><span class="awk">This week</span><b><span data-count="${pct}">${pct}</span>%</b><span class="asub">${st.d} / ${st.p} workouts</span></div></div>
+      <div class="astats">${cell(AI.min,st.mins,0,'Minutes')}${cell(AI.ex,st.ex,0,'Exercises')}${cell(AI.w,st.w,st.wg,'Glasses')}${st.sg?cell(AI.s,st.st,st.sg,'Supps'):''}</div>`;
+    if(typeof Motion!=='undefined') Motion.count(el);
+  }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
     renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
@@ -327,6 +361,7 @@
     if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-3.jpg','assets/hero-4.jpg','assets/hero-w1.jpg','assets/hero-w2.jpg','assets/hero-w3.jpg','assets/hero-w4.jpg','assets/hero-w5.jpg','assets/hero-w6.jpg','assets/hero-w7.jpg','assets/hero-w8.jpg','assets/hero-w9.jpg','assets/hero-w10.jpg','assets/hero-w11.jpg','assets/hero-w12.jpg','assets/hero-w13.jpg','assets/hero-w14.jpg','assets/hero-w15.jpg','assets/hero-w16.jpg','assets/hero-w17.jpg','assets/hero-w18.jpg','assets/hero-w19.jpg','assets/hero-w20.jpg','assets/hero-d1.jpg','assets/hero-d2.jpg','assets/hero-d3.jpg','assets/hero-m1.jpg','assets/hero-m2.jpg','assets/hero-m3.jpg','assets/hero-m4.jpg','assets/hero-m5.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one (all three framed alike: face on the right)
       const C=L.filter(x=>x!==last), pick=C[Math.floor(Math.random()*C.length)]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; $('hero').classList.toggle('c',/hero-w[12]\./.test(pick)); try{localStorage.setItem('risen.hero',pick);}catch(_){} }
     $('hero').hidden=HOME_VARIANT!=='me'; $('greet').classList.toggle('withhero',HOME_VARIANT==='me');        // the portrait is Siza's: only on his Home
+    paintArc();                                                            // `2026-12-14.10` the THIS WEEK half-arc on the photo (his Home)
     $('today').textContent=todayText();      // `2026-12-06.3` same date as every page
     homeDay=dayKey(new Date());
     if(!Music.state().ready) Music.load();                                 // (the songs, both Homes)

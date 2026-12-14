@@ -715,3 +715,28 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .pinin.shake{animation:pinshake .4s var(--ease)}
 @keyframes pinshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.pinin.shake{animation:none}}
+
+/* `2026-12-14.12` (Siza's mockup) THE NEON HALF-ARC + 4 numbers over the bottom of his Home photo (app.js paintArc). The greeting goes up under the
+   date; the arc block sits at the bottom of the photo, full screen width, the first card starts under the numbers */
+.greet.withhero.witharc{min-height:486px}
+.greet.withhero.witharc .gtxt>.date{margin-bottom:22px}
+.harc{position:absolute;z-index:2;left:0;right:0;bottom:62px;pointer-events:none}
+.harc[hidden]{display:none}
+.harc .aw{position:relative;width:136%;margin-left:-18%}            /* the picture is wider than the screen: a bigger arc, the waves run off both edges */
+.harc svg{display:block;width:100%;height:auto;overflow:visible}
+.harc .atrack{opacity:.16}                                                         /* the empty part of the arc: the same picture, faint */
+.harc .adot{fill:#fff;filter:drop-shadow(0 0 5px #fff);animation:fade .4s .55s ease both}
+.harc .atxt{position:absolute;left:0;right:0;bottom:17%;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.harc .awk{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--text)}
+.harc .atxt b{font:italic 800 64px/1 var(--ital);color:var(--text);margin-top:2px}
+.harc .asub{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text);margin-top:2px}
+.harc .astats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:-26px 16px 0;padding-top:8px;position:relative;      /* `.12` (Siza) tucked right under the curve, almost blending with its glow */
+ 
+}
+.harc .ac{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.harc .ac+.ac::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:rgba(255,255,255,.12)}
+.harc .ac i svg{width:24px;height:24px;fill:none;stroke:var(--volt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--volt-glow))}
+.harc .ac b{font:italic 800 26px/1 var(--ital);color:var(--text);margin-top:4px}
+.harc .ac b small{font-size:15px;font-style:italic}
+.harc .ac span{font-size:12px;color:var(--soft)}
+@media (max-width:360px){.harc .atxt b{font-size:52px}.harc .ac b{font-size:22px}.harc .astats{margin:-22px 6px 0}.greet.withhero.witharc{min-height:496px}}
