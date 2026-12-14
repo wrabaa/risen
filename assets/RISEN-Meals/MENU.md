@@ -2,15 +2,15 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**177 recipes · 177 with a picture · target about 28 per category (~200).**
+**206 recipes · 177 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 13 | 13 | 28 |
-| Lunch | 34 | 34 | 28 |
-| Dinner | 47 | 47 | 28 |
-| Salads & Soups | 30 | 30 | 28 |
-| Snacks | 19 | 19 | 28 |
+| Breakfast | 20 | 13 | 28 |
+| Lunch | 41 | 34 | 28 |
+| Dinner | 54 | 47 | 28 |
+| Salads & Soups | 35 | 30 | 28 |
+| Snacks | 22 | 19 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 27 | 27 | 28 |
 
@@ -26,9 +26,10 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
 - Book 9: The Big Book of Juicing (13 recipes)
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
-- Book 11: Vegetables Illustrated (America's Test Kitchen) (26 recipes)
+- Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
+- Book 12: American Heart Association Healthy Family Meals (27 recipes)
 
-## Breakfast (13)
+## Breakfast (20)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -45,8 +46,15 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 70 | Foul Medamass | 308 | 10.3 / 27.2 / 18.7 | 5 | ✅ |
 | 71 | Manaqish Za'atar | 469 | 8.7 / 46.1 / 30.2 | 5 | ✅ |
 | 122 | Labneh (Homemade Yogurt Cheese) | 120 | 10.7 / 7.7 / 5.5 | 8 | ✅ |
+| 178 | Avocado Toast | 278 | 5.7 / 26.8 / 17.7 | 11 | ❌ |
+| 179 | Frittata with Sun-Dried Tomato, Mozzarella & Basil | 192 | 13.3 / 3.8 / 13.7 | 11 | ❌ |
+| 202 | Ricotta Pancakes with Fresh Fruit | 234 | 14.0 / 37.3 / 4.4 | 12 | ❌ |
+| 203 | Overnight Apple Cinnamon Oatmeal | 263 | 6.7 / 54.6 / 3.1 | 12 | ❌ |
+| 204 | Cinnamon French Toast with Strawberries | 232 | 10.7 / 36.7 / 5.3 | 12 | ❌ |
+| 205 | Grab-and-Go Breakfast Egg Pitas | 156 | 10.4 / 20.5 / 4.2 | 12 | ❌ |
+| 206 | Yogurt Breakfast Parfait | 204 | 14.5 / 31.3 / 3.5 | 12 | ❌ |
 
-## Lunch (34)
+## Lunch (41)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -84,8 +92,15 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 164 | Pasta with Basil Pesto | 659 | 17.5 / 87.5 / 26.6 | 11 | ✅ |
 | 165 | Fried Rice with Peas & Egg | 351 | 8.8 / 55.9 / 9.7 | 11 | ✅ |
 | 166 | Thai Stir-Fried Noodles with Chicken & Broccoli | 512 | 30.2 / 58.3 / 16.6 | 11 | ✅ |
+| 188 | Spaghetti & Meatballs with Red Pepper Sauce | 466 | 39.5 / 56.7 / 9.6 | 12 | ❌ |
+| 189 | No-Guilt Mac & Cheese | 255 | 15.4 / 34.6 / 7.1 | 12 | ❌ |
+| 190 | Bowtie Pasta with Salmon & Broccoli | 294 | 20.8 / 38.8 / 6.4 | 12 | ❌ |
+| 191 | Pasta with No-Cook Tomato Sauce | 306 | 10.6 / 47.8 / 10.1 | 12 | ❌ |
+| 192 | Veggie Burgers with Honey-Mustard Ketchup | 251 | 8.1 / 44.2 / 6.0 | 12 | ❌ |
+| 193 | Grilled-Vegetable Panini | 317 | 12.1 / 41.1 / 11.6 | 12 | ❌ |
+| 194 | Baked Honey BBQ Chicken Nuggets | 277 | 28.6 / 27.1 / 5.0 | 12 | ❌ |
 
-## Dinner (47)
+## Dinner (54)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -136,8 +151,15 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 175 | Fish in Foil with Zucchini & Tomatoes | 228 | 32.1 / 5.8 / 8.3 | 11 | ✅ |
 | 176 | Steak with Chimichurri | 457 | 52.8 / 2.6 / 26.5 | 11 | ✅ |
 | 177 | Ground Beef Chili | 318 | 27.1 / 19.0 / 15.2 | 11 | ✅ |
+| 195 | Chicken Parmesan (Light) | 276 | 32.0 / 14.3 / 9.3 | 12 | ❌ |
+| 196 | Better-Than-Takeout Chicken Stir-Fry | 217 | 27.8 / 6.7 / 8.4 | 12 | ❌ |
+| 197 | Mediterranean Grilled Chicken with Red Pepper Salsa | 194 | 26.1 / 3.6 / 7.6 | 12 | ❌ |
+| 198 | Salmon Cakes with Lemon Yogurt Sauce | 333 | 24.3 / 13.1 / 19.8 | 12 | ❌ |
+| 199 | Peppered Pot Roast with Vegetables | 225 | 25.6 / 14.1 / 7.8 | 12 | ❌ |
+| 200 | Meat Loaf Patties with Hidden Vegetables | 247 | 28.9 / 11.4 / 8.8 | 12 | ❌ |
+| 201 | Shepherd's Pie | 372 | 28.0 / 37.0 / 12.5 | 12 | ❌ |
 
-## Salads & Soups (30)
+## Salads & Soups (35)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -171,8 +193,13 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 183 | Carrot-Ginger Soup | 201 | 3.7 / 31.0 / 7.7 | 11 | ✅ |
 | 184 | Fresh Tomato Basil Soup | 164 | 4.8 / 22.7 / 7.7 | 11 | ✅ |
 | 185 | Carrot, Mint & Pomegranate Salad | 178 | 3.4 / 17.3 / 11.9 | 11 | ✅ |
+| 207 | Spinach & Artichoke Caesar | 86 | 3.6 / 11.7 / 3.6 | 12 | ❌ |
+| 208 | Italian Chicken & Penne Salad | 358 | 31.1 / 36.5 / 10.8 | 12 | ❌ |
+| 209 | Minestrone | 225 | 11.6 / 42.6 / 2.9 | 12 | ❌ |
+| 210 | White Bean & Spinach Soup | 244 | 14.5 / 41.9 / 3.1 | 12 | ❌ |
+| 211 | Broccoli Cheese Soup | 125 | 8.8 / 13.5 / 4.4 | 12 | ❌ |
 
-## Snacks (19)
+## Snacks (22)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -195,6 +222,9 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 135 | Karnabeet ma Tahini (Roasted Cauliflower with Tahini) | 264 | 8.5 / 16.9 / 20.6 | 8 | ✅ |
 | 186 | Thick-Cut Oven Fries | 287 | 4.7 / 45.1 / 10.3 | 11 | ✅ |
 | 187 | Grilled Corn with Lime & Cheese | 167 | 5.2 / 21.2 / 8.5 | 11 | ✅ |
+| 212 | Lighter Mashed Potatoes | 125 | 3.0 / 20.7 / 3.6 | 12 | ❌ |
+| 213 | Baked Pita Chips | 56 | 1.8 / 9.5 / 1.6 | 12 | ❌ |
+| 214 | Sweet & Crunchy Trail Mix | 103 | 3.0 / 12.9 / 5.2 | 12 | ❌ |
 
 ## Desserts (7)
 

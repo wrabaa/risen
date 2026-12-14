@@ -8614,6 +8614,101 @@
    "alcohol": null
   },
   {
+   "no": 178,
+   "id": "avocado-toast",
+   "category": "breakfast",
+   "name": "Avocado Toast",
+   "serves": 4,
+   "kcal": 278,
+   "macros": {
+    "p": 5.7,
+    "c": 26.8,
+    "f": 17.7
+   },
+   "health": "Per serving: 278 kcal · 5.7 g protein · 26.8 g carbs (2.4 g sugar, 5.4 g fibre) · 17.7 g fat (2.6 g saturated) · 536 mg sodium · 381 mg potassium · 29 mg calcium · 2 mg iron · 33 mg magnesium · 8 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Avocado Toast in Vegetables Illustrated (America's Test Kitchen), \"Avocado Toast\". Changed: Add a boiled egg for protein. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tbsp olive oil (27 g)",
+    "1 tsp lemon zest + 1 tbsp lemon juice (15 g)",
+    "½ tsp salt (3 g)",
+    "2 ripe avocados (270 g)",
+    "4 thick slices crusty bread (160 g)",
+    "¼ tsp chilli flakes (optional)"
+   ],
+   "method": "1. Whisk the oil, lemon zest and juice, salt and pepper. Mash 1 avocado into it, leaving some chunks.\n2. Toast the bread until deep golden.\n3. Spread the mash on the toast, top with slices of the second avocado, salt and chilli flakes.",
+   "nutrition": {
+    "kcal": 278,
+    "protein_g": 5.7,
+    "carbs_g": 26.8,
+    "fat_g": 17.7,
+    "sat_fat_g": 2.6,
+    "fiber_g": 5.4,
+    "sugar_g": 2.4,
+    "sodium_mg": 536,
+    "potassium_mg": 381,
+    "cholesterol_mg": 0,
+    "calcium_mg": 29,
+    "iron_mg": 2.0,
+    "magnesium_mg": 33,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Vegetables Illustrated (America's Test Kitchen)",
+    "page": "\"Avocado Toast\""
+   },
+   "portion": "1 toast"
+  },
+  {
+   "no": 179,
+   "id": "frittata-sundried-mozzarella",
+   "category": "breakfast",
+   "name": "Frittata with Sun-Dried Tomato, Mozzarella & Basil",
+   "serves": 4,
+   "kcal": 192,
+   "macros": {
+    "p": 13.3,
+    "c": 3.8,
+    "f": 13.7
+   },
+   "health": "Per serving: 192 kcal · 13.3 g protein · 3.8 g carbs (1 g sugar, 0.6 g fibre) · 13.7 g fat (4.3 g saturated) · 356 mg sodium · 245 mg potassium · 158 mg calcium · 1.6 mg iron · 20 mg magnesium · 8 mg vitamin C · 1.5 µg vitamin D · 0.8 µg vitamin B12. Recipe after Frittata with Sun-Dried Tomato, Mozzarella & Basil in Vegetables Illustrated (America's Test Kitchen), \"Frittata with Sun-Dried Tomatoes, Mozzarella, and Basil\". Changed: Part-skim mozzarella. 6 eggs = about 280 mg cholesterol a slice: fine a few times a week. Nutrition: USDA SR28.",
+   "ingredients": [
+    "6 eggs (300 g)",
+    "¼ tsp salt (1.5 g)",
+    "½ cup shredded part-skim mozzarella (55 g)",
+    "¼ cup sun-dried tomatoes in oil, drained, chopped (27 g)",
+    "2 tbsp chopped basil (5 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "½ onion, finely chopped (55 g)"
+   ],
+   "method": "1. Heat the oven to 180°C. Whisk the eggs with salt and pepper, stir in the mozzarella, tomatoes and basil.\n2. Soften the onion in the oil in an oven-safe non-stick pan, 4 minutes. Add the eggs and stir gently until the bottom sets.\n3. Pull the cooked egg from the edge so the raw egg runs under, until mostly set but moist.\n4. Bake 3 minutes until the top is set. Slide out onto a plate and cut in 4.",
+   "nutrition": {
+    "kcal": 192,
+    "protein_g": 13.3,
+    "carbs_g": 3.8,
+    "fat_g": 13.7,
+    "sat_fat_g": 4.3,
+    "fiber_g": 0.6,
+    "sugar_g": 1.0,
+    "sodium_mg": 356,
+    "potassium_mg": 245,
+    "cholesterol_mg": 288,
+    "calcium_mg": 158,
+    "iron_mg": 1.6,
+    "magnesium_mg": 20,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 1.5,
+    "vitamin_b12_ug": 0.8
+   },
+   "time": "20 min",
+   "source": {
+    "book": "Vegetables Illustrated (America's Test Kitchen)",
+    "page": "\"Frittata with Sun-Dried Tomatoes, Mozzarella, and Basil\""
+   },
+   "portion": "¼ of the frittata"
+  },
+  {
    "no": 181,
    "id": "greek-salad",
    "category": "salads",
@@ -8966,6 +9061,1361 @@
    },
    "portion": "1 ear of corn",
    "alcohol": null
+  },
+  {
+   "no": 188,
+   "id": "spaghetti-meatballs-red-pepper",
+   "category": "lunch",
+   "name": "Spaghetti & Meatballs with Red Pepper Sauce",
+   "serves": 4,
+   "kcal": 466,
+   "macros": {
+    "p": 39.5,
+    "c": 56.7,
+    "f": 9.6
+   },
+   "health": "Per serving: 466 kcal · 39.5 g protein · 56.7 g carbs (7 g sugar, 7.3 g fibre) · 9.6 g fat (3.8 g saturated) · 320 mg sodium · 933 mg potassium · 155 mg calcium · 5.8 mg iron · 122 mg magnesium · 77 mg vitamin C · 0.7 µg vitamin D · 2.9 µg vitamin B12. Recipe after Spaghetti & Meatballs with Red Pepper Sauce in American Heart Association Healthy Family Meals, \"Spaghetti and Meatballs with Roasted Red Bell Pepper Sauce\". Changed: Jarred roasted peppers swapped for home-roasted (jars are very salty). US \"egg substitute\" (carton) replaced with egg whites. Fat-free half-and-half (not sold here) replaced with low-fat milk. Italian seasoning counted as dried oregano. Spaghetti raised from 115 g to 225 g (the book portion is tiny). Worcestershire sauce left out. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Meatballs: 450 g extra-lean ground beef (95% lean)",
+    "1 slice whole-wheat bread, torn small (28 g)",
+    "2 egg whites (65 g)",
+    "¼ cup skim milk (60 g)",
+    "1½ tsp dried Italian herbs (1.5 g)",
+    "1 tsp onion powder (2 g), ½ tsp garlic powder, pepper",
+    "225 g whole-wheat spaghetti",
+    "Sauce: 2 red bell peppers, roasted and peeled (240 g)",
+    "½ cup low-sodium chicken broth (120 g)",
+    "3 tbsp flour (23 g)",
+    "1 garlic clove (3 g), pinch of chilli flakes",
+    "½ cup low-fat milk (120 g)",
+    "¼ cup grated Parmesan (20 g)",
+    "2 tbsp chopped parsley"
+   ],
+   "method": "1. Heat the oven to 190°C. Mix all the meatball ingredients and roll 16 balls. Bake on a foil-lined tray 25–30 minutes.\n2. Cook the spaghetti.\n3. Blend the peppers, broth, flour, garlic and chilli until smooth. Simmer in a pan, then stir in the milk and simmer 1–2 minutes until thick. Stir in the Parmesan.\n4. Plate the spaghetti, add 4 meatballs each, pour over the sauce and sprinkle with parsley.",
+   "nutrition": {
+    "kcal": 466,
+    "protein_g": 39.5,
+    "carbs_g": 56.7,
+    "fat_g": 9.6,
+    "sat_fat_g": 3.8,
+    "fiber_g": 7.3,
+    "sugar_g": 7.0,
+    "sodium_mg": 320,
+    "potassium_mg": 933,
+    "cholesterol_mg": 77,
+    "calcium_mg": 155,
+    "iron_mg": 5.8,
+    "magnesium_mg": 122,
+    "vitamin_c_mg": 77,
+    "vitamin_d_ug": 0.7,
+    "vitamin_b12_ug": 2.9
+   },
+   "time": "45 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Spaghetti and Meatballs with Roasted Red Bell Pepper Sauce\""
+   },
+   "portion": "4 meatballs + pasta"
+  },
+  {
+   "no": 189,
+   "id": "no-guilt-mac-cheese",
+   "category": "lunch",
+   "name": "No-Guilt Mac & Cheese",
+   "serves": 3,
+   "kcal": 255,
+   "macros": {
+    "p": 15.4,
+    "c": 34.6,
+    "f": 7.1
+   },
+   "health": "Per serving: 255 kcal · 15.4 g protein · 34.6 g carbs (4 g sugar, 3.7 g fibre) · 7.1 g fat (3.8 g saturated) · 214 mg sodium · 276 mg potassium · 297 mg calcium · 1.6 mg iron · 65 mg magnesium · 0 mg vitamin C · 0.7 µg vitamin D · 0.7 µg vitamin B12. Recipe after No-Guilt Mac & Cheese in American Heart Association Healthy Family Meals, \"No-Guilt Macaroni and Cheese\". Changed: Low-fat American cheese slices replaced with reduced-fat cheddar (easy to find). Book says 4 small servings; counted as 3. Cheat-day dish made lighter: still not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "115 g whole-wheat macaroni or penne",
+    "⅔ cup skim milk (165 g)",
+    "1 tbsp flour (8 g)",
+    "¼ tsp ground mustard",
+    "85 g reduced-fat cheddar, grated",
+    "2 tbsp fresh breadcrumbs (7 g)"
+   ],
+   "method": "1. Heat the oven to 190°C. Lightly oil a small baking dish. Cook the pasta without salt; drain.\n2. Whisk the milk, flour and mustard in a pan over medium heat 1–2 minutes until thick. Add the cheese and whisk until melted.\n3. Stir in the pasta, spoon into the dish and sprinkle with breadcrumbs.\n4. Bake 10–15 minutes until the crumbs are golden and crisp.",
+   "nutrition": {
+    "kcal": 255,
+    "protein_g": 15.4,
+    "carbs_g": 34.6,
+    "fat_g": 7.1,
+    "sat_fat_g": 3.8,
+    "fiber_g": 3.7,
+    "sugar_g": 4.0,
+    "sodium_mg": 214,
+    "potassium_mg": 276,
+    "cholesterol_mg": 23,
+    "calcium_mg": 297,
+    "iron_mg": 1.6,
+    "magnesium_mg": 65,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.7,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"No-Guilt Macaroni and Cheese\""
+   }
+  },
+  {
+   "no": 190,
+   "id": "bowtie-pasta-salmon",
+   "category": "lunch",
+   "name": "Bowtie Pasta with Salmon & Broccoli",
+   "serves": 4,
+   "kcal": 294,
+   "macros": {
+    "p": 20.8,
+    "c": 38.8,
+    "f": 6.4
+   },
+   "health": "Per serving: 294 kcal · 20.8 g protein · 38.8 g carbs (3.6 g sugar, 3.7 g fibre) · 6.4 g fat (1.3 g saturated) · 545 mg sodium · 587 mg potassium · 211 mg calcium · 2.6 mg iron · 57 mg magnesium · 96 mg vitamin C · 7.3 µg vitamin D · 2.5 µg vitamin B12. Recipe after Bowtie Pasta with Salmon & Broccoli in American Heart Association Healthy Family Meals, \"Bowtie Pasta and Salmon\". Changed: Canned pink salmon (the book uses a vacuum pouch; same fish). Nutrition: USDA SR28.",
+   "ingredients": [
+    "170 g bowtie pasta",
+    "2 tsp olive oil (9 g)",
+    "2 garlic cloves (6 g), ¼ tsp chilli flakes",
+    "255 g broccoli florets",
+    "1 red bell pepper, thinly sliced (120 g)",
+    "1 cup low-sodium chicken broth (240 g)",
+    "¼ tsp salt (1.5 g)",
+    "1 can (200 g) pink salmon, drained and flaked",
+    "2 tbsp grated Parmesan (10 g)"
+   ],
+   "method": "1. Cook the pasta; drain.\n2. Heat the oil and fry the garlic and chilli a few seconds. Add the broccoli and pepper and cook 3–4 minutes.\n3. Add the broth and salt and simmer 1 minute. Stir in the pasta and salmon and heat 2–3 minutes. Sprinkle with Parmesan.",
+   "nutrition": {
+    "kcal": 294,
+    "protein_g": 20.8,
+    "carbs_g": 38.8,
+    "fat_g": 6.4,
+    "sat_fat_g": 1.3,
+    "fiber_g": 3.7,
+    "sugar_g": 3.6,
+    "sodium_mg": 545,
+    "potassium_mg": 587,
+    "cholesterol_mg": 44,
+    "calcium_mg": 211,
+    "iron_mg": 2.6,
+    "magnesium_mg": 57,
+    "vitamin_c_mg": 96,
+    "vitamin_d_ug": 7.3,
+    "vitamin_b12_ug": 2.5
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Bowtie Pasta and Salmon\""
+   }
+  },
+  {
+   "no": 191,
+   "id": "no-cook-tomato-pasta",
+   "category": "lunch",
+   "name": "Pasta with No-Cook Tomato Sauce",
+   "serves": 4,
+   "kcal": 306,
+   "macros": {
+    "p": 10.6,
+    "c": 47.8,
+    "f": 10.1
+   },
+   "health": "Per serving: 306 kcal · 10.6 g protein · 47.8 g carbs (5.2 g sugar, 6.9 g fibre) · 10.1 g fat (2 g saturated) · 391 mg sodium · 585 mg potassium · 77 mg calcium · 2.5 mg iron · 90 mg magnesium · 19 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Pasta with No-Cook Tomato Sauce in American Heart Association Healthy Family Meals, \"Pasta with No-Cook Tomato Sauce\". Changed: Best in summer with really ripe tomatoes. Nutrition: USDA SR28.",
+   "ingredients": [
+    "225 g whole-wheat spaghetti or linguine",
+    "3 large ripe tomatoes, chopped and drained (545 g)",
+    "¼ cup chopped basil (6 g)",
+    "2 tbsp olive oil (27 g)",
+    "1 small garlic clove (2 g)",
+    "½ tsp salt (3 g)",
+    "¼ cup grated Parmesan (20 g)",
+    "Chilli flakes to taste"
+   ],
+   "method": "1. Cook the pasta; drain.\n2. Mix everything else except the Parmesan in a big bowl.\n3. Toss in the hot pasta and serve with Parmesan and chilli flakes.",
+   "nutrition": {
+    "kcal": 306,
+    "protein_g": 10.6,
+    "carbs_g": 47.8,
+    "fat_g": 10.1,
+    "sat_fat_g": 2.0,
+    "fiber_g": 6.9,
+    "sugar_g": 5.2,
+    "sodium_mg": 391,
+    "potassium_mg": 585,
+    "cholesterol_mg": 4,
+    "calcium_mg": 77,
+    "iron_mg": 2.5,
+    "magnesium_mg": 90,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "20 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Pasta with No-Cook Tomato Sauce\""
+   }
+  },
+  {
+   "no": 192,
+   "id": "veggie-burgers",
+   "category": "lunch",
+   "name": "Veggie Burgers with Honey-Mustard Ketchup",
+   "serves": 4,
+   "kcal": 251,
+   "macros": {
+    "p": 8.1,
+    "c": 44.2,
+    "f": 6.0
+   },
+   "health": "Per serving: 251 kcal · 8.1 g protein · 44.2 g carbs (12.8 g sugar, 7.4 g fibre) · 6 g fat (0.7 g saturated) · 401 mg sodium · 562 mg potassium · 75 mg calcium · 2.6 mg iron · 54 mg magnesium · 18 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Veggie Burgers with Honey-Mustard Ketchup in American Heart Association Healthy Family Meals, \"Veggie Burgers with Kicked-Up Ketchup\". Changed: Fresh baked sweet potato instead of canned. Honey cut from 1 tbsp to 1 tsp. Bun not counted. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 can chickpeas, rinsed (250 g)",
+    "1 cup mashed baked sweet potato (200 g)",
+    "½ cup grated carrot (55 g)",
+    "½ cup grated zucchini (60 g)",
+    "½ cup chopped spinach (15 g)",
+    "½ cup frozen corn (70 g)",
+    "¼ cup flour (30 g)",
+    "1 tbsp wheat germ or oats (7 g)",
+    "½ tsp each garlic powder, onion powder, cumin (4 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "Sauce: 5 tbsp ketchup (75 g)",
+    "1 tbsp Dijon or yellow mustard (15 g)",
+    "1 tsp honey (7 g)",
+    "1 tbsp lemon juice (15 g)",
+    "Buns or salad to serve (not counted)"
+   ],
+   "method": "1. Heat the oven to 190°C. Pulse the chickpeas and sweet potato until slightly chunky.\n2. Stir in the carrot, zucchini, spinach, corn, flour, wheat germ and spices. Shape 4 patties.\n3. Brown the patties in the oil 2–3 minutes a side, then bake 10 minutes.\n4. Mix the ketchup, mustard, honey and lemon and spoon over the burgers.",
+   "nutrition": {
+    "kcal": 251,
+    "protein_g": 8.1,
+    "carbs_g": 44.2,
+    "fat_g": 6.0,
+    "sat_fat_g": 0.7,
+    "fiber_g": 7.4,
+    "sugar_g": 12.8,
+    "sodium_mg": 401,
+    "potassium_mg": 562,
+    "cholesterol_mg": 0,
+    "calcium_mg": 75,
+    "iron_mg": 2.6,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 18,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Veggie Burgers with Kicked-Up Ketchup\""
+   },
+   "portion": "1 burger"
+  },
+  {
+   "no": 193,
+   "id": "grilled-vegetable-panini",
+   "category": "lunch",
+   "name": "Grilled-Vegetable Panini",
+   "serves": 4,
+   "kcal": 317,
+   "macros": {
+    "p": 12.1,
+    "c": 41.1,
+    "f": 11.6
+   },
+   "health": "Per serving: 317 kcal · 12.1 g protein · 41.1 g carbs (3.8 g sugar, 4.1 g fibre) · 11.6 g fat (3.5 g saturated) · 536 mg sodium · 306 mg potassium · 240 mg calcium · 2.3 mg iron · 32 mg magnesium · 44 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. Recipe after Grilled-Vegetable Panini in American Heart Association Healthy Family Meals, \"Grilled-Vegetable Paninis\". Changed: White/red-wine or balsamic vinegar swapped for apple cider vinegar (no alcohol). Vegetables written out (the book uses leftovers from its bulgur salad). Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 ciabatta or French rolls, halved (280 g)",
+    "1½ tbsp olive oil (20 g)",
+    "1 tbsp apple cider vinegar (15 g)",
+    "1 zucchini, in rounds (100 g)",
+    "½ eggplant, in rounds (100 g)",
+    "1 red bell pepper, in strips (120 g)",
+    "½ red onion, in rings (55 g)",
+    "Fresh basil, pinch of salt",
+    "¾ cup shredded part-skim mozzarella (85 g)"
+   ],
+   "method": "1. Toss the vegetables with ½ tbsp oil and grill or roast at 220°C until browned and tender, 15–20 minutes.\n2. Whisk the rest of the oil with the vinegar, basil and salt.\n3. Put the rolls cut side up under the grill, drizzle with the dressing and pile on the vegetables. Warm 2 minutes.\n4. Top with mozzarella and grill 1–2 minutes until melted. Serve open-face.",
+   "nutrition": {
+    "kcal": 317,
+    "protein_g": 12.1,
+    "carbs_g": 41.1,
+    "fat_g": 11.6,
+    "sat_fat_g": 3.5,
+    "fiber_g": 4.1,
+    "sugar_g": 3.8,
+    "sodium_mg": 536,
+    "potassium_mg": 306,
+    "cholesterol_mg": 13,
+    "calcium_mg": 240,
+    "iron_mg": 2.3,
+    "magnesium_mg": 32,
+    "vitamin_c_mg": 44,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "40 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Grilled-Vegetable Paninis\""
+   },
+   "portion": "1 panini"
+  },
+  {
+   "no": 194,
+   "id": "honey-bbq-chicken-nuggets",
+   "category": "lunch",
+   "name": "Baked Honey BBQ Chicken Nuggets",
+   "serves": 4,
+   "kcal": 277,
+   "macros": {
+    "p": 28.6,
+    "c": 27.1,
+    "f": 5.0
+   },
+   "health": "Per serving: 277 kcal · 28.6 g protein · 27.1 g carbs (11.4 g sugar, 1.1 g fibre) · 5 g fat (1 g saturated) · 418 mg sodium · 500 mg potassium · 57 mg calcium · 1.6 mg iron · 44 mg magnesium · 0 mg vitamin C · 0.1 µg vitamin D · 0.3 µg vitamin B12. Recipe after Baked Honey BBQ Chicken Nuggets in American Heart Association Healthy Family Meals, \"Honey BBQ Chicken Nuggets\". Changed: Baked, not fried. Honey cut from 1 tbsp to 1 tsp (barbecue sauce is already sweet). Cheat-day dish made lighter: still not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 tbsp flour (23 g)",
+    "1 tsp onion powder, ½ tsp garlic powder, pepper (3 g)",
+    "450 g skinless chicken breast, in 2.5 cm cubes",
+    "3 tbsp skim milk (45 g)",
+    "½ cup dry breadcrumbs (55 g)",
+    "Olive oil spray (1 tsp counted, 4.5 g)",
+    "Sauce: 6 tbsp barbecue sauce (100 g)",
+    "1 tbsp apple cider vinegar (15 g)",
+    "1 tsp honey (7 g)",
+    "1 tsp grated orange zest"
+   ],
+   "method": "1. Heat the oven to 200°C and oil a tray lightly.\n2. Toss the chicken in the flour and spices, then in the milk, then roll in the breadcrumbs.\n3. Lay on the tray, spray lightly with oil and bake 20 minutes until golden and cooked through.\n4. Simmer the barbecue sauce, vinegar, honey and zest 5 minutes; serve for dipping.",
+   "nutrition": {
+    "kcal": 277,
+    "protein_g": 28.6,
+    "carbs_g": 27.1,
+    "fat_g": 5.0,
+    "sat_fat_g": 1.0,
+    "fiber_g": 1.1,
+    "sugar_g": 11.4,
+    "sodium_mg": 418,
+    "potassium_mg": 500,
+    "cholesterol_mg": 83,
+    "calcium_mg": 57,
+    "iron_mg": 1.6,
+    "magnesium_mg": 44,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.3
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Honey BBQ Chicken Nuggets\""
+   }
+  },
+  {
+   "no": 195,
+   "id": "chicken-parmesan-light",
+   "category": "dinner",
+   "name": "Chicken Parmesan (Light)",
+   "serves": 4,
+   "kcal": 276,
+   "macros": {
+    "p": 32.0,
+    "c": 14.3,
+    "f": 9.3
+   },
+   "health": "Per serving: 276 kcal · 32 g protein · 14.3 g carbs (3.4 g sugar, 1.9 g fibre) · 9.3 g fat (2.3 g saturated) · 437 mg sodium · 603 mg potassium · 128 mg calcium · 1.8 mg iron · 53 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0.4 µg vitamin B12. Recipe after Chicken Parmesan (Light) in American Heart Association Healthy Family Meals, \"Chicken Parmesan\". Changed: US \"egg substitute\" (carton) replaced with egg whites. Italian seasoning counted as dried oregano. Cheat-day dish made lighter: still not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 egg whites (65 g)",
+    "½ cup dry breadcrumbs (55 g)",
+    "1 tsp Italian herbs, 1 tsp garlic powder, ½ tsp onion powder (4 g)",
+    "4 small skinless chicken breasts (450 g)",
+    "2 tsp olive oil (9 g)",
+    "Olive oil spray (1 tsp counted, 4.5 g)",
+    "¾ cup tomato pasta sauce (190 g)",
+    "⅓ cup shredded part-skim mozzarella (35 g)"
+   ],
+   "method": "1. Dip each breast in egg white, then press into the breadcrumb-herb mix. Rest 5 minutes.\n2. Heat the oil in a non-stick pan, spray the chicken and cook 6 minutes until deep brown; turn and cook 3 minutes.\n3. Pour the sauce over, sprinkle with mozzarella, cover and cook 3 minutes until the chicken is done and the cheese melts.\n4. Serve with spaghetti and a spinach salad (not counted).",
+   "nutrition": {
+    "kcal": 276,
+    "protein_g": 32.0,
+    "carbs_g": 14.3,
+    "fat_g": 9.3,
+    "sat_fat_g": 2.3,
+    "fiber_g": 1.9,
+    "sugar_g": 3.4,
+    "sodium_mg": 437,
+    "potassium_mg": 603,
+    "cholesterol_mg": 89,
+    "calcium_mg": 128,
+    "iron_mg": 1.8,
+    "magnesium_mg": 53,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.4
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Chicken Parmesan\""
+   }
+  },
+  {
+   "no": 196,
+   "id": "chicken-stir-fry",
+   "category": "dinner",
+   "name": "Better-Than-Takeout Chicken Stir-Fry",
+   "serves": 4,
+   "kcal": 217,
+   "macros": {
+    "p": 27.8,
+    "c": 6.7,
+    "f": 8.4
+   },
+   "health": "Per serving: 217 kcal · 27.8 g protein · 6.7 g carbs (3.5 g sugar, 1.8 g fibre) · 8.4 g fat (1.2 g saturated) · 174 mg sodium · 633 mg potassium · 33 mg calcium · 1.2 mg iron · 56 mg magnesium · 40 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Better-Than-Takeout Chicken Stir-Fry in American Heart Association Healthy Family Meals, \"Better-Than-Takeout Chicken Stir-Fry\". Changed: Chicken raised from 225 g to 450 g for a real protein dinner. Water chestnuts left out (hard to find). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tsp vegetable oil (9 g)",
+    "½ cup diced onion (80 g)",
+    "1½ tsp grated ginger (3 g)",
+    "2 garlic cloves (6 g)",
+    "450 g chicken breast, in strips",
+    "1 cup snow peas (65 g)",
+    "1 zucchini, in matchsticks (200 g)",
+    "½ red bell pepper, in strips (60 g)",
+    "2½ tsp low-sodium soy sauce (13 g)",
+    "1½ tbsp chopped walnuts (11 g)",
+    "1 tsp sesame oil (4.5 g)",
+    "Brown rice to serve (not counted)"
+   ],
+   "method": "1. Heat a wok or big non-stick pan very hot, add 1 tsp oil and cook the onion, ginger and garlic 3–5 minutes; push to the side.\n2. Add the rest of the oil and the chicken and stir-fry 3 minutes.\n3. Add the snow peas, zucchini and pepper and stir-fry 3–5 minutes until the chicken is cooked and the vegetables crisp-tender.\n4. Stir in the soy sauce. Serve sprinkled with walnuts and a drizzle of sesame oil.",
+   "nutrition": {
+    "kcal": 217,
+    "protein_g": 27.8,
+    "carbs_g": 6.7,
+    "fat_g": 8.4,
+    "sat_fat_g": 1.2,
+    "fiber_g": 1.8,
+    "sugar_g": 3.5,
+    "sodium_mg": 174,
+    "potassium_mg": 633,
+    "cholesterol_mg": 83,
+    "calcium_mg": 33,
+    "iron_mg": 1.2,
+    "magnesium_mg": 56,
+    "vitamin_c_mg": 40,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Better-Than-Takeout Chicken Stir-Fry\""
+   }
+  },
+  {
+   "no": 197,
+   "id": "mediterranean-grilled-chicken",
+   "category": "dinner",
+   "name": "Mediterranean Grilled Chicken with Red Pepper Salsa",
+   "serves": 4,
+   "kcal": 194,
+   "macros": {
+    "p": 26.1,
+    "c": 3.6,
+    "f": 7.6
+   },
+   "health": "Per serving: 194 kcal · 26.1 g protein · 3.6 g carbs (1.7 g sugar, 0.8 g fibre) · 7.6 g fat (1.3 g saturated) · 54 mg sodium · 477 mg potassium · 16 mg calcium · 0.7 mg iron · 38 mg magnesium · 42 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Mediterranean Grilled Chicken with Red Pepper Salsa in American Heart Association Healthy Family Meals, \"Mediterranean Grilled Chicken with Red Bell Pepper Salsa\". Changed: White/red-wine or balsamic vinegar swapped for apple cider vinegar (no alcohol). Book cooks 900 g and saves half for the Italian Chicken & Penne Salad: this card is 450 g. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tbsp lemon juice (30 g)",
+    "2 tbsp + 1 tsp apple cider vinegar (35 g)",
+    "1 tbsp + 1 tsp olive oil (18 g)",
+    "3 garlic cloves (9 g)",
+    "½ tsp dried oregano, ½ tsp dried basil",
+    "450 g skinless chicken breast, pounded 1 cm thick",
+    "1 red bell pepper, in wide strips (120 g)",
+    "2 tbsp chopped basil (5 g)",
+    "1 tbsp minced shallot (10 g)"
+   ],
+   "method": "1. Mix the lemon, 2 tbsp vinegar, 1 tbsp oil, 2 garlic cloves and the dried herbs. Marinate the chicken 30 minutes.\n2. Brush the pepper strips with the rest of the oil.\n3. Grill the chicken 7–9 minutes a side; grill the peppers skin down until blistered. Rest both 10 minutes.\n4. Peel and chop the peppers and mix with the basil, shallot, last 1 tsp vinegar and garlic clove.\n5. Slice the chicken and top with the pepper salsa.",
+   "nutrition": {
+    "kcal": 194,
+    "protein_g": 26.1,
+    "carbs_g": 3.6,
+    "fat_g": 7.6,
+    "sat_fat_g": 1.3,
+    "fiber_g": 0.8,
+    "sugar_g": 1.7,
+    "sodium_mg": 54,
+    "potassium_mg": 477,
+    "cholesterol_mg": 83,
+    "calcium_mg": 16,
+    "iron_mg": 0.7,
+    "magnesium_mg": 38,
+    "vitamin_c_mg": 42,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "30 min + 30 min marinating",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Mediterranean Grilled Chicken with Red Bell Pepper Salsa\""
+   }
+  },
+  {
+   "no": 198,
+   "id": "salmon-cakes-lemon",
+   "category": "dinner",
+   "name": "Salmon Cakes with Lemon Yogurt Sauce",
+   "serves": 4,
+   "kcal": 333,
+   "macros": {
+    "p": 24.3,
+    "c": 13.1,
+    "f": 19.8
+   },
+   "health": "Per serving: 333 kcal · 24.3 g protein · 13.1 g carbs (2.8 g sugar, 0.9 g fibre) · 19.8 g fat (4.1 g saturated) · 363 mg sodium · 479 mg potassium · 75 mg calcium · 1.3 mg iron · 40 mg magnesium · 8 mg vitamin C · 11 µg vitamin D · 3.4 µg vitamin B12. Recipe after Salmon Cakes with Lemon Yogurt Sauce in American Heart Association Healthy Family Meals, \"Salmon Cakes with Lemon-Caper Sauce\". Changed: Fresh salmon cooked first (the book uses leftovers from another recipe). Nutrition: USDA SR28.",
+   "ingredients": [
+    "400 g salmon fillet, baked and flaked (or 2 cans, drained)",
+    "½ cup dry breadcrumbs, divided (55 g)",
+    "2 green onions, chopped (30 g)",
+    "2 tbsp chopped parsley (8 g)",
+    "1 egg white (33 g)",
+    "1 tsp lemon zest",
+    "2 tsp olive oil (9 g)",
+    "Sauce: ¼ cup light mayonnaise (60 g)",
+    "¼ cup fat-free plain yogurt (60 g)",
+    "1 tbsp capers, chopped (9 g)",
+    "1 tsp lemon juice, few drops hot sauce, 1 lemon in wedges"
+   ],
+   "method": "1. Bake the salmon at 200°C about 12 minutes; cool and flake.\n2. Mix the salmon, ¼ cup breadcrumbs, green onions, parsley, egg white and lemon zest. Shape 4 cakes and chill 20 minutes.\n3. Coat in the rest of the breadcrumbs and brown in the oil 2–3 minutes a side.\n4. Mix the sauce ingredients and spoon over the cakes. Serve with lemon wedges and salad.",
+   "nutrition": {
+    "kcal": 333,
+    "protein_g": 24.3,
+    "carbs_g": 13.1,
+    "fat_g": 19.8,
+    "sat_fat_g": 4.1,
+    "fiber_g": 0.9,
+    "sugar_g": 2.8,
+    "sodium_mg": 363,
+    "potassium_mg": 479,
+    "cholesterol_mg": 58,
+    "calcium_mg": 75,
+    "iron_mg": 1.3,
+    "magnesium_mg": 40,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 11.0,
+    "vitamin_b12_ug": 3.4
+   },
+   "time": "45 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Salmon Cakes with Lemon-Caper Sauce\""
+   },
+   "portion": "1 cake"
+  },
+  {
+   "no": 199,
+   "id": "peppered-pot-roast",
+   "category": "dinner",
+   "name": "Peppered Pot Roast with Vegetables",
+   "serves": 6,
+   "kcal": 225,
+   "macros": {
+    "p": 25.6,
+    "c": 14.1,
+    "f": 7.8
+   },
+   "health": "Per serving: 225 kcal · 25.6 g protein · 14.1 g carbs (3.8 g sugar, 2.4 g fibre) · 7.8 g fat (3 g saturated) · 327 mg sodium · 805 mg potassium · 42 mg calcium · 3.2 mg iron · 44 mg magnesium · 9 mg vitamin C · 0.1 µg vitamin D · 3.5 µg vitamin B12. Recipe after Peppered Pot Roast with Vegetables in American Heart Association Healthy Family Meals, \"Peppered Pot Roast\". Changed: The coffee deepens the beef flavour (you will not taste it). Nutrition: USDA SR28.",
+   "ingredients": [
+    "6 small red potatoes, halved (255 g)",
+    "2 onions, in wedges (225 g)",
+    "3 carrots, in 2.5 cm pieces (180 g)",
+    "2 celery ribs, in pieces (80 g)",
+    "1 bay leaf",
+    "2 tsp salt-free steak or black pepper seasoning",
+    "680 g lean beef chuck roast, fat trimmed",
+    "1 tsp vegetable oil (4.5 g)",
+    "¼ cup water",
+    "1 tsp instant coffee (1 g)",
+    "¾ tsp dried oregano",
+    "½ tsp salt (3 g)"
+   ],
+   "method": "1. Put the potatoes, onions, carrots, celery and bay leaf in a slow cooker (or a heavy pot with a lid).\n2. Press the pepper seasoning onto the beef and brown it in the oil 3 minutes a side. Put it on the vegetables.\n3. Stir the water, coffee, oregano and salt in the hot pan and pour over the beef.\n4. Cook covered on low 8 hours or high 4 hours (or in the oven at 150°C about 3 hours) until tender. Remove the bay leaf, slice and serve with the vegetables.",
+   "nutrition": {
+    "kcal": 225,
+    "protein_g": 25.6,
+    "carbs_g": 14.1,
+    "fat_g": 7.8,
+    "sat_fat_g": 3.0,
+    "fiber_g": 2.4,
+    "sugar_g": 3.8,
+    "sodium_mg": 327,
+    "potassium_mg": 805,
+    "cholesterol_mg": 75,
+    "calcium_mg": 42,
+    "iron_mg": 3.2,
+    "magnesium_mg": 44,
+    "vitamin_c_mg": 9,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 3.5
+   },
+   "time": "20 min + 4–8 hours slow cooking",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Peppered Pot Roast\""
+   }
+  },
+  {
+   "no": 200,
+   "id": "hidden-veg-meat-loaf",
+   "category": "dinner",
+   "name": "Meat Loaf Patties with Hidden Vegetables",
+   "serves": 4,
+   "kcal": 247,
+   "macros": {
+    "p": 28.9,
+    "c": 11.4,
+    "f": 8.8
+   },
+   "health": "Per serving: 247 kcal · 28.9 g protein · 11.4 g carbs (3.1 g sugar, 2.1 g fibre) · 8.8 g fat (3.1 g saturated) · 487 mg sodium · 673 mg potassium · 48 mg calcium · 3.6 mg iron · 54 mg magnesium · 5 mg vitamin C · 0.1 µg vitamin D · 2.6 µg vitamin B12. Recipe after Meat Loaf Patties with Hidden Vegetables in American Heart Association Healthy Family Meals, \"Meat “Loaf” with Hidden Vegetables\". Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g extra-lean ground beef (95% lean)",
+    "½ cup quick oats (40 g)",
+    "½ zucchini, grated (100 g)",
+    "¾ cup tomato pasta sauce, divided (190 g)",
+    "2 egg whites (65 g)",
+    "¼ tsp salt (1.5 g)",
+    "1 tsp vegetable oil (4.5 g)",
+    "2 tbsp water",
+    "4 tsp grated Parmesan (7 g)"
+   ],
+   "method": "1. Mix the beef, oats, zucchini, ¼ cup sauce, egg whites and salt. Shape 4 patties 1 cm thick.\n2. Cook covered in the oil on medium 5 minutes, turn, lower the heat and add the water.\n3. Spoon the rest of the sauce on top, cover and cook 10 minutes until cooked through. Sprinkle with Parmesan.\n4. Nice with green beans and Lighter Mashed Potatoes.",
+   "nutrition": {
+    "kcal": 247,
+    "protein_g": 28.9,
+    "carbs_g": 11.4,
+    "fat_g": 8.8,
+    "sat_fat_g": 3.1,
+    "fiber_g": 2.1,
+    "sugar_g": 3.1,
+    "sodium_mg": 487,
+    "potassium_mg": 673,
+    "cholesterol_mg": 73,
+    "calcium_mg": 48,
+    "iron_mg": 3.6,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 2.6
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Meat “Loaf” with Hidden Vegetables\""
+   },
+   "portion": "1 patty"
+  },
+  {
+   "no": 201,
+   "id": "shepherds-pie",
+   "category": "dinner",
+   "name": "Shepherd's Pie",
+   "serves": 4,
+   "kcal": 372,
+   "macros": {
+    "p": 28.0,
+    "c": 37.0,
+    "f": 12.5
+   },
+   "health": "Per serving: 372 kcal · 28 g protein · 37 g carbs (6.2 g sugar, 4.6 g fibre) · 12.5 g fat (4.6 g saturated) · 326 mg sodium · 1262 mg potassium · 213 mg calcium · 4.2 mg iron · 80 mg magnesium · 43 mg vitamin C · 0.7 µg vitamin D · 2.3 µg vitamin B12. Recipe after Shepherd's Pie in American Heart Association Healthy Family Meals, \"Shepherd’s Pie\". Changed: Frozen soy crumbles replaced with lean ground beef (real meat, as people cook it here). Instant mashed potato replaced with real potatoes; light margarine with olive oil. Fat-free cheddar (hard to find) replaced with reduced-fat. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tsp vegetable oil (4.5 g)",
+    "¾ cup finely chopped onion (120 g)",
+    "170 g zucchini, diced",
+    "340 g extra-lean ground beef (95% lean)",
+    "1½ tsp ground cumin (3 g)",
+    "¼ tsp salt (1.5 g)",
+    "Topping: 680 g potatoes, peeled and cubed",
+    "¾ cup low-fat milk (180 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "⅛ tsp garlic powder",
+    "½ cup grated reduced-fat cheddar (55 g)",
+    "2 tbsp chopped parsley"
+   ],
+   "method": "1. Boil the potatoes until soft, drain and mash with the milk, oil and garlic powder.\n2. Brown the onion in the oil, add the zucchini and cook 4 minutes.\n3. Add the beef and cumin and cook, breaking it up, until no longer pink. Season and spread in a baking dish.\n4. Spread the mash over, sprinkle with cheddar and parsley and grill until golden (or bake 15 minutes at 200°C).",
+   "nutrition": {
+    "kcal": 372,
+    "protein_g": 28.0,
+    "carbs_g": 37.0,
+    "fat_g": 12.5,
+    "sat_fat_g": 4.6,
+    "fiber_g": 4.6,
+    "sugar_g": 6.2,
+    "sodium_mg": 326,
+    "potassium_mg": 1262,
+    "cholesterol_mg": 66,
+    "calcium_mg": 213,
+    "iron_mg": 4.2,
+    "magnesium_mg": 80,
+    "vitamin_c_mg": 43,
+    "vitamin_d_ug": 0.7,
+    "vitamin_b12_ug": 2.3
+   },
+   "time": "45 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Shepherd’s Pie\""
+   }
+  },
+  {
+   "no": 202,
+   "id": "ricotta-pancakes-fruit",
+   "category": "breakfast",
+   "name": "Ricotta Pancakes with Fresh Fruit",
+   "serves": 4,
+   "kcal": 234,
+   "macros": {
+    "p": 14.0,
+    "c": 37.3,
+    "f": 4.4
+   },
+   "health": "Per serving: 234 kcal · 14 g protein · 37.3 g carbs (14.8 g sugar, 4.9 g fibre) · 4.4 g fat (2.3 g saturated) · 130 mg sodium · 561 mg potassium · 222 mg calcium · 1.3 mg iron · 64 mg magnesium · 47 mg vitamin C · 0 µg vitamin D · 0.5 µg vitamin B12. Recipe after Ricotta Pancakes with Fresh Fruit in American Heart Association Healthy Family Meals, \"Ricotta Pancakes with “Rainbow” Fruit\". Changed: US \"egg substitute\" (carton) replaced with egg whites. Plain low-fat yogurt instead of sweetened vanilla yogurt. Part-skim ricotta instead of fat-free (easier to find). Nutrition: USDA SR28.",
+   "ingredients": [
+    "⅔ cup whole-wheat flour (80 g)",
+    "½ tsp baking soda, pinch of salt",
+    "1 cup low-fat plain yogurt (245 g)",
+    "4 egg whites (130 g)",
+    "½ cup part-skim ricotta (125 g)",
+    "3 cups mixed fruit: strawberries, blueberries, kiwi, banana (450 g)",
+    "Cooking spray"
+   ],
+   "method": "1. Heat a lightly oiled griddle or non-stick pan on medium-high.\n2. Pulse the flour, soda and salt, then add the yogurt, egg whites and ricotta and pulse just to combine.\n3. Spread a scant ⅓ cup batter into a 12 cm round; cook 3–4 minutes until bubbly, flip and cook 2–3 minutes. Repeat.\n4. Serve 2 pancakes each, topped with the fruit.",
+   "nutrition": {
+    "kcal": 234,
+    "protein_g": 14.0,
+    "carbs_g": 37.3,
+    "fat_g": 4.4,
+    "sat_fat_g": 2.3,
+    "fiber_g": 4.9,
+    "sugar_g": 14.8,
+    "sodium_mg": 130,
+    "potassium_mg": 561,
+    "cholesterol_mg": 13,
+    "calcium_mg": 222,
+    "iron_mg": 1.3,
+    "magnesium_mg": 64,
+    "vitamin_c_mg": 47,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Ricotta Pancakes with “Rainbow” Fruit\""
+   },
+   "portion": "2 pancakes + fruit"
+  },
+  {
+   "no": 203,
+   "id": "overnight-oatmeal-apple",
+   "category": "breakfast",
+   "name": "Overnight Apple Cinnamon Oatmeal",
+   "serves": 4,
+   "kcal": 263,
+   "macros": {
+    "p": 6.7,
+    "c": 54.6,
+    "f": 3.1
+   },
+   "health": "Per serving: 263 kcal · 6.7 g protein · 54.6 g carbs (21.2 g sugar, 7.3 g fibre) · 3.1 g fat (0.6 g saturated) · 15 mg sodium · 373 mg potassium · 73 mg calcium · 2.2 mg iron · 68 mg magnesium · 4 mg vitamin C · 0.2 µg vitamin D · 0.1 µg vitamin B12. Recipe after Overnight Apple Cinnamon Oatmeal in American Heart Association Healthy Family Meals, \"Overnight Oatmeal\". Changed: Fat-free half-and-half (not sold here) replaced with low-fat milk. Light margarine left out. ⚠️ Contains vanilla extract (a little alcohol); leave it out if you prefer. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups rolled oats (160 g)",
+    "3½ cups water",
+    "2 sweet apples, in small cubes (340 g)",
+    "⅓ cup raisins (50 g)",
+    "2 tsp cinnamon / apple pie spice (5 g)",
+    "To finish: ⅓ cup low-fat milk (80 g)",
+    "1 tbsp brown sugar (14 g)",
+    "1 tsp vanilla extract (4 g)"
+   ],
+   "method": "1. Lightly oil a slow cooker. Add the oats, water, apples, raisins and spice, stir, cover and cook on low 7–8 hours (overnight).\n2. Or on the stove: simmer everything 10–15 minutes until thick.\n3. Mix the milk, brown sugar and vanilla and stir into the oatmeal. Sprinkle with cinnamon.",
+   "nutrition": {
+    "kcal": 263,
+    "protein_g": 6.7,
+    "carbs_g": 54.6,
+    "fat_g": 3.1,
+    "sat_fat_g": 0.6,
+    "fiber_g": 7.3,
+    "sugar_g": 21.2,
+    "sodium_mg": 15,
+    "potassium_mg": 373,
+    "cholesterol_mg": 1,
+    "calcium_mg": 73,
+    "iron_mg": 2.2,
+    "magnesium_mg": 68,
+    "vitamin_c_mg": 4,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "10 min + overnight",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Overnight Oatmeal\""
+   },
+   "alcohol": "Vanilla extract (1 tsp) — contains a little alcohol; optional."
+  },
+  {
+   "no": 204,
+   "id": "sugar-spice-french-toast",
+   "category": "breakfast",
+   "name": "Cinnamon French Toast with Strawberries",
+   "serves": 4,
+   "kcal": 232,
+   "macros": {
+    "p": 10.7,
+    "c": 36.7,
+    "f": 5.3
+   },
+   "health": "Per serving: 232 kcal · 10.7 g protein · 36.7 g carbs (19.1 g sugar, 3.6 g fibre) · 5.3 g fat (1.4 g saturated) · 221 mg sodium · 340 mg potassium · 139 mg calcium · 1.6 mg iron · 42 mg magnesium · 47 mg vitamin C · 0.5 µg vitamin D · 0.4 µg vitamin B12. Recipe after Cinnamon French Toast with Strawberries in American Heart Association Healthy Family Meals, \"Sugar & Spice French Toast\". Changed: US \"egg substitute\" (carton) replaced with 2 eggs + 2 whites. Sugar cut from 2 tbsp to 1. Yogurt instead of fat-free sour cream. ⚠️ Contains vanilla extract (a little alcohol); leave it out if you prefer. Cheat-day dish made lighter: still not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 eggs (100 g) + 2 egg whites, beaten",
+    "4 slices whole-wheat bread (115 g)",
+    "1 tsp vegetable oil (4.5 g)",
+    "1 tbsp sugar (12 g)",
+    "1 tsp cinnamon (2.6 g)",
+    "¼ cup apricot jam (80 g)",
+    "2 cups strawberries, quartered (300 g)",
+    "¾ tsp vanilla extract (3 g)",
+    "½ cup low-fat plain yogurt (120 g)"
+   ],
+   "method": "1. Dip each bread slice in the beaten eggs and let the extra drip off.\n2. Cook in the oil on medium heat 5 minutes a side until golden.\n3. Mix the sugar and cinnamon. Warm the jam 20 seconds in the microwave and stir in the strawberries and vanilla.\n4. Sprinkle the toast with cinnamon sugar, add a spoon of yogurt and top with the strawberries.",
+   "nutrition": {
+    "kcal": 232,
+    "protein_g": 10.7,
+    "carbs_g": 36.7,
+    "fat_g": 5.3,
+    "sat_fat_g": 1.4,
+    "fiber_g": 3.6,
+    "sugar_g": 19.1,
+    "sodium_mg": 221,
+    "potassium_mg": 340,
+    "cholesterol_mg": 95,
+    "calcium_mg": 139,
+    "iron_mg": 1.6,
+    "magnesium_mg": 42,
+    "vitamin_c_mg": 47,
+    "vitamin_d_ug": 0.5,
+    "vitamin_b12_ug": 0.4
+   },
+   "time": "20 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Sugar & Spice French Toast\""
+   },
+   "portion": "1 slice",
+   "alcohol": "Vanilla extract (¾ tsp) — contains a little alcohol; optional."
+  },
+  {
+   "no": 205,
+   "id": "breakfast-egg-pitas",
+   "category": "breakfast",
+   "name": "Grab-and-Go Breakfast Egg Pitas",
+   "serves": 4,
+   "kcal": 156,
+   "macros": {
+    "p": 10.4,
+    "c": 20.5,
+    "f": 4.2
+   },
+   "health": "Per serving: 156 kcal · 10.4 g protein · 20.5 g carbs (2.5 g sugar, 2.6 g fibre) · 4.2 g fat (0.9 g saturated) · 315 mg sodium · 253 mg potassium · 31 mg calcium · 1.7 mg iron · 34 mg magnesium · 6 mg vitamin C · 0.5 µg vitamin D · 0.3 µg vitamin B12. Recipe after Grab-and-Go Breakfast Egg Pitas in American Heart Association Healthy Family Meals, \"Grab-and-Go Breakfast Pitas\". Changed: Soy sausage crumbles left out; diced tomato added instead. US \"egg substitute\" (carton) replaced with 2 eggs + 4 whites. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 whole-wheat pitas (130 g)",
+    "1 tsp vegetable oil (4.5 g)",
+    "¼ cup chopped green onions (25 g)",
+    "1 tomato, diced (120 g)",
+    "2 eggs (100 g) + 4 egg whites",
+    "2 tbsp salsa or chilli sauce (30 g)"
+   ],
+   "method": "1. Warm the pitas in a dry pan 30 seconds a side; keep covered.\n2. Soften the green onions in the oil 2 minutes, add the tomato 1 minute.\n3. Pour in the eggs and cook on medium-low 2–3 minutes, stirring, until set.\n4. Cut the pitas in half, fill with the eggs and drizzle with salsa.",
+   "nutrition": {
+    "kcal": 156,
+    "protein_g": 10.4,
+    "carbs_g": 20.5,
+    "fat_g": 4.2,
+    "sat_fat_g": 0.9,
+    "fiber_g": 2.6,
+    "sugar_g": 2.5,
+    "sodium_mg": 315,
+    "potassium_mg": 253,
+    "cholesterol_mg": 93,
+    "calcium_mg": 31,
+    "iron_mg": 1.7,
+    "magnesium_mg": 34,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 0.5,
+    "vitamin_b12_ug": 0.3
+   },
+   "time": "10 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Grab-and-Go Breakfast Pitas\""
+   },
+   "portion": "½ pita"
+  },
+  {
+   "no": 206,
+   "id": "yogurt-breakfast-parfait",
+   "category": "breakfast",
+   "name": "Yogurt Breakfast Parfait",
+   "serves": 4,
+   "kcal": 204,
+   "macros": {
+    "p": 14.5,
+    "c": 31.3,
+    "f": 3.5
+   },
+   "health": "Per serving: 204 kcal · 14.5 g protein · 31.3 g carbs (18.1 g sugar, 3.4 g fibre) · 3.5 g fat (1.7 g saturated) · 71 mg sodium · 497 mg potassium · 170 mg calcium · 2.9 mg iron · 54 mg magnesium · 11 mg vitamin C · 0.2 µg vitamin D · 1 µg vitamin B12. Recipe after Yogurt Breakfast Parfait in American Heart Association Healthy Family Meals, \"Super “Sundae” Breakfast Parfaits\". Changed: Plain Greek yogurt instead of sweetened vanilla yogurt (fruit sweetens it; much less sugar, more protein). Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups low-fat plain Greek yogurt (450 g)",
+    "1 small can pineapple pieces in juice, drained (150 g)",
+    "1 banana, diced (120 g)",
+    "1 tsp orange zest",
+    "½ cup crunchy whole-grain cereal or granola (25 g)",
+    "¼ cup wheat germ or oats (28 g)",
+    "1 cup cherries or berries (150 g)"
+   ],
+   "method": "1. Mix the yogurt, pineapple, banana and orange zest.\n2. Spoon into 4 glasses, sprinkle with the cereal and wheat germ and top with the cherries.",
+   "nutrition": {
+    "kcal": 204,
+    "protein_g": 14.5,
+    "carbs_g": 31.3,
+    "fat_g": 3.5,
+    "sat_fat_g": 1.7,
+    "fiber_g": 3.4,
+    "sugar_g": 18.1,
+    "sodium_mg": 71,
+    "potassium_mg": 497,
+    "cholesterol_mg": 11,
+    "calcium_mg": 170,
+    "iron_mg": 2.9,
+    "magnesium_mg": 54,
+    "vitamin_c_mg": 11,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 1.0
+   },
+   "time": "10 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Super “Sundae” Breakfast Parfaits\""
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 207,
+   "id": "spinach-artichoke-caesar",
+   "category": "salads",
+   "name": "Spinach & Artichoke Caesar",
+   "serves": 4,
+   "kcal": 86,
+   "macros": {
+    "p": 3.6,
+    "c": 11.7,
+    "f": 3.6
+   },
+   "health": "Per serving: 86 kcal · 3.6 g protein · 11.7 g carbs (1.4 g sugar, 2.9 g fibre) · 3.6 g fat (0.7 g saturated) · 114 mg sodium · 332 mg potassium · 52 mg calcium · 1.4 mg iron · 42 mg magnesium · 13 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Spinach & Artichoke Caesar in American Heart Association Healthy Family Meals, \"Spinach and Artichoke Caesar\". Changed: White/red-wine or balsamic vinegar swapped for apple cider vinegar (no alcohol). Worcestershire sauce left out. Artichoke hearts counted as USDA frozen artichokes (canned in water is the same). Nutrition: USDA SR28.",
+   "ingredients": [
+    "Croutons: 1 small whole-wheat pita, in squares (40 g)",
+    "Olive oil spray (½ tsp counted, 2 g)",
+    "¼ tsp garlic powder, ½ tsp Parmesan",
+    "Dressing: 1 tbsp lemon juice (15 g)",
+    "1 tbsp grated Parmesan (5 g)",
+    "2 tsp olive oil (9 g)",
+    "2 tsp apple cider vinegar (10 g)",
+    "1 garlic clove (3 g), ½ tsp ground mustard, pepper",
+    "115 g baby spinach",
+    "½ cup thinly sliced red onion (60 g)",
+    "¾ cup artichoke hearts, quartered (130 g)",
+    "¾ cup sliced white mushrooms (55 g)"
+   ],
+   "method": "1. Heat the oven to 180°C. Spray the pita squares, sprinkle with garlic powder and Parmesan and bake 10 minutes until crisp.\n2. Blend the dressing ingredients until smooth.\n3. Toss the spinach, onion, artichokes and mushrooms with the dressing and top with the pita croutons.",
+   "nutrition": {
+    "kcal": 86,
+    "protein_g": 3.6,
+    "carbs_g": 11.7,
+    "fat_g": 3.6,
+    "sat_fat_g": 0.7,
+    "fiber_g": 2.9,
+    "sugar_g": 1.4,
+    "sodium_mg": 114,
+    "potassium_mg": 332,
+    "cholesterol_mg": 1,
+    "calcium_mg": 52,
+    "iron_mg": 1.4,
+    "magnesium_mg": 42,
+    "vitamin_c_mg": 13,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Spinach and Artichoke Caesar\""
+   }
+  },
+  {
+   "no": 208,
+   "id": "italian-chicken-penne-salad",
+   "category": "salads",
+   "name": "Italian Chicken & Penne Salad",
+   "serves": 4,
+   "kcal": 358,
+   "macros": {
+    "p": 31.1,
+    "c": 36.5,
+    "f": 10.8
+   },
+   "health": "Per serving: 358 kcal · 31.1 g protein · 36.5 g carbs (2.9 g sugar, 5.8 g fibre) · 10.8 g fat (1.7 g saturated) · 111 mg sodium · 796 mg potassium · 50 mg calcium · 2.8 mg iron · 108 mg magnesium · 10 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Italian Chicken & Penne Salad in American Heart Association Healthy Family Meals, \"Italian Chicken and Penne Salad\". Changed: White/red-wine or balsamic vinegar swapped for apple cider vinegar (no alcohol). Use the extra chicken from the Mediterranean Grilled Chicken, or grill 400 g fresh. Nutrition: USDA SR28.",
+   "ingredients": [
+    "170 g whole-wheat penne",
+    "340 g grilled chicken breast, in pieces (400 g raw)",
+    "¾ cup cherry tomatoes, halved (140 g)",
+    "¾ cup sliced mushrooms (55 g)",
+    "½ cup artichoke hearts, chopped (70 g)",
+    "1 green onion, sliced (15 g)",
+    "Dressing: 3 tbsp apple cider vinegar (45 g)",
+    "3 tbsp low-sodium chicken broth (45 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "1 garlic clove (4 g), ½ tsp dried oregano, pinch salt and pepper",
+    "2 tbsp pine nuts, toasted (17 g)",
+    "2 tbsp chopped parsley (8 g)",
+    "1 tbsp grated Parmesan (5 g)",
+    "4 large lettuce leaves (60 g)"
+   ],
+   "method": "1. Cook the penne; drain and cool a little.\n2. Mix the chicken, tomatoes, mushrooms, artichokes and green onion.\n3. Whisk the dressing and toss everything with the pasta. Sprinkle with pine nuts, parsley and Parmesan.\n4. Serve on lettuce leaves.",
+   "nutrition": {
+    "kcal": 358,
+    "protein_g": 31.1,
+    "carbs_g": 36.5,
+    "fat_g": 10.8,
+    "sat_fat_g": 1.7,
+    "fiber_g": 5.8,
+    "sugar_g": 2.9,
+    "sodium_mg": 111,
+    "potassium_mg": 796,
+    "cholesterol_mg": 74,
+    "calcium_mg": 50,
+    "iron_mg": 2.8,
+    "magnesium_mg": 108,
+    "vitamin_c_mg": 10,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Italian Chicken and Penne Salad\""
+   }
+  },
+  {
+   "no": 209,
+   "id": "make-ahead-minestrone",
+   "category": "salads",
+   "name": "Minestrone",
+   "serves": 4,
+   "kcal": 225,
+   "macros": {
+    "p": 11.6,
+    "c": 42.6,
+    "f": 2.9
+   },
+   "health": "Per serving: 225 kcal · 11.6 g protein · 42.6 g carbs (11.3 g sugar, 10.9 g fibre) · 2.9 g fat (0.7 g saturated) · 837 mg sodium · 980 mg potassium · 161 mg calcium · 4 mg iron · 89 mg magnesium · 56 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Minestrone in American Heart Association Healthy Family Meals, \"Make-Ahead Minestrone\". Changed: Italian seasoning counted as dried oregano. Swiss chard works instead of kale. Numbers are for home-cooked beans; canned beans add salt, so rinse them well. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 cups low-sodium vegetable broth (720 g)",
+    "1 can diced tomatoes (410 g)",
+    "1 cup chopped onion (160 g)",
+    "1 cup carrots, sliced (130 g)",
+    "⅔ cup cooked red kidney beans (115 g)",
+    "⅔ cup cooked chickpeas (110 g)",
+    "2 tbsp tomato paste (32 g)",
+    "2 tsp dried Italian herbs (2 g)",
+    "3 garlic cloves (9 g)",
+    "1 bay leaf, ½ tsp pepper",
+    "⅛ tsp salt (1 g)",
+    "1 zucchini, in wedges (200 g)",
+    "3 cups chopped kale or Swiss chard (85 g)",
+    "55 g whole-wheat elbow macaroni",
+    "2 tbsp grated Parmesan (10 g)"
+   ],
+   "method": "1. Put everything except the kale, pasta and Parmesan in a slow cooker; cook low 7 hours or high 4 hours. (On the stove: simmer 30 minutes.)\n2. Stir in the kale and pasta and cook 30 minutes more (10–12 minutes on the stove). Remove the bay leaf.\n3. Serve sprinkled with Parmesan.",
+   "nutrition": {
+    "kcal": 225,
+    "protein_g": 11.6,
+    "carbs_g": 42.6,
+    "fat_g": 2.9,
+    "sat_fat_g": 0.7,
+    "fiber_g": 10.9,
+    "sugar_g": 11.3,
+    "sodium_mg": 837,
+    "potassium_mg": 980,
+    "cholesterol_mg": 2,
+    "calcium_mg": 161,
+    "iron_mg": 4.0,
+    "magnesium_mg": 89,
+    "vitamin_c_mg": 56,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min + 4–7 hours (or 45 min on the stove)",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Make-Ahead Minestrone\""
+   },
+   "portion": "2 cups"
+  },
+  {
+   "no": 210,
+   "id": "white-bean-spinach-soup",
+   "category": "salads",
+   "name": "White Bean & Spinach Soup",
+   "serves": 4,
+   "kcal": 244,
+   "macros": {
+    "p": 14.5,
+    "c": 41.9,
+    "f": 3.1
+   },
+   "health": "Per serving: 244 kcal · 14.5 g protein · 41.9 g carbs (5.1 g sugar, 10.4 g fibre) · 3.1 g fat (0.5 g saturated) · 544 mg sodium · 1108 mg potassium · 160 mg calcium · 5.6 mg iron · 107 mg magnesium · 17 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after White Bean & Spinach Soup in American Heart Association Healthy Family Meals, \"White Bean and Spinach Soup\". Changed: Numbers are for home-cooked beans (the book uses no-salt-added cans); canned beans here are salted, so rinse them well. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tsp olive oil (9 g)",
+    "1 large carrot, chopped (70 g)",
+    "¾ cup chopped onion (120 g)",
+    "1 celery rib, chopped (40 g)",
+    "2 garlic cloves (6 g)",
+    "3 cups cooked white beans (520 g)",
+    "2 cups low-sodium vegetable broth (480 g)",
+    "1 cup water, ½ tsp dried thyme",
+    "2 tomatoes, chopped (245 g)",
+    "55 g spinach, chopped",
+    "¼ tsp salt (1.5 g)"
+   ],
+   "method": "1. Soften the carrot, onion, celery and garlic in the oil 5 minutes.\n2. Add the beans, broth, water and thyme, boil, then cover and simmer 10 minutes.\n3. Stir in the tomatoes, spinach, salt and pepper and cook 2 minutes.",
+   "nutrition": {
+    "kcal": 244,
+    "protein_g": 14.5,
+    "carbs_g": 41.9,
+    "fat_g": 3.1,
+    "sat_fat_g": 0.5,
+    "fiber_g": 10.4,
+    "sugar_g": 5.1,
+    "sodium_mg": 544,
+    "potassium_mg": 1108,
+    "cholesterol_mg": 0,
+    "calcium_mg": 160,
+    "iron_mg": 5.6,
+    "magnesium_mg": 107,
+    "vitamin_c_mg": 17,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "30 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"White Bean and Spinach Soup\""
+   },
+   "portion": "1¾ cups"
+  },
+  {
+   "no": 211,
+   "id": "broccoli-cheese-soup",
+   "category": "salads",
+   "name": "Broccoli Cheese Soup",
+   "serves": 6,
+   "kcal": 125,
+   "macros": {
+    "p": 8.8,
+    "c": 13.5,
+    "f": 4.4
+   },
+   "health": "Per serving: 125 kcal · 8.8 g protein · 13.5 g carbs (5.5 g sugar, 2.2 g fibre) · 4.4 g fat (2 g saturated) · 432 mg sodium · 456 mg potassium · 207 mg calcium · 1.1 mg iron · 26 mg magnesium · 41 mg vitamin C · 0.8 µg vitamin D · 0.5 µg vitamin B12. Recipe after Broccoli Cheese Soup in American Heart Association Healthy Family Meals, \"Broccoli Cheese Soup\". Changed: Fat-free half-and-half (not sold here) replaced with low-fat milk. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1½ tsp olive oil (7 g)",
+    "2 carrots, thinly sliced (120 g)",
+    "2 celery ribs, sliced (80 g)",
+    "255 g broccoli florets, chopped",
+    "2 green onions (30 g)",
+    "3 cups low-sodium chicken broth (720 g)",
+    "1½ cups low-fat milk (365 g)",
+    "¼ cup flour (30 g)",
+    "Pepper",
+    "½ cup grated reduced-fat cheddar (55 g)",
+    "2 tbsp grated Parmesan (10 g)"
+   ],
+   "method": "1. Cook the carrots and celery in the oil 2 minutes, add the broccoli and green onions for 3–4 minutes.\n2. Add the broth and bring to a simmer.\n3. Whisk the milk, flour and pepper, stir into the soup and simmer 2–3 minutes until thick.\n4. Off the heat, stir in the cheeses until melted.",
+   "nutrition": {
+    "kcal": 125,
+    "protein_g": 8.8,
+    "carbs_g": 13.5,
+    "fat_g": 4.4,
+    "sat_fat_g": 2.0,
+    "fiber_g": 2.2,
+    "sugar_g": 5.5,
+    "sodium_mg": 432,
+    "potassium_mg": 456,
+    "cholesterol_mg": 12,
+    "calcium_mg": 207,
+    "iron_mg": 1.1,
+    "magnesium_mg": 26,
+    "vitamin_c_mg": 41,
+    "vitamin_d_ug": 0.8,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Broccoli Cheese Soup\""
+   }
+  },
+  {
+   "no": 212,
+   "id": "lighter-mashed-potatoes",
+   "category": "snacks",
+   "name": "Lighter Mashed Potatoes",
+   "serves": 4,
+   "kcal": 125,
+   "macros": {
+    "p": 3.0,
+    "c": 20.7,
+    "f": 3.6
+   },
+   "health": "Per serving: 125 kcal · 3 g protein · 20.7 g carbs (1.8 g sugar, 2.4 g fibre) · 3.6 g fat (0.6 g saturated) · 194 mg sodium · 518 mg potassium · 34 mg calcium · 1 mg iron · 28 mg magnesium · 22 mg vitamin C · 0.2 µg vitamin D · 0.1 µg vitamin B12. Recipe after Lighter Mashed Potatoes in American Heart Association Healthy Family Meals, \"Lighten-Up Mashed Potatoes\". Changed: Light margarine replaced with 1 tbsp olive oil. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 medium potatoes, peeled and cubed (450 g)",
+    "¼ cup low-sodium chicken broth (60 g)",
+    "¼ cup low-fat milk (60 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "¼ tsp salt (1.5 g)",
+    "Pinch of white pepper"
+   ],
+   "method": "1. Cover the potatoes with cold water, boil and simmer 15 minutes until tender. Drain.\n2. Warm the broth, milk, oil, salt and pepper.\n3. Mash the potatoes with the warm mix, then beat 1–2 minutes until fluffy.",
+   "nutrition": {
+    "kcal": 125,
+    "protein_g": 3.0,
+    "carbs_g": 20.7,
+    "fat_g": 3.6,
+    "sat_fat_g": 0.6,
+    "fiber_g": 2.4,
+    "sugar_g": 1.8,
+    "sodium_mg": 194,
+    "potassium_mg": 518,
+    "cholesterol_mg": 1,
+    "calcium_mg": 34,
+    "iron_mg": 1.0,
+    "magnesium_mg": 28,
+    "vitamin_c_mg": 22,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "25 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Lighten-Up Mashed Potatoes\""
+   },
+   "portion": "½ cup"
+  },
+  {
+   "no": 213,
+   "id": "baked-pita-chips",
+   "category": "snacks",
+   "name": "Baked Pita Chips",
+   "serves": 4,
+   "kcal": 56,
+   "macros": {
+    "p": 1.8,
+    "c": 9.5,
+    "f": 1.6
+   },
+   "health": "Per serving: 56 kcal · 1.8 g protein · 9.5 g carbs (0.5 g sugar, 1.3 g fibre) · 1.6 g fat (0.3 g saturated) · 94 mg sodium · 38 mg potassium · 19 mg calcium · 0.8 mg iron · 13 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Baked Pita Chips in American Heart Association Healthy Family Meals, \"Pick-Your-Own Pita Chips\". Changed: Italian seasoning counted as dried oregano. Za'atar instead of Italian herbs makes them Lebanese. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 large whole-wheat pita, in 8 wedges and split (65 g)",
+    "1 tbsp dried Italian herbs (3 g)",
+    "1 tsp grated Parmesan (2 g)",
+    "⅛ tsp garlic powder",
+    "Olive oil spray (1 tsp counted, 4.5 g)"
+   ],
+   "method": "1. Heat the oven to 180°C. Lay the pita pieces rough side up on a tray.\n2. Spray lightly with oil and sprinkle with the herbs, Parmesan and garlic powder.\n3. Bake 12–15 minutes until crisp. Great with hummus or labneh.",
+   "nutrition": {
+    "kcal": 56,
+    "protein_g": 1.8,
+    "carbs_g": 9.5,
+    "fat_g": 1.6,
+    "sat_fat_g": 0.3,
+    "fiber_g": 1.3,
+    "sugar_g": 0.5,
+    "sodium_mg": 94,
+    "potassium_mg": 38,
+    "cholesterol_mg": 0,
+    "calcium_mg": 19,
+    "iron_mg": 0.8,
+    "magnesium_mg": 13,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Pick-Your-Own Pita Chips\""
+   },
+   "portion": "4 chips"
+  },
+  {
+   "no": 214,
+   "id": "sweet-crunchy-trail-mix",
+   "category": "snacks",
+   "name": "Sweet & Crunchy Trail Mix",
+   "serves": 6,
+   "kcal": 103,
+   "macros": {
+    "p": 3.0,
+    "c": 12.9,
+    "f": 5.2
+   },
+   "health": "Per serving: 103 kcal · 3 g protein · 12.9 g carbs (4.4 g sugar, 2.3 g fibre) · 5.2 g fat (0.5 g saturated) · 47 mg sodium · 128 mg potassium · 62 mg calcium · 3.4 mg iron · 35 mg magnesium · 2 mg vitamin C · 0.3 µg vitamin D · 0.6 µg vitamin B12. Recipe after Sweet & Crunchy Trail Mix in American Heart Association Healthy Family Meals, \"Sweet and Crunchy Trail Mix\". Changed: High-protein cereal (US) counted as plain toasted-oat cereal. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 cups crunchy whole-grain cereal (55 g)",
+    "¼ cup dried cranberries (30 g)",
+    "½ cup slivered almonds, toasted (55 g)",
+    "1–2 tsp grated orange zest"
+   ],
+   "method": "1. Put everything in a zip bag, seal and shake. Keep a small bag in the car or gym bag.",
+   "nutrition": {
+    "kcal": 103,
+    "protein_g": 3.0,
+    "carbs_g": 12.9,
+    "fat_g": 5.2,
+    "sat_fat_g": 0.5,
+    "fiber_g": 2.3,
+    "sugar_g": 4.4,
+    "sodium_mg": 47,
+    "potassium_mg": 128,
+    "cholesterol_mg": 0,
+    "calcium_mg": 62,
+    "iron_mg": 3.4,
+    "magnesium_mg": 35,
+    "vitamin_c_mg": 2,
+    "vitamin_d_ug": 0.3,
+    "vitamin_b12_ug": 0.6
+   },
+   "time": "5 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "\"Sweet and Crunchy Trail Mix\""
+   },
+   "portion": "½ cup"
   }
  ]
 }
