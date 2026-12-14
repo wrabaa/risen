@@ -750,3 +750,8 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tcount.tbelow{margin-top:auto;padding-top:10px}
 .tile.music .mart+.mtxt .mname{min-height:0}      /* `2026-12-14.16` (Siza) no empty second line under a one-line song name */
 .tile.music .mart+.mtxt .msub{margin-top:6px}
+/* `2026-12-14.17` (Siza) Classes card: "07 CLASSES" stays on top, the class (Next: …) and its line go to the BOTTOM of the card */
+#view-home #tiles .tile[data-tile="Classes"]:not(.min){flex-direction:column}
+#view-home #tiles .tile[data-tile="Classes"]:not(.min)>.tile-body,#view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol>.tile-body{margin-top:auto}
+#view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol{display:flex;flex-direction:column}
+#view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol>.tile-body{align-items:flex-end}
