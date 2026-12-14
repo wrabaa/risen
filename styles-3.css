@@ -755,3 +755,8 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #view-home #tiles .tile[data-tile="Classes"]:not(.min)>.tile-body,#view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol>.tile-body{margin-top:auto}
 #view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol{display:flex;flex-direction:column}
 #view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol>.tile-body{align-items:flex-end}
+/* `2026-12-14.18` (Siza, idea 1 "EDGE") the music cover: a double thin lime rim like the cards (lime line · card-colour gap · faint lime line), a soft
+   shadow under it and a little light along its top edge */
+#tiles .tile.music:not(.min) .mart{box-shadow:0 0 0 1px rgba(204,255,0,.55),0 0 0 5px var(--plate-top,#1A1A1A),0 0 0 6px rgba(204,255,0,.18),0 14px 30px rgba(0,0,0,.6)}
+#tiles .tile.music:not(.min) .mhead:has(.mart){position:relative}
+#tiles .tile.music:not(.min) .mhead:has(.mart)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;aspect-ratio:1/1;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 22%);pointer-events:none}
