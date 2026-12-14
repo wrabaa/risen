@@ -442,15 +442,27 @@ const Gym = (() => {
       tip.style.left = Math.min(88, Math.max(12, X(i) / W * 100)) + '%'; tip.style.top = (Y(r.v) / H * 100) + '%';
     });
   }
+  // `2026-12-14.22` (Siza: "make the app consistent") the targets on the exercise page are the same pills as in the workout: tap = the wheel (Picker)
+  const tpill = (f, unit, v, label) => `<div class="vpill" data-tpick="${f}" role="button" tabindex="0" aria-label="${esc(label)}"><input class="num" data-t="${f}" readonly tabindex="-1" value="${esc(fmtN(v))}" placeholder="–">${unit ? `<i>${unit}</i>` : ''}</div>`;
+  async function tpickFor(p) {
+    const inp = p.querySelector('.num'), w = curDay != null && dayRec(curDay); if (!inp || !w || curEx == null) return;
+    const it = w.exercises[curEx], x = exInfo(it.exerciseId), f = inp.dataset.t, cardio = isCardio(it.exerciseId);
+    const lab = cardio ? (CARDIO_ALL[f] || [f])[0] : f.toUpperCase();
+    let v0 = num(inp.value); if (v0 == null) v0 = f === 'sets' ? 3 : f === 'kg' ? 20 : f === 'reps' ? 10 : 0;
+    const v = await Picker.open({ title: cardio ? lab : 'TARGET · ' + lab, sub: x.name, value: v0, step: f === 'sets' ? 1 : (STEP[f] || 1),
+      min: f === 'sets' || f === 'level' ? 1 : 0, max: f === 'sets' ? 20 : (PMAX[f] || 100), unit: cardio || f === 'sets' ? '' : f });
+    if (v == null) return;
+    inp.value = fmtN(v); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   function renderExercise() {
     const it = dayRec(curDay).exercises[curEx], x = exInfo(it.exerciseId);
     $('exTitle').textContent = x.name;
     $('exBody').innerHTML = `<div id="exPhoto"></div>
       ${isCardio(it.exerciseId)
         ? `<div class="label">${cardioFieldsOf(it.exerciseId).map(f => f[1].split(' ')[0].charAt(0) + f[1].split(' ')[0].slice(1).toLowerCase()).join(' · ')}</div>
-      <div class="targets" style="margin-top:0">${cardioFieldsOf(it.exerciseId).map(([f, l, mode]) => `<label>${l}<input class="num" data-t="${f}" inputmode="${mode}" value="${esc(fmtN(it[f]))}" placeholder="–"></label>`).join('')}</div>`
+      <div class="targets tpills" style="margin-top:0">${cardioFieldsOf(it.exerciseId).map(([f, l]) => `<div class="tfield"><span>${l}</span>${tpill(f, '', it[f], `${x.name} ${l}`)}</div>`).join('')}</div>`
         : `<div class="label">Sets · KG · Reps</div>
-      <div class="targets" style="margin-top:0">${['sets', 'kg', 'reps'].map(f => `<label>${f.toUpperCase()}<input class="num" data-t="${f}" inputmode="${f === 'kg' ? 'decimal' : 'numeric'}" value="${esc(fmtN(it[f]))}" placeholder="0"></label>`).join('')}</div>`}
+      <div class="targets tpills" style="margin-top:0">${['sets', 'kg', 'reps'].map(f => `<div class="tfield"><span>${f.toUpperCase()}</span>${tpill(f, f === 'sets' ? '' : f, it[f], `${x.name} target ${f}`)}</div>`).join('')}</div>`}
       <div class="last" id="exLast" style="margin-top:12px"></div><div id="exChart"></div>
       <div class="label">Notes</div><textarea class="field" id="exNotes" rows="2" maxlength="300" placeholder="Seat, machine, settings…">${esc(x.notes || '')}</textarea>
       ${x.custom ? `<div class="label">Muscle group</div><div class="chips" style="margin-top:0" id="exMuscle">${LIBRARY.groups.map(g => `<button type="button" data-xm="${g}" aria-pressed="${x.muscle === g}">${g === 'Rest' ? 'Mine' : g}</button>`).join('')}</div>` : ''}`;
@@ -483,7 +495,9 @@ const Gym = (() => {
     t.value = fmtN(w.exercises[curEx].sets);
   });
   $('exBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });
+  $('exBody').addEventListener('keydown', e => { const p = e.target.closest('[data-tpick]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tpickFor(p); } });
   $('exBody').addEventListener('click', async e => {
+    const tp = e.target.closest('[data-tpick]'); if (tp) { tpickFor(tp); return; }
     const dl = e.target.closest('[data-dellog]');                  // `2026-12-06.24` delete a wrong "Last time" entry
     if (dl) { if (await ask({ title: 'Delete this entry?', text: 'The ' + fmtDate(dl.dataset.when) + ' entry of this exercise is deleted. "Last time" goes back to the one before.', ok: 'DELETE', danger: true })) {
       const gone = await RisenDB.deleteLog(dl.dataset.dellog); if (gone) S.sessions = S.sessions.filter(x => x.id !== gone); toast(gone ? 'Entry deleted (that workout had nothing else)' : 'Entry deleted'); if (curDay != null && curEx != null) openExercise(curEx); } return; }

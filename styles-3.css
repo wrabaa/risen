@@ -838,3 +838,9 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .pick-done:active{background:var(--volt-press)}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.pick-sheet{background:var(--glass-solid,#1A1A1A)}}
 @media (prefers-reduced-motion:reduce){.pick-wrap,.pick-sheet,.pick-it{transition:none}}
+/* `2026-12-14.22` the exercise page (targets): the same number pills + wheel as the workout */
+.targets.tpills{gap:10px}
+.tfield{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tfield>span{font-size:11px;letter-spacing:.16em;color:var(--muted);text-align:center;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tfield .vpill .num{width:auto;max-width:3.4em;text-align:center}
+.tfield .vpill .num[data-t="sets"],.tfield .vpill .num[data-t="reps"]{max-width:2em}
