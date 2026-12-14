@@ -570,28 +570,62 @@ const Gym = (() => {
     const card = row && row.closest('.card.ex'), d = draft(); if (!card || !d) return;
     const e = d.exercises[card.dataset.exi]; if (!e) return;
     const fin = e.sets.length && e.sets.every(s => s.done);
+    const st = $('lstrip'); if (st) { st.innerHTML = stripHtml(d, focusOf(d)); }
+    if (card.classList.contains('cur')) {                          // `2026-12-14.20` the exercise on screen: no folding; when it is finished the next unfinished one comes in
+      if (fin) { const i = +card.dataset.exi; setTimeout(() => { const dd = draft(); if (!dd || dd.focus !== i || !exDone(dd.exercises[i])) return; const j = nextOpen(dd, i);
+        if (j >= 0) setFocus(j, 1); else { const b = $('gymLog').querySelector('.finish'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 900); }
+      return;
+    }
     if (fin && !card.classList.contains('folded')) setTimeout(() => { card.classList.add('folded'); card.classList.remove('unfold'); }, 450);   // after the ✓ pop
     if (!fin) card.classList.remove('folded', 'unfold');
     const sm = card.querySelector('.exsum'); if (sm) sm.innerHTML = foldText(e);
   }
+  // `2026-12-14.20` (Siza's mockup) THE WORKOUT, ONE EXERCISE AT A TIME: the exercise on screen = `d.focus` (saved with the workout); a big clip on top,
+  // the sets under it, and a strip at the bottom: ring done/total · name · numbered circles to jump (done ones ✓). Swipe the clip / title left or right =
+  // next / previous; after the last set of an exercise is ticked the next unfinished one slides in by itself. All the buttons are the same as before.
+  const exDone = e => e.sets.length && e.sets.every(s => s.done);
+  function focusOf(d) { const n = d.exercises.length; if (!n) return 0; let f = d.focus;
+    if (!(f >= 0 && f < n)) { f = d.exercises.findIndex(e => !exDone(e)); if (f < 0) f = 0; } d.focus = f; return f; }
+  function stripHtml(d, f) {
+    const n = d.exercises.length, done = d.exercises.filter(exDone).length, C = 125.7, x = exerciseInfo(d.exercises[f].exerciseId);
+    return `<div class="lring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle class="on" cx="24" cy="24" r="20" stroke-dasharray="${C}" stroke-dashoffset="${(C * (1 - done / n)).toFixed(1)}"/></svg><span>${f + 1}/${n}</span></div>
+      <div class="lname"><b>${esc(x.name)}</b><span>${esc(x.muscle || '')}</span></div>
+      <div class="ldots" data-hswipe>${d.exercises.map((e, i) => `<button type="button" class="ldot${i === f ? ' on' : exDone(e) ? ' ok' : ''}" data-go="${i}" aria-label="Exercise ${i + 1}">${i !== f && exDone(e) ? '✓' : i + 1}</button>`).join('')}</div>`;
+  }
+  function setFocus(i, dir) {
+    const d = draft(), el = $('gymLog'); if (!d || !el) return;
+    i = Math.max(0, Math.min(d.exercises.length - 1, i)); if (i === d.focus) return;
+    leaveField(el); d.focus = i; saveDraftSoon();
+    el.querySelectorAll('.card.ex').forEach((c, k) => { c.classList.toggle('cur', k === i); if (k === i) c.classList.remove('folded', 'unfold'); else if (exDone(d.exercises[k])) c.classList.add('folded');
+      if (k === i) { c.classList.remove('slin-l', 'slin-r'); void c.offsetWidth; c.classList.add(dir < 0 ? 'slin-r' : 'slin-l'); } });
+    const st = $('lstrip'); if (st) { st.innerHTML = stripHtml(d, i); const on = st.querySelector('.ldot.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const nextOpen = (d, from) => { const n = d.exercises.length; for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (!exDone(d.exercises[j])) return j; } return -1; };
   function renderLog(el, d) {
     leaveField(el);
+    const f = focusOf(d);                                                // `2026-12-14.20` ONE exercise on screen at a time (the others stay in the page, hidden)
+    el.classList.toggle('flog', d.exercises.length > 0);
     let h = `<div class="subline"><span class="meta sname">${esc(d.name)}</span><span class="meta elapsed" id="elapsed">${fmtClock(Date.now() - new Date(d.startedAt))}</span></div><div class="gstack">`;
     d.exercises.forEach((e, i) => {
       const x = exerciseInfo(e.exerciseId);
-      const fin = e.sets.length && e.sets.every(s => s.done);            // `2026-12-06.35` a finished exercise folds to its title line
-      h += `<div class="card ex${fin ? ' folded' : ''}" data-exi="${i}"><button class="exsum" data-unfold="${i}">${foldText(e)}</button><div class="exhead"><div><h3>${esc(x.name)}</h3>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}</div>
+      const fin = e.sets.length && e.sets.every(s => s.done);            // `2026-12-06.35` a finished exercise folds to its title line (not the one on screen)
+      h += `<div class="card ex${fin && i !== f ? ' folded' : ''}${i === f ? ' cur' : ''}" data-exi="${i}" data-noswipe><button class="exsum" data-unfold="${i}">${foldText(e)}</button><div class="exhead"><div><h3>${esc(x.name)}</h3>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}</div>
         <div class="tools"><button data-rmex="${i}" aria-label="Delete from this workout">${I.trash}</button></div></div>
         <div class="last">${e.last ? `Last time: <b>${e.cardio ? esc(cardioText(e.last)) : fmtN(e.last.kg) + ' kg × ' + fmtN(e.last.reps)}</b>` : 'First time'}</div>
         <div data-photo="${esc(e.exerciseId)}"></div>
         <div class="sets">${setsHtml(e, i)}</div>${setBtnsHtml(e, i)}</div>`;
     });
-    h += `<button class="dashed" data-act="addex">+ Add exercise</button></div>
+    h += `</div>${d.exercises.length ? `<div class="lstrip" id="lstrip">${stripHtml(d, f)}</div>` : ''}<div class="gstack lmore"><button class="dashed" data-act="addex">+ Add exercise</button></div>
       <button class="primary finish" data-act="finish">FINISH WORKOUT</button>
       <button class="quiet" data-act="discard">Discard workout</button>`;
     el.innerHTML = h;
     el.querySelectorAll('[data-photo]').forEach(p => PhotoSlot.mount(p, p.dataset.photo, { editable: true, video: true, builtIn: () => ExMedia.get(p.dataset.photo), still: () => ExMedia.still(p.dataset.photo) }));
   }
+  { let sx = 0, sy = 0, on = false;                                // `2026-12-14.20` swipe the exercise left = next, right = previous (not on a field or a button)
+    $('gymLog').addEventListener('touchstart', e => { const c = e.target.closest('.card.ex.cur'); on = !!c && !e.target.closest('input,.sbtn,.tick,label,.ldots,.tools'); if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    $('gymLog').addEventListener('touchend', e => { if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, d = draft();
+      if (d && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) setFocus(d.focus + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }, { passive: true }); }
   setInterval(() => { const e = $('elapsed'), d = draft(); if (e && d) e.textContent = fmtClock(Date.now() - new Date(d.startedAt)); }, 1000);
 
   $('gymLog').addEventListener('input', e => {
@@ -641,6 +675,8 @@ const Gym = (() => {
     $('gymLog').addEventListener('contextmenu', e => { if (e.target.closest('.sbtn')) e.preventDefault(); });
   }
   $('gymLog').addEventListener('click', async e => {
+    const go = e.target.closest('[data-go]');                    // `2026-12-14.20` jump to an exercise from the bottom strip
+    if (go) { const d0 = draft(); setFocus(+go.dataset.go, +go.dataset.go < (d0 ? d0.focus : 0) ? -1 : 1); return; }
     const uf = e.target.closest('[data-unfold]');               // `2026-12-06.35` open / close a folded (finished) exercise
     if (uf) { const c = uf.closest('.card.ex'); if (c) c.classList.toggle('unfold'); return; }
     const t = e.target.closest('button'); if (!t || t.classList.contains('sbtn')) return;
@@ -674,10 +710,10 @@ const Gym = (() => {
     }
     if (t.dataset.rmex != null) {
       if (!(await ask({ title: 'Delete from this workout?', text: `${exerciseInfo(d.exercises[t.dataset.rmex].exerciseId).name} is taken out of this workout only. Your program doesn't change.`, ok: 'DELETE', danger: true }))) return;
-      d.exercises.splice(t.dataset.rmex, 1); saveDraft(); renderGym(); return;
+      d.exercises.splice(t.dataset.rmex, 1); if (d.focus >= d.exercises.length) d.focus = d.exercises.length - 1; saveDraft(); renderGym(); return;
     }
     switch (t.dataset.act) {
-      case 'addex': return openLibrary(async id => { draft().exercises.push(await newEntry(id, null)); await saveDraft(); renderGym(); });
+      case 'addex': return openLibrary(async id => { const dd = draft(); dd.exercises.push(await newEntry(id, null)); dd.focus = dd.exercises.length - 1; await saveDraft(); renderGym(); });
       case 'finish': return finish();
       case 'discard':
         if (!(await ask({ title: 'Discard this workout?', text: 'Nothing will be saved.', ok: 'DISCARD', danger: true }))) return;
