@@ -577,7 +577,7 @@ const Gym = (() => {
     const card = row && row.closest('.card.ex'), d = draft(); if (!card || !d) return;
     const e = d.exercises[card.dataset.exi]; if (!e) return;
     const fin = e.sets.length && e.sets.every(s => s.done);
-    const st = $('lstrip'); if (st) { st.innerHTML = stripHtml(d, focusOf(d)); }
+    const st = $('lstrip'); if (st) { st.innerHTML = stripHtml(d, focusOf(d)); } paintNav();
     if (card.classList.contains('cur')) {                          // `2026-12-14.20` the exercise on screen: no folding; when it is finished the next unfinished one comes in
       if (fin) { const i = +card.dataset.exi; setTimeout(() => { const dd = draft(); if (!dd || dd.focus !== i || !exDone(dd.exercises[i])) return; const j = nextOpen(dd, i);
         if (j >= 0) setFocus(j, 1); else { const b = $('gymLog').querySelector('.finish'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 900); }
@@ -606,8 +606,18 @@ const Gym = (() => {
     el.querySelectorAll('.card.ex').forEach((c, k) => { c.classList.toggle('cur', k === i); if (k === i) c.classList.remove('folded', 'unfold'); else if (exDone(d.exercises[k])) c.classList.add('folded');
       if (k === i) { c.classList.remove('slin-l', 'slin-r'); void c.offsetWidth; c.classList.add(dir < 0 ? 'slin-r' : 'slin-l'); } });
     const st = $('lstrip'); if (st) { st.innerHTML = stripHtml(d, i); const on = st.querySelector('.ldot.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+    paintNav();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  // `2026-12-14.23` (Siza: after the treadmill he pressed FINISH and the whole workout ended) while other exercises are still open, the big button is
+  // NEXT: <exercise> → ; FINISH WORKOUT is the big button only when nothing else is left (a small "Finish workout now" stays for ending early)
+  function navHtml(d, f) {
+    const n = d.exercises.length, open = d.exercises.map((e, i) => i).filter(i => i !== f && !exDone(d.exercises[i]));
+    if (!n || !open.length) return `<button class="primary finish" data-act="finish">FINISH WORKOUT</button>`;
+    const j = open.find(i => i > f) ?? open[0], x = exerciseInfo(d.exercises[j].exerciseId);
+    return `<button class="primary lnext" data-go="${j}">NEXT: ${esc(x.name)} →</button><button class="textbtn finish lfinish" data-act="finish">Finish workout now</button>`;
+  }
+  const paintNav = () => { const d = draft(), el = $('lnav'); if (d && el) el.innerHTML = navHtml(d, focusOf(d)); };
   const nextOpen = (d, from) => { const n = d.exercises.length; for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (!exDone(d.exercises[j])) return j; } return -1; };
   function renderLog(el, d) {
     leaveField(el);
@@ -624,7 +634,7 @@ const Gym = (() => {
         <div class="sets">${setsHtml(e, i)}</div>${setBtnsHtml(e, i)}</div>`;
     });
     h += `</div>${d.exercises.length ? `<div class="lstrip" id="lstrip">${stripHtml(d, f)}</div>` : ''}<div class="gstack lmore"><button class="dashed" data-act="addex">+ Add exercise</button></div>
-      <button class="primary finish" data-act="finish">FINISH WORKOUT</button>
+      <div id="lnav">${navHtml(d, f)}</div>
       <button class="quiet" data-act="discard">Discard workout</button>`;
     el.innerHTML = h;
     el.querySelectorAll('[data-photo]').forEach(p => PhotoSlot.mount(p, p.dataset.photo, { editable: true, video: true, builtIn: () => ExMedia.get(p.dataset.photo), still: () => ExMedia.still(p.dataset.photo) }));

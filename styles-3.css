@@ -844,3 +844,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tfield>span{font-size:11px;letter-spacing:.16em;color:var(--muted);text-align:center;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfield .vpill .num{width:auto;max-width:3.4em;text-align:center}
 .tfield .vpill .num[data-t="sets"],.tfield .vpill .num[data-t="reps"]{max-width:2em}
+/* `2026-12-14.23` NEXT button in the workout (one big lime button: NEXT while exercises are left, FINISH at the end) */
+#lnav .lnext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lnav .lfinish{display:block;margin:10px auto 0;color:var(--muted)}
