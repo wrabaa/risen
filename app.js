@@ -347,10 +347,9 @@
     el.hidden=false; $('greet').classList.add('witharc'); if(el.dataset.k===k) return; el.dataset.k=k;
     const img='<image href="assets/home/arc-waves.png" x="0" y="0" width="1200" height="395"/>';
     const cell=(ic,n,small,lab)=>`<div class="ac"><i>${ic}</i><b>${n}${small?`<small> / ${small}</small>`:''}</b><span>${lab}</span></div>`;
-    el.innerHTML=`<div class="aw"><svg viewBox="0 0 1200 395" aria-hidden="true"><defs><mask id="amk" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="395">
-        <rect x="300" y="0" width="596" height="395" fill="#000"/><rect x="0" y="0" width="301" height="395" fill="#fff"/><rect x="895" y="0" width="305" height="395" fill="#fff"/>
-        <path d="${ARC.path}" fill="none" stroke="#fff" stroke-width="90" stroke-dasharray="${ARC.len}" stroke-dashoffset="${(ARC.len*(1-f)).toFixed(1)}" data-ring="${f}"/></mask></defs>
-        <g class="atrack">${img}</g><g mask="url(#amk)">${img}</g>${f>0&&f<1?`<circle class="adot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="13"/>`:''}</svg>
+    // `2026-12-14.14` (Siza) the WHOLE picture always shows, soft and blurred (no more hard cuts at 0%); on top a THIN SHARP line along the arc, as long as his share, + the white dot
+    el.innerHTML=`<div class="aw"><svg viewBox="0 0 1200 395" aria-hidden="true"><g class="abase">${img}</g>
+        ${f>0?`<path class="aline" d="${ARC.path}" stroke-dasharray="${ARC.len}" stroke-dashoffset="${(ARC.len*(1-f)).toFixed(1)}" data-ring="${f}"/><circle class="adot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="11"/>`:''}</svg>
       <div class="atxt" role="img" aria-label="This week ${pct}%, ${st.d} of ${st.p} workouts"><span class="awk">This week</span><b><span data-count="${pct}">${pct}</span>%</b><span class="asub">${st.d} / ${st.p} workouts</span></div></div>
       <div class="astats">${cell(AI.min,st.mins,0,'Minutes')}${cell(AI.ex,st.ex,0,'Exercises')}${cell(AI.w,st.w,st.wg,'Glasses')}${st.sg?cell(AI.s,st.st,st.sg,'Supps'):''}</div>`;
     if(typeof Motion!=='undefined') Motion.count(el);

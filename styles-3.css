@@ -724,7 +724,8 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .harc[hidden]{display:none}
 .harc .aw{position:relative;width:136%;margin-left:-18%}            /* the picture is wider than the screen: a bigger arc, the waves run off both edges */
 .harc svg{display:block;width:100%;height:auto;overflow:visible}
-.harc .atrack{opacity:.16}                                                         /* the empty part of the arc: the same picture, faint */
+.harc .abase{filter:blur(2.5px);opacity:.75}                                        /* `.14` the whole neon picture, soft */
+.harc .aline{fill:none;stroke:#F4FFC2;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--volt))}      /* the thin sharp progress line */                                                         /* the empty part of the arc: the same picture, faint */
 .harc .adot{fill:#fff;filter:drop-shadow(0 0 5px #fff);animation:fade .4s .55s ease both}
 .harc .atxt{position:absolute;left:0;right:0;bottom:17%;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .harc .awk{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--text)}
