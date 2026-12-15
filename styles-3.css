@@ -848,3 +848,18 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-14.23` NEXT button in the workout (one big lime button: NEXT while exercises are left, FINISH at the end) */
 #lnav .lnext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lnav .lfinish{display:block;margin:10px auto 0;color:var(--muted)}
+
+/* `2026-12-15.1` Exercise page picture like the workout: edge to edge, taller, no corners, fading down into the page (Siza) */
+#exPhoto{margin:4px -20px 0}
+#exPhoto .pslot{margin-top:0}
+#exPhoto .pslot-img{border-radius:0;background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+#exPhoto .pslot-img.fix{aspect-ratio:auto;height:340px;max-height:340px}
+#exPhoto .pslot-img img,#exPhoto .pslot-img video{max-height:340px}
+#exPhoto .pslot-own{margin-top:-14px;position:relative}
+#exPhoto .pslot-del{right:28px}
+#exPhoto .pslot-rep{right:76px}
+#exPhoto .pslot-size{left:28px}
+#exPhoto .pslot-add{margin:0 20px}
+/* `2026-12-15.1` workout picture: the same soft fall-off (mask, not an overlay), so no edge shows under it */
+#gymLog.flog .card.ex.cur>[data-photo]::after{display:none}
+#gymLog.flog .card.ex.cur .pslot-img{background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
