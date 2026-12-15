@@ -2,7 +2,7 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**242 recipes · 242 with a picture · target about 28 per category (~200).**
+**250 recipes · 242 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | Dinner | 64 | 64 | 28 |
 | Salads & Soups | 37 | 37 | 28 |
 | Snacks | 30 | 30 | 28 |
-| Desserts | 7 | 7 | 28 |
+| Desserts | 15 | 7 | 28 |
 | Drinks | 32 | 32 | 28 |
 
 ## Books used
@@ -20,17 +20,17 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 2: The Ultimate Avocado Cookbook (Christina Tosch) (11 recipes)
 - Book 3: Super Seeds (Kim Lutz) (14 recipes)
 - Book 4: The Taste of Beirut (Joumana Accad) (26 recipes)
-- Book 5: Lebanese Home Cooking (Kamal Mouzawak) (26 recipes)
+- Book 5: Lebanese Home Cooking (Kamal Mouzawak) (30 recipes)
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 - Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
-- Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (13 recipes)
+- Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (15 recipes)
 - Book 9: The Big Book of Juicing (13 recipes)
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
 - Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
-- Book 12: American Heart Association Healthy Family Meals (28 recipes)
+- Book 12: American Heart Association Healthy Family Meals (29 recipes)
 - Book 13: RISEN home recipe (17 recipes)
 - Book 14: Tasty Fat Loss & Muscle Building Recipes (Will Brink) (5 recipes)
-- Book 15: DASH Diet 365 (8 recipes)
+- Book 15: DASH Diet 365 (9 recipes)
 - Book 16: Superfoods Today Cookbook (2 recipes)
 - Book 17: Renal Diet Cookbook (1 recipes)
 - Book 18: PCOS Diet for Beginners (Adele Tyler) (1 recipes)
@@ -263,7 +263,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 244 | Spinach & Artichoke Dip | 97 | 6.7 / 4.2 / 6.2 | 15 | ✅ |
 | 246 | Cottage Cheese Sesame Balls | 258 | 13.3 / 18.8 / 15.7 | 16 | ✅ |
 
-## Desserts (7)
+## Desserts (15)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -274,6 +274,14 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 67 | Ruz bi Haleeb (Rice Pudding) | 209 | 4.4 / 40.5 / 3.3 | 4 | ✅ |
 | 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ✅ |
 | 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ✅ |
+| 251 | Sfouf (Turmeric Semolina Cake) | 202 | 3.6 / 27.7 / 8.7 | 5 | ❌ |
+| 252 | Meghli (Spiced Rice Pudding) | 140 | 3.1 / 17.3 / 7.3 | 5 | ❌ |
+| 253 | Qamhiyeh (Wheat with Fruits & Nuts) | 277 | 8.8 / 44.1 / 9.4 | 5 | ❌ |
+| 254 | Khoshaf (Dried Apricot & Fruit Salad) | 243 | 4.5 / 45.6 / 7.4 | 5 | ❌ |
+| 255 | Maamoul Madd (Date & Semolina Squares) | 213 | 3.2 / 34.8 / 7.8 | 8 | ❌ |
+| 256 | Nammoura (Semolina Yogurt Cake) | 165 | 3.2 / 26.5 / 5.4 | 8 | ❌ |
+| 257 | Stuffed Baked Apples | 176 | 1.3 / 38.4 / 3.6 | 15 | ❌ |
+| 258 | Island Fruit Salad with Lime Yogurt | 96 | 2.8 / 21.4 / 0.8 | 12 | ❌ |
 
 ## Drinks (32)
 

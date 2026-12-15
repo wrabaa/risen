@@ -12163,6 +12163,396 @@
     "page": "Salmon Teriyaki"
    },
    "portion": "1 fillet"
+  },
+  {
+   "no": 251,
+   "id": "sfouf",
+   "category": "desserts",
+   "name": "Sfouf (Turmeric Semolina Cake)",
+   "serves": 16,
+   "kcal": 202,
+   "macros": {
+    "p": 3.6,
+    "c": 27.7,
+    "f": 8.7
+   },
+   "health": "Per serving: 202 kcal · 3.6 g protein · 27.7 g carbs (9.1 g sugar, 1 g fibre) · 8.7 g fat (0.8 g saturated) · 8 mg sodium · 76 mg potassium · 30 mg calcium · 1.5 mg iron · 14 mg magnesium · 0 mg vitamin C · 0.2 µg vitamin D · 0.1 µg vitamin B12. Recipe after Turmeric Cake (Sfouf) in Lebanese Home Cooking (Kamal Mouzawak). Changed: Sugar cut by a third (1 cup → ⅔ cup). Low-fat milk. A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 cups plain flour (375 g)",
+    "½ cup canola oil (110 g)",
+    "⅔ cup sugar (130 g)",
+    "1 tbsp ground turmeric (7 g)",
+    "1 cup low-fat milk (245 g)",
+    "1 tbsp tahini for the pan (15 g)",
+    "⅓ cup blanched almond halves (31 g)"
+   ],
+   "method": "1. Heat the oven to 180°C.\n2. Rub the flour with the oil by hand until every grain is coated.\n3. Dissolve the sugar and turmeric in the milk, add to the flour and whisk to a smooth batter.\n4. Spread the tahini inside a 25 cm pan (instead of butter), pour in the batter, level it and dot with the almonds.\n5. Bake about 50 minutes until a skewer comes out clean. Cool, cut in 16 pieces. Keeps a week in a closed box.",
+   "nutrition": {
+    "kcal": 202,
+    "protein_g": 3.6,
+    "carbs_g": 27.7,
+    "fat_g": 8.7,
+    "sat_fat_g": 0.8,
+    "fiber_g": 1.0,
+    "sugar_g": 9.1,
+    "sodium_mg": 8,
+    "potassium_mg": 76,
+    "cholesterol_mg": 1,
+    "calcium_mg": 30,
+    "iron_mg": 1.5,
+    "magnesium_mg": 14,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.2,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "15 min + 50 min baking",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "Turmeric Cake (Sfouf)"
+   },
+   "portion": "1 square"
+  },
+  {
+   "no": 252,
+   "id": "meghli",
+   "category": "desserts",
+   "name": "Meghli (Spiced Rice Pudding)",
+   "serves": 10,
+   "kcal": 140,
+   "macros": {
+    "p": 3.1,
+    "c": 17.3,
+    "f": 7.3
+   },
+   "health": "Per serving: 140 kcal · 3.1 g protein · 17.3 g carbs (7.6 g sugar, 2 g fibre) · 7.3 g fat (0.6 g saturated) · 1 mg sodium · 127 mg potassium · 36 mg calcium · 1.2 mg iron · 35 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Rice Pudding with Spices (Meghli) in Lebanese Home Cooking (Kamal Mouzawak). Changed: Sugar cut from ½ cup to ⅓ cup. A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "½ cup rice flour (80 g)",
+    "⅓ cup sugar (70 g)",
+    "1 tbsp ground caraway (6 g)",
+    "1 tbsp cinnamon (7 g)",
+    "2 tbsp ground aniseed (12 g)",
+    "7 cups water",
+    "Topping: 5 tbsp pine nuts (48 g)",
+    "3½ tbsp pistachios (28 g)",
+    "⅓ cup almonds (48 g)"
+   ],
+   "method": "1. Bring 6 cups water to a boil. Dissolve the rice flour, sugar and spices in the last cup of water and pour in, stirring all the time so no lumps form.\n2. Lower the heat and simmer, stirring often, at least 45–60 minutes until thick.\n3. Pour into small bowls, cool, then chill.\n4. Soak the nuts 2 hours, peel the almonds and pistachios, and scatter on top to serve.",
+   "nutrition": {
+    "kcal": 140,
+    "protein_g": 3.1,
+    "carbs_g": 17.3,
+    "fat_g": 7.3,
+    "sat_fat_g": 0.6,
+    "fiber_g": 2.0,
+    "sugar_g": 7.6,
+    "sodium_mg": 1,
+    "potassium_mg": 127,
+    "cholesterol_mg": 0,
+    "calcium_mg": 36,
+    "iron_mg": 1.2,
+    "magnesium_mg": 35,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min + 1 h simmering",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "Rice Pudding with Spices (Meghli)"
+   },
+   "portion": "1 small bowl"
+  },
+  {
+   "no": 253,
+   "id": "qamhiyeh",
+   "category": "desserts",
+   "name": "Qamhiyeh (Wheat with Fruits & Nuts)",
+   "serves": 12,
+   "kcal": 277,
+   "macros": {
+    "p": 8.8,
+    "c": 44.1,
+    "f": 9.4
+   },
+   "health": "Per serving: 277 kcal · 8.8 g protein · 44.1 g carbs (7.1 g sugar, 7.3 g fibre) · 9.4 g fat (0.9 g saturated) · 2 mg sodium · 311 mg potassium · 34 mg calcium · 2.2 mg iron · 93 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Wheat, Fruits, and Nuts (Qamhyieh) in Lebanese Home Cooking (Kamal Mouzawak). Changed: Sugar halved (6 tbsp → 3 tbsp). Serves 12 small bowls (the book says 4 big ones). A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 cups wheat berries (576 g)",
+    "⅓ cup almonds (48 g)",
+    "3½ tbsp pistachios (28 g)",
+    "5 tbsp pine nuts (50 g)",
+    "½ cup walnuts (50 g)",
+    "3 tbsp sugar (40 g)",
+    "1 tbsp orange blossom water",
+    "⅓ cup raisins (50 g)",
+    "¼ cup pomegranate seeds (44 g)"
+   ],
+   "method": "1. Cover the wheat with water by 2 fingers, bring to a boil, lower the heat and cook covered until soft (up to 2 hours).\n2. Soak the nuts 2 hours; peel the almonds, pistachios and walnuts.\n3. Stir the sugar into the warm wheat, then the orange blossom water, nuts and raisins.\n4. Top with pomegranate seeds and serve.",
+   "nutrition": {
+    "kcal": 277,
+    "protein_g": 8.8,
+    "carbs_g": 44.1,
+    "fat_g": 9.4,
+    "sat_fat_g": 0.9,
+    "fiber_g": 7.3,
+    "sugar_g": 7.1,
+    "sodium_mg": 2,
+    "potassium_mg": 311,
+    "cholesterol_mg": 0,
+    "calcium_mg": 34,
+    "iron_mg": 2.2,
+    "magnesium_mg": 93,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "2 h (mostly simmering)",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "Wheat, Fruits, and Nuts (Qamhyieh)"
+   },
+   "portion": "1 small bowl"
+  },
+  {
+   "no": 254,
+   "id": "khoshaf",
+   "category": "desserts",
+   "name": "Khoshaf (Dried Apricot & Fruit Salad)",
+   "serves": 10,
+   "kcal": 243,
+   "macros": {
+    "p": 4.5,
+    "c": 45.6,
+    "f": 7.4
+   },
+   "health": "Per serving: 243 kcal · 4.5 g protein · 45.6 g carbs (36.2 g sugar, 5.8 g fibre) · 7.4 g fat (0.6 g saturated) · 7 mg sodium · 836 mg potassium · 53 mg calcium · 2.2 mg iron · 51 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Chilled Apricot Soup (Khoshaf) in Lebanese Home Cooking (Kamal Mouzawak). Changed: Sugar left out (¼ cup): the dried fruit is sweet enough. Serves 10 small cups (the book says 4). A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "510 g dried apricots (or 1 sheet ammardine)",
+    "⅓ cup almonds (48 g)",
+    "3½ tbsp pistachios (28 g)",
+    "5 tbsp pine nuts (50 g)",
+    "1 tbsp orange blossom water + 1 tsp rose water",
+    "4½ tbsp prunes, chopped (50 g)",
+    "⅓ cup raisins (50 g)",
+    "½ cup dried apricots, chopped (65 g)",
+    "2 cups water"
+   ],
+   "method": "1. Cut the apricots in small pieces and soak in the water 10 hours; blend 1 minute to a thick smooth soup.\n2. Soak the nuts 2 hours; peel the almonds and pistachios.\n3. Stir the nuts, orange blossom and rose water, prunes, raisins and chopped apricots into the soup.\n4. Chill well and serve cold.",
+   "nutrition": {
+    "kcal": 243,
+    "protein_g": 4.5,
+    "carbs_g": 45.6,
+    "fat_g": 7.4,
+    "sat_fat_g": 0.6,
+    "fiber_g": 5.8,
+    "sugar_g": 36.2,
+    "sodium_mg": 7,
+    "potassium_mg": 836,
+    "cholesterol_mg": 0,
+    "calcium_mg": 53,
+    "iron_mg": 2.2,
+    "magnesium_mg": 51,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min + 10 h soaking",
+   "source": {
+    "book": "Lebanese Home Cooking (Kamal Mouzawak)",
+    "page": "Chilled Apricot Soup (Khoshaf)"
+   },
+   "portion": "½ cup"
+  },
+  {
+   "no": 255,
+   "id": "maamoul-madd",
+   "category": "desserts",
+   "name": "Maamoul Madd (Date & Semolina Squares)",
+   "serves": 16,
+   "kcal": 213,
+   "macros": {
+    "p": 3.2,
+    "c": 34.8,
+    "f": 7.8
+   },
+   "health": "Per serving: 213 kcal · 3.2 g protein · 34.8 g carbs (17.8 g sugar, 3 g fibre) · 7.8 g fat (3 g saturated) · 1 mg sodium · 222 mg potassium · 15 mg calcium · 1.1 mg iron · 21 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Date and Nut Squares - Maamool Madd in Everyday Lebanese Cooking (Mona Hamadeh). Changed: Half the butter replaced with olive oil (LDL). A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "300 g fine semolina",
+    "1 tsp instant yeast (3 g)",
+    "80 g unsalted butter, melted",
+    "4 tbsp light olive oil (54 g)",
+    "½ tbsp rose water + ½ tbsp orange blossom water",
+    "450 g pitted dates",
+    "50 ml hot water"
+   ],
+   "method": "1. Mix the semolina with the yeast, then the butter, oil and flower waters, until all the semolina looks wet. Cover and leave 1–2 days.\n2. Heat the oven to 180°C and line a 25 × 25 cm tin.\n3. Mince the dates with the hot water to a soft paste.\n4. Press half the semolina into the tin, spread the dates over, then press the rest of the semolina on top.\n5. Bake 45 minutes until golden. Cool completely before cutting into 16 squares.",
+   "nutrition": {
+    "kcal": 213,
+    "protein_g": 3.2,
+    "carbs_g": 34.8,
+    "fat_g": 7.8,
+    "sat_fat_g": 3.0,
+    "fiber_g": 3.0,
+    "sugar_g": 17.8,
+    "sodium_mg": 1,
+    "potassium_mg": 222,
+    "cholesterol_mg": 11,
+    "calcium_mg": 15,
+    "iron_mg": 1.1,
+    "magnesium_mg": 21,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "30 min + 1 day resting + 45 min",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "Date and Nut Squares - Maamool Madd"
+   },
+   "portion": "1 square"
+  },
+  {
+   "no": 256,
+   "id": "nammoura",
+   "category": "desserts",
+   "name": "Nammoura (Semolina Yogurt Cake)",
+   "serves": 20,
+   "kcal": 165,
+   "macros": {
+    "p": 3.2,
+    "c": 26.5,
+    "f": 5.4
+   },
+   "health": "Per serving: 165 kcal · 3.2 g protein · 26.5 g carbs (13.2 g sugar, 0.9 g fibre) · 5.4 g fat (2.8 g saturated) · 56 mg sodium · 70 mg potassium · 53 mg calcium · 0.9 mg iron · 14 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Semolina and Yoghurt Cake - Nammoura in Everyday Lebanese Cooking (Mona Hamadeh). Changed: Butter cut from 150 g to 100 g and the extra brushing left out; sugar 160 g → 100 g; syrup halved (300 ml → about 150 ml). A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "20 almonds, blanched (24 g)",
+    "100 g unsalted butter, soft",
+    "½ cup sugar (100 g)",
+    "350 g fine semolina",
+    "2 tsp baking powder (9 g)",
+    "200 g plain low-fat yogurt",
+    "1 tbsp tahini for the tin (15 g)",
+    "Syrup: 150 g sugar + 75 ml water, ½ tsp lemon juice",
+    "1 tbsp rose water + 1 tbsp orange blossom water"
+   ],
+   "method": "1. Heat the oven to 180°C. Cream the butter with the sugar.\n2. Mix in the semolina and baking powder, then the yogurt.\n3. Grease a 22 × 32 cm tin with the tahini, spread the mix in, score into diamonds and press an almond on each.\n4. Bake 45 minutes until golden.\n5. Syrup: boil the sugar, water and lemon 5 minutes, add the flower waters. Pour over the hot cake and let it soak in.",
+   "nutrition": {
+    "kcal": 165,
+    "protein_g": 3.2,
+    "carbs_g": 26.5,
+    "fat_g": 5.4,
+    "sat_fat_g": 2.8,
+    "fiber_g": 0.9,
+    "sugar_g": 13.2,
+    "sodium_mg": 56,
+    "potassium_mg": 70,
+    "cholesterol_mg": 11,
+    "calcium_mg": 53,
+    "iron_mg": 0.9,
+    "magnesium_mg": 14,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "15 min + 45 min baking",
+   "source": {
+    "book": "Everyday Lebanese Cooking (Mona Hamadeh)",
+    "page": "Semolina and Yoghurt Cake - Nammoura"
+   },
+   "portion": "1 diamond"
+  },
+  {
+   "no": 257,
+   "id": "stuffed-baked-apples",
+   "category": "desserts",
+   "name": "Stuffed Baked Apples",
+   "serves": 4,
+   "kcal": 176,
+   "macros": {
+    "p": 1.3,
+    "c": 38.4,
+    "f": 3.6
+   },
+   "health": "Per serving: 176 kcal · 1.3 g protein · 38.4 g carbs (29.7 g sugar, 6 g fibre) · 3.6 g fat (2.9 g saturated) · 6 mg sodium · 387 mg potassium · 25 mg calcium · 0.7 mg iron · 20 mg magnesium · 25 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. Recipe after Stuffed & Baked Apples in DASH Diet 365. Changed: Brown sugar halved (2 tbsp → 1 tbsp); unsweetened coconut. A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 apples (Golden Delicious), 728 g",
+    "¼ cup unsweetened dried coconut (20 g)",
+    "¼ cup chopped dried apricots (33 g)",
+    "2 tsp grated orange zest (4 g)",
+    "½ cup orange juice (125 g)",
+    "1 tbsp brown sugar (14 g)"
+   ],
+   "method": "1. Peel the top third of each apple and hollow out the core.\n2. Mix the coconut, apricots and zest and fill the apples.\n3. Mix the orange juice and sugar and pour over.\n4. Cover and microwave about 5 minutes (or bake at 180°C 35–40 minutes) until tender. Spoon the juices over.",
+   "nutrition": {
+    "kcal": 176,
+    "protein_g": 1.3,
+    "carbs_g": 38.4,
+    "fat_g": 3.6,
+    "sat_fat_g": 2.9,
+    "fiber_g": 6.0,
+    "sugar_g": 29.7,
+    "sodium_mg": 6,
+    "potassium_mg": 387,
+    "cholesterol_mg": 0,
+    "calcium_mg": 25,
+    "iron_mg": 0.7,
+    "magnesium_mg": 20,
+    "vitamin_c_mg": 25,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Stuffed & Baked Apples"
+   },
+   "portion": "1 apple"
+  },
+  {
+   "no": 258,
+   "id": "island-fruit-salad",
+   "category": "desserts",
+   "name": "Island Fruit Salad with Lime Yogurt",
+   "serves": 4,
+   "kcal": 96,
+   "macros": {
+    "p": 2.8,
+    "c": 21.4,
+    "f": 0.8
+   },
+   "health": "Per serving: 96 kcal · 2.8 g protein · 21.4 g carbs (18.8 g sugar, 1.4 g fibre) · 0.8 g fat (0.4 g saturated) · 29 mg sodium · 231 mg potassium · 85 mg calcium · 0.2 mg iron · 17 mg magnesium · 41 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Island Fruit Salad in American Heart Association Healthy Family Meals. Changed: Powdered sugar halved (2 tbsp → 1 tbsp). A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Sauce: 170 g low-fat vanilla yogurt",
+    "1 tbsp powdered sugar (8 g)",
+    "½ tsp grated lime zest",
+    "2 tbsp lime juice (31 g)",
+    "1 cup pineapple chunks (165 g)",
+    "1 mango, in cubes (200 g)"
+   ],
+   "method": "1. Stir the sauce ingredients together.\n2. Spread a spoon of sauce in a thin circle on each plate.\n3. Arrange the pineapple and mango on top.",
+   "nutrition": {
+    "kcal": 96,
+    "protein_g": 2.8,
+    "carbs_g": 21.4,
+    "fat_g": 0.8,
+    "sat_fat_g": 0.4,
+    "fiber_g": 1.4,
+    "sugar_g": 18.8,
+    "sodium_mg": 29,
+    "potassium_mg": 231,
+    "cholesterol_mg": 2,
+    "calcium_mg": 85,
+    "iron_mg": 0.2,
+    "magnesium_mg": 17,
+    "vitamin_c_mg": 41,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "10 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "Island Fruit Salad"
+   },
+   "portion": "½ cup fruit + sauce"
   }
  ]
 }
