@@ -2,14 +2,14 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**223 recipes · 222 with a picture · target about 28 per category (~200).**
+**223 recipes · 223 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
 | Breakfast | 25 | 25 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 56 | 56 | 28 |
-| Salads & Soups | 37 | 36 | 28 |
+| Salads & Soups | 37 | 37 | 28 |
 | Snacks | 25 | 25 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 32 | 32 | 28 |
@@ -207,7 +207,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 210 | White Bean & Spinach Soup | 244 | 14.5 / 41.9 / 3.1 | 12 | ✅ |
 | 211 | Broccoli Cheese Soup | 125 | 8.8 / 13.5 / 4.4 | 12 | ✅ |
 | 230 | Tuna Salad | 213 | 27.1 / 9.4 / 8.4 | 13 | ✅ |
-| 231 | Quinoa, Chickpea & Feta Salad | 434 | 15.8 / 49.9 / 19.8 | 13 | ❌ |
+| 231 | Quinoa, Chickpea & Feta Salad | 434 | 15.8 / 49.9 / 19.8 | 13 | ✅ |
 
 ## Snacks (25)
 
