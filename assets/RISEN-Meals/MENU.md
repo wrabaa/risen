@@ -2,7 +2,7 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**250 recipes · 242 with a picture · target about 28 per category (~200).**
+**250 recipes · 250 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | Dinner | 64 | 64 | 28 |
 | Salads & Soups | 37 | 37 | 28 |
 | Snacks | 30 | 30 | 28 |
-| Desserts | 15 | 7 | 28 |
+| Desserts | 15 | 15 | 28 |
 | Drinks | 32 | 32 | 28 |
 
 ## Books used
@@ -274,14 +274,14 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 67 | Ruz bi Haleeb (Rice Pudding) | 209 | 4.4 / 40.5 / 3.3 | 4 | ✅ |
 | 68 | Labneh Mousse with Berries | 263 | 9.8 / 36.7 / 8.8 | 4 | ✅ |
 | 69 | Dibs bi Tahini (Carob Molasses & Tahini) | 280 | 7.9 / 28.4 / 16.3 | 4 | ✅ |
-| 251 | Sfouf (Turmeric Semolina Cake) | 202 | 3.6 / 27.7 / 8.7 | 5 | ❌ |
-| 252 | Meghli (Spiced Rice Pudding) | 140 | 3.1 / 17.3 / 7.3 | 5 | ❌ |
-| 253 | Qamhiyeh (Wheat with Fruits & Nuts) | 277 | 8.8 / 44.1 / 9.4 | 5 | ❌ |
-| 254 | Khoshaf (Dried Apricot & Fruit Salad) | 243 | 4.5 / 45.6 / 7.4 | 5 | ❌ |
-| 255 | Maamoul Madd (Date & Semolina Squares) | 213 | 3.2 / 34.8 / 7.8 | 8 | ❌ |
-| 256 | Nammoura (Semolina Yogurt Cake) | 165 | 3.2 / 26.5 / 5.4 | 8 | ❌ |
-| 257 | Stuffed Baked Apples | 176 | 1.3 / 38.4 / 3.6 | 15 | ❌ |
-| 258 | Island Fruit Salad with Lime Yogurt | 96 | 2.8 / 21.4 / 0.8 | 12 | ❌ |
+| 251 | Sfouf (Turmeric Semolina Cake) | 202 | 3.6 / 27.7 / 8.7 | 5 | ✅ |
+| 252 | Meghli (Spiced Rice Pudding) | 140 | 3.1 / 17.3 / 7.3 | 5 | ✅ |
+| 253 | Qamhiyeh (Wheat with Fruits & Nuts) | 277 | 8.8 / 44.1 / 9.4 | 5 | ✅ |
+| 254 | Khoshaf (Dried Apricot & Fruit Salad) | 243 | 4.5 / 45.6 / 7.4 | 5 | ✅ |
+| 255 | Maamoul Madd (Date & Semolina Squares) | 213 | 3.2 / 34.8 / 7.8 | 8 | ✅ |
+| 256 | Nammoura (Semolina Yogurt Cake) | 165 | 3.2 / 26.5 / 5.4 | 8 | ✅ |
+| 257 | Stuffed Baked Apples | 176 | 1.3 / 38.4 / 3.6 | 15 | ✅ |
+| 258 | Island Fruit Salad with Lime Yogurt | 96 | 2.8 / 21.4 / 0.8 | 12 | ✅ |
 
 ## Drinks (32)
 
