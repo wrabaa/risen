@@ -11225,6 +11225,944 @@
     "book": "RISEN home recipe",
     "page": ""
    }
+  },
+  {
+   "no": 232,
+   "id": "chocolate-protein-bars",
+   "category": "snacks",
+   "name": "Chocolate Protein Bars",
+   "serves": 8,
+   "kcal": 185,
+   "macros": {
+    "p": 8.6,
+    "c": 30.6,
+    "f": 3.9
+   },
+   "health": "Per serving: 185 kcal · 8.6 g protein · 30.6 g carbs (8.2 g sugar, 3.9 g fibre) · 3.9 g fat (0.8 g saturated) · 59 mg sodium · 322 mg potassium · 63 mg calcium · 1.3 mg iron · 63 mg magnesium · 5 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. Recipe after Homemade Chocolate Protein Bars in Tasty Fat Loss & Muscle Building Recipes (Will Brink). Changed: Kept as the book has it; the honey is 1 tbsp for all 8 bars. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2½ cups rolled oats (200 g)",
+    "1 scoop chocolate whey protein (30 g)",
+    "2 tbsp natural peanut butter (32 g)",
+    "3 egg whites (100 g)",
+    "2 medium bananas, mashed (300 g)",
+    "1 tbsp honey (21 g)",
+    "7 tbsp skim milk (100 g)",
+    "1 tsp cinnamon (2.6 g)"
+   ],
+   "method": "1. Heat the oven to 180°C and line a small cake tin with baking paper.\n2. Mix the oats, whey and cinnamon. Stir in the peanut butter, then the egg whites, bananas and honey.\n3. Add the milk slowly while mixing, spread in the tin and level it.\n4. Bake 15 minutes. Cool a little before cutting into 8 bars. Keep in the fridge.",
+   "nutrition": {
+    "kcal": 185,
+    "protein_g": 8.6,
+    "carbs_g": 30.6,
+    "fat_g": 3.9,
+    "sat_fat_g": 0.8,
+    "fiber_g": 3.9,
+    "sugar_g": 8.2,
+    "sodium_mg": 59,
+    "potassium_mg": 322,
+    "cholesterol_mg": 1,
+    "calcium_mg": 63,
+    "iron_mg": 1.3,
+    "magnesium_mg": 63,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "25 min",
+   "source": {
+    "book": "Tasty Fat Loss & Muscle Building Recipes (Will Brink)",
+    "page": "Homemade Chocolate Protein Bars"
+   },
+   "portion": "1 bar"
+  },
+  {
+   "no": 233,
+   "id": "protein-waffles",
+   "category": "breakfast",
+   "name": "Protein Waffles with Strawberries",
+   "serves": 2,
+   "kcal": 212,
+   "macros": {
+    "p": 25.2,
+    "c": 24.1,
+    "f": 1.8
+   },
+   "health": "Per serving: 212 kcal · 25.2 g protein · 24.1 g carbs (5.2 g sugar, 2.5 g fibre) · 1.8 g fat (0.4 g saturated) · 198 mg sodium · 511 mg potassium · 235 mg calcium · 1.3 mg iron · 104 mg magnesium · 55 mg vitamin C · 0 µg vitamin D · 1.1 µg vitamin B12. Recipe after Protein Waffles in Tasty Fat Loss & Muscle Building Recipes (Will Brink). Changed: Artificial sweetener left out (the vanilla whey sweetens it). Oat flour = oats blended to a powder. Nutrition: USDA SR28.",
+   "ingredients": [
+    "3 egg whites (100 g)",
+    "¼ cup oat flour (25 g)",
+    "2 scoops vanilla whey protein (60 g)",
+    "1 tbsp unsweetened applesauce (15 g)",
+    "pinch of cinnamon (0.5 g)",
+    "To serve: 1 cup sliced strawberries (150 g)"
+   ],
+   "method": "1. Whisk the egg whites, oat flour, whey, applesauce and cinnamon into a smooth batter.\n2. Cook in a hot, lightly oiled waffle iron until golden. No waffle iron: cook as 4 small pancakes in a non-stick pan, 2 minutes a side.\n3. Serve topped with the strawberries.",
+   "nutrition": {
+    "kcal": 212,
+    "protein_g": 25.2,
+    "carbs_g": 24.1,
+    "fat_g": 1.8,
+    "sat_fat_g": 0.4,
+    "fiber_g": 2.5,
+    "sugar_g": 5.2,
+    "sodium_mg": 198,
+    "potassium_mg": 511,
+    "cholesterol_mg": 4,
+    "calcium_mg": 235,
+    "iron_mg": 1.3,
+    "magnesium_mg": 104,
+    "vitamin_c_mg": 55,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 1.1
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Tasty Fat Loss & Muscle Building Recipes (Will Brink)",
+    "page": "Protein Waffles"
+   },
+   "portion": "2 waffles"
+  },
+  {
+   "no": 234,
+   "id": "cheesy-scrambled-eggs",
+   "category": "breakfast",
+   "name": "Cheesy Scrambled Eggs on Spinach",
+   "serves": 2,
+   "kcal": 181,
+   "macros": {
+    "p": 20.0,
+    "c": 6.7,
+    "f": 8.3
+   },
+   "health": "Per serving: 181 kcal · 20 g protein · 6.7 g carbs (3.2 g sugar, 1.3 g fibre) · 8.3 g fat (3 g saturated) · 496 mg sodium · 471 mg potassium · 152 mg calcium · 2 mg iron · 42 mg magnesium · 8 mg vitamin C · 1.1 µg vitamin D · 0.7 µg vitamin B12. Recipe after Cheesey Scrambled Eggs in Tasty Fat Loss & Muscle Building Recipes (Will Brink). Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 egg whites (130 g)",
+    "2 eggs (100 g)",
+    "¼ cup cottage cheese (55 g)",
+    "2 tbsp grated part-skim mozzarella (15 g)",
+    "½ cup sliced mushrooms (30 g)",
+    "5 black olives, sliced (15 g)",
+    "1 scallion, chopped (10 g)",
+    "pinch of cayenne",
+    "pinch of salt (0.5 g)",
+    "1 cup baby spinach (30 g)",
+    "½ cucumber, sliced (150 g)"
+   ],
+   "method": "1. Beat the egg whites and eggs with the cottage cheese, salt and cayenne.\n2. Pour into a hot non-stick pan. When the eggs start to set, add the mushrooms, olives and scallion and stir gently.\n3. Just before they are done, scatter the mozzarella and let it melt.\n4. Serve on a bed of spinach with the cucumber slices.",
+   "nutrition": {
+    "kcal": 181,
+    "protein_g": 20.0,
+    "carbs_g": 6.7,
+    "fat_g": 8.3,
+    "sat_fat_g": 3.0,
+    "fiber_g": 1.3,
+    "sugar_g": 3.2,
+    "sodium_mg": 496,
+    "potassium_mg": 471,
+    "cholesterol_mg": 196,
+    "calcium_mg": 152,
+    "iron_mg": 2.0,
+    "magnesium_mg": 42,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 1.1,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Tasty Fat Loss & Muscle Building Recipes (Will Brink)",
+    "page": "Cheesey Scrambled Eggs"
+   },
+   "portion": "½ of the pan"
+  },
+  {
+   "no": 235,
+   "id": "oat-flax-bread",
+   "category": "breakfast",
+   "name": "Oat & Flax Bread",
+   "serves": 12,
+   "kcal": 185,
+   "macros": {
+    "p": 6.3,
+    "c": 25.3,
+    "f": 6.8
+   },
+   "health": "Per serving: 185 kcal · 6.3 g protein · 25.3 g carbs (2.4 g sugar, 3.3 g fibre) · 6.8 g fat (1 g saturated) · 402 mg sodium · 181 mg potassium · 43 mg calcium · 1.6 mg iron · 63 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Whole Oat Flax Loaf in Tasty Fat Loss & Muscle Building Recipes (Will Brink). Changed: Salt from 2 tsp kept: it is for the whole loaf (12 slices). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1¾ cups warm water",
+    "1 tbsp dry yeast (9 g)",
+    "1 tbsp honey (21 g)",
+    "2 tsp salt (12 g)",
+    "2 tbsp dry skim milk powder (15 g)",
+    "2 tbsp olive oil (27 g)",
+    "4 cups oat flour (400 g)",
+    "¼ cup flaxseed, freshly ground (40 g)"
+   ],
+   "method": "1. Dissolve the yeast in the warm water. Add the honey, salt, milk powder, oil and 2 cups of the oat flour and stir well.\n2. Add the ground flax and the rest of the flour and knead until smooth and elastic.\n3. Shape, put in an oiled loaf tin and leave to rise until doubled.\n4. Bake at 175°C for 45–50 minutes. Cool before slicing. (A bread machine works too.)",
+   "nutrition": {
+    "kcal": 185,
+    "protein_g": 6.3,
+    "carbs_g": 25.3,
+    "fat_g": 6.8,
+    "sat_fat_g": 1.0,
+    "fiber_g": 3.3,
+    "sugar_g": 2.4,
+    "sodium_mg": 402,
+    "potassium_mg": 181,
+    "cholesterol_mg": 0,
+    "calcium_mg": 43,
+    "iron_mg": 1.6,
+    "magnesium_mg": 63,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "30 min + rising + 50 min baking",
+   "source": {
+    "book": "Tasty Fat Loss & Muscle Building Recipes (Will Brink)",
+    "page": "Whole Oat Flax Loaf"
+   },
+   "portion": "1 slice"
+  },
+  {
+   "no": 236,
+   "id": "poached-salmon-cucumber",
+   "category": "dinner",
+   "name": "Poached Salmon with Cucumber Yogurt Sauce",
+   "serves": 8,
+   "kcal": 192,
+   "macros": {
+    "p": 25.8,
+    "c": 4.4,
+    "f": 7.4
+   },
+   "health": "Per serving: 192 kcal · 25.8 g protein · 4.4 g carbs (2.5 g sugar, 0.7 g fibre) · 7.4 g fat (1.2 g saturated) · 116 mg sodium · 676 mg potassium · 55 mg calcium · 1 mg iron · 41 mg magnesium · 5 mg vitamin C · 0 µg vitamin D · 3.8 µg vitamin B12. Recipe after Poached Salmon with Cucumber in Tasty Fat Loss & Muscle Building Recipes (Will Brink). Changed: Fat-free sour cream replaced with fat-free Greek yogurt (easy to find here, more protein). Nutrition: USDA SR28.",
+   "ingredients": [
+    "900 g salmon fillets or steaks",
+    "¼ cup lemon juice (60 g)",
+    "1 carrot, sliced (70 g)",
+    "1 onion, thinly sliced (110 g)",
+    "1 bay leaf, 2 cloves, 1 peppercorn",
+    "Sauce: 1 cup plain Greek yogurt, fat-free (225 g)",
+    "½ cucumber, peeled and chopped (100 g)",
+    "½ small onion, finely chopped (35 g)",
+    "salt to taste (1 g)"
+   ],
+   "method": "1. Lay the salmon in a large pan, pour the lemon juice over and add water to 2–3 cm deep.\n2. Add the carrot, sliced onion, bay leaf, cloves and peppercorn. Bring to a boil, cover and simmer gently about 15–20 minutes until the fish flakes.\n3. Mix the yogurt, cucumber, chopped onion and salt for the sauce.\n4. Serve the salmon with the carrots and the cold cucumber sauce.",
+   "nutrition": {
+    "kcal": 192,
+    "protein_g": 25.8,
+    "carbs_g": 4.4,
+    "fat_g": 7.4,
+    "sat_fat_g": 1.2,
+    "fiber_g": 0.7,
+    "sugar_g": 2.5,
+    "sodium_mg": 116,
+    "potassium_mg": 676,
+    "cholesterol_mg": 64,
+    "calcium_mg": 55,
+    "iron_mg": 1.0,
+    "magnesium_mg": 41,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 3.8
+   },
+   "time": "35 min",
+   "source": {
+    "book": "Tasty Fat Loss & Muscle Building Recipes (Will Brink)",
+    "page": "Poached Salmon with Cucumber"
+   },
+   "portion": "110 g salmon"
+  },
+  {
+   "no": 237,
+   "id": "fish-tacos",
+   "category": "dinner",
+   "name": "Fish Tacos with Red Cabbage Slaw",
+   "serves": 4,
+   "kcal": 378,
+   "macros": {
+    "p": 49.7,
+    "c": 35.0,
+    "f": 4.6
+   },
+   "health": "Per serving: 378 kcal · 49.7 g protein · 35 g carbs (7 g sugar, 6 g fibre) · 4.6 g fat (0.8 g saturated) · 668 mg sodium · 1462 mg potassium · 173 mg calcium · 2.4 mg iron · 136 mg magnesium · 35 mg vitamin C · 2 µg vitamin D · 2.4 µg vitamin B12. Recipe after Fish Tacos in DASH Diet 365. Changed: Fat-free sour cream replaced with fat-free Greek yogurt. Nutrition: USDA SR28.",
+   "ingredients": [
+    "900 g white fish fillets (cod or similar)",
+    "3 tbsp lime juice (45 g)",
+    "1 tomato, chopped (120 g)",
+    "½ onion, chopped (55 g)",
+    "3 tbsp chopped cilantro (5 g)",
+    "1 tsp olive oil (4.5 g)",
+    "¼ tsp cayenne, ¼ tsp black pepper",
+    "¼ tsp salt (1.5 g)",
+    "Slaw: 2 cups red cabbage, shredded (140 g)",
+    "½ cup green onions, chopped (50 g)",
+    "¾ cup plain Greek yogurt, fat-free (170 g)",
+    "¾ cup salsa (195 g)",
+    "8 small corn tortillas (15 cm, 208 g)"
+   ],
+   "method": "1. Heat the oven to 175°C. Put the fish in a baking dish.\n2. Mix the tomato, onion, cilantro, lime juice, oil, cayenne, pepper and salt and pour over the fish. Cover with foil and bake 17–20 minutes until it flakes.\n3. Mix the cabbage, green onions, yogurt and salsa for the slaw.\n4. Warm the tortillas, fill with the fish and a spoon of slaw, fold and serve.",
+   "nutrition": {
+    "kcal": 378,
+    "protein_g": 49.7,
+    "carbs_g": 35.0,
+    "fat_g": 4.6,
+    "sat_fat_g": 0.8,
+    "fiber_g": 6.0,
+    "sugar_g": 7.0,
+    "sodium_mg": 668,
+    "potassium_mg": 1462,
+    "cholesterol_mg": 100,
+    "calcium_mg": 173,
+    "iron_mg": 2.4,
+    "magnesium_mg": 136,
+    "vitamin_c_mg": 35,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 2.4
+   },
+   "time": "35 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Fish Tacos"
+   },
+   "portion": "2 tacos"
+  },
+  {
+   "no": 238,
+   "id": "parmesan-crusted-fish",
+   "category": "dinner",
+   "name": "Parmesan-Crusted Fish with Ginger Carrots",
+   "serves": 4,
+   "kcal": 267,
+   "macros": {
+    "p": 34.3,
+    "c": 15.6,
+    "f": 7.0
+   },
+   "health": "Per serving: 267 kcal · 34.3 g protein · 15.6 g carbs (4.4 g sugar, 3.1 g fibre) · 7 g fat (1.8 g saturated) · 470 mg sodium · 1037 mg potassium · 131 mg calcium · 1.7 mg iron · 74 mg magnesium · 7 mg vitamin C · 1.6 µg vitamin D · 1.7 µg vitamin B12. Recipe after Crusted Fish with Parmesan in DASH Diet 365. Changed: Butter on the carrots replaced with olive oil (LDL). Nutrition: USDA SR28.",
+   "ingredients": [
+    "4 white fish fillets (680 g)",
+    "⅓ cup dry breadcrumbs (35 g)",
+    "¼ cup grated Parmesan (25 g)",
+    "¼ tsp salt (1.5 g) and pepper",
+    "3 cups julienned carrots (300 g)",
+    "1 tbsp olive oil (13.5 g)",
+    "¾ tsp ground ginger (1.4 g)",
+    "mixed salad greens (100 g)"
+   ],
+   "method": "1. Heat the oven to 230°C and lightly oil a baking tray.\n2. Dry the fish, season with salt and pepper, lay on the tray. Mix the Parmesan and crumbs and press on top.\n3. Bake 5–8 minutes until the fish flakes.\n4. Meanwhile simmer the carrots covered in ½ cup water 5–6 minutes, uncover 2 minutes, then stir in the oil and ginger.\n5. Serve the fish with the carrots and greens.",
+   "nutrition": {
+    "kcal": 267,
+    "protein_g": 34.3,
+    "carbs_g": 15.6,
+    "fat_g": 7.0,
+    "sat_fat_g": 1.8,
+    "fiber_g": 3.1,
+    "sugar_g": 4.4,
+    "sodium_mg": 470,
+    "potassium_mg": 1037,
+    "cholesterol_mg": 78,
+    "calcium_mg": 131,
+    "iron_mg": 1.7,
+    "magnesium_mg": 74,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 1.6,
+    "vitamin_b12_ug": 1.7
+   },
+   "time": "25 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Crusted Fish with Parmesan"
+   },
+   "portion": "1 fillet"
+  },
+  {
+   "no": 239,
+   "id": "spicy-fish-shrimp-stew",
+   "category": "dinner",
+   "name": "Spicy Fish & Shrimp Stew",
+   "serves": 4,
+   "kcal": 167,
+   "macros": {
+    "p": 19.5,
+    "c": 13.1,
+    "f": 4.4
+   },
+   "health": "Per serving: 167 kcal · 19.5 g protein · 13.1 g carbs (7.5 g sugar, 4.3 g fibre) · 4.4 g fat (0.8 g saturated) · 590 mg sodium · 766 mg potassium · 97 mg calcium · 2.2 mg iron · 60 mg magnesium · 45 mg vitamin C · 3.2 µg vitamin D · 0.7 µg vitamin B12. Recipe after Spicy Fish 'n Shrimp Stew in DASH Diet 365. Changed: Red wine replaced with chicken broth (no alcohol). Cajun seasoning counted as paprika + chilli. Uric acid: shrimp and fish in moderation. Nutrition: USDA SR28.",
+   "ingredients": [
+    "225 g white fish fillets (sea bass)",
+    "170 g peeled shrimp",
+    "2 tsp olive oil (9 g)",
+    "⅔ cup chopped onion (100 g)",
+    "½ cup chopped carrot (65 g)",
+    "½ cup chopped sweet pepper (75 g)",
+    "2 garlic cloves (6 g)",
+    "1 can (400 g) chopped tomatoes, low-sodium",
+    "1 small can tomato sauce, no salt added (225 g)",
+    "1¼ cups low-sodium chicken broth (300 g)",
+    "2 bay leaves, 1 tsp dried thyme",
+    "¼ tsp cumin, pinch of chilli flakes, ½ tsp paprika"
+   ],
+   "method": "1. Cut the fish in 2–3 cm pieces.\n2. Soften the onion, carrot, pepper and garlic in the oil.\n3. Add the tomatoes, sauce, broth and spices, bring to a boil and simmer covered 20 minutes.\n4. Add the fish and shrimp and simmer 3–5 minutes until just cooked. Remove the bay leaves and serve.",
+   "nutrition": {
+    "kcal": 167,
+    "protein_g": 19.5,
+    "carbs_g": 13.1,
+    "fat_g": 4.4,
+    "sat_fat_g": 0.8,
+    "fiber_g": 4.3,
+    "sugar_g": 7.5,
+    "sodium_mg": 590,
+    "potassium_mg": 766,
+    "cholesterol_mg": 77,
+    "calcium_mg": 97,
+    "iron_mg": 2.2,
+    "magnesium_mg": 60,
+    "vitamin_c_mg": 45,
+    "vitamin_d_ug": 3.2,
+    "vitamin_b12_ug": 0.7
+   },
+   "time": "40 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Spicy Fish 'n Shrimp Stew"
+   },
+   "portion": "1 bowl"
+  },
+  {
+   "no": 240,
+   "id": "mushroom-spinach-wraps",
+   "category": "breakfast",
+   "name": "Mushroom & Spinach Wraps",
+   "serves": 2,
+   "kcal": 294,
+   "macros": {
+    "p": 14.9,
+    "c": 30.6,
+    "f": 14.3
+   },
+   "health": "Per serving: 294 kcal · 14.9 g protein · 30.6 g carbs (4.8 g sugar, 8.4 g fibre) · 14.3 g fat (4.7 g saturated) · 414 mg sodium · 1203 mg potassium · 341 mg calcium · 5 mg iron · 145 mg magnesium · 39 mg vitamin C · 0.3 µg vitamin D · 0.2 µg vitamin B12. Recipe after Cheesy Mushroom & Spinach Wraps in DASH Diet 365. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 tbsp olive oil (13.5 g)",
+    "225 g mushrooms, sliced",
+    "1 tsp minced garlic (3 g)",
+    "2 whole-wheat tortillas (20 cm, 90 g)",
+    "225 g spinach, steamed",
+    "1 plum tomato, diced (62 g)",
+    "¼ cup grated part-skim mozzarella (28 g)"
+   ],
+   "method": "1. Heat the oven to 175°C.\n2. Brown the mushrooms and garlic in the oil on high heat, turning once.\n3. Layer the spinach on the tortillas, top with mushrooms, tomato and cheese and roll up.\n4. Bake seam-side down in a lightly oiled dish about 10 minutes until the cheese melts.",
+   "nutrition": {
+    "kcal": 294,
+    "protein_g": 14.9,
+    "carbs_g": 30.6,
+    "fat_g": 14.3,
+    "sat_fat_g": 4.7,
+    "fiber_g": 8.4,
+    "sugar_g": 4.8,
+    "sodium_mg": 414,
+    "potassium_mg": 1203,
+    "cholesterol_mg": 9,
+    "calcium_mg": 341,
+    "iron_mg": 5.0,
+    "magnesium_mg": 145,
+    "vitamin_c_mg": 39,
+    "vitamin_d_ug": 0.3,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "25 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Cheesy Mushroom & Spinach Wraps"
+   },
+   "portion": "1 wrap"
+  },
+  {
+   "no": 241,
+   "id": "banana-oat-muffins",
+   "category": "breakfast",
+   "name": "Banana Oat Muffins",
+   "serves": 12,
+   "kcal": 109,
+   "macros": {
+    "p": 3.7,
+    "c": 21.8,
+    "f": 1.3
+   },
+   "health": "Per serving: 109 kcal · 3.7 g protein · 21.8 g carbs (6.7 g sugar, 2.9 g fibre) · 1.3 g fat (0.2 g saturated) · 110 mg sodium · 192 mg potassium · 24 mg calcium · 0.8 mg iron · 37 mg magnesium · 3 mg vitamin C · 0 µg vitamin D · 0.1 µg vitamin B12. Recipe after Banana and Oats Muffins in DASH Diet 365. Changed: Brown sugar halved (¼ cup → 2 tbsp): the bananas sweeten them (HbA1c). Vanilla halved (2 tsp → 1 tsp). ⚠️ Contains vanilla extract (a little alcohol); leave it out if you prefer. Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup whole-wheat flour (120 g)",
+    "1 cup rolled oats (80 g)",
+    "1 tsp baking soda (4.6 g)",
+    "2 tbsp ground flaxseed (14 g)",
+    "3 large ripe bananas, mashed (340 g)",
+    "½ cup plain Greek yogurt, fat-free (115 g)",
+    "¼ cup unsweetened applesauce (60 g)",
+    "2 tbsp brown sugar (28 g)",
+    "1 tsp vanilla extract (4 g)"
+   ],
+   "method": "1. Heat the oven to 180°C and line a 12-cup muffin tray.\n2. Mix the flour, oats, baking soda and flax.\n3. Mix the bananas, yogurt, applesauce, sugar and vanilla.\n4. Fold together without over-mixing (lumpy is fine). Fill the cups and bake 25–30 minutes until browned and firm.",
+   "nutrition": {
+    "kcal": 109,
+    "protein_g": 3.7,
+    "carbs_g": 21.8,
+    "fat_g": 1.3,
+    "sat_fat_g": 0.2,
+    "fiber_g": 2.9,
+    "sugar_g": 6.7,
+    "sodium_mg": 110,
+    "potassium_mg": 192,
+    "cholesterol_mg": 0,
+    "calcium_mg": 24,
+    "iron_mg": 0.8,
+    "magnesium_mg": 37,
+    "vitamin_c_mg": 3,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "40 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Banana and Oats Muffins"
+   },
+   "portion": "1 muffin",
+   "alcohol": "Vanilla extract (1 tsp for 12 muffins) — contains a little alcohol; optional."
+  },
+  {
+   "no": 242,
+   "id": "veggie-quesadillas",
+   "category": "snacks",
+   "name": "Veggie Quesadillas",
+   "serves": 5,
+   "kcal": 154,
+   "macros": {
+    "p": 5.9,
+    "c": 21.8,
+    "f": 4.7
+   },
+   "health": "Per serving: 154 kcal · 5.9 g protein · 21.8 g carbs (4.9 g sugar, 2.6 g fibre) · 4.7 g fat (1.3 g saturated) · 454 mg sodium · 235 mg potassium · 114 mg calcium · 1.5 mg iron · 19 mg magnesium · 52 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Merry Garden Quesadillas in DASH Diet 365. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 small sweet peppers, in strips (200 g)",
+    "1 small red onion, in strips (70 g)",
+    "2 tsp olive oil (9 g)",
+    "½ tsp cumin, ½ tsp chili powder",
+    "2 tbsp fresh cilantro (2 g)",
+    "⅓ cup fat-free cream cheese (80 g)",
+    "5 small flour tortillas (15 cm, 160 g)",
+    "¼ cup salsa (65 g)"
+   ],
+   "method": "1. Heat the oven to 220°C.\n2. Soften the peppers and onion in 1 tsp of the oil 4–5 minutes, add the spices and cook 2 minutes more.\n3. Spread cream cheese on half of each tortilla, top with the vegetables and cilantro and fold.\n4. Brush with the rest of the oil and bake 5 minutes until crisp. Cut in wedges, serve with salsa.",
+   "nutrition": {
+    "kcal": 154,
+    "protein_g": 5.9,
+    "carbs_g": 21.8,
+    "fat_g": 4.7,
+    "sat_fat_g": 1.3,
+    "fiber_g": 2.6,
+    "sugar_g": 4.9,
+    "sodium_mg": 454,
+    "potassium_mg": 235,
+    "cholesterol_mg": 2,
+    "calcium_mg": 114,
+    "iron_mg": 1.5,
+    "magnesium_mg": 19,
+    "vitamin_c_mg": 52,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "20 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Merry Garden Quesadillas"
+   },
+   "portion": "1 quesadilla"
+  },
+  {
+   "no": 243,
+   "id": "fruit-skewers-yogurt-dip",
+   "category": "snacks",
+   "name": "Fruit Skewers with Yogurt Dip",
+   "serves": 8,
+   "kcal": 72,
+   "macros": {
+    "p": 4.1,
+    "c": 10.4,
+    "f": 2.0
+   },
+   "health": "Per serving: 72 kcal · 4.1 g protein · 10.4 g carbs (7.6 g sugar, 1.7 g fibre) · 2 g fat (1 g saturated) · 35 mg sodium · 161 mg potassium · 51 mg calcium · 0.3 mg iron · 13 mg magnesium · 39 mg vitamin C · 0 µg vitamin D · 0.2 µg vitamin B12. Recipe after Fruit Skewers With Cheesecake Yogurt Dip in DASH Diet 365. Changed: Angel food cake left out (sugar). Sugar cut from ¼ cup to 1 tbsp; cream cheese halved. ⚠️ Contains vanilla extract (a little alcohol); leave it out if you prefer. Nutrition: USDA SR28.",
+   "ingredients": [
+    "Dip: 1 cup plain Greek yogurt, fat-free (225 g)",
+    "57 g light cream cheese (neufchâtel)",
+    "1 tbsp sugar (12.5 g)",
+    "½ tsp vanilla extract (2 g)",
+    "Skewers: 500 g strawberries",
+    "1 cup blueberries (150 g)"
+   ],
+   "method": "1. Mix the yogurt, cream cheese, sugar and vanilla until smooth.\n2. Thread the strawberries on skewers and finish each end with blueberries.\n3. Chill and serve with the dip.",
+   "nutrition": {
+    "kcal": 72,
+    "protein_g": 4.1,
+    "carbs_g": 10.4,
+    "fat_g": 2.0,
+    "sat_fat_g": 1.0,
+    "fiber_g": 1.7,
+    "sugar_g": 7.6,
+    "sodium_mg": 35,
+    "potassium_mg": 161,
+    "cholesterol_mg": 7,
+    "calcium_mg": 51,
+    "iron_mg": 0.3,
+    "magnesium_mg": 13,
+    "vitamin_c_mg": 39,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "15 min",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Fruit Skewers With Cheesecake Yogurt Dip"
+   },
+   "portion": "2 skewers + dip",
+   "alcohol": "Vanilla extract (½ tsp for 8) — contains a little alcohol; optional."
+  },
+  {
+   "no": 244,
+   "id": "spinach-artichoke-dip",
+   "category": "snacks",
+   "name": "Spinach & Artichoke Dip",
+   "serves": 12,
+   "kcal": 97,
+   "macros": {
+    "p": 6.7,
+    "c": 4.2,
+    "f": 6.2
+   },
+   "health": "Per serving: 97 kcal · 6.7 g protein · 4.2 g carbs (1.1 g sugar, 1.2 g fibre) · 6.2 g fat (3.5 g saturated) · 262 mg sodium · 165 mg potassium · 189 mg calcium · 0.6 mg iron · 27 mg magnesium · 18 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. Recipe after Spinach & Artichoke Crock Pot Dip in DASH Diet 365. Changed: Cheese halved from the book (LDL); \"Italian blend\" → part-skim mozzarella. Garlic & herb dressing packet replaced with garlic and oregano (less salt). Nutrition: USDA SR28.",
+   "ingredients": [
+    "1 cup grated Parmesan (100 g)",
+    "1 cup grated part-skim mozzarella (110 g)",
+    "115 g light cream cheese (neufchâtel)",
+    "280 g frozen spinach, thawed and squeezed dry",
+    "½ cup artichoke hearts, chopped (85 g)",
+    "1 red pepper, diced (150 g)",
+    "2 garlic cloves + 1 tsp dried oregano"
+   ],
+   "method": "1. Mix everything in a slow cooker or an oven dish.\n2. Warm on low about 1 hour (or bake at 180°C 20–25 minutes) until bubbling.\n3. Serve with vegetable sticks or pita chips.",
+   "nutrition": {
+    "kcal": 97,
+    "protein_g": 6.7,
+    "carbs_g": 4.2,
+    "fat_g": 6.2,
+    "sat_fat_g": 3.5,
+    "fiber_g": 1.2,
+    "sugar_g": 1.1,
+    "sodium_mg": 262,
+    "potassium_mg": 165,
+    "cholesterol_mg": 20,
+    "calcium_mg": 189,
+    "iron_mg": 0.6,
+    "magnesium_mg": 27,
+    "vitamin_c_mg": 18,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.2
+   },
+   "time": "15 min + 1 h warm",
+   "source": {
+    "book": "DASH Diet 365",
+    "page": "Spinach & Artichoke Crock Pot Dip"
+   },
+   "portion": "¼ cup"
+  },
+  {
+   "no": 245,
+   "id": "egg-muffins",
+   "category": "breakfast",
+   "name": "Egg Muffins (Make-Ahead)",
+   "serves": 4,
+   "kcal": 168,
+   "macros": {
+    "p": 13.5,
+    "c": 6.5,
+    "f": 9.6
+   },
+   "health": "Per serving: 168 kcal · 13.5 g protein · 6.5 g carbs (3 g sugar, 1.5 g fibre) · 9.6 g fat (3.2 g saturated) · 296 mg sodium · 303 mg potassium · 76 mg calcium · 2.2 mg iron · 26 mg magnesium · 35 mg vitamin C · 2 µg vitamin D · 0.9 µg vitamin B12. Recipe after Egg Muffins in Superfoods Today Cookbook. Nutrition: USDA SR28.",
+   "ingredients": [
+    "8 eggs (400 g)",
+    "1 cup diced green pepper (150 g)",
+    "1 cup diced onion (160 g)",
+    "1 cup spinach (30 g)",
+    "¼ tsp salt (1.5 g), pepper",
+    "2 tbsp water"
+   ],
+   "method": "1. Heat the oven to 175°C and oil 8 muffin cups.\n2. Beat the eggs with the water, salt and pepper.\n3. Divide the pepper, onion and spinach between the cups and pour the egg over.\n4. Bake about 20 minutes until set. Keep 4 days in the fridge; warm 30 seconds.",
+   "nutrition": {
+    "kcal": 168,
+    "protein_g": 13.5,
+    "carbs_g": 6.5,
+    "fat_g": 9.6,
+    "sat_fat_g": 3.2,
+    "fiber_g": 1.5,
+    "sugar_g": 3.0,
+    "sodium_mg": 296,
+    "potassium_mg": 303,
+    "cholesterol_mg": 372,
+    "calcium_mg": 76,
+    "iron_mg": 2.2,
+    "magnesium_mg": 26,
+    "vitamin_c_mg": 35,
+    "vitamin_d_ug": 2.0,
+    "vitamin_b12_ug": 0.9
+   },
+   "time": "30 min",
+   "source": {
+    "book": "Superfoods Today Cookbook",
+    "page": "Egg Muffins"
+   },
+   "portion": "2 muffins"
+  },
+  {
+   "no": 246,
+   "id": "cottage-cheese-sesame-balls",
+   "category": "snacks",
+   "name": "Cottage Cheese Sesame Balls",
+   "serves": 8,
+   "kcal": 258,
+   "macros": {
+    "p": 13.3,
+    "c": 18.8,
+    "f": 15.7
+   },
+   "health": "Per serving: 258 kcal · 13.3 g protein · 18.8 g carbs (3.2 g sugar, 4.8 g fibre) · 15.7 g fat (2.2 g saturated) · 177 mg sodium · 298 mg potassium · 207 mg calcium · 2.7 mg iron · 106 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. Recipe after Cottage Cheese Sesame Balls in Superfoods Today Cookbook. Changed: Low-fat (2%) cottage cheese. The book's \"sesame seed mix\" counted as plain toasted sesame. Nutrition: USDA SR28.",
+   "ingredients": [
+    "450 g cottage cheese, blended smooth",
+    "1 cup almonds, finely chopped (140 g)",
+    "1½ cups rolled oats (120 g)",
+    "½ cup sesame seeds, toasted (70 g)"
+   ],
+   "method": "1. Blend the cottage cheese until smooth.\n2. Mix with the almonds and oats; chill 15 minutes if soft.\n3. Roll into small balls and roll them in the sesame seeds. Keep in the fridge.",
+   "nutrition": {
+    "kcal": 258,
+    "protein_g": 13.3,
+    "carbs_g": 18.8,
+    "fat_g": 15.7,
+    "sat_fat_g": 2.2,
+    "fiber_g": 4.8,
+    "sugar_g": 3.2,
+    "sodium_mg": 177,
+    "potassium_mg": 298,
+    "cholesterol_mg": 7,
+    "calcium_mg": 207,
+    "iron_mg": 2.7,
+    "magnesium_mg": 106,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.3
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Superfoods Today Cookbook",
+    "page": "Cottage Cheese Sesame Balls"
+   },
+   "portion": "3 balls"
+  },
+  {
+   "no": 247,
+   "id": "grilled-fish-walnut-sauce",
+   "category": "dinner",
+   "name": "Grilled Fish with Walnut Sauce",
+   "serves": 4,
+   "kcal": 416,
+   "macros": {
+    "p": 35.2,
+    "c": 8.0,
+    "f": 28.1
+   },
+   "health": "Per serving: 416 kcal · 35.2 g protein · 8 g carbs (1.8 g sugar, 2.3 g fibre) · 28.1 g fat (3.6 g saturated) · 703 mg sodium · 631 mg potassium · 63 mg calcium · 1.8 mg iron · 112 mg magnesium · 29 mg vitamin C · 9.5 µg vitamin D · 0.5 µg vitamin B12. Recipe after Grilled Fish Fillet with Walnut Sauce in The Taste of Beirut (Joumana Accad). Changed: Olive oil cut from ½ cup to 3 tbsp. Walnut sauce made as half the book batch (enough for 4). Nutrition: USDA SR28.",
+   "ingredients": [
+    "680 g white fish fillets",
+    "3 tbsp olive oil (40.5 g)",
+    "½ cup lemon juice (120 g)",
+    "½ tsp salt (3 g)",
+    "1 tsp cinnamon (2.6 g) + 2 cinnamon sticks",
+    "½ tsp white pepper (1.2 g)",
+    "½ cup chopped parsley (30 g)",
+    "Walnut sauce: ¾ cup walnuts, ground (90 g)",
+    "½ tbsp garlic paste (7 g)",
+    "¼ cup lemon juice (60 g)",
+    "2–4 tbsp water, ½ tsp salt (3 g), pinch of chilli"
+   ],
+   "method": "1. Heat the oven/grill to medium-low. Whisk the oil, lemon, salt, cinnamon and pepper.\n2. Lay the fish on a foil-lined tray, pour the mixture over, sprinkle with parsley and tuck the cinnamon sticks between.\n3. Cover with foil and bake gently 12 minutes until the fish flakes.\n4. Walnut sauce: blend the walnuts, garlic, lemon, salt, chilli and enough water to a smooth sauce. Serve with the fish.",
+   "nutrition": {
+    "kcal": 416,
+    "protein_g": 35.2,
+    "carbs_g": 8.0,
+    "fat_g": 28.1,
+    "sat_fat_g": 3.6,
+    "fiber_g": 2.3,
+    "sugar_g": 1.8,
+    "sodium_mg": 703,
+    "potassium_mg": 631,
+    "cholesterol_mg": 70,
+    "calcium_mg": 63,
+    "iron_mg": 1.8,
+    "magnesium_mg": 112,
+    "vitamin_c_mg": 29,
+    "vitamin_d_ug": 9.5,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "30 min",
+   "source": {
+    "book": "The Taste of Beirut (Joumana Accad)",
+    "page": "Grilled Fish Fillet with Walnut Sauce"
+   },
+   "portion": "170 g fish + sauce"
+  },
+  {
+   "no": 248,
+   "id": "pistachio-crusted-trout",
+   "category": "dinner",
+   "name": "Pistachio-Crusted Trout",
+   "serves": 4,
+   "kcal": 248,
+   "macros": {
+    "p": 25.1,
+    "c": 4.8,
+    "f": 14.1
+   },
+   "health": "Per serving: 248 kcal · 25.1 g protein · 4.8 g carbs (1 g sugar, 1.4 g fibre) · 14.1 g fat (2.5 g saturated) · 154 mg sodium · 545 mg potassium · 47 mg calcium · 1 mg iron · 43 mg magnesium · 7 mg vitamin C · 18 µg vitamin D · 4.9 µg vitamin B12. Recipe after Pistachio-Crusted Trout in American Heart Association Healthy Family Meals. Nutrition: USDA SR28.",
+   "ingredients": [
+    "⅓ cup unsalted pistachios (40 g)",
+    "1 tbsp chopped parsley (4 g)",
+    "⅛ tsp salt (0.8 g), pinch of pepper",
+    "1½ tbsp dry breadcrumbs (10 g)",
+    "2–3 tsp grated lemon zest (5 g)",
+    "450 g trout fillets",
+    "2 tsp olive oil (9 g)",
+    "1 lemon, quartered"
+   ],
+   "method": "1. Heat the grill (broiler); line a tray with foil and oil it lightly.\n2. Grind the pistachios, parsley, salt and pepper fine in a processor; stir in the crumbs and lemon zest.\n3. Lay the trout skin-side down, brush with the oil and press the pistachio mix on top.\n4. Grill about 7 cm from the heat 5–7 minutes until the fish flakes. Serve with lemon.",
+   "nutrition": {
+    "kcal": 248,
+    "protein_g": 25.1,
+    "carbs_g": 4.8,
+    "fat_g": 14.1,
+    "sat_fat_g": 2.5,
+    "fiber_g": 1.4,
+    "sugar_g": 1.0,
+    "sodium_mg": 154,
+    "potassium_mg": 545,
+    "cholesterol_mg": 67,
+    "calcium_mg": 47,
+    "iron_mg": 1.0,
+    "magnesium_mg": 43,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 18.0,
+    "vitamin_b12_ug": 4.9
+   },
+   "time": "20 min",
+   "source": {
+    "book": "American Heart Association Healthy Family Meals",
+    "page": "Pistachio-Crusted Trout"
+   },
+   "portion": "110 g fish"
+  },
+  {
+   "no": 249,
+   "id": "grilled-calamari",
+   "category": "dinner",
+   "name": "Grilled Calamari with Lemon & Herbs",
+   "serves": 4,
+   "kcal": 203,
+   "macros": {
+    "p": 23.5,
+    "c": 5.9,
+    "f": 8.9
+   },
+   "health": "Per serving: 203 kcal · 23.5 g protein · 5.9 g carbs (0.2 g sugar, 0.2 g fibre) · 8.9 g fat (1.5 g saturated) · 116 mg sodium · 392 mg potassium · 57 mg calcium · 1.2 mg iron · 52 mg magnesium · 12 mg vitamin C · 0 µg vitamin D · 1.9 µg vitamin B12. Recipe after Grilled Calamari with Lemon and Herbs in Renal Diet Cookbook. Changed: Calamari raised from 225 g to 600 g to make it a main dish (the book serves it as a starter). Uric acid: calamari in moderation. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 tbsp olive oil (27 g)",
+    "2 tbsp lemon juice (30 g)",
+    "1 tbsp chopped parsley (4 g)",
+    "1 tbsp fresh oregano (or 1 tsp dried)",
+    "2 tsp minced garlic (6 g)",
+    "pinch of salt (0.5 g) and pepper",
+    "600 g cleaned calamari",
+    "lemon wedges"
+   ],
+   "method": "1. Mix the oil, lemon, parsley, oregano, garlic, salt and pepper in a bowl.\n2. Add the calamari, stir to coat, cover and refrigerate 1 hour.\n3. Grill on a very hot grill or pan, turning once, until firm and opaque, about 3 minutes in all (longer makes it tough).\n4. Serve with lemon wedges.",
+   "nutrition": {
+    "kcal": 203,
+    "protein_g": 23.5,
+    "carbs_g": 5.9,
+    "fat_g": 8.9,
+    "sat_fat_g": 1.5,
+    "fiber_g": 0.2,
+    "sugar_g": 0.2,
+    "sodium_mg": 116,
+    "potassium_mg": 392,
+    "cholesterol_mg": 350,
+    "calcium_mg": 57,
+    "iron_mg": 1.2,
+    "magnesium_mg": 52,
+    "vitamin_c_mg": 12,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 1.9
+   },
+   "time": "15 min + 1 h marinating",
+   "source": {
+    "book": "Renal Diet Cookbook",
+    "page": "Grilled Calamari with Lemon and Herbs"
+   },
+   "portion": "150 g calamari"
+  },
+  {
+   "no": 250,
+   "id": "salmon-teriyaki",
+   "category": "dinner",
+   "name": "Salmon Teriyaki",
+   "serves": 2,
+   "kcal": 368,
+   "macros": {
+    "p": 39.6,
+    "c": 3.1,
+    "f": 21.1
+   },
+   "health": "Per serving: 368 kcal · 39.6 g protein · 3.1 g carbs (0.3 g sugar, 0.5 g fibre) · 21.1 g fat (3.1 g saturated) · 661 mg sodium · 1031 mg potassium · 43 mg calcium · 2 mg iron · 69 mg magnesium · 3 mg vitamin C · 0 µg vitamin D · 6 µg vitamin B12. Recipe after Salmon Teriyaki in PCOS Diet for Beginners (Adele Tyler). Changed: Monk-fruit sweetener left out (hard to find); low-sodium soy sauce. Nutrition: USDA SR28.",
+   "ingredients": [
+    "2 salmon fillets (380 g)",
+    "2 tbsp low-sodium soy sauce (32 g)",
+    "2 large garlic cloves (8 g)",
+    "1 tsp sesame oil (4.5 g)",
+    "½ tsp black pepper",
+    "a little lemon zest",
+    "1 tbsp oil for the pan (13.5 g)",
+    "lemon juice and green onions to serve (15 g)"
+   ],
+   "method": "1. Mix the soy sauce, crushed garlic, sesame oil, pepper and zest in a bag, add the salmon flat and marinate 30 minutes, turning once.\n2. Pat off the extra marinade. Cook skin-side down in the oil on low-medium heat, covered, about 12–15 minutes, turning after 6–7 minutes.\n3. Turn the heat up for the last 2 minutes to crisp the skin.\n4. Finish with lemon juice and green onions.",
+   "nutrition": {
+    "kcal": 368,
+    "protein_g": 39.6,
+    "carbs_g": 3.1,
+    "fat_g": 21.1,
+    "sat_fat_g": 3.1,
+    "fiber_g": 0.5,
+    "sugar_g": 0.3,
+    "sodium_mg": 661,
+    "potassium_mg": 1031,
+    "cholesterol_mg": 104,
+    "calcium_mg": 43,
+    "iron_mg": 2.0,
+    "magnesium_mg": 69,
+    "vitamin_c_mg": 3,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 6.0
+   },
+   "time": "15 min + 30 min marinating",
+   "source": {
+    "book": "PCOS Diet for Beginners (Adele Tyler)",
+    "page": "Salmon Teriyaki"
+   },
+   "portion": "1 fillet"
   }
  ]
 }
