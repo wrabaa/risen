@@ -2,17 +2,17 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**223 recipes · 206 with a picture · target about 28 per category (~200).**
+**223 recipes · 222 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 25 | 20 | 28 |
+| Breakfast | 25 | 25 | 28 |
 | Lunch | 41 | 41 | 28 |
-| Dinner | 56 | 54 | 28 |
-| Salads & Soups | 37 | 35 | 28 |
-| Snacks | 25 | 22 | 28 |
+| Dinner | 56 | 56 | 28 |
+| Salads & Soups | 37 | 36 | 28 |
+| Snacks | 25 | 25 | 28 |
 | Desserts | 7 | 7 | 28 |
-| Drinks | 32 | 27 | 28 |
+| Drinks | 32 | 32 | 28 |
 
 ## Books used
 
@@ -54,11 +54,11 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 204 | Cinnamon French Toast with Strawberries | 232 | 10.7 / 36.7 / 5.3 | 12 | ✅ |
 | 205 | Grab-and-Go Breakfast Egg Pitas | 156 | 10.4 / 20.5 / 4.2 | 12 | ✅ |
 | 206 | Yogurt Breakfast Parfait | 204 | 14.5 / 31.3 / 3.5 | 12 | ✅ |
-| 215 | Manaqish Jibneh (Cheese) | 418 | 20.2 / 53.5 / 14.5 | 13 | ❌ |
-| 216 | Manaqish Kishk | 414 | 12.8 / 62.6 / 13.7 | 13 | ❌ |
-| 217 | Halloumi & Tomato Plate | 351 | 17.9 / 28.2 / 20.1 | 13 | ❌ |
-| 218 | Greek Yogurt Protein Bowl | 396 | 34.4 / 35.7 / 14.9 | 13 | ❌ |
-| 219 | Boiled Egg Plate | 347 | 17.9 / 29.4 / 18.7 | 13 | ❌ |
+| 215 | Manaqish Jibneh (Cheese) | 418 | 20.2 / 53.5 / 14.5 | 13 | ✅ |
+| 216 | Manaqish Kishk | 414 | 12.8 / 62.6 / 13.7 | 13 | ✅ |
+| 217 | Halloumi & Tomato Plate | 351 | 17.9 / 28.2 / 20.1 | 13 | ✅ |
+| 218 | Greek Yogurt Protein Bowl | 396 | 34.4 / 35.7 / 14.9 | 13 | ✅ |
+| 219 | Boiled Egg Plate | 347 | 17.9 / 29.4 / 18.7 | 13 | ✅ |
 
 ## Lunch (41)
 
@@ -164,8 +164,8 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 199 | Peppered Pot Roast with Vegetables | 225 | 25.6 / 14.1 / 7.8 | 12 | ✅ |
 | 200 | Meat Loaf Patties with Hidden Vegetables | 247 | 28.9 / 11.4 / 8.8 | 12 | ✅ |
 | 201 | Shepherd's Pie | 372 | 28.0 / 37.0 / 12.5 | 12 | ✅ |
-| 228 | Garlic Lemon Shrimp | 177 | 20.9 / 3.9 / 8.4 | 13 | ❌ |
-| 229 | Samke Harra (Spicy Baked Fish) | 355 | 35.5 / 11.2 / 19.0 | 13 | ❌ |
+| 228 | Garlic Lemon Shrimp | 177 | 20.9 / 3.9 / 8.4 | 13 | ✅ |
+| 229 | Samke Harra (Spicy Baked Fish) | 355 | 35.5 / 11.2 / 19.0 | 13 | ✅ |
 
 ## Salads & Soups (37)
 
@@ -206,7 +206,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 209 | Minestrone | 225 | 11.6 / 42.6 / 2.9 | 12 | ✅ |
 | 210 | White Bean & Spinach Soup | 244 | 14.5 / 41.9 / 3.1 | 12 | ✅ |
 | 211 | Broccoli Cheese Soup | 125 | 8.8 / 13.5 / 4.4 | 12 | ✅ |
-| 230 | Tuna Salad | 213 | 27.1 / 9.4 / 8.4 | 13 | ❌ |
+| 230 | Tuna Salad | 213 | 27.1 / 9.4 / 8.4 | 13 | ✅ |
 | 231 | Quinoa, Chickpea & Feta Salad | 434 | 15.8 / 49.9 / 19.8 | 13 | ❌ |
 
 ## Snacks (25)
@@ -235,9 +235,9 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 212 | Lighter Mashed Potatoes | 125 | 3.0 / 20.7 / 3.6 | 12 | ✅ |
 | 213 | Baked Pita Chips | 56 | 1.8 / 9.5 / 1.6 | 12 | ✅ |
 | 214 | Sweet & Crunchy Trail Mix | 103 | 3.0 / 12.9 / 5.2 | 12 | ✅ |
-| 220 | Crispy Roasted Chickpeas | 230 | 10.8 / 33.4 / 6.7 | 13 | ❌ |
-| 221 | Peanut Butter Oat Protein Balls | 232 | 10.9 / 19.4 / 13.7 | 13 | ❌ |
-| 222 | Za'atar Popcorn | 106 | 2.2 / 12.5 / 5.8 | 13 | ❌ |
+| 220 | Crispy Roasted Chickpeas | 230 | 10.8 / 33.4 / 6.7 | 13 | ✅ |
+| 221 | Peanut Butter Oat Protein Balls | 232 | 10.9 / 19.4 / 13.7 | 13 | ✅ |
+| 222 | Za'atar Popcorn | 106 | 2.2 / 12.5 / 5.8 | 13 | ✅ |
 
 ## Desserts (7)
 
@@ -282,8 +282,8 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 154 | Chocolate Protein Shake (No Sugar) | 223 | 33.9 / 18.4 / 3.6 | 10 | ✅ |
 | 155 | Mixed Berry Recovery Shake | 143 | 18.1 / 17.2 / 0.7 | 10 | ✅ |
 | 156 | Chocolate Chia Smoothie | 207 | 8.6 / 32.4 / 7.4 | 10 | ✅ |
-| 223 | Morning Drink (Ginger, Turmeric & Lemon) | 23 | 0.5 / 5.3 / 0.2 | 13 | ❌ |
-| 224 | Ayran (Salted Yogurt Drink) | 79 | 6.6 / 8.9 / 2.0 | 13 | ❌ |
-| 225 | Fresh Mint Green Tea | 8 | 0.8 / 1.4 / 0.1 | 13 | ❌ |
-| 226 | Iced Protein Coffee | 162 | 21.8 / 15.2 / 1.6 | 13 | ❌ |
-| 227 | Golden Milk | 114 | 8.5 / 14.7 / 2.5 | 13 | ❌ |
+| 223 | Morning Drink (Ginger, Turmeric & Lemon) | 23 | 0.5 / 5.3 / 0.2 | 13 | ✅ |
+| 224 | Ayran (Salted Yogurt Drink) | 79 | 6.6 / 8.9 / 2.0 | 13 | ✅ |
+| 225 | Fresh Mint Green Tea | 8 | 0.8 / 1.4 / 0.1 | 13 | ✅ |
+| 226 | Iced Protein Coffee | 162 | 21.8 / 15.2 / 1.6 | 13 | ✅ |
+| 227 | Golden Milk | 114 | 8.5 / 14.7 / 2.5 | 13 | ✅ |
