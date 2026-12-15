@@ -2,15 +2,15 @@
 
 Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**242 recipes · 223 with a picture · target about 28 per category (~200).**
+**242 recipes · 242 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Breakfast | 31 | 25 | 28 |
+| Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
-| Dinner | 64 | 56 | 28 |
+| Dinner | 64 | 64 | 28 |
 | Salads & Soups | 37 | 37 | 28 |
-| Snacks | 30 | 25 | 28 |
+| Snacks | 30 | 30 | 28 |
 | Desserts | 7 | 7 | 28 |
 | Drinks | 32 | 32 | 28 |
 
@@ -64,12 +64,12 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 217 | Halloumi & Tomato Plate | 351 | 17.9 / 28.2 / 20.1 | 13 | ✅ |
 | 218 | Greek Yogurt Protein Bowl | 396 | 34.4 / 35.7 / 14.9 | 13 | ✅ |
 | 219 | Boiled Egg Plate | 347 | 17.9 / 29.4 / 18.7 | 13 | ✅ |
-| 233 | Protein Waffles with Strawberries | 212 | 25.2 / 24.1 / 1.8 | 14 | ❌ |
-| 234 | Cheesy Scrambled Eggs on Spinach | 181 | 20.0 / 6.7 / 8.3 | 14 | ❌ |
-| 235 | Oat & Flax Bread | 185 | 6.3 / 25.3 / 6.8 | 14 | ❌ |
-| 240 | Mushroom & Spinach Wraps | 294 | 14.9 / 30.6 / 14.3 | 15 | ❌ |
-| 241 | Banana Oat Muffins | 109 | 3.7 / 21.8 / 1.3 | 15 | ❌ |
-| 245 | Egg Muffins (Make-Ahead) | 168 | 13.5 / 6.5 / 9.6 | 16 | ❌ |
+| 233 | Protein Waffles with Strawberries | 212 | 25.2 / 24.1 / 1.8 | 14 | ✅ |
+| 234 | Cheesy Scrambled Eggs on Spinach | 181 | 20.0 / 6.7 / 8.3 | 14 | ✅ |
+| 235 | Oat & Flax Bread | 185 | 6.3 / 25.3 / 6.8 | 14 | ✅ |
+| 240 | Mushroom & Spinach Wraps | 294 | 14.9 / 30.6 / 14.3 | 15 | ✅ |
+| 241 | Banana Oat Muffins | 109 | 3.7 / 21.8 / 1.3 | 15 | ✅ |
+| 245 | Egg Muffins (Make-Ahead) | 168 | 13.5 / 6.5 / 9.6 | 16 | ✅ |
 
 ## Lunch (41)
 
@@ -177,14 +177,14 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 201 | Shepherd's Pie | 372 | 28.0 / 37.0 / 12.5 | 12 | ✅ |
 | 228 | Garlic Lemon Shrimp | 177 | 20.9 / 3.9 / 8.4 | 13 | ✅ |
 | 229 | Samke Harra (Spicy Baked Fish) | 355 | 35.5 / 11.2 / 19.0 | 13 | ✅ |
-| 236 | Poached Salmon with Cucumber Yogurt Sauce | 192 | 25.8 / 4.4 / 7.4 | 14 | ❌ |
-| 237 | Fish Tacos with Red Cabbage Slaw | 378 | 49.7 / 35.0 / 4.6 | 15 | ❌ |
-| 238 | Parmesan-Crusted Fish with Ginger Carrots | 267 | 34.3 / 15.6 / 7.0 | 15 | ❌ |
-| 239 | Spicy Fish & Shrimp Stew | 167 | 19.5 / 13.1 / 4.4 | 15 | ❌ |
-| 247 | Grilled Fish with Walnut Sauce | 416 | 35.2 / 8.0 / 28.1 | 4 | ❌ |
-| 248 | Pistachio-Crusted Trout | 248 | 25.1 / 4.8 / 14.1 | 12 | ❌ |
-| 249 | Grilled Calamari with Lemon & Herbs | 203 | 23.5 / 5.9 / 8.9 | 17 | ❌ |
-| 250 | Salmon Teriyaki | 368 | 39.6 / 3.1 / 21.1 | 18 | ❌ |
+| 236 | Poached Salmon with Cucumber Yogurt Sauce | 192 | 25.8 / 4.4 / 7.4 | 14 | ✅ |
+| 237 | Fish Tacos with Red Cabbage Slaw | 378 | 49.7 / 35.0 / 4.6 | 15 | ✅ |
+| 238 | Parmesan-Crusted Fish with Ginger Carrots | 267 | 34.3 / 15.6 / 7.0 | 15 | ✅ |
+| 239 | Spicy Fish & Shrimp Stew | 167 | 19.5 / 13.1 / 4.4 | 15 | ✅ |
+| 247 | Grilled Fish with Walnut Sauce | 416 | 35.2 / 8.0 / 28.1 | 4 | ✅ |
+| 248 | Pistachio-Crusted Trout | 248 | 25.1 / 4.8 / 14.1 | 12 | ✅ |
+| 249 | Grilled Calamari with Lemon & Herbs | 203 | 23.5 / 5.9 / 8.9 | 17 | ✅ |
+| 250 | Salmon Teriyaki | 368 | 39.6 / 3.1 / 21.1 | 18 | ✅ |
 
 ## Salads & Soups (37)
 
@@ -257,11 +257,11 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 220 | Crispy Roasted Chickpeas | 230 | 10.8 / 33.4 / 6.7 | 13 | ✅ |
 | 221 | Peanut Butter Oat Protein Balls | 232 | 10.9 / 19.4 / 13.7 | 13 | ✅ |
 | 222 | Za'atar Popcorn | 106 | 2.2 / 12.5 / 5.8 | 13 | ✅ |
-| 232 | Chocolate Protein Bars | 185 | 8.6 / 30.6 / 3.9 | 14 | ❌ |
-| 242 | Veggie Quesadillas | 154 | 5.9 / 21.8 / 4.7 | 15 | ❌ |
-| 243 | Fruit Skewers with Yogurt Dip | 72 | 4.1 / 10.4 / 2.0 | 15 | ❌ |
-| 244 | Spinach & Artichoke Dip | 97 | 6.7 / 4.2 / 6.2 | 15 | ❌ |
-| 246 | Cottage Cheese Sesame Balls | 258 | 13.3 / 18.8 / 15.7 | 16 | ❌ |
+| 232 | Chocolate Protein Bars | 185 | 8.6 / 30.6 / 3.9 | 14 | ✅ |
+| 242 | Veggie Quesadillas | 154 | 5.9 / 21.8 / 4.7 | 15 | ✅ |
+| 243 | Fruit Skewers with Yogurt Dip | 72 | 4.1 / 10.4 / 2.0 | 15 | ✅ |
+| 244 | Spinach & Artichoke Dip | 97 | 6.7 / 4.2 / 6.2 | 15 | ✅ |
+| 246 | Cottage Cheese Sesame Balls | 258 | 13.3 / 18.8 / 15.7 | 16 | ✅ |
 
 ## Desserts (7)
 
