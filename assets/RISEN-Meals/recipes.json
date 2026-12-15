@@ -10429,7 +10429,7 @@
     "c": 53.5,
     "f": 14.5
    },
-   "health": "Per serving: 418 kcal · 20.2 g protein · 53.5 g carbs (3.4 g sugar, 4.9 g fibre) · 14.5 g fat (6.3 g saturated) · 630 mg sodium · 435 mg potassium · 378 mg calcium · 3.2 mg iron · 69 mg magnesium · 9 mg vitamin C · 0.2 µg vitamin D · 0.8 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Half the flour is whole-wheat (more fibre). Part-skim mozzarella instead of full-fat cheese (LDL). Akkawi and halloumi are not in the USDA tables: counted as low-moisture mozzarella (very close in protein and fat). Real akkawi/halloumi is saltier: soak the slices 30–60 minutes in water first. Nutrition: USDA SR28.",
+   "health": "Per serving: 418 kcal · 20.2 g protein · 53.5 g carbs (3.4 g sugar, 4.9 g fibre) · 14.5 g fat (6.3 g saturated) · 630 mg sodium · 435 mg potassium · 378 mg calcium · 3.2 mg iron · 69 mg magnesium · 9 mg vitamin C · 0.2 µg vitamin D · 0.8 µg vitamin B12. RISEN home recipe. Changed: Half the flour is whole-wheat (more fibre). Part-skim mozzarella instead of full-fat cheese (LDL). Akkawi and halloumi are not in the USDA tables: counted as low-moisture mozzarella (very close in protein and fat). Real akkawi/halloumi is saltier: soak the slices 30–60 minutes in water first. Nutrition: USDA SR28.",
    "ingredients": [
     "Dough: 150 g plain flour",
     "100 g whole-wheat flour",
@@ -10464,8 +10464,8 @@
    },
    "time": "20 min + 1 h rising",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "1 manousheh"
   },
@@ -10481,7 +10481,7 @@
     "c": 62.6,
     "f": 13.7
    },
-   "health": "Per serving: 414 kcal · 12.8 g protein · 62.6 g carbs (6.8 g sugar, 6.5 g fibre) · 13.7 g fat (2 g saturated) · 534 mg sodium · 523 mg potassium · 172 mg calcium · 4.1 mg iron · 92 mg magnesium · 8 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Half the flour is whole-wheat. Kishk is not in the USDA tables: counted as half bulgur, half dried skim yogurt, plus its salt. Kishk is salty: no extra salt in the topping. Nutrition: USDA SR28.",
+   "health": "Per serving: 414 kcal · 12.8 g protein · 62.6 g carbs (6.8 g sugar, 6.5 g fibre) · 13.7 g fat (2 g saturated) · 534 mg sodium · 523 mg potassium · 172 mg calcium · 4.1 mg iron · 92 mg magnesium · 8 mg vitamin C · 0 µg vitamin D · 0.3 µg vitamin B12. RISEN home recipe. Changed: Half the flour is whole-wheat. Kishk is not in the USDA tables: counted as half bulgur, half dried skim yogurt, plus its salt. Kishk is salty: no extra salt in the topping. Nutrition: USDA SR28.",
    "ingredients": [
     "Dough: 150 g plain flour",
     "100 g whole-wheat flour",
@@ -10520,8 +10520,8 @@
    },
    "time": "20 min + 1 h rising",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "1 manousheh"
   },
@@ -10537,7 +10537,7 @@
     "c": 28.2,
     "f": 20.1
    },
-   "health": "Per serving: 351 kcal · 17.9 g protein · 28.2 g carbs (5.9 g sugar, 4.6 g fibre) · 20.1 g fat (10 g saturated) · 750 mg sodium · 507 mg potassium · 396 mg calcium · 2.6 mg iron · 60 mg magnesium · 19 mg vitamin C · 0.3 µg vitamin D · 0.4 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Halloumi grilled in a dry pan (no oil or butter). Akkawi and halloumi are not in the USDA tables: counted as low-moisture mozzarella (very close in protein and fat). Real akkawi/halloumi is saltier: soak the slices 30–60 minutes in water first. Still salty and rich in saturated fat: a weekend plate, not every day (LDL). Nutrition: USDA SR28.",
+   "health": "Per serving: 351 kcal · 17.9 g protein · 28.2 g carbs (5.9 g sugar, 4.6 g fibre) · 20.1 g fat (10 g saturated) · 750 mg sodium · 507 mg potassium · 396 mg calcium · 2.6 mg iron · 60 mg magnesium · 19 mg vitamin C · 0.3 µg vitamin D · 0.4 µg vitamin B12. RISEN home recipe. Changed: Halloumi grilled in a dry pan (no oil or butter). Akkawi and halloumi are not in the USDA tables: counted as low-moisture mozzarella (very close in protein and fat). Real akkawi/halloumi is saltier: soak the slices 30–60 minutes in water first. Still salty and rich in saturated fat: a weekend plate, not every day (LDL). Nutrition: USDA SR28.",
    "ingredients": [
     "120 g halloumi, in 6 slices",
     "2 tomatoes, sliced (240 g)",
@@ -10568,8 +10568,8 @@
    },
    "time": "10 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "3 slices + vegetables + ½ pita"
   },
@@ -10585,7 +10585,7 @@
     "c": 35.7,
     "f": 14.9
    },
-   "health": "Per serving: 396 kcal · 34.4 g protein · 35.7 g carbs (18.2 g sugar, 8.7 g fibre) · 14.9 g fat (1.7 g saturated) · 132 mg sodium · 702 mg potassium · 437 mg calcium · 2.3 mg iron · 135 mg magnesium · 57 mg vitamin C · 0 µg vitamin D · 2 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: No honey or granola (sugar). Nutrition: USDA SR28.",
+   "health": "Per serving: 396 kcal · 34.4 g protein · 35.7 g carbs (18.2 g sugar, 8.7 g fibre) · 14.9 g fat (1.7 g saturated) · 132 mg sodium · 702 mg potassium · 437 mg calcium · 2.3 mg iron · 135 mg magnesium · 57 mg vitamin C · 0 µg vitamin D · 2 µg vitamin B12. RISEN home recipe. Changed: No honey or granola (sugar). Nutrition: USDA SR28.",
    "ingredients": [
     "200 g plain Greek yogurt, fat-free",
     "½ scoop whey protein (15 g)",
@@ -10616,8 +10616,8 @@
    },
    "time": "5 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10632,7 +10632,7 @@
     "c": 29.4,
     "f": 18.7
    },
-   "health": "Per serving: 347 kcal · 17.9 g protein · 29.4 g carbs (6.9 g sugar, 5 g fibre) · 18.7 g fat (4.4 g saturated) · 448 mg sodium · 626 mg potassium · 129 mg calcium · 4.8 mg iron · 65 mg magnesium · 20 mg vitamin C · 2.2 µg vitamin D · 1.1 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Za'atar counted as dried thyme + sesame (sumac adds almost nothing). Nutrition: USDA SR28.",
+   "health": "Per serving: 347 kcal · 17.9 g protein · 29.4 g carbs (6.9 g sugar, 5 g fibre) · 18.7 g fat (4.4 g saturated) · 448 mg sodium · 626 mg potassium · 129 mg calcium · 4.8 mg iron · 65 mg magnesium · 20 mg vitamin C · 2.2 µg vitamin D · 1.1 µg vitamin B12. RISEN home recipe. Changed: Za'atar counted as dried thyme + sesame (sumac adds almost nothing). Nutrition: USDA SR28.",
    "ingredients": [
     "2 eggs (100 g)",
     "1 tsp za'atar",
@@ -10663,8 +10663,8 @@
    },
    "time": "15 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10679,7 +10679,7 @@
     "c": 33.4,
     "f": 6.7
    },
-   "health": "Per serving: 230 kcal · 10.8 g protein · 33.4 g carbs (5.8 g sugar, 9.4 g fibre) · 6.7 g fat (0.8 g saturated) · 300 mg sodium · 371 mg potassium · 65 mg calcium · 3.9 mg iron · 60 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Chickpeas counted home-cooked: canned ones, rinse well (sodium). Nutrition: USDA SR28.",
+   "health": "Per serving: 230 kcal · 10.8 g protein · 33.4 g carbs (5.8 g sugar, 9.4 g fibre) · 6.7 g fat (0.8 g saturated) · 300 mg sodium · 371 mg potassium · 65 mg calcium · 3.9 mg iron · 60 mg magnesium · 2 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN home recipe. Changed: Chickpeas counted home-cooked: canned ones, rinse well (sodium). Nutrition: USDA SR28.",
    "ingredients": [
     "480 g cooked chickpeas (2 cans, rinsed, or home-cooked)",
     "1 tbsp olive oil (13.5 g)",
@@ -10708,8 +10708,8 @@
    },
    "time": "40 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "½ cup"
   },
@@ -10725,7 +10725,7 @@
     "c": 19.4,
     "f": 13.7
    },
-   "health": "Per serving: 232 kcal · 10.9 g protein · 19.4 g carbs (3 g sugar, 4 g fibre) · 13.7 g fat (2.7 g saturated) · 115 mg sodium · 275 mg potassium · 74 mg calcium · 1.5 mg iron · 89 mg magnesium · 2 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: No dates or honey (HbA1c): the sweetness comes from flavoured whey. Nutrition: USDA SR28.",
+   "health": "Per serving: 232 kcal · 10.9 g protein · 19.4 g carbs (3 g sugar, 4 g fibre) · 13.7 g fat (2.7 g saturated) · 115 mg sodium · 275 mg potassium · 74 mg calcium · 1.5 mg iron · 89 mg magnesium · 2 mg vitamin C · 0.1 µg vitamin D · 0.2 µg vitamin B12. RISEN home recipe. Changed: No dates or honey (HbA1c): the sweetness comes from flavoured whey. Nutrition: USDA SR28.",
    "ingredients": [
     "1 cup rolled oats (100 g)",
     "½ cup smooth peanut butter (128 g)",
@@ -10755,8 +10755,8 @@
    },
    "time": "15 min + 30 min fridge",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "2 balls"
   },
@@ -10772,7 +10772,7 @@
     "c": 12.5,
     "f": 5.8
    },
-   "health": "Per serving: 106 kcal · 2.2 g protein · 12.5 g carbs (0.2 g sugar, 2.7 g fibre) · 5.8 g fat (0.8 g saturated) · 293 mg sodium · 62 mg potassium · 30 mg calcium · 1.9 mg iron · 27 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Popped without oil; the oil only goes on at the end. Za'atar counted as dried thyme + sesame (sumac adds almost nothing). Nutrition: USDA SR28.",
+   "health": "Per serving: 106 kcal · 2.2 g protein · 12.5 g carbs (0.2 g sugar, 2.7 g fibre) · 5.8 g fat (0.8 g saturated) · 293 mg sodium · 62 mg potassium · 30 mg calcium · 1.9 mg iron · 27 mg magnesium · 0 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN home recipe. Changed: Popped without oil; the oil only goes on at the end. Za'atar counted as dried thyme + sesame (sumac adds almost nothing). Nutrition: USDA SR28.",
    "ingredients": [
     "¼ cup popcorn kernels (30 g), air-popped or in a dry lidded pot",
     "2 tsp olive oil (9 g)",
@@ -10800,8 +10800,8 @@
    },
    "time": "10 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "about 4 cups"
   },
@@ -10817,7 +10817,7 @@
     "c": 5.3,
     "f": 0.2
    },
-   "health": "Per serving: 23 kcal · 0.5 g protein · 5.3 g carbs (0.9 g sugar, 1 g fibre) · 0.2 g fat (0.1 g saturated) · 3 mg sodium · 115 mg potassium · 14 mg calcium · 1 mg iron · 10 mg magnesium · 10 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Siza's own daily drink. Black pepper helps the body take up the turmeric. Nutrition: USDA SR28.",
+   "health": "Per serving: 23 kcal · 0.5 g protein · 5.3 g carbs (0.9 g sugar, 1 g fibre) · 0.2 g fat (0.1 g saturated) · 3 mg sodium · 115 mg potassium · 14 mg calcium · 1 mg iron · 10 mg magnesium · 10 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN home recipe. Changed: Siza's own daily drink. Black pepper helps the body take up the turmeric. Nutrition: USDA SR28.",
    "ingredients": [
     "1 thumb fresh ginger (10 g)",
     "½ tsp ground turmeric (1.5 g)",
@@ -10848,8 +10848,8 @@
    },
    "time": "5 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10864,7 +10864,7 @@
     "c": 8.9,
     "f": 2.0
    },
-   "health": "Per serving: 79 kcal · 6.6 g protein · 8.9 g carbs (8.8 g sugar, 0.1 g fibre) · 2 g fat (1.3 g saturated) · 379 mg sodium · 297 mg potassium · 233 mg calcium · 0.3 mg iron · 23 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0.7 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Nutrition: USDA SR28.",
+   "health": "Per serving: 79 kcal · 6.6 g protein · 8.9 g carbs (8.8 g sugar, 0.1 g fibre) · 2 g fat (1.3 g saturated) · 379 mg sodium · 297 mg potassium · 233 mg calcium · 0.3 mg iron · 23 mg magnesium · 1 mg vitamin C · 0 µg vitamin D · 0.7 µg vitamin B12. RISEN home recipe. Nutrition: USDA SR28.",
    "ingredients": [
     "1 cup plain low-fat yogurt (250 g)",
     "1 cup cold water",
@@ -10893,8 +10893,8 @@
    },
    "time": "3 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10909,7 +10909,7 @@
     "c": 1.4,
     "f": 0.1
    },
-   "health": "Per serving: 8 kcal · 0.8 g protein · 1.4 g carbs (0.2 g sugar, 0.6 g fibre) · 0.1 g fat (0 g saturated) · 4 mg sodium · 56 mg potassium · 13 mg calcium · 0.7 mg iron · 6 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Nutrition: USDA SR28.",
+   "health": "Per serving: 8 kcal · 0.8 g protein · 1.4 g carbs (0.2 g sugar, 0.6 g fibre) · 0.1 g fat (0 g saturated) · 4 mg sodium · 56 mg potassium · 13 mg calcium · 0.7 mg iron · 6 mg magnesium · 7 mg vitamin C · 0 µg vitamin D · 0 µg vitamin B12. RISEN home recipe. Nutrition: USDA SR28.",
    "ingredients": [
     "2 cups brewed green tea (2 bags or 2 tsp leaves)",
     "a handful of fresh mint (10 g)",
@@ -10936,8 +10936,8 @@
    },
    "time": "5 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10952,7 +10952,7 @@
     "c": 15.2,
     "f": 1.6
    },
-   "health": "Per serving: 162 kcal · 21.8 g protein · 15.2 g carbs (6.7 g sugar, 0.3 g fibre) · 1.6 g fat (1 g saturated) · 169 mg sodium · 545 mg potassium · 371 mg calcium · 0.5 mg iron · 90 mg magnesium · 10 mg vitamin C · 1.5 µg vitamin D · 1.6 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: No sugar or syrup: the whey sweetens it. Nutrition: USDA SR28.",
+   "health": "Per serving: 162 kcal · 21.8 g protein · 15.2 g carbs (6.7 g sugar, 0.3 g fibre) · 1.6 g fat (1 g saturated) · 169 mg sodium · 545 mg potassium · 371 mg calcium · 0.5 mg iron · 90 mg magnesium · 10 mg vitamin C · 1.5 µg vitamin D · 1.6 µg vitamin B12. RISEN home recipe. Changed: No sugar or syrup: the whey sweetens it. Nutrition: USDA SR28.",
    "ingredients": [
     "1 cup strong coffee, cooled (200 g)",
     "½ cup low-fat milk (120 g)",
@@ -10981,8 +10981,8 @@
    },
    "time": "5 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -10997,7 +10997,7 @@
     "c": 14.7,
     "f": 2.5
    },
-   "health": "Per serving: 114 kcal · 8.5 g protein · 14.7 g carbs (12.9 g sugar, 0.8 g fibre) · 2.5 g fat (1.6 g saturated) · 109 mg sodium · 425 mg potassium · 316 mg calcium · 1 mg iron · 33 mg magnesium · 0 mg vitamin C · 2.9 µg vitamin D · 1.2 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: No honey or sugar (HbA1c). Nutrition: USDA SR28.",
+   "health": "Per serving: 114 kcal · 8.5 g protein · 14.7 g carbs (12.9 g sugar, 0.8 g fibre) · 2.5 g fat (1.6 g saturated) · 109 mg sodium · 425 mg potassium · 316 mg calcium · 1 mg iron · 33 mg magnesium · 0 mg vitamin C · 2.9 µg vitamin D · 1.2 µg vitamin B12. RISEN home recipe. Changed: No honey or sugar (HbA1c). Nutrition: USDA SR28.",
    "ingredients": [
     "1 cup low-fat milk (245 g)",
     "½ tsp ground turmeric (1.5 g)",
@@ -11026,8 +11026,8 @@
    },
    "time": "8 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -11042,7 +11042,7 @@
     "c": 3.9,
     "f": 8.4
    },
-   "health": "Per serving: 177 kcal · 20.9 g protein · 3.9 g carbs (0.4 g sugar, 0.3 g fibre) · 8.4 g fat (1.3 g saturated) · 997 mg sodium · 223 mg potassium · 95 mg calcium · 0.7 mg iron · 37 mg magnesium · 11 mg vitamin C · 0.1 µg vitamin D · 1.7 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Uric acid: shrimp is medium in purines: keep to this portion and not every week. Frozen shrimp is often packed with salt (USDA counts it, hence the sodium): rinse it, and skip the added salt if the bag says sodium was added. Nutrition: USDA SR28.",
+   "health": "Per serving: 177 kcal · 20.9 g protein · 3.9 g carbs (0.4 g sugar, 0.3 g fibre) · 8.4 g fat (1.3 g saturated) · 997 mg sodium · 223 mg potassium · 95 mg calcium · 0.7 mg iron · 37 mg magnesium · 11 mg vitamin C · 0.1 µg vitamin D · 1.7 µg vitamin B12. RISEN home recipe. Changed: Uric acid: shrimp is medium in purines: keep to this portion and not every week. Frozen shrimp is often packed with salt (USDA counts it, hence the sodium): rinse it, and skip the added salt if the bag says sodium was added. Nutrition: USDA SR28.",
    "ingredients": [
     "600 g raw peeled shrimp",
     "2 tbsp olive oil (27 g)",
@@ -11073,8 +11073,8 @@
    },
    "time": "15 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "150 g shrimp"
   },
@@ -11090,7 +11090,7 @@
     "c": 11.2,
     "f": 19.0
    },
-   "health": "Per serving: 355 kcal · 35.5 g protein · 11.2 g carbs (4.9 g sugar, 2.9 g fibre) · 19 g fat (2.8 g saturated) · 425 mg sodium · 899 mg potassium · 66 mg calcium · 1.9 mg iron · 107 mg magnesium · 36 mg vitamin C · 9.8 µg vitamin D · 0.5 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: The Beiruti tomato–cilantro version (not the tahini one, so it is a different dish from Samak bi Tahini). Nutrition: USDA SR28.",
+   "health": "Per serving: 355 kcal · 35.5 g protein · 11.2 g carbs (4.9 g sugar, 2.9 g fibre) · 19 g fat (2.8 g saturated) · 425 mg sodium · 899 mg potassium · 66 mg calcium · 1.9 mg iron · 107 mg magnesium · 36 mg vitamin C · 9.8 µg vitamin D · 0.5 µg vitamin B12. RISEN home recipe. Changed: The Beiruti tomato–cilantro version (not the tahini one, so it is a different dish from Samak bi Tahini). Nutrition: USDA SR28.",
    "ingredients": [
     "700 g white fish fillets (sea bass, sultan ibrahim or hamour)",
     "3 tbsp olive oil (40.5 g)",
@@ -11125,8 +11125,8 @@
    },
    "time": "45 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    },
    "portion": "175 g fish"
   },
@@ -11142,7 +11142,7 @@
     "c": 9.4,
     "f": 8.4
    },
-   "health": "Per serving: 213 kcal · 27.1 g protein · 9.4 g carbs (5 g sugar, 2.4 g fibre) · 8.4 g fat (1.3 g saturated) · 334 mg sodium · 637 mg potassium · 57 mg calcium · 3.2 mg iron · 52 mg magnesium · 37 mg vitamin C · 1.6 µg vitamin D · 3.3 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Tuna in water (not oil); no mayonnaise. Nutrition: USDA SR28.",
+   "health": "Per serving: 213 kcal · 27.1 g protein · 9.4 g carbs (5 g sugar, 2.4 g fibre) · 8.4 g fat (1.3 g saturated) · 334 mg sodium · 637 mg potassium · 57 mg calcium · 3.2 mg iron · 52 mg magnesium · 37 mg vitamin C · 1.6 µg vitamin D · 3.3 µg vitamin B12. RISEN home recipe. Changed: Tuna in water (not oil); no mayonnaise. Nutrition: USDA SR28.",
    "ingredients": [
     "2 cans tuna in water, drained (260 g)",
     "1 small red onion, chopped (70 g)",
@@ -11173,8 +11173,8 @@
    },
    "time": "10 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   },
   {
@@ -11189,7 +11189,7 @@
     "c": 49.9,
     "f": 19.8
    },
-   "health": "Per serving: 434 kcal · 15.8 g protein · 49.9 g carbs (6.6 g sugar, 8.8 g fibre) · 19.8 g fat (5.6 g saturated) · 387 mg sodium · 621 mg potassium · 191 mg calcium · 4.5 mg iron · 131 mg magnesium · 61 mg vitamin C · 0.1 µg vitamin D · 0.4 µg vitamin B12. RISEN recipe, written by Claude from the usual home recipe (no book). Changed: Feta is salty: little added salt. Nutrition: USDA SR28.",
+   "health": "Per serving: 434 kcal · 15.8 g protein · 49.9 g carbs (6.6 g sugar, 8.8 g fibre) · 19.8 g fat (5.6 g saturated) · 387 mg sodium · 621 mg potassium · 191 mg calcium · 4.5 mg iron · 131 mg magnesium · 61 mg vitamin C · 0.1 µg vitamin D · 0.4 µg vitamin B12. RISEN home recipe. Changed: Feta is salty: little added salt. Nutrition: USDA SR28.",
    "ingredients": [
     "1 cup quinoa, rinsed (170 g dry)",
     "240 g cooked chickpeas",
@@ -11222,8 +11222,8 @@
    },
    "time": "25 min",
    "source": {
-    "book": "RISEN gap batch",
-    "page": "\"RISEN\""
+    "book": "RISEN home recipe",
+    "page": ""
    }
   }
  ]

@@ -28,7 +28,7 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
 - Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
 - Book 12: American Heart Association Healthy Family Meals (27 recipes)
-- Book 13: RISEN gap batch (17 recipes)
+- Book 13: RISEN home recipe (17 recipes)
 
 ## Breakfast (25)
 
