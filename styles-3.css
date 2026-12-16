@@ -892,3 +892,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .msearch input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--text);font:16px Inter,sans-serif;-webkit-appearance:none}
 .msearch:focus-within{border-color:var(--volt-edge)}
 #mealHits .msub{color:var(--muted);font-size:14px;margin:0 2px 10px}
+/* `2026-12-16.14` BUILD MY OWN card on top of Ready Programs */
+.card.pown{padding:18px 18px 16px}
+.card.pown .dangerbtn{width:100%}

@@ -208,7 +208,8 @@ const Gym = (() => {
   function renderPrograms() {
     libStopAll();
     const p = progOf();
-    let h = `<div class="label" style="margin-top:6px">1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
+    let h = `<div class="card pown"><div class="pcname">Build my own</div><div class="s">Empty all 7 days and pick your own days and exercises.</div><button type="button" class="dangerbtn" data-act="clearweek" style="margin-top:12px">START WITH AN EMPTY WEEK</button></div>`
+      + `<div class="label" style="margin-top:22px">Or pick a ready program · 1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
       + `<div class="label">2 · Days a week</div><div class="chips" style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`
       + `<div class="card psum"><div class="pcname">${esc(progTitle(p))}</div><div class="s">${esc(p.split)}</div><div class="s">${esc(p.why)}</div><div class="s">${[1, 2, 3, 4, 5, 6, 7].filter(d => p.week[d]).map(d => DAYS[d - 1]).join(' · ')}</div></div>`
       + `<div class="label">3 · Your week</div><div class="gstack">`;
@@ -219,6 +220,18 @@ const Gym = (() => {
     }
     h += `</div><button class="primary" data-act="addprog" style="margin:22px 0 8px">ADD PROGRAM TO MY SCHEDULE</button><p class="note" style="text-align:center;margin:0 0 10px">You can change any day or exercise afterwards.</p>`;
     $('progBody').innerHTML = h;
+  }
+  // `2026-12-16.14` (Siza: "bammm, clean slate") START WITH AN EMPTY WEEK: all 7 days emptied (names too), the program is called "My program".
+  // No archive. History, "Last time", notes and photos hang on the exercises and stay.
+  async function clearWeek() {
+    if (draft()) return toast('Finish today’s workout first');
+    if (!(await ask({ title: 'Start with an empty week?', text: 'All 7 days will be emptied, so you can build your own.\nYour history and “Last time” stay.', ok: 'EMPTY MY WEEK', danger: true }))) return;
+    const days = {}, labels = {}; for (let d = 1; d <= 7; d++) { days[d] = []; labels[d] = ''; }
+    try {
+      await loadDays(days, labels);
+      const r = activeRoutine(); if (r && r.name !== 'My program') { await RisenDB.renameRoutine(r.id, 'My program'); r.name = 'My program'; }
+    } catch (err) { return toast('Could not empty it: ' + err.message); }
+    libStopAll(); closePage('progPage'); clearThumbs(); renderWeek(); renderHome(); toast('Empty week · build your own 💪');
   }
   async function addProgram() {
     const p = progOf(); if (!p) return;
@@ -249,6 +262,7 @@ const Gym = (() => {
       return;
     }
     if (t.dataset.act === 'addprog') return addProgram();
+    if (t.dataset.act === 'clearweek') return clearWeek();
   });
 
   function routineSheet(mode) {
