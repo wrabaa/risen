@@ -210,9 +210,11 @@ const Gym = (() => {
     const p = progOf();
     let h = `<div class="card pown"><div class="pcname">Build my own</div><div class="s">Empty all 7 days and pick your own days and exercises.</div><button type="button" class="dangerbtn" data-act="clearweek" style="margin-top:12px">START WITH AN EMPTY WEEK</button></div>`
       + `<div class="label" style="margin-top:22px">Or pick a ready program · 1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
-      + `<div class="label">2 · Days a week</div><div class="chips" style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`
+      + `<div class="label">2 · Days a week</div><div class="ppick"><div class="ppl">`
+      + `<div class="chips" style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div></div>`
+      + `<button class="primary padd" data-act="addprog" aria-label="Add ${esc(progTitle(p))} to my schedule"><span class="pplus">+</span>ADD</button></div>`
       + `<div class="card psum"><div class="pcname">${esc(progTitle(p))}</div><div class="s">${esc(p.split)}</div><div class="s">${esc(p.why)}</div><div class="s">${[1, 2, 3, 4, 5, 6, 7].filter(d => p.week[d]).map(d => DAYS[d - 1]).join(' · ')}</div>`
-      + `<button class="primary" data-act="addprog" style="margin:16px 0 0">ADD TO MY SCHEDULE</button><p class="note" style="text-align:center;margin:8px 0 0">You can change any day or exercise afterwards.</p></div>`
+      + `<p class="note" style="margin:10px 0 0">Tap ADD to put it in your week. You can change any day or exercise afterwards.</p></div>`
       + `<div class="label">3 · Your week</div><div class="gstack">`;
     for (let d = 1; d <= 7; d++) {
       const list = p.week[d];
