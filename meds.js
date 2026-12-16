@@ -63,6 +63,7 @@ const Meds = (() => {
     for (const el of els) { const u = thumbs.get(el.dataset.mphoto); if (u && !el.querySelector('img')) el.innerHTML = `<img alt="" src="${u}">`; }
   }
 
+  const I_GEAR = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
   // ================= TODAY + MY MEDS =================
   let lastDay = dayKey(new Date()), lastMin = -1;      // lastMin: the minute last drawn (a dose lights up at its time by itself)
 
@@ -127,7 +128,7 @@ const Meds = (() => {
     let h = S.meds.length ? '' : `<div class="subline"><span class="meta">${dateTxt}</span></div>`;      // `2026-12-06.2` with supplements the date sits ON the hero photo
     if (S.meds.length) {                    // `2026-12-04.20` the page hero (shared.js pageHero): today's doses taken / due and the next one
       const hi = homeInfo(), pk = hi.pick, when = !pk ? '' : hi.kind === 'due' ? 'Time to take' : hi.kind === 'tomorrow' ? 'Tomorrow ' + pk.t : hi.kind === 'earlier' ? 'Earlier today' : 'Next at ' + pk.t;
-      h += pageHero({ pic: pagePic('supps'), date: dateTxt, tag: 'Today', name: !total ? 'No doses' : taken === total ? 'All done' : `${taken}<small>/${total}</small> taken`,       // `2026-12-06.13` never "0/0 taken"
+      h += pageHero({ pic: pagePic('supps'), date: dateTxt, corner: `<button type="button" class="ghost sm mgear" data-act="mylist" aria-label="My supps: add, edit, delete">${I_GEAR}</button>`, tag: 'Today', name: !total ? 'No doses' : taken === total ? 'All done' : `${taken}<small>/${total}</small> taken`,       // `2026-12-06.13` never "0/0 taken"
         sub: pk ? `${esc(pk.m.name)} · ${esc(when)}` : 'Nothing due today' });
     }
     const groups = []; for (const d of doses) { const g = groups[groups.length - 1]; if (g && g.t === d.t) g.ds.push(d); else groups.push({ t: d.t, ds: [d] }); }
@@ -137,13 +138,28 @@ const Meds = (() => {
     } else {
       h += `<div class="gstack">${nextUpHtml(doses, lm, now, taken, total)}
         ${groups.map(g => groupHtml(g, lm, now)).join('')}</div>`;
-      const list = [...S.meds].sort((a, b) => (a.paused ? 1 : 0) - (b.paused ? 1 : 0)           // active first (by time), paused last
-        || ((a.times || [])[0] || '').localeCompare((b.times || [])[0] || '') || a.name.localeCompare(b.name));
-      h += `<div class="label">My supps</div><button class="primary" data-act="add" style="margin-top:0">+ ADD</button><div class="gstack" style="margin-top:14px">${list.map(listCard).join('')}</div>`;
     }
     el.innerHTML = h;
     loadThumbs();
+    if ($('medListPage').classList.contains('open')) renderList();
   }
+
+  // `2026-12-16.1` (Siza) MY SUPPS = the setup, hidden behind the ⚙️ on the hero: + ADD and the full list (tap a row = edit, pause, delete).
+  // The main page shows each supplement ONCE (today's doses only), never a second list of the same photos.
+  function renderList() {
+    const list = [...S.meds].sort((a, b) => (a.paused ? 1 : 0) - (b.paused ? 1 : 0)           // active first (by time), paused last
+      || ((a.times || [])[0] || '').localeCompare((b.times || [])[0] || '') || a.name.localeCompare(b.name));
+    $('medListBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:4px">+ ADD SUPPLEMENT</button>`
+      + (list.length ? `<div class="gstack" style="margin-top:14px">${list.map(listCard).join('')}</div>` : `<p class="note" style="margin-top:14px">Nothing added yet.</p>`);
+    loadThumbs($('medListBody'));
+  }
+  function openList() { renderList(); Pages.open('medListPage'); }
+  $('medListBack').onclick = () => Pages.close('medListPage');
+  $('medListBody').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.edit) return openEditor(t.dataset.edit);
+    if (t.dataset.act === 'add') return openEditor(null);
+  });
 
   function open() { clearThumbs(); show('meds'); render(); $('view-meds').scrollTop = 0; Motion.count($('medsBody')); }     // the ring and its number start from 0 each time the tab opens
 
@@ -169,6 +185,7 @@ const Meds = (() => {
     }
     if (t.dataset.edit) return openEditor(t.dataset.edit);
     if (t.dataset.act === 'add') return openEditor(null);
+    if (t.dataset.act === 'mylist') return openList();
   });
   async function removeMed(id) {
     await RisenDB.deleteMed(id);

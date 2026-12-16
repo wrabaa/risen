@@ -863,3 +863,11 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-15.1` workout picture: the same soft fall-off (mask, not an overlay), so no edge shows under it */
 #gymLog.flog .card.ex.cur>[data-photo]::after{display:none}
 #gymLog.flog .card.ex.cur .pslot-img{background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+
+/* `2026-12-16.1` the ⚙️ on the Supplements hero opens My supps (44 px tap target) */
+.whcorner .mgear{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+.whcorner .mgear .icon{width:20px;height:20px}
+/* the library grid's .lcard (column) shares the class name: My supps rows stay a row (photo left, text right) */
+#medListBody .card.lcard{flex-direction:row;height:110px}
+#medListBody .lcard .dphoto{width:110px;height:100%;display:grid;place-items:center}
+#medListBody .lcard .ltxt .t{font-size:22px}
