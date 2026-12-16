@@ -77,7 +77,7 @@
     renderMenu();
   }
   const bar = (title, act, label) => `<header class="bkbar"><button type="button" class="iconbtn" data-act="${act}" aria-label="${label}">${BACK}</button><h1>${esc(title)}</h1></header>`;
-  const card = r => `<button type="button" class="rc" data-go="#/r/${r.id}"><div class="ph" data-pic="${r.category}/${r.id}" data-own="${r.id}">${ICON}${favs.has(r.id) ? '<span class="star" aria-label="Favourite">★</span>' : ''}</div><div class="t"><b>${esc(r.name)}</b><small>${esc(factLine(r))}</small></div></button>`;
+  const card = r => `<button type="button" class="rc" data-go="#/r/${r.id}"><div class="ph" data-pic="${r.category}/${r.id}" data-own="${r.id}">${ICON}${favs.has(r.id) ? '<span class="star" aria-label="Favourite">★</span>' : ''}</div><div class="t"><b>${esc(r.name)}</b>${r.source ? `<span class="src-tag">${esc(r.source)}</span>` : ''}<small>${esc(factLine(r))}</small></div></button>`;
 
   function renderLoad() {
     main.innerHTML = `${bar('Baking', 'home', 'Back to Home')}<div class="load">${ICON.replace('class="ico"', 'class="ico" style="width:64px;height:64px;color:#4A4A4A"')}
@@ -94,7 +94,7 @@
       <div class="subline">${book.categories.length} categories · ${n} recipes</div>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="bkQ" placeholder="Search a recipe or ingredient" aria-label="Search" autocomplete="off" value="${esc(q)}"></label>
       <div id="bkRes"></div><div class="grid" id="bkCats">${favCard}${cats}</div>
-      <div class="foot">${n} recipes on this phone<br><button type="button" data-act="load">Replace recipe file</button></div>`;
+      <div class="foot">${n} recipes on this phone<br><button type="button" data-act="load">Load a recipe file (replace, or add Sugar Daddy)</button></div>`;
     $('bkQ').oninput = e => { q = e.target.value; showResults(); };
     showResults(); fillPics();
   }
@@ -102,7 +102,7 @@
     const res = $('bkRes'), cats = $('bkCats'); if (!res) return;
     const s = q.trim().toLowerCase();
     if (s.length < 2) { res.innerHTML = ''; cats.hidden = false; return; }
-    const hit = book.recipes.filter(r => r.name.toLowerCase().includes(s) || r.ingredients.some(g => g.items.some(i => i.text.toLowerCase().includes(s))));
+    const hit = book.recipes.filter(r => r.name.toLowerCase().includes(s) || (r.source || '').toLowerCase().includes(s) || r.ingredients.some(g => g.items.some(i => i.text.toLowerCase().includes(s))));
     hit.sort((a, b) => (b.name.toLowerCase().includes(s)) - (a.name.toLowerCase().includes(s)));
     cats.hidden = true;
     res.innerHTML = hit.length ? `<div class="subline">${hit.length} found</div><div class="grid">${hit.slice(0, 60).map(card).join('')}</div>` : `<div class="empty">Nothing found for “${esc(q)}”</div>`;
@@ -152,7 +152,7 @@
     }).join('')}`).join('');
     const steps = r.steps.map(s => { const tipish = /^(note|tip|variation)\b/i.test(s); if (!tipish) n++;
       return `<div class="step"><div class="n">${tipish ? '•' : n}</div><div class="s">${esc(s)}</div></div>`; }).join('');
-    const chips = [r.yield && r.yield.replace(/^makes /i, 'Makes '), r.oven && 'Oven ' + r.oven].filter(Boolean).map(x => `<div class="chip">${esc(x)}</div>`).join('');
+    const chips = [r.source, r.yield && r.yield.replace(/^makes /i, 'Makes '), r.oven && 'Oven ' + r.oven].filter(Boolean).map(x => `<div class="chip">${esc(x)}</div>`).join('');
     main.innerHTML = `<div class="rp">
       <div class="hero" data-pic="${showMine ? '' : r.category + '/' + r.id}" data-own="${showMine ? r.id : ''}">${ICON}<div class="fade"></div>
         <button type="button" class="back" data-act="up" aria-label="Back">${BACK}</button>
@@ -260,7 +260,21 @@
     try {
       const doc = JSON.parse(await f.text());
       if (!doc || doc.app !== 'risen-baking' || !Array.isArray(doc.recipes) || !Array.isArray(doc.categories) || !doc.recipes.length) { toast('That is not the recipe file'); return; }
-      await DB.put('kv', 'book', doc); setBook(doc); toast(`✓ ${doc.recipes.length} recipes loaded`);
+      // `2026-12-16.11` (Siza) an ADD-ON file (doc.merge, e.g. his own Sugar Daddy bakery book) is ADDED to the book on the phone: its recipes replace only
+      // the ones from the same add-on (same id prefix), everything else stays. A full book file loaded later keeps the add-on recipes already here.
+      let out = doc, msg = `✓ ${doc.recipes.length} recipes loaded`;
+      if (doc.merge) {
+        const ids = new Set(doc.recipes.map(r => r.id)), src = doc.recipes[0].source;
+        const base = book || { app: 'risen-baking', categories: [], recipes: [] };
+        const cats = [...base.categories]; for (const c of doc.categories) if (!cats.some(x => x.id === c.id)) cats.push(c);
+        for (const r of doc.recipes) if (!cats.some(x => x.id === r.category)) cats.push({ id: r.category, name: r.category.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase()) });
+        out = { ...base, categories: cats, recipes: base.recipes.filter(r => !ids.has(r.id) && !(src && r.source === src)).concat(doc.recipes) };
+        msg = `✓ ${doc.recipes.length} ${src || ''} recipes added`.replace('  ', ' ');
+      } else if (book) {
+        const keep = book.recipes.filter(r => r.source && !doc.recipes.some(x => x.id === r.id));
+        if (keep.length) out = { ...doc, recipes: doc.recipes.concat(keep) };
+      }
+      await DB.put('kv', 'book', out); setBook(out); toast(msg);
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (err) {}
       location.hash === '#/' || location.hash === '' ? render() : location.replace('#/');
       syncPics(true);

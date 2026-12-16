@@ -114,3 +114,5 @@ main{touch-action:pan-y;padding:0 16px calc(40px + var(--safe-b));max-width:560p
 .ptr[data-s="done"]{color:var(--volt)}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){ .ptr .ptra{transition:none} .ptr[data-s="busy"] .ptrs{animation:none} .ptr.snap{transition:opacity .2s ease} }
+/* `2026-12-16.11` the book a recipe comes from (his own Sugar Daddy bakery): a small lime label under the name; searching "sugar daddy" finds them all */
+.rc .t .src-tag{display:block;margin-top:3px;font:600 10px/1.2 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
