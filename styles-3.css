@@ -882,7 +882,3 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .vpill{cursor:text}
 .vpill .num{pointer-events:auto;outline:none;caret-color:var(--volt)}
 .vpill:focus-within{border-color:var(--volt)}
-/* `2026-12-16.6` (Siza: "look like the app") Meals category cards = the Gym day cards: dark card, text on the left in focus, the food photo on the right fading in */
-#mealCats .mcat.ph{aspect-ratio:auto;min-height:176px;padding:22px 22px 20px;background-color:var(--card);background-size:64% 100%;background-position:right center;background-repeat:no-repeat}
-#mealCats .mcat.ph::before{background:linear-gradient(90deg,var(--card) 36%,rgba(26,26,26,.82) 50%,rgba(26,26,26,.25) 72%,rgba(26,26,26,0) 100%),linear-gradient(0deg,rgba(11,11,11,.45),rgba(11,11,11,0) 45%)}
-#mealCats .mcat.ph .mt{text-shadow:none}
