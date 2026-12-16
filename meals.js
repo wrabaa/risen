@@ -75,9 +75,17 @@ const Meals = (() => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
-    }).join('')}</div>`;
+    }).join('')}${bakingCard()}</div>`;
   }
-  $('mealCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
+  // `2026-12-16.10` (Siza) the Magnolia baking book: a card at the end of Meals, ON HIS OWN me.html ONLY (it is someone else's book: never in the friends' app,
+  // and not to be carried into the Xcode app). It opens baking.html; its own "<" comes back straight onto this tab (risen.toMeals).
+  const BAKE_PIC = 'assets/baking/cupcakes/chocolate-cupcakes.jpg';
+  const bakingCard = () => window.RISEN_HOME !== 'me' ? '' : `<button class="mcat ph" data-baking style="background-image:url('${BAKE_PIC}')">
+        <div class="mtxt"><div class="rtag">Magnolia book</div><div class="mt">Baking</div></div><span class="rgo">›</span></button>`;
+  $('mealCats').addEventListener('click', e => {
+    if (e.target.closest('[data-baking]')) { location.href = 'baking.html'; return; }
+    const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat);
+  });
   function open() {
     closeAll(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;      // `2026-12-05.4`: the pictures already shown are KEPT (no clearUrls): coming back to Meals shows them at once, nothing loads again
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });
