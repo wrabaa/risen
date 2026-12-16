@@ -175,6 +175,15 @@
       if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(r=>r&&r.update()));
       try{ const f=document.querySelector('iframe.deenframe'); if(f&&f.contentWindow.rqCheck) jobs.push(f.contentWindow.rqCheck()); }catch(e){}      // `2026-12-11.3` a new QIYAM for the Deen page too
       await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(r,12000))]);
+      // `2026-12-16.9` (Siza: "pull down is only an animation") a pull on Home is YOU asking for the update: if a new release is downloading, wait for it
+      // (max 10 s), and when one is ready the app reloads onto Home on the new version right away, instead of waiting for a "quiet moment" that may never come
+      try{
+        if('serviceWorker' in navigator&&navigator.serviceWorker.controller&&!$('view-home').hidden){
+          const r=await navigator.serviceWorker.getRegistration();
+          if(r&&(r.installing||r.waiting)&&!updateWaiting) await new Promise(res=>{ navigator.serviceWorker.addEventListener('controllerchange',()=>res(),{once:true}); setTimeout(res,10000); });
+          if(updateWaiting){ reloadToHome(); return true; }
+        }
+      }catch(_){}
       if(typeof Meals!=='undefined') await Meals.tryPrep();
       if(!$('view-home').hidden) drawHome();
       return true;
