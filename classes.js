@@ -491,5 +491,5 @@ const Classes = (() => {
     return { ...res, total: (seed.classes || []).length, gym: seed.gym || 'gym' };
   }
 
-  return { open, openToday, next, avatar, reset, matchSeed, reloadSchedule };
+  return { open, openToday, next, avatar, hasPhoto: i => !!photoSrc(i), reset, matchSeed, reloadSchedule };
 })();

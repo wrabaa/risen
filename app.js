@@ -228,14 +228,16 @@
       if(!S.classes.length) return tbg(PAGE_PICS.classes,5)+`<div><div class="wname">No classes yet</div><div class="sub">Add them in Classes</div></div>`;
       const n=Classes.next();
       if(n.none) return tbg(PAGE_PICS.classes,5)+`<div><div class="wname">${n.none==='today'?'No classes today':'No more classes today'}</div></div>`;
+      // `2026-12-16.4` an instructor with no photo (Cesar, Hanin, Hassan, or TBA): the Classes page's own gym picture, the same one its header shows, never bare initials
+      const cpic=n=>`<div class="tpic">${Classes.hasPhoto(n.i)||!pagePic('classes',n.dayOffset||0)?Classes.avatar(n.i):`<img alt="" src="${esc(pagePic('classes',n.dayOffset||0))}">`}</div>`;
       const star=n.star?`<span class="tstar" aria-label="My class">${ICONS.star}</span>`:'', who=esc(n.i?n.i.name.split(' ')[0]:'TBA');
       if(n.dayOffset){                                   // nothing left today: the next class on the next day that has one, with its day in front
         const when=new Date(); when.setDate(when.getDate()+n.dayOffset);              // Tomorrow, then the weekday for the next five days, then the date (so "Sat" never reads as today)
         const day=n.dayOffset===1?'Tomorrow':n.dayOffset<=6?DAYS[n.day-1]:when.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','');
-        return picRow(`<div class="tpic">${Classes.avatar(n.i)}</div>`,`<div class="wname">${star}${esc(n.c.name)}</div><div class="sub">${day} · ${esc(n.c.time)} · ${who}</div>`);       // the day first on the small line, so a long class name keeps its two lines
+        return picRow(cpic(n),`<div class="wname">${star}${esc(n.c.name)}</div><div class="sub">${day} · ${esc(n.c.time)} · ${who}</div>`);       // the day first on the small line, so a long class name keeps its two lines
       }
       // a class running now: a red LIVE tag at the right end of the tile's head line (not on the photo) and the name alone (no "Now:"); otherwise "Next: NAME"
-      return picRow(`<div class="tpic">${Classes.avatar(n.i)}</div>`,`<div class="wname">${star}${n.now?'':'Next: '}${esc(n.c.name)}</div><div class="sub">${esc(n.c.time)} · ${who}</div>`,'','',n.now?'<span class="livetag">LIVE</span>':'');
+      return picRow(cpic(n),`<div class="wname">${star}${n.now?'':'Next: '}${esc(n.c.name)}</div><div class="sub">${esc(n.c.time)} · ${who}</div>`,'','',n.now?'<span class="livetag">LIVE</span>':'');
     }},
     {title:'Week summary', stack:true, html(){ // this week (Mon–Sun) at a glance: three small rings, one per section
       const wk=weekDays(), a=dayKey(wk[0]), b=dayKey(wk[6]), inWeek=k=>k>=a&&k<=b;
