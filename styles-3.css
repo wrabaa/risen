@@ -892,17 +892,15 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .msearch input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--text);font:16px Inter,sans-serif;-webkit-appearance:none}
 .msearch:focus-within{border-color:var(--volt-edge)}
 #mealHits .msub{color:var(--muted);font-size:14px;margin:0 2px 10px}
-/* `2026-12-16.14` BUILD MY OWN card on top of Ready Programs */
-.card.pown{padding:18px 18px 16px}
-.card.pown .dangerbtn{width:100%}
-/* `2026-12-16.15` Ready Programs: the days chips on the left, a big square ADD on the right (big Oswald font) */
-.ppick{display:flex;gap:12px;align-items:center}
-.ppick .ppl{flex:1;min-width:0}
-.ppick .ppl .chips{flex-wrap:nowrap;margin:0;gap:6px}
-.ppick .ppl .chips button{padding-left:6px;padding-right:6px;flex:1;min-width:0;white-space:nowrap}
-.ppick .padd{flex:none;width:96px;height:96px;margin:0;border-radius:var(--r-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 26px/1 Oswald,sans-serif;letter-spacing:.06em}
-.ppick .padd .pplus{font:700 44px/.9 Oswald,sans-serif}
-/* the square ADD looks like the app's cards (Siza): dark card, soft lime edge, big italic lime font */
-.ppick .padd{background:var(--card);color:var(--volt);border:1px solid var(--volt-edge);box-shadow:var(--card-depth),var(--volt-glow);font:italic 700 28px/1 Oswald,sans-serif}
-.ppick .padd .pplus{font:italic 700 46px/.9 Oswald,sans-serif}
-.ppick .padd:active{background:var(--press)}
+/* `2026-12-16.17` Ready Programs: two big square cards on top, styled like the app's cards (dark, soft edge, big italic Oswald) */
+.ptwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.ptile{aspect-ratio:1;border-radius:var(--r-card);background:var(--card);box-shadow:var(--card-depth);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;padding:16px;text-align:left;color:var(--text);font-family:Oswald,sans-serif}
+.ptile b{font:italic 700 26px/1.02 Oswald,sans-serif;text-transform:uppercase}
+.ptile small{font:500 13px/1.2 Inter,sans-serif;color:var(--muted)}
+.ptile .pti{font:italic 700 40px/1 Oswald,sans-serif;margin-bottom:auto}
+.ptile.own{border:1px solid rgba(255,107,107,.45)}
+.ptile.own .pti{color:var(--danger)}
+.ptile.add{border:1px solid var(--volt-edge);box-shadow:var(--card-depth),var(--volt-glow)}
+.ptile.add .pti,.ptile.add b{color:var(--volt)}
+.ptile:active{background:var(--press)}
+.ptile svg.pti{width:34px;height:34px;stroke:var(--danger);fill:none;stroke-width:2;margin-bottom:auto}
