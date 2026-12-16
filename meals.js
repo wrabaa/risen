@@ -71,18 +71,37 @@ const Meals = (() => {
   function renderCats() {
     const nR = S.recipes.filter(live).length;          // `2026-12-16.5` (Siza) no "Today's pick" here any more: a shuffled B&W kitchen photo (PAGE_PICS.meals); TRY TODAY stays on Home
     const hero = pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
-    $('mealCats').innerHTML = hero + `<div class="gstack">${CATS.map(c => {
+    $('mealCats').innerHTML = hero + `<label class="msearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="mealQ" placeholder="Search a recipe or ingredient" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" value="${esc(mq)}"></label>
+      <div id="mealHits"${mq.trim() ? '' : ' hidden'}></div><div class="gstack" id="mealCatList"${mq.trim() ? ' hidden' : ''}>${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}${bakingCard()}</div>`;
+    if (mq.trim()) renderHits();
   }
   // `2026-12-16.10` (Siza) the Magnolia baking book: a card at the end of Meals, ON HIS OWN me.html ONLY (it is someone else's book: never in the friends' app,
   // and not to be carried into the Xcode app). It opens baking.html; its own "<" comes back straight onto this tab (risen.toMeals).
   const BAKE_PIC = 'assets/baking/cupcakes/chocolate-cupcakes.jpg';
   const bakingCard = () => window.RISEN_HOME !== 'me' ? '' : `<button class="mcat ph" data-baking style="background-image:url('${BAKE_PIC}')">
         <div class="mtxt"><div class="rtag">Magnolia book</div><div class="mt">Baking</div></div><span class="rgo">›</span></button>`;
+  // `2026-12-16.13` (Siza) SEARCH on top of Meals: every category at once, by recipe name or ingredient; the category cards come back when the box is empty
+  let mq = '';
+  function renderHits() {
+    const box = $('mealHits'), list = $('mealCatList'); if (!box) return;
+    const q = mq.trim().toLowerCase(); box.hidden = !q; list.hidden = !!q; if (!q) { box.innerHTML = ''; return; }
+    const hit = S.recipes.filter(live).filter(r => r.name.toLowerCase().includes(q) || (r.ingredients || []).some(i => String(i.text || '').toLowerCase().includes(q)))
+      .sort((a, b) => (b.name.toLowerCase().includes(q)) - (a.name.toLowerCase().includes(q)) || a.name.localeCompare(b.name)).slice(0, 60);
+    box.innerHTML = hit.length ? `<div class="msub">${hit.length === 60 ? '60+' : hit.length} found</div><div class="gstack">${hit.map(r => { const c = cat(r.category) || CATS[0];
+      return `<button class="rcard rcov${urls.get(r.id) ? ' ph' : ''}" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : c.icon}</div>
+          <div class="rtxt"><div class="rtag">${esc(c.label)}</div><div class="rname">${esc(r.name)}</div>
+          <div class="rmeta">${r.kcal ? `<span class="rkcal">${r.kcal} kcal</span>` : ''}${r.serves ? `<span>Serves ${r.serves}</span>` : ''}<span class="rgo">›</span></div></div></button>`; }).join('')}</div>`
+      : `<div class="card empty"><div class="wname">Nothing found</div><div class="sub">No recipe or ingredient matches “${esc(mq)}”.</div></div>`;
+    loadUrls(hit.map(r => r.id)).then(a => { if (a && mq.trim().toLowerCase() === q) renderHits(); });
+  }
+  $('mealCats').addEventListener('input', e => { if (e.target.id === 'mealQ') { mq = e.target.value; renderHits(); } });
+  $('mealCats').addEventListener('keydown', e => { if (e.target.id === 'mealQ' && e.key === 'Enter') e.target.blur(); });
   $('mealCats').addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { openRecipe(o.dataset.open); return; }
     if (e.target.closest('[data-baking]')) { location.href = 'baking.html'; return; }
     const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat);
   });
