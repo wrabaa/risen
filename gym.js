@@ -442,18 +442,9 @@ const Gym = (() => {
       tip.style.left = Math.min(88, Math.max(12, X(i) / W * 100)) + '%'; tip.style.top = (Y(r.v) / H * 100) + '%';
     });
   }
-  // `2026-12-14.22` (Siza: "make the app consistent") the targets on the exercise page are the same pills as in the workout: tap = the wheel (Picker)
-  const tpill = (f, unit, v, label) => `<div class="vpill" data-tpick="${f}" role="button" tabindex="0" aria-label="${esc(label)}"><input class="num" data-t="${f}" readonly tabindex="-1" value="${esc(fmtN(v))}" placeholder="–">${unit ? `<i>${unit}</i>` : ''}</div>`;
-  async function tpickFor(p) {
-    const inp = p.querySelector('.num'), w = curDay != null && dayRec(curDay); if (!inp || !w || curEx == null) return;
-    const it = w.exercises[curEx], x = exInfo(it.exerciseId), f = inp.dataset.t, cardio = isCardio(it.exerciseId);
-    const lab = cardio ? (CARDIO_ALL[f] || [f])[0] : f.toUpperCase();
-    let v0 = num(inp.value); if (v0 == null) v0 = f === 'sets' ? 3 : f === 'kg' ? 20 : f === 'reps' ? 10 : 0;
-    const v = await Picker.open({ title: cardio ? lab : 'TARGET · ' + lab, sub: x.name, value: v0, step: f === 'sets' ? 1 : (STEP[f] || 1),
-      min: f === 'sets' || f === 'level' ? 1 : 0, max: f === 'sets' ? 20 : (PMAX[f] || 100), unit: cardio || f === 'sets' ? '' : f });
-    if (v == null) return;
-    inp.value = fmtN(v); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
-  }
+  // `2026-12-16.3` (Siza: the wheel "not working at all") back to the KEYBOARD: the pills are plain number fields again, same look
+  const pillMode = f => ['kg', 'speed', 'incline', 'km'].includes(f) ? 'decimal' : 'numeric';
+  const tpill = (f, unit, v, label) => `<div class="vpill" data-tf="${f}"><input class="num" data-t="${f}" type="text" inputmode="${pillMode(f)}" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}" value="${esc(fmtN(v))}" placeholder="–">${unit ? `<i>${unit}</i>` : ''}</div>`;
   function renderExercise() {
     const it = dayRec(curDay).exercises[curEx], x = exInfo(it.exerciseId);
     $('exTitle').textContent = x.name;
@@ -495,9 +486,9 @@ const Gym = (() => {
     t.value = fmtN(w.exercises[curEx].sets);
   });
   $('exBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });
-  $('exBody').addEventListener('keydown', e => { const p = e.target.closest('[data-tpick]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tpickFor(p); } });
+  $('exBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.vpill .num')) { e.preventDefault(); e.target.blur(); } });
   $('exBody').addEventListener('click', async e => {
-    const tp = e.target.closest('[data-tpick]'); if (tp) { tpickFor(tp); return; }
+    const tp = e.target.closest('[data-tf]'); if (tp && !e.target.matches('input')) { tp.querySelector('input').focus(); return; }   // a tap on the pill's edge still opens the keyboard
     const dl = e.target.closest('[data-dellog]');                  // `2026-12-06.24` delete a wrong "Last time" entry
     if (dl) { if (await ask({ title: 'Delete this entry?', text: 'The ' + fmtDate(dl.dataset.when) + ' entry of this exercise is deleted. "Last time" goes back to the one before.', ok: 'DELETE', danger: true })) {
       const gone = await RisenDB.deleteLog(dl.dataset.dellog); if (gone) S.sessions = S.sessions.filter(x => x.id !== gone); toast(gone ? 'Entry deleted (that workout had nothing else)' : 'Entry deleted'); if (curDay != null && curEx != null) openExercise(curEx); } return; }
@@ -551,10 +542,10 @@ const Gym = (() => {
     <button class="tick" data-tick aria-label="Confirm ${esc(name)}">${I.check}</button></div>`; };
   // The rows of one strength set, the rows of one exercise, and its "+ Add set / − Remove set" buttons. Kept separate so adding or removing a
   // set redraws only that exercise (the pictures and the scroll position stay as they are).
-  const pill = (f, unit, v, label) => `<div class="vpill" data-pick="${f}" role="button" tabindex="0" aria-label="${esc(label)}"><input class="num" data-f="${f}" readonly tabindex="-1" value="${esc(v)}" placeholder="0"><i>${unit}</i></div>`;
+  const pill = (f, unit, v, label) => `<div class="vpill" data-pf="${f}"><input class="num" data-f="${f}" type="text" inputmode="${pillMode(f)}" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}" value="${esc(v)}" placeholder="0"><i>${unit}</i></div>`;
   const strengthRow = (e, i, j, s) => {
     const pr = s.done && beats(e.last, s);
-    // `2026-12-14.21` (Siza: the − / + "look from the 60s") clean pills: tap one = the wheel (Picker); the number lives in a read-only field so everything else works as before
+    // `2026-12-14.21` clean pills (no − / +); since `2026-12-16.3` the number is typed with the keyboard
     return `<div class="setrow pills${s.done ? ' done' : ''}${pr ? ' pr' : ''}" data-ex="${i}" data-set="${j}"><span class="n">${j + 1}</span>
       ${pill('kg', 'kg', s.kg, `Set ${j + 1} kg`)}${pill('reps', 'reps', s.reps, `Set ${j + 1} reps`)}
       <button class="tick" data-tick aria-label="Confirm set ${j + 1}">${I.check}</button>${pr ? '<span class="prbadge">▲ PR</span>' : ''}</div>`;
@@ -691,21 +682,12 @@ const Gym = (() => {
     });
     $('gymLog').addEventListener('contextmenu', e => { if (e.target.closest('.sbtn')) e.preventDefault(); });
   }
-  // `2026-12-14.21` tap a number pill = the wheel; the chosen number goes into the field and the usual 'input' runs (save, PR, set 1 fills the sets below)
-  const PMAX = { kg: 300, reps: 60, min: 240, speed: 25, incline: 20, level: 30, meters: 10000, km: 60 };
-  async function pickFor(p) {
-    const row = p.closest('.setrow'), inp = p.querySelector('.num'), d = draft(); if (!row || !inp || !d) return;
-    const ent = d.exercises[row.dataset.ex], f = inp.dataset.f, x = exerciseInfo(ent.exerciseId), st = STEP[f] || 1;
-    const lab = ent.cardio ? (CARDIO_ALL[f] || [f])[0] : f.toUpperCase(), lastV = ent.last && ent.last[f] != null && ent.last[f] !== '' ? ent.last[f] : null;
-    let v0 = num(inp.value); if (v0 == null) v0 = num(lastV) ?? (f === 'kg' ? 20 : f === 'reps' ? 10 : 0);
-    const v = await Picker.open({ title: ent.cardio ? lab : `SET ${+row.dataset.set + 1} · ${lab}`, sub: `${x.name}${lastV != null ? ' · last ' + fmtN(lastV) + (ent.cardio ? '' : ' ' + f) : ''}`,
-      value: v0, step: st, min: f === 'level' ? 1 : 0, max: PMAX[f] || 100, unit: ent.cardio ? '' : f });
-    if (v == null) return;
-    inp.value = fmtN(v); inp.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-  $('gymLog').addEventListener('keydown', e => { const p = e.target.closest('.vpill'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickFor(p); } });
+  $('gymLog').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.vpill .num')) { e.preventDefault(); e.target.blur(); } });
+  // a tap on a filled box selects its number, so what you type REPLACES it ("10" never becomes "1010")
+  const selAll = e => { const t = e.target; if (t.matches && t.matches('.vpill .num')) setTimeout(() => { try { t.setSelectionRange(0, t.value.length); } catch (er) {} }, 0); };
+  $('gymLog').addEventListener('focusin', selAll); $('exBody').addEventListener('focusin', selAll);
   $('gymLog').addEventListener('click', async e => {
-    const vp = e.target.closest('.vpill'); if (vp) { pickFor(vp); return; }
+    const vp = e.target.closest('.vpill'); if (vp) { if (!e.target.matches('input')) vp.querySelector('input').focus(); return; }   // a tap on the pill's edge still opens the keyboard
     const go = e.target.closest('[data-go]');                    // `2026-12-14.20` jump to an exercise from the bottom strip
     if (go) { const d0 = draft(); setFocus(+go.dataset.go, +go.dataset.go < (d0 ? d0.focus : 0) ? -1 : 1); return; }
     const uf = e.target.closest('[data-unfold]');               // `2026-12-06.35` open / close a folded (finished) exercise
