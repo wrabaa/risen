@@ -911,3 +911,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #progBody .chips button:active{background:var(--press)}
 #progBody .chips[data-days] button{font-size:24px}
 #progBody .chips:not([data-days]) button{font-size:clamp(14px,3.9vw,16px);padding:0 2px;letter-spacing:0}
+/* `2026-12-16.19` the two squares get a B&W gym photo (from assets/gym), dark at the bottom-left so the words stay sharp */
+.ptile{position:relative;overflow:hidden;isolation:isolate}
+.ptile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(200deg,rgba(26,26,26,0) 30%,rgba(26,26,26,.75) 62%,var(--card) 92%),var(--pimg) 70% 20%/cover no-repeat}

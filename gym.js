@@ -209,8 +209,8 @@ const Gym = (() => {
     libStopAll();
     const p = progOf();
     // `2026-12-16.17` (Siza) two big square cards side by side on top: BUILD MY OWN (empty week) · ADD READY PROGRAM (the level + days picked below)
-    let h = `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
-      + `<button type="button" class="ptile add" data-act="addprog"><span class="pti">+</span><b>Add ready<br>program</b><small>${esc(progTitle(p))}</small></button></div>`
+    let h = `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek" style="--pimg:url('assets/gym/gym-pull-6.jpg')"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
+      + `<button type="button" class="ptile add" data-act="addprog" style="--pimg:url('assets/gym/gym-push-1.jpg')"><span class="pti">+</span><b>Add ready<br>program</b><small>${esc(progTitle(p))}</small></button></div>`
       + `<div class="label" style="margin-top:22px">Ready program · 1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
       + `<div class="label">2 · Days a week</div><div class="chips" data-days style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`
       + `<div class="card psum"><div class="pcname">${esc(progTitle(p))}</div><div class="s">${esc(p.split)}</div><div class="s">${esc(p.why)}</div><div class="s">${[1, 2, 3, 4, 5, 6, 7].filter(d => p.week[d]).map(d => DAYS[d - 1]).join(' · ')}</div>`
