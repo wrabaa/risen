@@ -200,7 +200,10 @@ const Gym = (() => {
   let progLvl = 'beginner', progDays = 3;
   const progOf = () => PROGRAMS.find(p => p.level === progLvl && p.days === progDays);
   const progTitle = p => `${LEVELS.find(l => l[0] === p.level)[1]} · ${p.days} days`;
-  function openPrograms() { renderPrograms(); openPage('progPage'); onClose.progPage = () => libStopAll(); }
+  // `2026-12-16.20` (Siza) a shuffled B&W gym photo on top of Ready Programs (a new one each time the page opens, never the two used in the squares)
+  const PROG_PICS = ['gym-pull-1', 'gym-pull-2', 'gym-pull-3', 'gym-pull-4', 'gym-pull-5', 'gym-push-2', 'gym-push-3', 'gym-push-4', 'gym-rest-1', 'gym-rest-8'].map(n => 'assets/gym/' + n + '.jpg');
+  let progPic = '';
+  function openPrograms() { const c = PROG_PICS.filter(x => x !== progPic); progPic = c[Math.floor(Math.random() * c.length)]; renderPrograms(); openPage('progPage'); onClose.progPage = () => libStopAll(); }
   function progCard(it) {
     const x = exerciseInfo(it.exerciseId), dose = isCardio(it.exerciseId) ? cardioText(it) : `${it.sets} × ${it.reps}`;
     return `<div class="lcard pv"><div class="lmedia" data-lmedia="${esc(it.exerciseId)}"><span class="lph">${I.bar}</span></div><button class="lplay" type="button" data-lplay="${esc(it.exerciseId)}" aria-label="Play ${esc(x.name)}">${LPLAY}</button><div class="lname">${esc(x.name)}</div><div class="lsets">${esc(dose)}</div></div>`;
@@ -209,7 +212,8 @@ const Gym = (() => {
     libStopAll();
     const p = progOf();
     // `2026-12-16.17` (Siza) two big square cards side by side on top: BUILD MY OWN (empty week) · ADD READY PROGRAM (the level + days picked below)
-    let h = `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek" style="--pimg:url('assets/gym/gym-pull-6.jpg')"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
+    let h = pageHero({ pic: progPic, date: '', tag: 'Your week', name: 'Programs', sub: 'Build your own, or pick a ready one' })
+      + `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek" style="--pimg:url('assets/gym/gym-pull-6.jpg')"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
       + `<button type="button" class="ptile add" data-act="addprog" style="--pimg:url('assets/gym/gym-push-1.jpg')"><span class="pti">+</span><b>Add ready<br>program</b><small>${esc(progTitle(p))}</small></button></div>`
       + `<div class="label" style="margin-top:22px">Ready program · 1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
       + `<div class="label">2 · Days a week</div><div class="chips" data-days style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`

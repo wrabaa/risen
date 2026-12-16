@@ -914,3 +914,13 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-16.19` the two squares get a B&W gym photo (from assets/gym), dark at the bottom-left so the words stay sharp */
 .ptile{position:relative;overflow:hidden;isolation:isolate}
 .ptile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(200deg,rgba(26,26,26,0) 30%,rgba(26,26,26,.75) 62%,var(--card) 92%),var(--pimg) 70% 20%/cover no-repeat}
+/* `2026-12-16.20` (Siza) Ready Programs in the app's card style: the soft lime frame (bright on top, fading down, almost gone at the bottom) + the embossed plate,
+   on the two squares and on the level / days cards; ONE lime stroke along the top of each square that fades out to the right. The photo hero sits on top. */
+#progBody .whero{margin-bottom:16px}
+.ptile,#progBody .chips button{border:1px solid transparent;background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;box-shadow:var(--plate-depth)}
+.ptile.own,.ptile.add{border-color:transparent}
+.ptile.add{box-shadow:var(--plate-depth),var(--volt-glow)}
+.ptile::after{content:"";position:absolute;left:16px;right:30%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--volt),rgba(204,255,0,0));opacity:.9}
+.ptile.own::after{background:linear-gradient(90deg,var(--danger),rgba(255,107,107,0))}
+#progBody .chips button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(204,255,0,.14),rgba(204,255,0,.04)) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(180deg,var(--volt),var(--edge-lo) 80%) border-box;color:var(--volt)}
+#progBody .chips button:active{background:var(--press) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box}
