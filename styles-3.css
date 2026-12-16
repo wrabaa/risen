@@ -871,3 +871,10 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #medListBody .card.lcard{flex-direction:row;height:110px}
 #medListBody .lcard .dphoto{width:110px;height:100%;display:grid;place-items:center}
 #medListBody .lcard .ltxt .t{font-size:22px}
+/* `2026-12-16.2` NEXT UP without a box photo: a slim card instead of a big empty 4:3 block */
+.nu-media:not(:has(img)){aspect-ratio:auto;height:64px}
+.nu-media:not(:has(img)) .icon{width:30px;height:30px}
+.nu-media.ok:not(:has(img)) .icon,.nu-media.ok:not(:has(img)) svg{width:36px;height:36px}
+.nu-media:not(:has(img))~.nu-info{padding-top:6px}
+/* `2026-12-16.2` refill warning on a dose card */
+.dtime .refill{color:var(--volt)}

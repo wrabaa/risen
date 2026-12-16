@@ -51,6 +51,17 @@ const Meds = (() => {
 
   // ================= Photos (small cache so a tap doesn't make the pictures flash) =================
   const thumbs = new Map();   // medId -> object URL, or null when there's no photo
+  // `2026-12-16.2` REFILL COUNT (optional): med.stock = doses left in the box. Every ✓ takes one off, an undo puts it back. null = not counted.
+  function perDay(m) { const n = (m.times || []).length; return m.freq === 'daily' ? n : m.freq === 'days' ? n * (m.days || []).length / 7 : n / 7; }
+  function daysLeft(m) { const p = perDay(m); return m.stock == null || !p ? null : Math.floor(m.stock / p); }
+  function refillText(m) {                 // shown only when it matters: 7 days or less
+    const d = daysLeft(m); if (d == null || d > 7) return '';
+    return m.stock <= 0 ? 'Box empty · refill' : `Refill soon · ${m.stock} left`;
+  }
+  async function stockStep(medId, delta) {
+    const m = S.meds.find(x => x.id === medId); if (!m || m.stock == null) return;
+    m.stock = Math.max(0, m.stock + delta); await RisenDB.saveMed(m);
+  }
   const thumbHtml = id => thumbs.get(id) ? `<img alt="" src="${thumbs.get(id)}">` : I.pill;
   function dropThumb(id) { if (thumbs.get(id)) URL.revokeObjectURL(thumbs.get(id)); thumbs.delete(id); }
   function clearThumbs() { for (const id of [...thumbs.keys()]) dropThumb(id); }
@@ -77,7 +88,7 @@ const Meds = (() => {
   }
   function doseCard(d, lm, now) {
     const m = d.m, log = lm.get(d.id), food = foodText(m), due = !log && isDue(d, now);
-    const meta = [log ? `<b>Taken ${hhmm(log.takenAt)}</b>` : '', food].filter(Boolean).join(' · ');
+    const rf = refillText(m), meta = [log ? `<b>Taken ${hhmm(log.takenAt)}</b>` : '', rf ? `<b class="refill">${rf}</b>` : food].filter(Boolean).join(' · ');
     // the box photo is a square flush with the card's left, top and bottom edges; every dose card has the same height (name up to 2 lines, dose, then ONE status line: TIME TO TAKE or the taken / food text)
     return `<div class="dose${log ? ' taken' : ''}${due ? ' due' : ''}">
       <div class="dphoto" data-mphoto="${esc(m.id)}">${thumbHtml(m.id)}</div>
@@ -95,7 +106,7 @@ const Meds = (() => {
   }
   // A row of "My supps": the whole row opens the editor (pause and delete live there)
   function listCard(m) {
-    const sub = [m.dose, (m.times || []).join(', '), freqText(m), m.paused ? 'Paused' : ''].filter(Boolean).map(esc).join(' · ');
+    const sub = [m.dose, (m.times || []).join(', '), freqText(m), m.stock != null ? m.stock + ' left' : '', m.paused ? 'Paused' : ''].filter(Boolean).map(esc).join(' · ');
     return `<button class="card lcard${m.paused ? ' paused' : ''}" data-edit="${esc(m.id)}"><div class="dphoto" data-mphoto="${esc(m.id)}">${thumbHtml(m.id)}</div>
       <div class="ltxt"><div class="t">${esc(m.name)}</div><div class="s">${sub}</div></div></button>`;
   }
@@ -170,16 +181,16 @@ const Meds = (() => {
       let marked = false;
       if (logMap().has(id)) {
         if (!(await ask({ title: 'Mark as not taken?', ok: 'YES, UNDO' }))) return;
-        await RisenDB.undoDose(id); S.medlogs = S.medlogs.filter(l => l.id !== id);
+        await RisenDB.undoDose(id); S.medlogs = S.medlogs.filter(l => l.id !== id); await stockStep(id.split('|')[0], +1);
       } else {
-        const [medId, date, time] = id.split('|'); S.medlogs.push(await RisenDB.logDose(medId, date, time)); marked = true;
+        const [medId, date, time] = id.split('|'); S.medlogs.push(await RisenDB.logDose(medId, date, time)); marked = true; await stockStep(medId, -1);
       }
       render(); renderHome(); if (marked) Motion.pop([...document.querySelectorAll('#medsBody [data-dose]')].find(b => b.dataset.dose === id)); return;
     }
     if (t.dataset.takeall) {
       const lm = logMap(), newly = [];
       for (const d of dosesOn(new Date()).filter(x => x.t === t.dataset.takeall && !lm.has(x.id))) {
-        const [medId, date, time] = d.id.split('|'); S.medlogs.push(await RisenDB.logDose(medId, date, time)); newly.push(d.id);
+        const [medId, date, time] = d.id.split('|'); S.medlogs.push(await RisenDB.logDose(medId, date, time)); newly.push(d.id); await stockStep(medId, -1);
       }
       render(); renderHome(); for (const b of document.querySelectorAll('#medsBody [data-dose]')) if (newly.includes(b.dataset.dose)) Motion.pop(b); return;
     }
@@ -215,7 +226,7 @@ const Meds = (() => {
   function normalized() {
     const m = med;
     return { id: m.id, name: m.name.trim(), dose: m.dose.trim(), times: [...new Set(m.times.filter(Boolean))].sort(), freq: m.freq,
-      days: m.freq === 'daily' ? [] : [...m.days].sort((a, b) => a - b), food: m.food, notes: m.notes.trim(), paused: !!m.paused, created: m.created };
+      days: m.freq === 'daily' ? [] : [...m.days].sort((a, b) => a - b), food: m.food, notes: m.notes.trim(), paused: !!m.paused, created: m.created, stock: num(m.stock) == null ? null : Math.max(0, Math.round(num(m.stock))) };
   }
   const saveMed = debounce(async () => {
     if (!med || problem()) return;
@@ -264,6 +275,8 @@ const Meds = (() => {
       <div class="label">How often</div><div id="mFreq"></div>
       <div class="label">With food?</div><div class="chips" style="margin-top:0" id="mFood">${[['yes', 'Yes'], ['no', 'No'], ['any', 'Doesn’t matter']].map(([v, t]) =>
         `<button type="button" data-food="${v}" aria-pressed="${m.food === v}">${t}</button>`).join('')}</div>
+      <div class="label">Left in the box (optional)</div><input class="field" id="mStock" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="e.g. 60" value="${m.stock == null ? '' : esc(String(m.stock))}">
+      <p class="note" style="margin-top:6px">Counted in doses: each ✓ takes one off. “Refill soon” shows 7 days before it runs out.</p>
       <div class="label">Notes (optional)</div><textarea class="field" id="mNotes" rows="2" maxlength="300" placeholder="e.g. keep in the fridge">${esc(m.notes)}</textarea>
       <button class="ghost" id="mPause" type="button" style="width:100%;margin-top:26px"></button>
       <button class="quiet danger" data-act="del" type="button">Delete supplement</button>`;
@@ -288,6 +301,7 @@ const Meds = (() => {
     if (t.id === 'mName') med.name = t.value;
     else if (t.id === 'mDose') med.dose = t.value;
     else if (t.id === 'mNotes') med.notes = t.value;
+    else if (t.id === 'mStock') { t.value = t.value.replace(/\D/g, ''); med.stock = t.value === '' ? null : +t.value; }
     else if (t.dataset.ti != null) med.times[t.dataset.ti] = t.value;
     else return;
     touch();

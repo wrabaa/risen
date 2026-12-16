@@ -360,7 +360,7 @@ const Coach = (() => {
         const id = 'coach-' + String(s.id || s.name).replace(/\|/g, '-'), old = S.meds.find(m => m.id === id);
         const rec = { id, name: String(s.name).trim(), dose: String(s.dose || '').trim(), times: [...new Set(s.times.filter(t => /^\d\d:\d\d$/.test(t)))].sort(),
           freq: s.freq === 'weekly' || s.freq === 'days' ? s.freq : 'daily', days: s.freq === 'daily' ? [] : (Array.isArray(s.days) ? s.days.filter(n => n >= 1 && n <= 7) : []),
-          food: s.food || 'any', notes: String(s.notes || '').trim(), paused: old ? !!old.paused : false, created: old ? old.created : new Date().toISOString() };
+          food: s.food || 'any', notes: String(s.notes || '').trim(), paused: old ? !!old.paused : false, created: old ? old.created : new Date().toISOString(), stock: old && old.stock != null ? old.stock : null };
         if (!rec.times.length) continue;
         if (old && old.edited) { keptOwn++; continue; }                // `2026-12-06.32` the student changed this one himself: keep his version
         if (rec.freq !== 'daily' && !rec.days.length) rec.freq = 'daily';
