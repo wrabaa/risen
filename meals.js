@@ -69,16 +69,15 @@ const Meals = (() => {
 
   // ================= LEVEL 1: MEALS =================
   function renderCats() {
-    const t = tryInfo(), nR = S.recipes.filter(live).length;                              // `2026-12-04.20` the page hero: today's pick (the same recipe as Home's TRY TODAY), tap = its page
-    const hero = t ? pageHero({ pic: t.url, tag: "Today's pick", name: esc(t.name), sub: esc(t.cat) + (t.kcal ? ' · ' + t.kcal + ' kcal' : ''), go: 'TRY IT ›', act: 'try' })
-      : pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
+    const nR = S.recipes.filter(live).length;          // `2026-12-16.5` (Siza) no "Today's pick" here any more: a shuffled B&W kitchen photo (PAGE_PICS.meals); TRY TODAY stays on Home
+    const hero = pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
     $('mealCats').innerHTML = hero + `<div class="gstack">${CATS.map(c => {
       const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}</div>`;
   }
-  $('mealCats').addEventListener('click', e => { if (e.target.closest('[data-act="try"]')) { const t = tryInfo(); if (t) openRecipe(t.id); return; } const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
+  $('mealCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat); });
   function open() {
     closeAll(); show('meals'); renderCats(); $('view-meals').scrollTop = 0;      // `2026-12-05.4`: the pictures already shown are KEPT (no clearUrls): coming back to Meals shows them at once, nothing loads again
     refreshKeys().then(() => loadUrls(CATS.map(c => (latestWithPhoto(c.id) || {}).id).filter(Boolean))).then(() => { if (!$('view-meals').hidden && !curCat) renderCats(); });
