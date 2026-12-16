@@ -94,7 +94,7 @@
       <div class="subline">${book.categories.length} categories · ${n} recipes</div>
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="bkQ" placeholder="Search a recipe or ingredient" aria-label="Search" autocomplete="off" value="${esc(q)}"></label>
       <div id="bkRes"></div><div class="grid" id="bkCats">${favCard}${cats}</div>
-      <div class="foot">${n} recipes on this phone<br><button type="button" data-act="load">Load a recipe file (replace, or add Sugar Daddy)</button></div>`;
+      <div class="foot">${n} recipes on this phone<br><button type="button" data-act="load">Load a recipe file (replace, or add Sugar Daddy)</button><br><button type="button" data-act="savebook">Save my book file (all recipes, to keep)</button></div>`;
     $('bkQ').oninput = e => { q = e.target.value; showResults(); };
     showResults(); fillPics();
   }
@@ -232,6 +232,7 @@
     if (a === 'home') return leave();
     if (a === 'up') { const h = location.hash; return back(h.startsWith('#/r/') && r ? '#/c/' + r.category : '#/'); }
     if (a === 'load') { if (!fileBusy) $('bkFile').click(); return; }
+    if (a === 'savebook') { saveBook(); return; }
     if (a === 'fav' && r) {
       favs.has(r.id) ? favs.delete(r.id) : favs.add(r.id);
       try { await DB.put('kv', 'favs', [...favs]); } catch (err) { toast('Could not save'); }
@@ -254,6 +255,17 @@
     } catch (err) { toast('That photo could not be saved'); }
   };
 
+  // `2026-12-16.12` (Siza) the whole book on this phone (Magnolia + Sugar Daddy) as ONE file to keep in Files: the share sheet on iPhone, a download elsewhere
+  async function saveBook() {
+    if (!book) return;
+    const name = 'baking-book-all-recipes.json', blob = new Blob([JSON.stringify({ ...book, merge: undefined })], { type: 'application/json' });
+    try {
+      const f = new File([blob], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); toast('✓ Book file saved'); return; }
+    } catch (err) { if (err && err.name === 'AbortError') return; }
+    const u = URL.createObjectURL(blob), el = document.createElement('a'); el.href = u; el.download = name; document.body.appendChild(el); el.click(); el.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000); toast('✓ Book file saved');
+  }
   $('bkFile').onchange = async e => {
     const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
     fileBusy = true;
