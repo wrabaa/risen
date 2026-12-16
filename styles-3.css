@@ -882,3 +882,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .vpill{cursor:text}
 .vpill .num{pointer-events:auto;outline:none;caret-color:var(--volt)}
 .vpill:focus-within{border-color:var(--volt)}
+/* `2026-12-16.8` (Siza: pressing − sometimes ADDED a drink) the − keeps its size but catches taps 10 px around it (invisible), so a near miss no longer lands on the card */
+#tiles .wminus{position:relative}
+#tiles .wminus::after{content:"";position:absolute;inset:-10px;border-radius:50%}
+#tiles .wminus:disabled::after{inset:-10px}
