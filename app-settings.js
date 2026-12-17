@@ -119,8 +119,15 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
   }
   let res; try{ res=await RisenDB.importAll(b); }catch(e){ toast(e.message==='Not a RISEN backup'?'That file is not a RISEN backup':e.message); return; }
   dropDeen(); await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
-    openSettings(); renderHome(); toast(res&&res.settingsOnly?'Name and rest timer restored':'Backup restored');
+    openSettings(); renderHome(); redrawTabUnder(); toast(res&&res.settingsOnly?'Name and rest timer restored':'Backup restored');
 };
+
+// `2026-12-17.4` (Siza: after Import the Gym week still showed the old, empty program until a day was opened) the tab page that sits under Settings is
+// drawn again from the restored data right away, so closing Settings shows it as it is now
+function redrawTabUnder(){
+  const on=id=>!$(id).hidden;
+  try{ if(on('view-gym')) Gym.open(); else if(on('view-meds')) Meds.open(); else if(on('view-classes')) Classes.open(); else if(on('view-meals')) Meals.open(); }catch(e){}
+}
 
 if('serviceWorker' in navigator){
     // Check for a new release on launch and each time the app comes back to the foreground
