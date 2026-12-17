@@ -102,7 +102,7 @@ const Meals = (() => {
   $('mealCats').addEventListener('keydown', e => { if (e.target.id === 'mealQ' && e.key === 'Enter') e.target.blur(); });
   $('mealCats').addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) { openRecipe(o.dataset.open); return; }
-    if (e.target.closest('[data-baking]')) { location.href = 'baking.html'; return; }
+    if (e.target.closest('[data-baking]')) { openBaking(); return; }      // `2026-12-17.2` inside the app (app-nav.js), the music keeps playing
     const b = e.target.closest('[data-cat]'); if (b) openCat(b.dataset.cat);
   });
   function open() {

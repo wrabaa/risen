@@ -61,7 +61,10 @@
     if (depth > 0) { depth--; history.back(); }
     else location.replace(parent);
   }
+  // `2026-12-17.2` opened INSIDE RISEN (a frame on me.html, `?in=risen`): "<" on the menu only closes the Baking layer, RISEN never reloads
+  const EMBED = window.parent !== window && /[?&]in=risen/.test(location.search);
   function leave() {                                          // back to RISEN, straight onto the Meals tab (no intro again; .162 the Baking card lives there now)
+    if (EMBED) { try { window.parent.closeBaking(); return; } catch (e) {} }
     try { sessionStorage.setItem('risen.skipIntro', '1'); sessionStorage.setItem('risen.toMeals', '1'); } catch (e) {}
     location.href = 'me.html';
   }
@@ -395,5 +398,5 @@
   })();
   document.addEventListener('visibilitychange', () => syncPics(false));
   window.addEventListener('online', () => syncPics(false));
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) {} }
+  if (!EMBED && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) {} }      // inside RISEN the page around it runs the service worker
 })();

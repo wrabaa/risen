@@ -924,3 +924,11 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .ptile.own::after{background:linear-gradient(90deg,var(--danger),rgba(255,107,107,0))}
 #progBody .chips button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(204,255,0,.14),rgba(204,255,0,.04)) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(180deg,var(--volt),var(--edge-lo) 80%) border-box;color:var(--volt)}
 #progBody .chips button:active{background:var(--press) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box}
+
+/* `2026-12-17.2` BAKING inside the app (app-nav.js openBaking): a full-screen layer over everything, slides in from the right like a sub-page; the frame fills it,
+   the layer's padding only measures the safe area (handed to the frame as --safe-t / --safe-b) */
+#bakeLayer{position:fixed;inset:0;z-index:60;background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transform:translateX(100%);transition:transform .3s var(--ease)}
+#bakeLayer.open{transform:none}
+#bakeLayer[hidden]{display:none}
+.bakeframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){#bakeLayer{transition:opacity .2s;transform:none;opacity:0}#bakeLayer.open{opacity:1}}

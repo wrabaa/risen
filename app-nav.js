@@ -24,7 +24,25 @@
   // first tap and then KEPT for the whole opening: switching tabs never reloads it, the music keeps playing, nothing restarts.
   let deenFrame=null;
   // `2026-12-06.12` after a restore or a reset the Deen frame is thrown away (it kept the old tasbih / azkar / prayer values in memory and wrote them back)
-  function dropDeen(){ if(deenFrame){ deenFrame.remove(); deenFrame=null; } if(!$('view-deen').hidden) show('home'); }
+  function dropDeen(){ if(deenFrame){ deenFrame.remove(); deenFrame=null; } if(!$('view-deen').hidden) show('home'); dropBaking(); }
+  // `2026-12-17.2` (Siza: the music stopped when Baking opened) BAKING opens INSIDE the app: baking.html in a frame on a full-screen layer over Meals,
+  // made at the first tap and KEPT for the whole opening (same idea as the Deen frame), so the page never leaves RISEN and the music keeps playing.
+  // Its "<" on the menu (and a swipe back there) calls closeBaking(); inside the frame recipe / category back works as before.
+  // A frame has no safe area of its own: the layer hands its top / bottom insets to the frame (--safe-t / --safe-b in baking.css).
+  let bakeLayer=null, bakeFrame=null;
+  function bakeInsets(){ try{ const d=bakeFrame.contentDocument; if(!d) return; const cs=getComputedStyle(bakeLayer);
+      d.documentElement.style.setProperty('--safe-t',cs.paddingTop); d.documentElement.style.setProperty('--safe-b',cs.paddingBottom); }catch(e){} }
+  function openBaking(){
+    if(!bakeLayer){ bakeLayer=document.createElement('div'); bakeLayer.id='bakeLayer'; document.body.appendChild(bakeLayer); }
+    if(!bakeFrame){ bakeFrame=document.createElement('iframe'); bakeFrame.className='bakeframe'; bakeFrame.title='Baking'; bakeFrame.src='baking.html?in=risen';
+      bakeFrame.addEventListener('load',()=>{ bakeInsets(); try{ const d=bakeFrame.contentDocument; d.addEventListener('focusin',()=>document.body.classList.toggle('typing',fieldFocused())); d.addEventListener('focusout',()=>setTimeout(()=>document.body.classList.toggle('typing',fieldFocused()),120)); }catch(e){} });
+      bakeLayer.appendChild(bakeFrame); }
+    bakeLayer.hidden=false; void bakeLayer.offsetWidth; bakeLayer.classList.add('open'); document.body.classList.add('bakeon');
+  }
+  function closeBaking(){ if(!bakeLayer) return; bakeLayer.classList.remove('open'); document.body.classList.remove('bakeon');
+    setTimeout(()=>{ if(bakeLayer&&!bakeLayer.classList.contains('open')) bakeLayer.hidden=true; },320); }
+  function dropBaking(){ if(bakeFrame){ bakeFrame.remove(); bakeFrame=null; } closeBaking(); }      // after a restore or a reset (the baking book may have changed)
+  window.openBaking=openBaking; window.closeBaking=closeBaking;
   // `2026-12-13.20` (Siza: the crescent showed LOADING… for a few seconds, "it's supposed to be one app") the Deen page is now prepared IN THE BACKGROUND
   // a few seconds after RISEN opens (his Home only): the frame loads unseen in its real place (#view-deen.preload = laid out but invisible), so the first
   // tap on the crescent shows it at once. Nothing else changes: same frame, kept for the whole opening.
