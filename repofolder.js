@@ -47,12 +47,19 @@ function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) 
   }
   const stamp = r => r.sha + ':' + (r.at || 0);                // changes whenever the stored file changes
 
-  async function load() {
-    if (idx) return idx;
-    idx = { checked: 0, files: {} };
-    if (!ok) return idx;
-    try { const c = await caches.open(CACHE), r = await c.match(INDEX); if (r) { const j = await r.json(); if (j && j.files) idx = j; } } catch (e) {}
-    return idx;
+  // `2026-12-17.3` (Siza: Meals pictures gone after coming back from Baking) ONE read of the index, shared by every caller. Before, the first call set an
+  // EMPTY index and then waited for the phone's copy: a second call in that moment (Meals asks twice as it opens) got "nothing on this phone", so the
+  // category pictures stayed blank until the next opening.
+  let loading = null;
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    if (!loading) loading = (async () => {
+      let x = { checked: 0, files: {} };
+      if (ok) { try { const c = await caches.open(CACHE), r = await c.match(INDEX); if (r) { const j = await r.json(); if (j && j.files) x = j; } } catch (e) {} }
+      if (!idx) idx = x;
+      return idx;
+    })();
+    return loading;
   }
   async function save() { try { const c = await caches.open(CACHE); await c.put(INDEX, new Response(JSON.stringify(idx), { headers: { 'content-type': 'application/json' } })); } catch (e) {} }
 
