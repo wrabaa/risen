@@ -186,7 +186,7 @@ const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo
 const todayText = (d = new Date()) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
 function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', date = todayText(), corner = '' }) {      // `2026-12-06.2` date = small line ON the photo above the tag; corner = a small button in the top-right corner (only on a hero without act)
   const tagEl = act ? 'button' : 'div';
-  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? (/\.mp4$/i.test(pic) ? `<video class="dhimg" src="${esc(pic)}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="dhimg" alt="" src="${esc(pic)}">`) : ''}${date ? `<div class="whdate">${date}</div>` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
+  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? (/\.mp4$/i.test(pic) ? `<video class="dhimg" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="dhimg" alt="" src="${esc(pic)}">`) : ''}${date ? `<div class="whdate">${date}</div>` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
     ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
 }
 

@@ -951,9 +951,9 @@ const Gym = (() => {
     libStopAll(card);
     const b = await ExMedia.get(id), btn = card.querySelector('.lplay');
     if (!b || !/^video\//.test(b.type || '')) return toast('No video for this exercise yet');
-    const m = card.querySelector('.lmedia'), im = m.querySelector('img'); if (im) im.hidden = true; const ph = m.querySelector('.lph'); if (ph) ph.remove();
+    const m = card.querySelector('.lmedia'), im = m.querySelector('img'); const ph = m.querySelector('.lph'); if (ph) ph.remove();
     m.insertAdjacentHTML('beforeend', `<video src="${b.url}" muted playsinline loop autoplay preload="auto"></video>`);
-    const v = m.querySelector('video'); v.muted = true; try { await v.play(); } catch (e) { /* iPhone may wait for the next tap */ }
+    const v = m.querySelector('video'); v.muted = true; if (im) { v.hidden = true; v.addEventListener('playing', () => { v.hidden = false; im.hidden = true; }, { once: true }); }      // `2026-12-20.2` the still stays until the clip really plays (Low Power Mode: never an empty box) try { await v.play(); } catch (e) { /* iPhone may wait for the next tap */ }
     card.classList.add('playing'); btn.innerHTML = LSTOP; btn.setAttribute('aria-label', 'Stop');
   }
   function renderLibrary() {
