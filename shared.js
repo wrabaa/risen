@@ -172,7 +172,7 @@ const Motion = (() => {
 // `2026-12-04.20` ONE PAGE HERO for every tab (Siza: every page must feel like one app): a photo on the right (optional, fades into the black), a lime tag,
 // the title big in italic, a sub line, an optional pill. Same look as the Gym page's TODAY card (`.whero` in styles.css). `act` = data-act on the card (tap), or none.
 // PAGE_PICS: the B&W photos per page (files in assets/pages/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
-const PAGE_PICS = { supps: [], meals: [1,2,3,4,5,6].map(n => 'assets/pages/meals/kitchen-' + n + '.jpg'), classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
+const PAGE_PICS = { supps: [], meals: [1,2,3,4,5,6].map(n => 'assets/pages/meals/kitchen-' + n + '.mp4'), classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
 const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo of the same shuffle (Classes: one per weekday, all different)
   const L = PAGE_PICS[page] || []; if (!L.length) return '';
   if (step) { const b = L.indexOf(pagePic(page)); return L[(b + step) % L.length]; }
@@ -186,7 +186,7 @@ const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo
 const todayText = (d = new Date()) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
 function pageHero({ pic = '', tag = '', name = '', sub = '', go = '', act = '', date = todayText(), corner = '' }) {      // `2026-12-06.2` date = small line ON the photo above the tag; corner = a small button in the top-right corner (only on a hero without act)
   const tagEl = act ? 'button' : 'div';
-  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? `<img class="dhimg" alt="" src="${esc(pic)}">` : ''}${date ? `<div class="whdate">${date}</div>` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
+  return `<${tagEl} ${act ? 'type="button" ' : ''}class="whero ph${pic ? ' withpic' : ''}"${act ? ` data-act="${esc(act)}"` : ''}>${pic ? (/\.mp4$/i.test(pic) ? `<video class="dhimg" src="${esc(pic)}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="dhimg" alt="" src="${esc(pic)}">`) : ''}${date ? `<div class="whdate">${date}</div>` : ''}${corner && !act ? `<div class="whcorner">${corner}</div>` : ''}<div class="whtxt">
     ${tag ? `<div class="whtag">${tag}</div>` : ''}<div class="dhname${String(name).replace(/<[^>]*>/g, "").length > 12 ? " long" : ""}">${name}</div>${sub ? `<div class="whsub">${sub}</div>` : ''}${go ? `<span class="whgo">${go}</span>` : ''}</div></${tagEl}>`;
 }
 
@@ -199,7 +199,7 @@ const pad = n => String(n).padStart(2, '0');
 //   Bike and any custom cardio MIN · LEVEL · KM. Every entry keeps all six keys (null = empty), so old treadmill-style history still shows.
 const CARDIO_ALL = { min: ['MIN', 'numeric', 1], speed: ['SPEED KM/H', 'decimal', .5], incline: ['INCLINE %', 'decimal', .5], level: ['LEVEL', 'numeric', 1], meters: ['METERS', 'numeric', 50], km: ['KM', 'decimal', .1] };
 const CARDIO_KEYS = Object.keys(CARDIO_ALL);
-const CARDIO_BY_FILE = { treadmill: ['min', 'speed', 'incline'], elliptical: ['min', 'level', 'incline'], 'stair-climber': ['min', 'level'], rowing: ['min', 'meters', 'level'], bike: ['min', 'level', 'km'] };
+const CARDIO_BY_FILE = { 'battle-ropes': ['min'], 'jump-rope': ['min'], 'sled-push': ['min', 'level'], treadmill: ['min', 'speed', 'incline'], elliptical: ['min', 'level', 'incline'], 'stair-climber': ['min', 'level'], rowing: ['min', 'meters', 'level'], bike: ['min', 'level', 'km'] };
 const cardioFieldsOf = id => { const x = typeof LIBRARY !== 'undefined' && LIBRARY.byId[id]; return ((x && CARDIO_BY_FILE[x.file]) || ['min', 'level', 'km']).map(k => [k, CARDIO_ALL[k][0], CARDIO_ALL[k][1]]); };
 const cardioPick = (o, f = v => v ?? null) => Object.fromEntries(CARDIO_KEYS.map(k => [k, f((o || {})[k])]));      // all six numbers of a cardio entry
 const cardioBlank = id => ({ exerciseId: id, ...cardioPick({}) });

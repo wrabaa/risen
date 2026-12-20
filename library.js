@@ -1,4 +1,4 @@
-// RISEN built-in exercise library: Fitness Zone's real gym (106 exercises since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
+// RISEN built-in exercise library: Fitness Zone's real gym (119 exercises since 2026-12-20, 106 since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
 // Every exercise has a FIXED id, written here. The id never changes and is never reused: history, "Last time", plans and
 // photos are linked to it. The NAME, the muscle group and the equipment can be changed freely at any time.
 // Custom exercises live in the `exercises` store and use random IDs.
@@ -91,6 +91,8 @@ const LIBRARY = (() => {
     // 2026-12-13: free-weight additions (Siza's own clips / stills)
     { id: 'lib-fz-front-squat', name: 'Front Squat', muscle: 'Legs', equipment: 'Barbell', file: 'front-squat' },
     { id: 'lib-fz-walking-lunge', name: 'Walking Lunge', muscle: 'Legs', equipment: 'Dumbbell', file: 'walking-lunge' },
+    { id: 'lib-fz-single-leg-rdl', name: 'Single-Leg Romanian Deadlift', muscle: 'Legs', equipment: 'Dumbbell', file: 'single-leg-rdl' },
+    { id: 'lib-fz-seated-calf-raise', name: 'Seated Calf Raise', muscle: 'Legs', equipment: 'Machine', file: 'seated-calf-raise' },
     // Glutes
     { id: 'lib-fz-glute-machine', name: 'Glute Machine', muscle: 'Glutes', equipment: 'Machine', file: 'glute-machine' },
     { id: 'lib-fz-multi-hip', name: 'Multi Hip', muscle: 'Glutes', equipment: 'Machine', file: 'multi-hip' },
@@ -121,6 +123,8 @@ const LIBRARY = (() => {
     { id: 'lib-fz-one-arm-overhead-extension', name: 'Single-Arm Overhead Extension', muscle: 'Triceps', equipment: 'Dumbbell', file: 'one-arm-overhead-extension' },
     { id: 'lib-fz-bench-dip', name: 'Bench Dip', muscle: 'Triceps', equipment: 'Bodyweight', file: 'bench-dip' },
     { id: 'lib-fz-diamond-push-up', name: 'Diamond Push-Up', muscle: 'Triceps', equipment: 'Bodyweight', file: 'diamond-push-up' },
+    { id: 'lib-fz-reverse-curl', name: 'Reverse Curl', muscle: 'Biceps', equipment: 'Barbell', file: 'reverse-curl' },
+    { id: 'lib-fz-wrist-curl', name: 'Wrist Curl', muscle: 'Biceps', equipment: 'Dumbbell', file: 'wrist-curl' },
     // Core
     { id: 'lib-fz-abdominal-crunch', name: 'Abdominal Crunch', muscle: 'Core', equipment: 'Machine', file: 'abdominal-crunch' },
     { id: 'lib-fz-total-abdominal', name: 'Total Abdominal', muscle: 'Core', equipment: 'Machine', file: 'total-abdominal' },
@@ -132,12 +136,22 @@ const LIBRARY = (() => {
     { id: 'lib-fz-crunch', name: 'Crunch (floor)', muscle: 'Core', equipment: 'Bodyweight', file: 'crunch' },
     // 2026-12-13: free-weight additions (Siza's own clips / stills)
     { id: 'lib-fz-russian-twist', name: 'Russian Twist', muscle: 'Core', equipment: 'Dumbbell', file: 'russian-twist' },
+    // 2026-12-20: Siza's new clips / stills (batch 35)
+    { id: 'lib-fz-dead-bug', name: 'Dead Bug', muscle: 'Core', equipment: 'Bodyweight', file: 'dead-bug' },
+    { id: 'lib-fz-bird-dog', name: 'Bird Dog', muscle: 'Core', equipment: 'Bodyweight', file: 'bird-dog' },
+    { id: 'lib-fz-hanging-leg-raise', name: 'Hanging Leg Raise', muscle: 'Core', equipment: 'Bodyweight', file: 'hanging-leg-raise' },
+    { id: 'lib-fz-ab-wheel-rollout', name: 'Ab Wheel Rollout', muscle: 'Core', equipment: 'Bodyweight', file: 'ab-wheel-rollout' },
+    { id: 'lib-fz-pallof-press', name: 'Pallof Press', muscle: 'Core', equipment: 'Cable', file: 'pallof-press' },
+    { id: 'lib-fz-farmers-carry', name: "Farmer's Carry", muscle: 'Core', equipment: 'Dumbbell', file: 'farmers-carry' },
     // Cardio
     { id: 'lib-fz-treadmill', name: 'Treadmill', muscle: 'Cardio', equipment: 'Cardio', file: 'treadmill' },
     { id: 'lib-fz-elliptical', name: 'Elliptical', muscle: 'Cardio', equipment: 'Cardio', file: 'elliptical' },
     { id: 'lib-fz-stair-climber', name: 'Stair Climber', muscle: 'Cardio', equipment: 'Cardio', file: 'stair-climber' },
     { id: 'lib-fz-rowing', name: 'Rowing', muscle: 'Cardio', equipment: 'Cardio', file: 'rowing' },
     { id: 'lib-fz-bike', name: 'Indoor Cycling Bike', muscle: 'Cardio', equipment: 'Cardio', file: 'bike' },
+    { id: 'lib-fz-battle-ropes', name: 'Battle Ropes', muscle: 'Cardio', equipment: 'Cardio', file: 'battle-ropes' },
+    { id: 'lib-fz-jump-rope', name: 'Jump Rope', muscle: 'Cardio', equipment: 'Cardio', file: 'jump-rope' },
+    { id: 'lib-fz-sled-push', name: 'Sled Push', muscle: 'Cardio', equipment: 'Cardio', file: 'sled-push' },
     // Flexibility
     { id: 'lib-fz-flexibility-stretch', name: 'Posterior Flexibility Stretch', muscle: 'Flexibility', equipment: 'Machine', file: 'flexibility-stretch' },
     // Rest (.101): a "day" to put on a rest day, with its own picture or clip (assets/exercises/day-off.mp4 or .jpg)
@@ -203,6 +217,9 @@ const LIBRARY = (() => {
     'lib-overhead-press': 'lib-fz-barbell-overhead-press',   // 2026-12-13: retired, now has a match
     'lib-arnold-press': 'lib-fz-arnold-press',   // 2026-12-13: retired, now has a match
     'lib-russian-twist': 'lib-fz-russian-twist',   // 2026-12-13: retired, now has a match
+    'lib-hanging-leg-raise': 'lib-fz-hanging-leg-raise',   // 2026-12-20: retired, now has a match
+    'lib-ab-wheel-rollout': 'lib-fz-ab-wheel-rollout',   // 2026-12-20: retired, now has a match
+    'lib-jump-rope': 'lib-fz-jump-rope',   // 2026-12-20: retired, now has a match
   };
   // Old exercises with no counterpart (T-bar row and Preacher curl wait for the gym to confirm). One that somebody uses stays
   // theirs under "My exercises", with its history and photo.
@@ -212,10 +229,7 @@ const LIBRARY = (() => {
     { id: 'lib-front-squat', name: 'Front squat', muscle: 'Legs' },
     { id: 'lib-preacher-curl', name: 'Preacher curl', muscle: 'Biceps' },
     { id: 'lib-side-plank', name: 'Side plank', muscle: 'Core' },
-    { id: 'lib-hanging-leg-raise', name: 'Hanging leg raise', muscle: 'Core' },
-    { id: 'lib-ab-wheel-rollout', name: 'Ab wheel rollout', muscle: 'Core' },
     { id: 'lib-cable-crunch', name: 'Cable crunch', muscle: 'Core' },
-    { id: 'lib-jump-rope', name: 'Jump rope', muscle: 'Cardio' },
   ];
   return { groups, list, byId: Object.fromEntries(list.map(e => [e.id, e])), aliases, retired };
 })();

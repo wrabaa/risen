@@ -242,3 +242,10 @@ New clip + still for the existing Abductor and Cable Lateral Raise.
 | Bench Dip | Triceps | Bodyweight | bench-dip | ✓ | ✓ |
 | Diamond Push-Up | Triceps | Bodyweight | diamond-push-up | ✓ | ✓ |
 | Russian Twist | Core | Dumbbell | russian-twist | ✓ | ✓ |
+
+## 2026-12-20 — batch 35 (13 new, 119 in all)
+Legs: Single-Leg Romanian Deadlift `single-leg-rdl` · Seated Calf Raise `seated-calf-raise` (still only)
+Biceps: Reverse Curl `reverse-curl` (still only) · Wrist Curl `wrist-curl` (still only)
+Core: Dead Bug `dead-bug` · Bird Dog `bird-dog` · Hanging Leg Raise `hanging-leg-raise` · Ab Wheel Rollout `ab-wheel-rollout` · Pallof Press `pallof-press` · Farmer's Carry `farmers-carry`
+Cardio (logged by MIN; Sled Push MIN + LEVEL): Battle Ropes `battle-ropes` · Jump Rope `jump-rope` · Sled Push `sled-push`
+Retired Hanging leg raise, Ab wheel rollout, Jump rope now follow their new exercise (aliases). Glute Machine got its clip + still.

@@ -1,4 +1,4 @@
 # Meals page header photos
 
 B&W kitchen photos for the top of the MEALS tab only (shuffled).
-Names: kitchen-1.jpg, kitchen-2.jpg, kitchen-3.jpg, ... (1170 x 900, landscape). 6 photos since 2026-12-16.7.
+Names: kitchen-1.mp4 … kitchen-6.mp4 (728 x 560 silent looping clips, 24 fps, ~100–350 KB each) since 2026-12-20.1; replaced the 6 still photos.
