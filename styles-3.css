@@ -953,6 +953,18 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
   box-shadow:var(--plate-depth);color:var(--volt);font:italic 800 18px/1 var(--ital);letter-spacing:.06em;text-transform:uppercase}
 .gstack .dashed:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
 /* Ready programs: the level and days buttons a bit lower (64 -> 46) */
-#progBody .chips button{height:46px;border-radius:14px}
-#progBody .chips[data-days] button{font-size:20px}
+#progBody .chips button{height:34px;min-height:0;border-radius:12px}
+#progBody .chips[data-days] button{font-size:18px}
 #progBody .chips{gap:8px}
+/* `2026-12-21.6` (Siza) READY PROGRAMS page tighter and lined up: smaller gaps between the parts, lower day rows,
+   "Day off" ends at the same line as "7 ex" (room kept for the › the planned days have) */
+#progBody .ptwo{gap:8px}
+#progBody .label,#progBody .label[style]{margin:18px 2px 8px!important}
+#progBody .psum{margin-top:8px;padding:14px 16px}
+#progBody .psum .s{margin-top:3px}
+#progBody .gstack{gap:6px}
+#progBody .pdhead{padding:11px 16px;min-height:50px}
+#progBody .pday.rest{padding:0 16px;min-height:50px;display:flex;align-items:center}
+#progBody .pday.rest .wrow{width:100%}
+#progBody .pday.rest .s{margin-right:30px;font-size:14px}
+#progBody .pdhead .s{font-size:14px}
