@@ -6,26 +6,27 @@
    1 · WHEEL (`2026-12-21.2`, Siza's mockup) — drawn by layout1.js into #l1; the normal greeting and cards stay hidden underneath
    ========================================================================================= */
 html[data-layout="1"] #view-home>#greet,html[data-layout="1"] #view-home>#tiles{display:none}
-html[data-layout="1"] #l1{--l1edge:linear-gradient(180deg,rgba(204,255,0,.5),rgba(204,255,0,.06) 75%);display:flex;flex-direction:column;gap:12px}
+html[data-layout="1"] #l1{--l1edge:linear-gradient(180deg,rgba(204,255,0,.5),rgba(204,255,0,.06) 75%);display:flex;flex-direction:column;gap:6px}
 html[data-layout="1"] #l1 .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* the photo + greeting + wheel */
 html[data-layout="1"] .l1hero{position:relative;margin:-8px -20px 0;height:472px;overflow:hidden}
-html[data-layout="1"] .l1photo{position:absolute;right:-30px;top:0;width:88%;height:100%;object-fit:cover;object-position:60% 12%}
-html[data-layout="1"] .l1shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 4%,rgba(11,11,11,.55) 34%,rgba(11,11,11,0) 62%),linear-gradient(0deg,var(--bg) 2%,rgba(11,11,11,0) 36%)}
+html[data-layout="1"] .l1photo{position:absolute;right:-60px;top:0;width:115%;height:100%;object-fit:cover;object-position:58% 8%}
+html[data-layout="1"] .l1shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.9) 0%,rgba(11,11,11,.35) 40%,rgba(11,11,11,0) 65%),linear-gradient(0deg,var(--bg) 2%,rgba(11,11,11,0) 36%)}
 html[data-layout="1"] .l1date{position:relative;z-index:2;padding:12px 20px 0;font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--soft)}
 html[data-layout="1"] .l1hi{position:relative;z-index:2;padding:16px 20px 0}
 html[data-layout="1"] .l1gm{font:italic 700 22px/1 var(--ital);color:var(--text)}
 html[data-layout="1"] .l1hi h1{margin-top:2px;font:italic 800 66px/.9 var(--ital);text-transform:uppercase;color:var(--text);text-shadow:0 2px 14px rgba(0,0,0,.6)}
 html[data-layout="1"] .l1tag{margin-top:12px;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 html[data-layout="1"] .l1wheel{position:absolute;z-index:3;width:250px;height:250px;left:50%;bottom:6px;transform:translateX(-46%)}
-html[data-layout="1"] .l1wheel>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html[data-layout="1"] .l1wheel>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(0,0,0,.85)) drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+html[data-layout="1"] .l1frost{position:absolute;inset:-2.5%;border-radius:50%;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 html[data-layout="1"] .l1halo{fill:none;stroke:var(--volt);stroke-width:1.2;opacity:.55;filter:drop-shadow(0 0 6px rgba(204,255,0,.7))}
 html[data-layout="1"] .l1piece{fill:url(#l1pg);stroke:rgba(204,255,0,.55);stroke-width:1}
 html[data-layout="1"] .l1core{fill:#0B0B0B;stroke:var(--volt);stroke-width:1.5;filter:drop-shadow(0 0 8px rgba(204,255,0,.55))}
-html[data-layout="1"] .l1r{position:absolute;left:50%;top:50%;width:40px;transform:translate(-50%,-50%);pointer-events:none}
+html[data-layout="1"] .l1r{position:absolute;left:50%;top:50%;width:40px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 6px rgba(204,255,0,.5))}
 html[data-layout="1"] .l1wb{position:absolute;transform:translate(-50%,-50%);width:76px;height:62px;padding:0;border:0;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
-html[data-layout="1"] .l1wb .icon{width:22px;height:22px;color:var(--volt)}
-html[data-layout="1"] .l1wb span{font:600 9px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+html[data-layout="1"] .l1wb .icon{width:22px;height:22px;color:var(--volt);filter:drop-shadow(0 0 5px rgba(204,255,0,.6))}
+html[data-layout="1"] .l1wb span{font:600 9px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.12)}
 html[data-layout="1"] .l1wb:active{transform:translate(-50%,-50%) scale(.9)}
 /* the raised plate shared by the cards below */
 html[data-layout="1"] :is(.l1work,.l1stats,.l1card,.l1music){position:relative;border:1px solid transparent;border-radius:18px;
@@ -49,7 +50,7 @@ html[data-layout="1"] .l1s b{font:italic 800 24px/1 var(--ital);white-space:nowr
 html[data-layout="1"] .l1s b small{font-size:.6em;color:var(--muted)}
 html[data-layout="1"] .l1s span{font:500 11px/1 Inter,sans-serif;color:var(--muted)}
 /* the 6 small cards */
-html[data-layout="1"] .l1grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+html[data-layout="1"] .l1grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 html[data-layout="1"] .l1card{display:flex;align-items:center;gap:8px;height:72px;padding:0 6px 0 0;overflow:hidden;color:var(--text);text-align:left;cursor:pointer}
 html[data-layout="1"] .l1cm{flex:none;width:54px;height:100%;display:grid;place-items:center;color:var(--volt);overflow:hidden}
 html[data-layout="1"] .l1cm img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
@@ -157,3 +158,6 @@ html[data-layout="4"] #view-home #tiles .tile.train:not(.min) .tile-body{margin-
 html[data-layout="4"] #view-home #tiles .big:not(.mbtn),html[data-layout="4"] #view-home .wsum .rn,html[data-layout="4"] #view-home .wstat b{color:var(--volt)}
 html[data-layout="4"] #view-home #tiles .tile.coffee.pic:not(.min) .tpic{width:34%;-webkit-mask-image:none;mask-image:none;opacity:.9}
 html[data-layout="4"] #view-home #tiles .tile.coffee.pic:not(.min){min-height:150px}
+/* layout 1: a card being dragged lifts (lime edge, deep shadow) and follows the finger; the others stay still */
+html[data-layout="1"] .l1card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html[data-layout="1"] .l1card.l1drag{z-index:5;transition:none;box-shadow:0 18px 30px rgba(0,0,0,.8),0 0 0 2px var(--volt),0 0 22px rgba(204,255,0,.35)}
