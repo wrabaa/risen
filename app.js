@@ -360,9 +360,10 @@
     renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
-    if(HOME_VARIANT==='me'&&!$('hero').dataset.pick){ const L=['assets/hero.jpg','assets/hero-3.jpg','assets/hero-4.jpg','assets/hero-w1.jpg','assets/hero-w2.jpg','assets/hero-w3.jpg','assets/hero-w4.jpg','assets/hero-w5.jpg','assets/hero-w6.jpg','assets/hero-w7.jpg','assets/hero-w8.jpg','assets/hero-w9.jpg','assets/hero-w10.jpg','assets/hero-w11.jpg','assets/hero-w12.jpg','assets/hero-w13.jpg','assets/hero-w14.jpg','assets/hero-w15.jpg','assets/hero-w16.jpg','assets/hero-w17.jpg','assets/hero-w18.jpg','assets/hero-w19.jpg','assets/hero-w20.jpg','assets/hero-d1.jpg','assets/hero-d2.jpg','assets/hero-d3.jpg','assets/hero-m1.jpg','assets/hero-m2.jpg','assets/hero-m3.jpg','assets/hero-m4.jpg','assets/hero-m5.jpg']; let last=null; try{last=localStorage.getItem('risen.hero');}catch(_){}      // one portrait per opening, never the last one (all three framed alike: face on the right)
-      const C=L.filter(x=>x!==last), pick=C[Math.floor(Math.random()*C.length)]||L[0]; $('hero').src=pick; $('hero').dataset.pick=pick; $('hero').classList.toggle('c',/hero-w[12]\./.test(pick)); try{localStorage.setItem('risen.hero',pick);}catch(_){} }
-    $('hero').hidden=HOME_VARIANT!=='me'; $('greet').classList.toggle('withhero',HOME_VARIANT==='me');        // the portrait is Siza's: only on his Home
+    // `2026-12-21.7` (Siza: "animate everything, the app should look alive") the top of Home = one of ALL the header clips (CLIPS.home), a new one at every
+    // app opening, never the same twice in a row; on both Homes (the portraits are no longer used)
+    if(!$('hero').dataset.pick){ const pick=pagePic('home'); if(pick){ $('hero').poster=pick.replace(/\.mp4$/i,'.jpg'); $('hero').src=pick; $('hero').dataset.pick=pick; } }
+    $('hero').hidden=!$('hero').dataset.pick; $('greet').classList.toggle('withhero',!!$('hero').dataset.pick);
     paintArc();                                                            // `2026-12-14.10` the THIS WEEK half-arc on the photo (his Home)
     $('today').textContent=todayText();      // `2026-12-06.3` same date as every page
     homeDay=dayKey(new Date());

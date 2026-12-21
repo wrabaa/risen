@@ -968,3 +968,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #progBody .pday.rest .wrow{width:100%}
 #progBody .pday.rest .s{margin-right:30px;font-size:14px}
 #progBody .pdhead .s{font-size:14px}
+/* `2026-12-21.7` (Siza) the MEALS header clip bigger, like the photos on the other pages: a taller header and the kitchen clip zoomed in on the cook */
+#view-meals .whero.ph.withpic{min-height:330px}
+#view-meals .whero .dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}

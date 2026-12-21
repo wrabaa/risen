@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-21.6';
+const VERSION = '2026-12-21.7';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -15,6 +15,41 @@ const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiya
 // One image that fails to download never blocks an update: it is fetched the first time it is shown, and tried again
 // at the next release.
 const ASSETS = {
+  // `2026-12-21.7` HEADER CLIPS (Siza): meals = cooking, gym = training days, rest = rest days, supps; Home shuffles all of them
+  'assets/pages/meals/co1.mp4': 1,
+  'assets/pages/meals/co1.jpg': 1,
+  'assets/pages/meals/co2.mp4': 1,
+  'assets/pages/meals/co2.jpg': 1,
+  'assets/pages/meals/co3.mp4': 1,
+  'assets/pages/meals/co3.jpg': 1,
+  'assets/pages/meals/co4.mp4': 1,
+  'assets/pages/meals/co4.jpg': 1,
+  'assets/pages/meals/co5.mp4': 1,
+  'assets/pages/meals/co5.jpg': 1,
+  'assets/pages/meals/co6.mp4': 1,
+  'assets/pages/meals/co6.jpg': 1,
+  'assets/pages/gym/gm1.mp4': 1,
+  'assets/pages/gym/gm1.jpg': 1,
+  'assets/pages/gym/gm2.mp4': 1,
+  'assets/pages/gym/gm2.jpg': 1,
+  'assets/pages/gym/gm3.mp4': 1,
+  'assets/pages/gym/gm3.jpg': 1,
+  'assets/pages/gym/gm4.mp4': 1,
+  'assets/pages/gym/gm4.jpg': 1,
+  'assets/pages/gym/gm5.mp4': 1,
+  'assets/pages/gym/gm5.jpg': 1,
+  'assets/pages/rest/re1.mp4': 1,
+  'assets/pages/rest/re1.jpg': 1,
+  'assets/pages/rest/re2.mp4': 1,
+  'assets/pages/rest/re2.jpg': 1,
+  'assets/pages/rest/re3.mp4': 1,
+  'assets/pages/rest/re3.jpg': 1,
+  'assets/pages/rest/re4.mp4': 1,
+  'assets/pages/rest/re4.jpg': 1,
+  'assets/pages/rest/re5.mp4': 1,
+  'assets/pages/rest/re5.jpg': 1,
+  'assets/pages/supps/sup1.mp4': 1,
+  'assets/pages/supps/sup1.jpg': 1,
   'assets/bg.jpg': 4,
   'assets/bg.mp4': 2,
   'assets/mark.png': 1,
@@ -57,18 +92,6 @@ const ASSETS = {
   'assets/hero-d1.jpg': 1,
   'assets/hero-d2.jpg': 1,
   'assets/hero-d3.jpg': 1,
-  'assets/pages/meals/kitchen-1.mp4': 1,
-  'assets/pages/meals/kitchen-1.jpg': 3,
-  'assets/pages/meals/kitchen-2.mp4': 1,
-  'assets/pages/meals/kitchen-2.jpg': 3,
-  'assets/pages/meals/kitchen-3.mp4': 1,
-  'assets/pages/meals/kitchen-3.jpg': 3,
-  'assets/pages/meals/kitchen-4.mp4': 1,
-  'assets/pages/meals/kitchen-4.jpg': 3,
-  'assets/pages/meals/kitchen-5.mp4': 1,
-  'assets/pages/meals/kitchen-5.jpg': 3,
-  'assets/pages/meals/kitchen-6.mp4': 1,
-  'assets/pages/meals/kitchen-6.jpg': 3,
   'assets/pages/classes-1.jpg': 1,
   'assets/pages/classes-2.jpg': 1,
   'assets/pages/classes-3.jpg': 1,
@@ -128,6 +151,7 @@ async function syncAssets(withMe = false) {
   const cache = await caches.open(ASSET_CACHE);
   const idxRes = await cache.match(INDEX);
   const idx = idxRes ? await idxRes.json().catch(() => ({})) : {};
+  if (!withMe && idx.__v === VERSION) return;          // `2026-12-21.7` already complete for this release: nothing to check
   const firstRun = !Object.keys(idx).length;   // moving from the old single cache: copy what is already on the phone
   await Promise.allSettled(Object.entries(ASSETS).map(async ([path, rev]) => {
     const url = abs(path);
@@ -159,6 +183,7 @@ async function syncAssets(withMe = false) {
     if (req.url !== INDEX && ASSETS[rel] == null) { await cache.delete(req); delete idx[rel]; }
   }
   for (const k of Object.keys(idx)) if (ASSETS[k] == null) delete idx[k];
+  if (Object.keys(ASSETS).every(p => isPortrait(p) || idx[p] === ASSETS[p])) idx.__v = VERSION;      // every file is in: the next opening skips the check
   await cache.put(INDEX, new Response(JSON.stringify(idx), { headers: { 'content-type': 'application/json' } }));
 }
 
@@ -175,15 +200,15 @@ async function cacheNoor() {
 
 self.addEventListener('install', e => {
   // cache:'reload' skips the browser's HTTP cache, so a new version never stores stale files
-  e.waitUntil(Promise.all([
-    caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))),
-    syncAssets().catch(() => {}),              // images never block an update
-    cacheNoor().catch(() => {}),               // the Deen page's QIYAM files never block an update either
-  ]).then(() => self.skipWaiting()));
+  // `2026-12-21.7` (slow mountain internet) the update waits ONLY for the app files: pictures, clips and QIYAM's files are fetched after it, in the
+  // background (here, and again every time the app opens: the 'sync' message), so a new release is never held back by megabytes of video
+  syncAssets().catch(() => {}); cacheNoor().catch(() => {});
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 // The page asks "which version are you?" (Settings shows the answer). Answers on the message port, or straight back to the sender.
 self.addEventListener('message', e => {
+  if (e.data === 'sync') { e.waitUntil(syncAssets().catch(() => {})); return; }      // `2026-12-21.7` the app opened: fetch any picture / clip still missing
   if (e.data === 'portraits') { e.waitUntil(syncAssets(true).catch(() => {})); return; }
   if (e.data === 'dropPortraits') { e.waitUntil(caches.open(ASSET_CACHE).then(async c => { for (const p of Object.keys(ASSETS)) if (isPortrait(p)) await c.delete(abs(p)); }).catch(() => {})); return; }
   if (e.data !== 'version') return;
@@ -199,6 +224,15 @@ self.addEventListener('activate', e => {
 
 // (`2026-12-06.14` also drops `risen.meals`, `risen.intro`, `risen.baking`, the pictures of the old recipe pack, which nothing reads any more)
 // Cache-first: instant and fully offline. Fresh app files arrive when VERSION changes, fresh images when their number changes.
+// a slice of a saved clip (bytes=a-b), as the iPhone asks for it; null when the range cannot be read
+async function slice(res, range) {
+  const m = /bytes=(\d*)-(\d*)/.exec(range || ''); if (!m) return null;
+  const blob = await res.blob(), size = blob.size;
+  const a = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+  const b = m[1] === '' || m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  if (a > b || a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(blob.slice(a, b + 1), { status: 206, headers: { 'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Range': 'bytes ' + a + '-' + b + '/' + size, 'Content-Length': String(b - a + 1) } });
+}
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
@@ -219,15 +253,10 @@ self.addEventListener('fetch', e => {
   if (rel.startsWith('assets/exercises/') || rel.startsWith('assets/RISEN-Meals/') || rel.startsWith('assets/intro/') || rel.startsWith('assets/baking/')) return;      // exercise pictures / clips and the recipe pack: media.js downloads and keeps them itself (caches `risen.exmedia`, `risen.recipes`), never a second copy here
   if (ASSETS[rel] != null) {
     e.respondWith(caches.open(ASSET_CACHE).then(c => c.match(abs(rel)).then(async hit => {
-      if (hit && req.headers.has('range')) {      // a video asks for a slice (iPhone always does): answer with just that slice, or it will not play
-        const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
-        if (m) {
-          const blob = await hit.blob(), size = blob.size;
-          let a = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
-          let b = m[1] === '' || m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
-          if (a > b || a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
-          return new Response(blob.slice(a, b + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('Content-Type') || 'video/mp4', 'Content-Range': 'bytes ' + a + '-' + b + '/' + size, 'Content-Length': String(b - a + 1) } });
-        }
+      if (hit && req.headers.has('range')) { const r = await slice(hit, req.headers.get('range')); if (r) return r; }      // a video asks for a slice (iPhone always does): answer with just that slice, or it will not play
+      if (!hit && req.headers.has('range') && /\.mp4$/i.test(rel)) {      // `2026-12-21.7` a clip not saved yet: download it whole once, keep it, answer the slice
+        const full = await fetch(abs(rel)); if (!full.ok) return fetch(req);
+        await c.put(abs(rel), full.clone()); return (await slice(full, req.headers.get('range'))) || full;
       }
       return hit || fetch(req).then(res => {
         if (res.status === 200) c.put(abs(rel), res.clone());   // missed at install (weak connection): kept from the first time it is shown

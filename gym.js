@@ -145,9 +145,9 @@ const Gym = (() => {
   function weekHero(d) {
     const w = dayRec(d), n = exCount(w), rest = !n;
     const lb = rest ? '' : dayLabel(w), kind = picKind(w);
-    const pic = pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
+    const pic = pagePic(rest ? 'rest-clip' : 'gym-clip') || pickPic(kind, d), name = rest ? 'Rest day' : (lb || workoutTitle(w));
     const sub = rest ? 'Recover · recharge · come back stronger' : `${lb ? esc(workoutTitle(w)) + ' · ' : ''}${n} exercise${n === 1 ? '' : 's'}`;
-    return `<button type="button" class="whero${pic ? ' withpic' : ''}" data-day="${d}">${pic ? `<img class="dhimg" alt="" src="${pic}">` : ''}<div class="whdate">${todayText()}</div><div class="whtxt">
+    return `<button type="button" class="whero${pic ? ' withpic' : ''}" data-day="${d}">${heroMedia(pic)}<div class="whdate">${todayText()}</div><div class="whtxt">
       <div class="whtag">Today</div><div class="dhname${nameCls(name)}">${esc(name).split(' · ').join('<br>')}</div><div class="whsub">${sub}</div>${rest ? '' : '<span class="whgo">OPEN ›</span>'}</div></button>`;
   }
   // ================= LEVEL 1: THE WEEK =================
