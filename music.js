@@ -15,7 +15,7 @@ const Music=(()=>{
   const AUD=/\.(mp3|m4a|aac|wav|ogg|flac|mp4)$/i, TEN=10*60*1000;
   let phone=[], repo=[], saved=new Set(), saving=new Set(), repoAt=0, repoBusy=null;
   const R=()=>cfg.repo||null, online=()=>navigator.onLine!==false;
-  const rKey=s=>new URL(s.url+'?sha='+s.sha,location.href).href;
+  const rKey=s=>new URL(s.url+'?sha='+s.sha,document.baseURI).href;
   const isSaved=s=>!!(s&&s.repo&&saved.has(rKey(s)));
   const nice=n=>n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||'Song';
   const toSongs=files=>files.filter(f=>f&&AUD.test(f.name||'')).map(f=>({id:'gh:'+f.name,name:nice(f.name),size:Number(f.size)||0,sha:String(f.sha||'p'+f.size),url:R().base+encodeURIComponent(f.name),repo:true,added:'~'+f.name}));
@@ -121,7 +121,7 @@ const Music=(()=>{
   // stored on the phone (Cache Storage `risen.covers`, keyed by song + version), so the next time it shows AT ONCE, offline too. When the list loads, the
   // covers of all downloaded / phone songs are read in the background (local, no internet), so the next song's picture is ready before it starts.
   // A streamed song's cover is read once from the first 1.5 MB of the stream and then kept; "no picture" is only remembered for a song read in full.
-  const COVERS='risen.covers', coverKey=s=>new URL('cover/'+encodeURIComponent(s.id)+'?v='+encodeURIComponent(s.sha||s.size||'1'),location.href).href;
+  const COVERS='risen.covers', coverKey=s=>new URL('cover/'+encodeURIComponent(s.id)+'?v='+encodeURIComponent(s.sha||s.size||'1'),document.baseURI).href;
   async function storedCover(s){ try{ const r=await (await caches.open(COVERS)).match(coverKey(s)); if(!r) return undefined; if(r.headers.get('x-none')) return null; return await r.blob(); }catch(e){ return undefined; } }
   async function storeCover(s,blob){ try{ await (await caches.open(COVERS)).put(coverKey(s),blob?new Response(blob,{headers:{'content-type':blob.type||'image/jpeg'}}):new Response('',{headers:{'x-none':'1'}})); }catch(e){} }
   const setCover=(s,blob)=>{ if(covers.has(s.id)) return; covers.set(s.id,blob?URL.createObjectURL(blob):null); if(cur()&&cur().id===s.id){ media(s); emit(); } };

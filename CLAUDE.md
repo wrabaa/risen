@@ -79,7 +79,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
 
-- **HOME LAYOUT TESTS (`2026-12-21.1`):** `1.html` … `4.html` = me.html + `<html data-layout="N">` + `layouts.css` (1 WHEEL = its own Home drawn by `layout1.js` from Siza's mockup, 2 BENTO · 3 EDGE · 4 PURE). Made by `make-layouts.sh` (run after `make-me.sh`). Only Home changes. When Siza picks one: move its block into `styles-3.css` (unscoped), delete the four pages, `layouts.css`, `layout1.js`, `make-layouts.sh` and their CORE entries in `sw.js`.
+- **HOME LAYOUT TESTS (`2026-12-21.1`):** `layout-tests/1.html` (own folder, `<base href="../">`), `2.html` … `4.html` = me.html + `<html data-layout="N">` + `layouts.css` (1 WHEEL = its own Home drawn by `layout1.js` from Siza's mockup, 2 BENTO · 3 EDGE · 4 PURE). Made by `make-layouts.sh` (run after `make-me.sh`). Only Home changes. When Siza picks one: move its block into `styles-3.css` (unscoped), delete the four pages, `layouts.css`, `layout1.js`, `make-layouts.sh` and their CORE entries in `sw.js`.
 - **3D lime buttons (`2026-12-21.1`):** every `.primary` and `.play` = raised lime (light top, deep bottom, dark rim, shadow; italic heading font); pressed = sinks. Block at the end of `styles-3.css`.
 
 ## Private notes (read first)
