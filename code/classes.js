@@ -206,6 +206,7 @@ const Classes = (() => {
   // Today's timeline opens scrolled to what is happening now: the live class, or the next one (the finished ones sit above, dimmed).
   function scrollToNow() {
     const v = $('view-classes'); v.scrollTop = 0;
+    return;      // `2026-12-21.10` (Siza: every page opens at the TOP) the timeline no longer jumps down to the class happening now
     if (mode !== 'day' || viewDay !== isoDay(new Date())) return;
     if (!$('clsWeek').querySelector('.card.cls.past')) return;                 // nothing has finished yet: stay at the top, header and all
     const c = $('clsWeek').querySelector('.card.cls:not(.past)') || $('clsWeek').querySelector('.nowline'); if (!c) return;

@@ -10,6 +10,7 @@
   function show(view){
     const wasHome=!$('view-home').hidden, changed=!!document.querySelector('.view:not([hidden]):not(#view-'+view+')');
     document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+view);
+    if(changed) $('view-'+view).scrollTop=0;      // `2026-12-21.10` (Siza) every page opens at its TOP (a workout in progress puts its own place back right after, gym.js)
     if(changed&&!tabSlide){ const v=$('view-'+view); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); setTimeout(()=>v.classList.remove('enter'),400); }   // page change: slide + fade
     if(view!=='classes') $('clsSheet').hidden=true; // the Classes question belongs to the Classes tab only
     if(view==='home'&&!wasHome){ renderHome(); Motion.count($('tiles')); if(loaded) tryStart(); }       // the numbers count up when Home opens (TRY TODAY: only picks when there is no card, e.g. its recipe was just deleted)
@@ -250,6 +251,17 @@
   // This window is the OLD one and another RISEN window has just upgraded the data: it lets go of the database (db.js) and asks to be reopened
   addEventListener('risen-db',e=>{ if(e.detail==='savefail') toast('Not saved. Close RISEN fully and reopen it.'); if(e.detail==='closed') storageProblem('RISEN was updated','RISEN was updated in another window. Close this window, then reopen RISEN. Your data has not been deleted.'); });
   $('storageRetry').onclick=()=>location.reload();
+  // `2026-12-21.10` (Siza) BACK TO THE APP = HOME, AT THE TOP: after 30 s or more away (a quick look at a message keeps the page), every open page is
+  // closed by its own "<" (it saves like a tap), and Home shows from the top. Not during a workout in progress, and not while a question sheet or the photo viewer is open.
+  let hiddenAt=0;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){ hiddenAt=Date.now(); return; }
+    if(!loaded||app.classList.contains('hidden')||!hiddenAt||Date.now()-hiddenAt<30000) return;
+    if(S.settings.activeSession||document.querySelector('.sheet-wrap:not([hidden]),.pviewer.open')) return;
+    [...document.querySelectorAll('.subpage.open')].reverse().forEach(p=>{ const b=p.querySelector('.subtop .iconbtn'); if(b) b.click(); });
+    if($('settings').classList.contains('open')) $('settingsBack').click();
+    show('home'); $('view-home').scrollTop=0;
+  });
   // Back to the front (from another app, or the phone was unlocked): Home shows the current day, doses and next class
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='visible'&&loaded&&!app.classList.contains('hidden')&&!$('view-home').hidden) renderHome();

@@ -971,3 +971,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-21.7` (Siza) the MEALS header clip bigger, like the photos on the other pages: a taller header and the kitchen clip zoomed in on the cook */
 #view-meals .whero.ph.withpic{min-height:330px}
 #view-meals .whero .dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}
+/* `2026-12-21.10` (Siza) EVERY tab page's top = the same size as Meals (330): Gym, Supplements and Classes were 250-270. The header CLIPS are wide
+   scenes, so each clip is zoomed in on the person the same way as Meals (photos, e.g. Classes, are not zoomed) */
+:is(#view-gym,#view-meds,#view-classes) .whero.withpic{min-height:330px}
+:is(#view-gym,#view-meds) .whero video.dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}
