@@ -362,7 +362,7 @@
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
     // `2026-12-21.7` (Siza: "animate everything, the app should look alive") the top of Home = one of ALL the header clips (CLIPS.home), a new one at every
     // app opening, never the same twice in a row; on both Homes (the portraits are no longer used)
-    if(!$('hero').dataset.pick){ const pick=pagePic('home'); if(pick){ $('hero').poster=pick.replace(/\.mp4$/i,'.jpg'); $('hero').src=pick; $('hero').dataset.pick=pick; } }
+    if(!$('hero').dataset.pick){ const pick=pagePic('home'); if(pick){ $('hero').poster=pick.replace(/\.mp4$/i,'.jpg'); const hv=$('hero'); hv.dataset.focus=clipFocus(pick); hv.dataset.k='.62'; hv.dataset.y='20%'; hv.style.objectPosition=clipFocus(pick)+'% 20%'; hv.onloadedmetadata=()=>frameClip(hv); hv.src=pick; $('hero').dataset.pick=pick; } }
     $('hero').hidden=!$('hero').dataset.pick; $('greet').classList.toggle('withhero',!!$('hero').dataset.pick);
     paintArc();                                                            // `2026-12-14.10` the THIS WEEK half-arc on the photo (his Home)
     $('today').textContent=todayText();      // `2026-12-06.3` same date as every page

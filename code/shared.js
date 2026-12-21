@@ -177,15 +177,32 @@ const Motion = (() => {
 const CLIPS = { meals: [1, 2, 3, 4, 5, 6].map(n => 'assets/headers/meals/co' + n + '.mp4'), gym: [1, 2, 3, 4, 5].map(n => 'assets/headers/gym/gm' + n + '.mp4'),
   rest: [1, 2, 3, 4, 5].map(n => 'assets/headers/rest/re' + n + '.mp4'), supps: ['assets/headers/supps/sup1.mp4'] };
 CLIPS.home = [...CLIPS.meals, ...CLIPS.gym, ...CLIPS.rest, ...CLIPS.supps];
+// `2026-12-21.11` (Siza: "some clips are far left/right") WHERE THE PERSON IS in each clip, across the frame (0 = left edge, 100 = right edge):
+// the clip is framed on that spot everywhere (Home and the pages). A new clip without a line here is framed at 60.
+const CLIP_FOCUS = { gm1: 70, gm2: 75, gm3: 78, gm4: 62, gm5: 78, co1: 75, co2: 70, co3: 65, co4: 72, co5: 72, co6: 68, re1: 68, re2: 64, re3: 65, re4: 70, re5: 75, sup1: 62 };      // measured on each clip's first frame
+// frameClip: puts that person at the SAME place on every clip (k = how far across the box: Home .62, page tops .70), whatever the clip's own framing
+function frameClip(v) {
+  try {
+    const s = (+v.dataset.focus || 60) / 100, k = +v.dataset.k || .7, bw = v.clientWidth, bh = v.clientHeight, vw = v.videoWidth, vh = v.videoHeight;
+    if (!bw || !bh || !vw || !vh) return;
+    const W = vw * Math.max(bw / vw, bh / vh); if (W <= bw + 1) return;
+    const x = Math.min(1, Math.max(0, (s * W - k * bw) / (W - bw)));
+    v.style.objectPosition = (x * 100).toFixed(1) + '% ' + (v.dataset.y || '25%'); v.style.transformOrigin = (k * 100) + '% 35%';
+  } catch (e) {}
+}
+addEventListener('resize', () => document.querySelectorAll('video[data-focus]').forEach(frameClip));
+const clipFocus = pic => { const m = /([a-z]+\d+)\.mp4$/i.exec(pic || ''); return m && CLIP_FOCUS[m[1]] != null ? CLIP_FOCUS[m[1]] : 60; };
 // a header picture or clip: a clip plays silent and looping, its first frame shows until it starts (and in Low Power Mode)
-const heroMedia = (pic, cls = 'dhimg') => !pic ? '' : /\.mp4$/i.test(pic) ? `<video class="${cls}" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="${cls}" alt="" src="${esc(pic)}">`;
+const heroMedia = (pic, cls = 'dhimg') => !pic ? '' : /\.mp4$/i.test(pic) ? `<video class="${cls}" data-focus="${clipFocus(pic)}" data-k=".7" onloadedmetadata="frameClip(this)" style="object-position:${clipFocus(pic)}% 25%;transform-origin:70% 35%" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="${cls}" alt="" src="${esc(pic)}">`;
 const PAGE_PICS = { supps: [], meals: CLIPS.meals, 'supps-clip': CLIPS.supps, 'gym-clip': CLIPS.gym, 'rest-clip': CLIPS.rest, home: CLIPS.home, classes: ['assets/headers/classes/classes-1.jpg', 'assets/headers/classes/classes-2.jpg', 'assets/headers/classes/classes-3.jpg', 'assets/headers/classes/classes-4.jpg', 'assets/headers/classes/classes-5.jpg', 'assets/headers/classes/classes-6.jpg', 'assets/headers/classes/classes-7.jpg', 'assets/headers/classes/classes-8.jpg'] };
 const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo of the same shuffle (Classes: one per weekday, all different)
   const L = PAGE_PICS[page] || []; if (!L.length) return '';
   if (step) { const b = L.indexOf(pagePic(page)); return L[(b + step) % L.length]; }
   pagePic.c = pagePic.c || {}; if (pagePic.c[page]) return pagePic.c[page];
   let last = null; try { last = localStorage.getItem('risen.pp.' + page); } catch (e) {}
-  const C = L.filter(x => x !== last), p = C[Math.floor(Math.random() * C.length)] || L[0];
+  const used = Object.values(pagePic.c);      // `2026-12-21.11` (Siza) a clip already showing on another page this opening is not picked again (Home shows ALL clips)
+  let C = L.filter(x => x !== last && !used.includes(x)); if (!C.length) C = L.filter(x => !used.includes(x)); if (!C.length) C = L.filter(x => x !== last);
+  const p = C[Math.floor(Math.random() * C.length)] || L[0];
   try { localStorage.setItem('risen.pp.' + page, p); } catch (e) {}
   return (pagePic.c[page] = p);
 };
