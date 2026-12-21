@@ -79,6 +79,9 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
 
+- **HOME LAYOUT TESTS (`2026-12-21.1`):** `1.html` … `4.html` = me.html + `<html data-layout="N">` + `layouts.css` (1 POSTER · 2 BENTO · 3 EDGE · 4 PURE). Made by `make-layouts.sh` (run after `make-me.sh`). Only Home changes. When Siza picks one: move its block into `styles-3.css` (unscoped), delete the four pages, `layouts.css`, `make-layouts.sh` and their CORE entries in `sw.js`.
+- **3D lime buttons (`2026-12-21.1`):** every `.primary` and `.play` = raised lime (light top, deep bottom, dark rim, shadow; italic heading font); pressed = sinks. Block at the end of `styles-3.css`.
+
 ## Private notes (read first)
 Release history, status, plans, reviews, iPhone tests and personal notes live in the PRIVATE repo `wrabaa/risen-notes` (its `CLAUDE.md` = the full notes, plus `REVIEW.md`, `UPGRADES.md`, `IDEAS.md`, `IPHONE-TESTS.md`).
 At the start of a session attach and clone it, read its CLAUDE.md, and write every release note / status there, NOT here. This public file keeps only the technical rules (GitHub Pages serves it to anyone).

@@ -932,3 +932,27 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #bakeLayer[hidden]{display:none}
 .bakeframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){#bakeLayer{transition:opacity .2s;transform:none;opacity:0}#bakeLayer.open{opacity:1}}
+
+/* `2026-12-21.1` (Siza, from his START WORKOUT picture) 3D LIME BUTTONS: every lime pill (.primary, + ADD EXERCISE, START WORKOUT ...) and the round ▶ are raised:
+   a lime face that is lighter at the top and deeper at the bottom, a thin light line along the top inside, a dark lip along the bottom inside,
+   a dark lime rim, and a deep shadow under it. Text = the italic heading font. Pressed = the button sinks (lip and shadow shrink). */
+:root{--b3-top:#E6FF5C;--b3-mid:#CCFF00;--b3-bot:#9ECC00;--b3-rim:#6E8F00;
+  --b3-depth:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(60,80,0,.45),0 1px 0 #5A7500,0 6px 14px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.45)}
+.primary,.play{background:linear-gradient(180deg,var(--b3-top) 0%,var(--b3-mid) 48%,var(--b3-bot) 100%);border:1px solid var(--b3-rim);box-shadow:var(--b3-depth)}
+.primary{min-height:52px;font-family:var(--ital);font-style:italic;font-weight:800;font-size:19px;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.primary .bi{width:14px;height:14px;fill:currentColor;flex:none}
+.primary:not(.nogl),.play{box-shadow:var(--b3-depth),0 8px 26px var(--volt-glow)}
+.primary.nogl{box-shadow:var(--b3-depth)}
+.primary:active,.play:active{filter:none;background:linear-gradient(180deg,var(--b3-mid) 0%,var(--b3-bot) 100%);
+  box-shadow:inset 0 2px 4px rgba(60,80,0,.5),inset 0 -1px 0 rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.5)}
+.daybtns .primary{font-size:17px;letter-spacing:.05em}
+.primary:disabled{filter:grayscale(.7) brightness(.6)}
+/* + Add exercise inside a running workout (the dashed one): a raised dark plate with a lime rim, same family */
+.gstack .dashed{border:1px solid transparent;border-radius:999px;background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 80%) border-box;
+  box-shadow:var(--plate-depth);color:var(--volt);font:italic 800 18px/1 var(--ital);letter-spacing:.06em;text-transform:uppercase}
+.gstack .dashed:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+/* Ready programs: the level and days buttons a bit lower (64 -> 46) */
+#progBody .chips button{height:46px;border-radius:14px}
+#progBody .chips[data-days] button{font-size:20px}
+#progBody .chips{gap:8px}

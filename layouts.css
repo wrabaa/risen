@@ -1,0 +1,106 @@
+/* `2026-12-21.1` HOME LAYOUT TESTS (Siza): 1.html · 2.html · 3.html · 4.html = me.html with <html data-layout="N">.
+   Same app, same data, same cards; only the HOME page looks different. Every rule here starts with html[data-layout="N"] #view-home,
+   so index.html and me.html never see it. When Siza picks one, its block moves into styles-3.css and the four test pages are deleted. */
+
+/* =========================================================================================
+   1 · POSTER — a tall hero, TODAY'S WORKOUT as a big full-photo poster, the other cards quiet and slimmer
+   ========================================================================================= */
+html[data-layout="1"] #view-home .greet h1{font-size:76px}
+html[data-layout="1"] #view-home .greet.withhero .gtxt{max-width:66%}
+html[data-layout="1"] #view-home #tiles{gap:12px}
+html[data-layout="1"] #view-home #tiles .tile.train:not(.min){min-height:340px;padding:22px 22px 24px}
+html[data-layout="1"] #view-home #tiles .tile.train .tbg{width:100%;object-position:center 25%;opacity:1;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.25) 100%)}
+html[data-layout="1"] #view-home #tiles .tile.train .wname{font-size:64px;line-height:.88}
+html[data-layout="1"] #view-home #tiles .tile.train .sub{color:var(--soft);font-size:15px}
+html[data-layout="1"] #view-home #tiles .tile.train .play{width:76px;height:76px}
+html[data-layout="1"] #view-home #tiles .tile.train .play svg{width:30px;height:30px}
+html[data-layout="1"] #view-home #tiles .tile:not(.train):not(.music):not(.tryit):not(.weekp):not(.min){min-height:136px}
+html[data-layout="1"] #view-home #tiles .tile.pic:not(.min){min-height:136px}
+html[data-layout="1"] #view-home #tiles .tile.pic .tcol{min-height:100px}
+html[data-layout="1"] #view-home #tiles .tile:not(.music):not(.tryit) .tile-head{font:500 12px/1 Oswald,sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-shadow:none}
+html[data-layout="1"] #view-home #tiles .tile .tile-head b{color:var(--volt)}
+
+/* =========================================================================================
+   2 · BENTO — a 2-column grid: big cards full width, Supplements / Classes / Coffee / Try today as squares side by side
+   ========================================================================================= */
+html[data-layout="2"] #view-home .greet.withhero{min-height:280px}
+html[data-layout="2"] #view-home .greet.withhero.witharc{min-height:440px}
+html[data-layout="2"] #view-home .greet h1{font-size:56px}
+html[data-layout="2"] #view-home #tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;grid-auto-flow:row dense}
+html[data-layout="2"] #view-home #tiles>.tile{grid-column:span 2}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Coffee"]):not(.min){grid-column:span 1;
+  min-height:0;height:auto;aspect-ratio:1/1.12;padding:14px 14px 16px}
+/* the square cards: picture fills the card and fades to the bottom, text sits at the bottom */
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) :is(.tbg,.tpic){width:100%;height:78%;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"],[data-tile="Coffee"]):not(.min) .tile-head{font-size:19px;gap:6px}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"],[data-tile="Coffee"]):not(.min) .tile-head b{font-size:11px}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .wname{font-size:20px!important}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .tile-body{max-width:100%;padding-right:0}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .tcol{min-height:0;height:100%}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .tgo{display:none}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .ghost{display:none}
+html[data-layout="2"] #view-home #tiles>.tile:is([data-tile="Supplements"],[data-tile="Classes"]):not(.min) .sub{font-size:12px}
+/* coffee square: the logo on top, the price under it */
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .tpic{width:100%;height:62%;-webkit-mask-image:none;mask-image:none}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .tpic img{top:38px;bottom:auto;right:50%;transform:translateX(50%);height:calc(100% - 40px)!important}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .tile-body{max-width:100%;padding-bottom:0}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .big{font-size:30px}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .tcol{height:100%}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .wtools{left:auto;right:8px;bottom:8px;flex-direction:column;gap:4px}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .wtools button{width:34px;height:34px}
+/* try today square */
+html[data-layout="2"] #view-home #tiles>.tile.tryit:not(.min) .trynm{font-size:20px}
+html[data-layout="2"] #view-home #tiles>.tile.tryit:not(.min) .trygo{display:none}
+html[data-layout="2"] #view-home #tiles>.tile.tryit:not(.min) .tile-head{font-size:13px;letter-spacing:.2em}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .ttxt .sub{font-size:12px;white-space:nowrap}
+html[data-layout="2"] #view-home #tiles>.tile.coffee.pic:not(.min) .ttxt{max-width:calc(100% - 34px)}
+/* Classes and Try today stay full width (with Supplements + Coffee side by side, the grid has no hole) */
+
+/* =========================================================================================
+   3 · EDGE — magazine style: cards run edge to edge with no gaps, each photo across the whole card, big titles, no numbers
+   ========================================================================================= */
+html[data-layout="3"] #view-home #tiles{gap:0;margin:0 -20px}
+html[data-layout="3"] #view-home #tiles>.tile{border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;
+  background:var(--bg)!important;box-shadow:none!important;padding:22px 20px 22px}
+html[data-layout="3"] #view-home #tiles>.tile:not(.min):not(.music):not(.weekp):not([data-tile="Week summary"]):not(.water){min-height:230px}
+html[data-layout="3"] #view-home #tiles>.tile .tbg,html[data-layout="3"] #view-home #tiles>.tile.pic:not(.coffee) .tpic{width:100%;opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 45%,#000 80%);mask-image:linear-gradient(90deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 45%,#000 80%)}
+html[data-layout="3"] #view-home #tiles>.tile .tile-head b{display:none}
+html[data-layout="3"] #view-home #tiles>.tile:not(.music):not(.tryit) .tile-head{font-size:15px;font-family:Oswald,sans-serif;font-style:normal;font-weight:600;letter-spacing:.3em;color:var(--volt)}
+html[data-layout="3"] #view-home #tiles>.tile:not(.min) .wname{font-size:46px!important;line-height:.9}
+html[data-layout="3"] #view-home #tiles>.tile.train .wname{font-size:60px!important}
+html[data-layout="3"] #view-home #tiles>.tile.train::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--volt);z-index:2}
+html[data-layout="3"] #view-home #tiles>.tile.tryit{min-height:300px}
+html[data-layout="3"] #view-home .greet.withhero{margin-bottom:0}
+html[data-layout="3"] #view-home .greet h1{font-size:72px}
+
+/* =========================================================================================
+   4 · PURE — no photos at all: flat dark cards, a lime bar on the left, small spaced labels, big lime numbers. Calm and fast to read
+   ========================================================================================= */
+html[data-layout="4"] #view-home .greet .hero,html[data-layout="4"] #view-home .greet.withhero::after{display:none}
+html[data-layout="4"] #view-home .greet.withhero{min-height:0;margin:0 0 18px;padding:6px 0 0}
+html[data-layout="4"] #view-home .greet.withhero.witharc{min-height:400px}
+html[data-layout="4"] #view-home .greet.withhero .gtxt{max-width:none;padding-bottom:0}
+html[data-layout="4"] #view-home .greet.withhero.witharc .gtxt{padding-bottom:0}
+html[data-layout="4"] #view-home .greet .gtxt>.date{margin-bottom:14px}
+html[data-layout="4"] #view-home .greet h1{font-size:58px;color:var(--volt)}
+html[data-layout="4"] #view-home .greet .gtag{max-width:none}
+html[data-layout="4"] #view-home #tiles{gap:10px}
+html[data-layout="4"] #view-home #tiles .tbg{display:none}
+html[data-layout="4"] #view-home #tiles .tile.pic:not(.coffee) .tpic{display:none}
+html[data-layout="4"] #view-home #tiles>.tile{border-radius:14px;border:0;background:#141414!important;box-shadow:none!important;padding-left:24px}
+html[data-layout="4"] #view-home #tiles>.tile::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--off)}
+html[data-layout="4"] #view-home #tiles>.tile.train::before{background:var(--volt)}
+html[data-layout="4"] #view-home #tiles>.tile:not(.min):not(.music):not(.weekp):not(.tryit):not([data-tile="Week summary"]){min-height:0}
+html[data-layout="4"] #view-home #tiles>.tile.pic:not(.min){min-height:0}
+html[data-layout="4"] #view-home #tiles>.tile.pic:not(.coffee) .tcol{min-height:0}
+html[data-layout="4"] #view-home #tiles>.tile.pic:not(.coffee) .tile-body{max-width:100%;margin-top:14px}
+html[data-layout="4"] #view-home #tiles .tile:not(.music):not(.tryit) .tile-head{font:500 12px/1 Oswald,sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-shadow:none}
+html[data-layout="4"] #view-home #tiles .tile .tile-head b{color:var(--volt);opacity:1}
+html[data-layout="4"] #view-home #tiles .tile:not(.min) .wname{font-size:34px!important;text-shadow:none}
+html[data-layout="4"] #view-home #tiles .tile.train:not(.min) .tile-body{margin-top:18px}
+html[data-layout="4"] #view-home #tiles .big:not(.mbtn),html[data-layout="4"] #view-home .wsum .rn,html[data-layout="4"] #view-home .wstat b{color:var(--volt)}
+html[data-layout="4"] #view-home #tiles .tile.coffee.pic:not(.min) .tpic{width:34%;-webkit-mask-image:none;mask-image:none;opacity:.9}
+html[data-layout="4"] #view-home #tiles .tile.coffee.pic:not(.min){min-height:150px}

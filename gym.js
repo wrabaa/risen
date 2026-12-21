@@ -339,7 +339,7 @@ const Gym = (() => {
     }
     // with a workout to start: the two buttons sit side by side (ADD on the left, START, the main glowing one, on the right); otherwise ADD alone, full width
     if (hero) { $('gymPageTitle').textContent = DAYNAMES[d - 1]; $('gymPageCount').textContent = ''; }          // the hero carries the day's name: the top bar keeps the weekday
-    let h = hero + (canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw">START WORKOUT</button></div><button class="textbtn" data-act="skipday" style="margin:-4px 0 10px">Skip today</button>`
+    let h = hero + (canStart ? `<div class="daybtns"><button class="primary nogl" data-act="addex">+ ADD EXERCISE</button><button class="primary" data-act="startw"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 21 12 6 20.5z"/></svg>START WORKOUT</button></div><button class="textbtn" data-act="skipday" style="margin:-4px 0 10px">Skip today</button>`
       : `<button class="primary" data-act="addex" style="margin:6px 0 14px">+ ADD EXERCISE</button>`);
     if (d === isoDay(new Date()) && n) {              // starting is only possible on today's day
       const today = new Date();
