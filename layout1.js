@@ -5,7 +5,7 @@
 (() => {
   const home = $('view-home'); if (!home) return;
   const box = document.createElement('div'); box.id = 'l1'; home.insertBefore(box, home.firstChild);
-  const HEROES = ['assets/hero.jpg', 'assets/hero-3.jpg', 'assets/hero-4.jpg'];
+  const HEROES = ['stills-aside/portraits/hero.jpg', 'stills-aside/portraits/hero-3.jpg', 'stills-aside/portraits/hero-4.jpg'];
   const hero = HEROES[Math.floor(Math.random() * HEROES.length)];
   const svg = (d, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const IC = {

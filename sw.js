@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-21.7';
+const VERSION = '2026-12-21.8';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -61,37 +61,11 @@ const ASSETS = {
   'assets/fonts/oswald.woff2': 1,
   'assets/fonts/barlow-cond-700i.woff2': 1,
   'assets/fonts/barlow-cond-800i.woff2': 1,
-  'assets/hero.jpg': 1,
   'assets/home/arc-waves.png': 1,          // `2026-12-14.12` the neon THIS WEEK arc + waves on his Home (Siza's picture, black made see-through)
-  'assets/hero-3.jpg': 3,
-  'assets/hero-4.jpg': 1,
   'assets/qiyam/bg-1.jpg': 1,
   'assets/qiyam/bg-2.jpg': 1,
   'assets/qiyam/bg-3.jpg': 1,
   'assets/qiyam/bg-4.jpg': 1,
-  'assets/hero-w1.jpg': 1,
-  'assets/hero-w2.jpg': 1,
-  'assets/hero-w3.jpg': 1,
-  'assets/hero-w4.jpg': 1,
-  'assets/hero-w5.jpg': 1,
-  'assets/hero-w6.jpg': 1,
-  'assets/hero-w7.jpg': 1,
-  'assets/hero-w8.jpg': 1,
-  'assets/hero-w9.jpg': 1,
-  'assets/hero-w10.jpg': 1,
-  'assets/hero-w11.jpg': 1,
-  'assets/hero-w12.jpg': 1,
-  'assets/hero-w13.jpg': 1,
-  'assets/hero-w14.jpg': 1,
-  'assets/hero-w15.jpg': 1,
-  'assets/hero-w16.jpg': 1,
-  'assets/hero-w17.jpg': 1,
-  'assets/hero-w18.jpg': 1,
-  'assets/hero-w19.jpg': 1,
-  'assets/hero-w20.jpg': 1,
-  'assets/hero-d1.jpg': 1,
-  'assets/hero-d2.jpg': 1,
-  'assets/hero-d3.jpg': 1,
   'assets/pages/classes-1.jpg': 1,
   'assets/pages/classes-2.jpg': 1,
   'assets/pages/classes-3.jpg': 1,
@@ -100,11 +74,6 @@ const ASSETS = {
   'assets/pages/classes-6.jpg': 1,
   'assets/pages/classes-7.jpg': 1,
   'assets/pages/classes-8.jpg': 1,
-  'assets/hero-m1.jpg': 1,
-  'assets/hero-m2.jpg': 1,
-  'assets/hero-m3.jpg': 1,
-  'assets/hero-m4.jpg': 1,
-  'assets/hero-m5.jpg': 1,
   'assets/gym/gym-push-1.jpg': 1,
   'assets/gym/gym-push-2.jpg': 1,
   'assets/gym/gym-push-3.jpg': 1,
