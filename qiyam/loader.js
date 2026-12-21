@@ -19,11 +19,11 @@
     const doc = new DOMParser().parseFromString(await get(NOOR + 'index.html'), 'text/html');
     const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
     doc.querySelectorAll('script').forEach(s => s.remove());
-    const files = srcs.map(s => s === 'db.js' ? '../db.js' : NOOR + s);
+    const files = srcs.map(s => s === 'db.js' ? '../code/db.js' : NOOR + s);
     const code = await Promise.all(files.map(get));
     // `2026-12-11.1` (Siza): black & white backgrounds, a different one each time the page opens (and each tap on the crescent, from app-nav.js).
     // To keep only some of them: delete their numbers here (and their lines in ASSETS in ../sw.js).
-    const BGS = [1, 2, 3, 4].map(n => `../assets/qiyam/bg-${n}.jpg`);
+    const BGS = [1, 2, 3, 4].map(n => `../assets/deen/bg-${n}.jpg`);
     window.rqShuffle = () => {
       let last = -1; try { const v = localStorage.getItem('rq.bg'); if (v != null) last = +v; } catch (_) {}
       let n; do n = Math.floor(Math.random() * BGS.length); while (BGS.length > 1 && n === last);
@@ -48,7 +48,7 @@
       RisenDB.addSong=(m,b)=>ad(Object.assign({},m,{kind:'qiyam'}),b);})();`;
     files.forEach((f, i) => {
       const el = document.createElement('script');
-      el.textContent = code[i] + (f === '../db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;
+      el.textContent = code[i] + (f === '../code/db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;
       document.body.appendChild(el);
     });
     // `2026-12-11.3` NEW QIYAM RELEASES (Siza: the red months and the Music card never showed). This page is made once and kept while RISEN is open

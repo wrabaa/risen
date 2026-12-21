@@ -228,8 +228,8 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .daytools .ghost{flex:1}
 
 /* ================= `2026-12-04.7` HOME, A STYLE (Nike athletic): italic condensed headlines, B&W hero portrait, weekly check row ================= */
-@font-face{font-family:BarlowC;font-style:italic;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-cond-700i.woff2) format("woff2")}
-@font-face{font-family:BarlowC;font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/barlow-cond-800i.woff2) format("woff2")}
+@font-face{font-family:BarlowC;font-style:italic;font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-cond-700i.woff2) format("woff2")}
+@font-face{font-family:BarlowC;font-style:italic;font-weight:800;font-display:swap;src:url(../assets/fonts/barlow-cond-800i.woff2) format("woff2")}
 :root{--ital:BarlowC,Oswald,sans-serif}
 .greet{position:relative}
 .greet .gtxt{position:relative;z-index:1}

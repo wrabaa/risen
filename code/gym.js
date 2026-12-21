@@ -39,7 +39,7 @@ const Gym = (() => {
   const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   // CARDIO (muscle group "Cardio", also a custom exercise put under Cardio): its own numbers per machine (`cardioFieldsOf` in shared.js) instead of sets · kg · reps. Blank fields are fine.
   const isCardio = id => exerciseInfo(id).muscle === 'Cardio';
-  const GYM_PICS = { push: ['assets/gym/gym-push-1.jpg', 'assets/gym/gym-push-2.jpg', 'assets/gym/gym-push-3.jpg', 'assets/gym/gym-push-4.jpg'], pull: ['assets/gym/gym-pull-1.jpg', 'assets/gym/gym-pull-2.jpg', 'assets/gym/gym-pull-3.jpg', 'assets/gym/gym-pull-4.jpg', 'assets/gym/gym-pull-5.jpg', 'assets/gym/gym-pull-6.jpg'], rest: ['assets/gym/gym-rest-1.jpg', 'assets/gym/gym-rest-2.jpg', 'assets/gym/gym-rest-3.jpg', 'assets/gym/gym-rest-4.jpg', 'assets/gym/gym-rest-5.jpg', 'assets/gym/gym-rest-6.jpg', 'assets/gym/gym-rest-7.jpg', 'assets/gym/gym-rest-8.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
+  const GYM_PICS = { push: ['assets/home-cards/gym-push-1.jpg', 'assets/home-cards/gym-push-2.jpg', 'assets/home-cards/gym-push-3.jpg', 'assets/home-cards/gym-push-4.jpg'], pull: ['assets/home-cards/gym-pull-1.jpg', 'assets/home-cards/gym-pull-2.jpg', 'assets/home-cards/gym-pull-3.jpg', 'assets/home-cards/gym-pull-4.jpg', 'assets/home-cards/gym-pull-5.jpg', 'assets/home-cards/gym-pull-6.jpg'], rest: ['assets/home-cards/gym-rest-1.jpg', 'assets/home-cards/gym-rest-2.jpg', 'assets/home-cards/gym-rest-3.jpg', 'assets/home-cards/gym-rest-4.jpg', 'assets/home-cards/gym-rest-5.jpg', 'assets/home-cards/gym-rest-6.jpg', 'assets/home-cards/gym-rest-7.jpg', 'assets/home-cards/gym-rest-8.jpg'] };       // `2026-12-04.16` the day heroes (B&W, subject on the right); add a file here + in ASSETS (sw.js)
   const pos = v => { const n = num(v); return n != null && n > 0 ? n : null; };       // a blank or 0 field counts as "left empty"
   const CARDIO_SAY = { min: v => `${fmtN(v)} min`, speed: v => `${v.toFixed(1)} km/h`, incline: v => `${fmtN(v)}%`, level: v => `Level ${fmtN(v)}`, meters: v => `${fmtN(v)} m`, km: v => `${fmtN(v)} km` };
   const cardioText = o => CARDIO_KEYS.map(k => pos(o[k]) != null ? CARDIO_SAY[k](pos(o[k])) : '').filter(Boolean).join(' · ');
@@ -201,7 +201,7 @@ const Gym = (() => {
   const progOf = () => PROGRAMS.find(p => p.level === progLvl && p.days === progDays);
   const progTitle = p => `${LEVELS.find(l => l[0] === p.level)[1]} · ${p.days} days`;
   // `2026-12-16.20` (Siza) a shuffled B&W gym photo on top of Ready Programs (a new one each time the page opens, never the two used in the squares)
-  const PROG_PICS = ['gym-pull-1', 'gym-pull-2', 'gym-pull-3', 'gym-pull-4', 'gym-pull-5', 'gym-push-2', 'gym-push-3', 'gym-push-4', 'gym-rest-1', 'gym-rest-8'].map(n => 'assets/gym/' + n + '.jpg');
+  const PROG_PICS = ['gym-pull-1', 'gym-pull-2', 'gym-pull-3', 'gym-pull-4', 'gym-pull-5', 'gym-push-2', 'gym-push-3', 'gym-push-4', 'gym-rest-1', 'gym-rest-8'].map(n => 'assets/home-cards/' + n + '.jpg');
   let progPic = '';
   function openPrograms() { const c = PROG_PICS.filter(x => x !== progPic); progPic = c[Math.floor(Math.random() * c.length)]; renderPrograms(); openPage('progPage'); onClose.progPage = () => libStopAll(); }
   function progCard(it) {
@@ -213,8 +213,8 @@ const Gym = (() => {
     const p = progOf();
     // `2026-12-16.17` (Siza) two big square cards side by side on top: BUILD MY OWN (empty week) · ADD READY PROGRAM (the level + days picked below)
     let h = pageHero({ pic: progPic, date: '', tag: 'Your week', name: 'Programs', sub: 'Build your own, or pick a ready one' })
-      + `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek" style="--pimg:url('assets/gym/gym-pull-6.jpg')"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
-      + `<button type="button" class="ptile add" data-act="addprog" style="--pimg:url('assets/gym/gym-push-1.jpg')"><span class="pti">+</span><b>Add ready<br>program</b><small>${esc(progTitle(p))}</small></button></div>`
+      + `<div class="ptwo"><button type="button" class="ptile own" data-act="clearweek" style="--pimg:url('${new URL('assets/home-cards/gym-pull-6.jpg', document.baseURI).href}')"><svg class="pti icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Build<br>my own</b><small>Empty week</small></button>`
+      + `<button type="button" class="ptile add" data-act="addprog" style="--pimg:url('${new URL('assets/home-cards/gym-push-1.jpg', document.baseURI).href}')"><span class="pti">+</span><b>Add ready<br>program</b><small>${esc(progTitle(p))}</small></button></div>`
       + `<div class="label" style="margin-top:22px">Ready program · 1 · Your level</div><div class="chips" style="margin-top:0">${LEVELS.map(([k, l]) => `<button type="button" data-plvl="${k}" aria-pressed="${k === progLvl}">${l}</button>`).join('')}</div>`
       + `<div class="label">2 · Days a week</div><div class="chips" data-days style="margin-top:0">${[3, 4, 5].map(n => `<button type="button" data-pdays="${n}" aria-pressed="${n === progDays}">${n} days</button>`).join('')}</div>`
       + `<div class="card psum"><div class="pcname">${esc(progTitle(p))}</div><div class="s">${esc(p.split)}</div><div class="s">${esc(p.why)}</div><div class="s">${[1, 2, 3, 4, 5, 6, 7].filter(d => p.week[d]).map(d => DAYS[d - 1]).join(' · ')}</div>`

@@ -121,7 +121,7 @@
   const coffeePrice=()=>Math.max(0,Math.round((Number(S.settings.coffeePrice)||0)*100)/100), coffeeName=()=>String(S.settings.coffeeName||'').trim()||'Coffee';
   const money=n=>'$'+n.toFixed(2);
   const coffeeMonth=()=>{ const k=dayKey(new Date()).slice(0,7); return S.coffee.filter(c=>c.date.slice(0,7)===k).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id)); };
-  let coffeePic=false; { const im=new Image(); im.onload=()=>{ coffeePic=true; if(typeof loaded!=='undefined'&&loaded&&!$('view-home').hidden) renderHome(); }; im.src='assets/coffee.png'; }   // the drink image is a file dropped in later; a cup icon until then
+  let coffeePic=false; { const im=new Image(); im.onload=()=>{ coffeePic=true; if(typeof loaded!=='undefined'&&loaded&&!$('view-home').hidden) renderHome(); }; im.src='assets/app/coffee.png'; }   // the drink image is a file dropped in later; a cup icon until then
   function addCoffee(){
     const r={id:Date.now().toString(36).padStart(9,'0')+'-'+Math.random().toString(36).slice(2,8),date:dayKey(new Date()),price:coffeePrice()};
     S.coffee.push(r); RisenDB.putCoffee(r).catch(e=>toast('Could not save: '+e.message));
@@ -204,7 +204,7 @@
     }},
     {title:'Coffee', tap:'coffee', cls:'coffee', html(){       // tap anywhere on the card = one more drink at the current price; − takes the last one of this month back; the gear sets the name and the price
       const list=coffeeMonth(), total=list.reduce((n,c)=>n+(Number(c.price)||0),0), month=new Date().toLocaleDateString('en-GB',{month:'long'});
-      const pic=`<div class="tpic">${coffeePic?'<img alt="" src="assets/coffee.png">':'<svg class="icon" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>'}</div>`;
+      const pic=`<div class="tpic">${coffeePic?'<img alt="" src="assets/app/coffee.png">':'<svg class="icon" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>'}</div>`;
       return picRow(pic,`<div class="big">$<span data-count="${total}" data-dec="2" data-fix="2">${total.toFixed(2)}</span></div><div class="sub">${list.length} ${list.length===1?'cup':'cups'} · ${month}</div>`,'',`<div class="wtools"><button type="button" class="wminus" data-coffee="minus" aria-label="Delete the last drink"${list.length?'':' disabled'}>&minus;</button><button type="button" class="wgear" data-coffee="goal" aria-label="Coffee name and price"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>`);
     }},
     {title:'Supplements', tap:'meds', html(){ // the whole tile opens the SUPPLEMENTS tab (meds.js)
@@ -337,7 +337,7 @@
     ex:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
     w:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
     s:'<svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/></svg>'};
-  // the picture (assets/home/arc-waves.png, 1200 × 395, black made see-through): a full neon arc + waves. It shows twice: once faint (the empty track),
+  // the picture (assets/home-cards/arc-waves.png, 1200 × 395, black made see-through): a full neon arc + waves. It shows twice: once faint (the empty track),
   // once through a mask = the waves on both sides + only YOUR share of the arc (a thick stroke along the arc, revealed from the left foot).
   // Arc in the picture: circle centre 597.8,354.2, radius 297.0; its feet sit 4.6° above the centre line.
   const ARC={cx:597.8,cy:354.2,r:297.0,t0:0.0803,len:885.4,path:'M301.8 330.4A297.0 297.0 0 0 1 893.8 330.4'};
@@ -347,7 +347,7 @@
     if(!st.p){ el.hidden=true; el.dataset.k=''; $('greet').classList.remove('witharc'); return; }
     const f=Math.min(1,st.d/st.p), pct=Math.round(f*100), k=JSON.stringify(st), A=Math.PI-ARC.t0-f*(Math.PI-2*ARC.t0), dx=ARC.cx+ARC.r*Math.cos(A), dy=ARC.cy-ARC.r*Math.sin(A);
     el.hidden=false; $('greet').classList.add('witharc'); if(el.dataset.k===k) return; el.dataset.k=k;
-    const img='<image href="assets/home/arc-waves.png" x="0" y="0" width="1200" height="395"/>';
+    const img='<image href="assets/home-cards/arc-waves.png" x="0" y="0" width="1200" height="395"/>';
     const cell=(ic,n,small,lab)=>`<div class="ac"><i>${ic}</i><b>${n}${small?`<small> / ${small}</small>`:''}</b><span>${lab}</span></div>`;
     // `2026-12-14.14` (Siza) the WHOLE picture always shows, soft and blurred (no more hard cuts at 0%); on top a THIN SHARP line along the arc, as long as his share, + the white dot
     el.innerHTML=`<div class="aw"><svg viewBox="0 0 1200 395" aria-hidden="true"><g class="abase">${img}</g>

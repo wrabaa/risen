@@ -3,6 +3,7 @@
 # Run after every change to the pack (with ./make-lists.sh). The planner's number (#) comes from IMAGE-LIST.md on Siza's Mac:
 # it is stored per recipe as "no" in recipes.json.
 import json, os, datetime
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))      # run from anywhere: works on the repo
 D = 'assets/RISEN-Meals'
 CATS = [('breakfast', 'Breakfast'), ('lunch', 'Lunch'), ('dinner', 'Dinner'), ('salads', 'Salads & Soups'),
         ('snacks', 'Snacks'), ('desserts', 'Desserts'), ('drinks', 'Drinks')]

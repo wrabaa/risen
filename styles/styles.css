@@ -1,8 +1,8 @@
 /* RISEN styles, part 1 of 3 (`2026-12-06.31` split of the old styles.css, same rules, same order: styles.css → styles-2.css → styles-3.css; load all three, in this order). */
 /* RISEN styles (all screens). The brand colours are the variables on :root. */
   /* Fonts live in the app (Oswald and Inter, SIL Open Font License), so they work offline from the first launch */
-  @font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald.woff2) format("woff2")}
-  @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2")}
+  @font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(../assets/fonts/oswald.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter.woff2) format("woff2")}
   :root{--topb:calc(env(safe-area-inset-top) + 60px);--bg:#0B0B0B;--card:#1A1A1A;--line:#262626;--text:#F2F2F2;--muted:#9A9A9A;--volt:#CCFF00;--tabh:64px;
     --tabb:max(12px,calc(env(safe-area-inset-bottom) - 12px));   /* gap under the floating tab bar (above the home bar) */
     --tabspace:calc(var(--tabb) + var(--tabh) + 28px);          /* bottom padding every screen needs so the last item clears the bar */

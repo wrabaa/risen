@@ -1,6 +1,6 @@
 /* RISEN BAKING (`.138`) — same brand as styles.css (colours, fonts, 20px cards, one lime accent) */
-@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(../assets/fonts/oswald.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter.woff2) format("woff2")}
 :root{--bg:#0B0B0B;--bg-top:#141414;--card:#1A1A1A;--line:#262626;--text:#F2F2F2;--muted:#9A9A9A;--volt:#CCFF00;--volt-press:#B8E600;--danger:#FF6B6B;
   --field:#0F0F0F;--dim:#5A5A5A;--mid:#4A4A4A;--soft2:#D6D6D6;--hairline:rgba(255,255,255,.08);--chip:rgba(11,11,11,.55);--r-card:20px;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}

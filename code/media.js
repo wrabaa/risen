@@ -124,10 +124,10 @@ const RecipePack = (() => {
   return { list, image, imageBlob, images, diag, sync: force => F.sync([], force), set onChange(fn) { F.onChange = fn; } };
 })();
 
-// ---------- Intro clips: assets/bg.mp4 (built in) + assets/intro/<any name>.mp4 ----------
+// ---------- Intro clips: assets/app/bg.mp4 (built in) + assets/intro/<any name>.mp4 ----------
 //   .106: several intro clips. Each time the app is opened ONE is picked at random (the built-in bg.mp4 is one of them), never the one of the last opening,
 //   and it plays for that whole opening. Clips in assets/intro/ come by themselves like the exercise clips (no release; over 8 MB is skipped).
-//   With no internet, or before they were downloaded, only bg.mp4 is in the draw. The video starts on assets/bg.mp4 straight from index.html (`.123`); this only swaps the src when an extra clip is picked.
+//   With no internet, or before they were downloaded, only bg.mp4 is in the draw. The video starts on assets/app/bg.mp4 straight from index.html (`.123`); this only swaps the src when an extra clip is picked.
 const IntroMedia = (() => {
   const F = RepoFolder({ dir: 'assets/intro', cache: 'risen.intro', deep: true, fallback: listFallback('assets/intro'), pick(rows) {
     const want = {};

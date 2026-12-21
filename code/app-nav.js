@@ -257,7 +257,7 @@
   // TRY TODAY: this opening's recipe is picked once the data is loaded AND every script has run (meals.js comes after this file); asking again is harmless
   const tryStart=()=>{ if(typeof Meals!=='undefined') Meals.tryPrep().then(ok=>{ if(ok) tryReady(); }); };
   ready.then(()=>{ if(document.readyState==='complete') tryStart(); else addEventListener('load',tryStart,{once:true}); });
-  // The intro picture is a short looping clip (assets/bg.mp4, the still bg.jpg shows first / in Low Power Mode): it plays only while the intro is on screen
+  // The intro picture is a short looping clip (assets/app/bg.mp4, the still bg.jpg shows first / in Low Power Mode): it plays only while the intro is on screen
   // (.135: an extra intro clip fades in on a second video over bg.mp4 (media.js), so every video of the intro is looked at)
   const introPlay=()=>intro.querySelectorAll('video').forEach(v=>{ if(intro.classList.contains('hidden')||document.hidden) v.pause(); else { const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } });
   new MutationObserver(introPlay).observe(intro,{attributes:true,attributeFilter:['class']});

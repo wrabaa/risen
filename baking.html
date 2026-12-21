@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="Baking">
 <title>RISEN · Baking</title>
 <link rel="manifest" href="manifest-baking.json">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
+<link rel="icon" href="assets/app/icon-192.png">
 <link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="baking.css">
+<link rel="stylesheet" href="styles/baking.css">
 </head>
 <body>
   <!-- RISEN BAKING (`.138`): Siza's private Magnolia baking book. The recipe TEXT is loaded once from his own file (magnolia-recipes.json, never on GitHub)
@@ -30,7 +30,7 @@
   <input type="file" id="bkPhoto" accept="image/*" hidden>
   <div class="bksheet" id="bkSheet" hidden><div class="bkcard" role="dialog" aria-modal="true" aria-labelledby="bkSheetT"><h2 id="bkSheetT"></h2><p id="bkSheetP"></p><div class="bkrow"><button type="button" class="bkghost" id="bkNo">CANCEL</button><button type="button" class="bkdanger" id="bkYes">DELETE</button></div></div></div>
   <div class="bktoast" id="bkToast" hidden></div>
-<script src="repofolder.js"></script>
-<script src="baking.js"></script>
+<script src="code/repofolder.js"></script>
+<script src="code/baking.js"></script>
 </body>
 </html>

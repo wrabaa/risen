@@ -6,6 +6,11 @@ Gym training, meds/supplements, gym group classes and meals, in one simple app.
 It is NOT an international product: simple, useful, fast to understand beats feature-rich.
 Rule of thumb: **one screen, one job, one big button. No manual needed.**
 
+## Folders (`2026-12-21.9`, Siza: "every folder named so I know what it is for")
+- TOP LEVEL = only what must be there: `index.html` (friends) · `me.html` (Siza, made by `tools/make-me.sh`) · `baking.html` · `sw.js` · the 3 `manifest*.json` · `README.md` · `CLAUDE.md`.
+- `code/` all JS · `styles/` all CSS (a `url()` inside a CSS file is found from `styles/`: write `../assets/…`; a picture put in a CSS VARIABLE from JS needs a full address, `new URL(path, document.baseURI)`) · `tools/` scripts + DESIGN.md / EXERCISES.md (run them from anywhere: they go to the repo root themselves) · `data/` gym schedule · `music/` · `qiyam/` (Deen page, name fixed) · `layout-tests/` · `stills-aside/` (kept for Siza, NOT used by the app).
+- `assets/`: `app/` (icons, R mark, Starbucks logo, the main intro clip bg.mp4/jpg — NOT in intro/, which is auto-listed) · `fonts/` · `intro/` (extra intro clips, auto-listed) · `headers/<page>/` (top-of-page clips + their first-frame .jpg; classes = photos) · `home-cards/` (photos on the Home cards + the THIS WEEK arc) · `instructors/` · `deen/` (Deen backgrounds) · `exercises/` · `RISEN-Meals/` (name kept: renaming = 50 MB re-download) · `baking/`.
+
 ## How it runs
 - Files: `index.html` (markup only) · `styles.css` · `shared.js` (helpers every tab uses) ·
   `app.js` (data + Home) · `app-nav.js` (tabs, swipe, pull to refresh, ENTER) · `app-settings.js` (Settings, backup, updates, install) — ONE app shell split in three since `2026-12-06.31`, same global scope, load in this order · `profile.js` (profile button, Personal info) · `coach.js` (instructor: Users, `.124`) · `media.js` (content that comes from repo folders by itself: exercise pictures / clips `.90`, recipe pack `.91`) · one file per tab. A new file must be
@@ -79,7 +84,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   **PERSONAL INFO**: name, profile photo, height, weight, body measurements (dated, with history).
 
 
-- **HOME LAYOUT TESTS (`2026-12-21.1`):** `layout-tests/1.html` … `layout-tests/4.html` (own folder, `<base href="../">`) = me.html + `<html data-layout="N">` + `layouts.css` (1 WHEEL = its own Home drawn by `layout1.js` from Siza's mockup, 2 BENTO · 3 EDGE · 4 PURE). Made by `make-layouts.sh` (run after `make-me.sh`). Only Home changes. When Siza picks one: move its block into `styles-3.css` (unscoped), delete the four pages, `layouts.css`, `layout1.js`, `make-layouts.sh` and their CORE entries in `sw.js`.
+- **HOME LAYOUT TESTS (`2026-12-21.1`):** `layout-tests/1.html` … `layout-tests/4.html` (own folder, `<base href="../">`) = me.html + `<html data-layout="N">` + `layouts.css` (1 WHEEL = its own Home drawn by `layout1.js` from Siza's mockup, 2 BENTO · 3 EDGE · 4 PURE). Made by `tools/make-layouts.sh` (run after `tools/make-me.sh`). Only Home changes. When Siza picks one: move its block into `styles-3.css` (unscoped), delete the four pages, `layouts.css`, `layout1.js`, `make-layouts.sh` and their CORE entries in `sw.js`.
 - **3D lime buttons (`2026-12-21.1`):** every `.primary` and `.play` = raised lime (light top, deep bottom, dark rim, shadow; italic heading font); pressed = sinks. Block at the end of `styles-3.css`.
 
 ## Private notes (read first)

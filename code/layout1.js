@@ -68,7 +68,7 @@
     <ellipse cx="114" cy="${120 - R1 + 18}" rx="22" ry="9" fill="#fff" opacity=".12"/></svg>
     ${WHEEL.map(([k, l], i) => { const a = i * 60, r = 83, x = 50 + r / 240 * 100 * Math.sin(a * Math.PI / 180), y = 50 - r / 240 * 100 * Math.cos(a * Math.PI / 180);
       return `<button type="button" class="l1wb" data-l1="${k}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${IC[k]}<span>${l}</span></button>`; }).join('')}
-    <img class="l1r" src="assets/mark.png" alt=""></div>`;
+    <img class="l1r" src="assets/app/mark.png" alt=""></div>`;
 
   function data() {
     const today = new Date(), list = plannedOn(today), ids = doneIds(today), sk = skippedIds(today), w = list.find(x => !ids.has(x.id) && !sk.has(x.id));
@@ -83,7 +83,7 @@
   }
   const trainKind = w => { const lb = (typeof dayLabel === 'function' ? dayLabel(w) : '') || ''; return /PULL|BACK/.test(lb) ? 'pull' : 'push'; };
   const pick = (list, k = 0) => list.length ? list[(new Date().getDate() + k) % list.length] : '';
-  const gymPic = kind => pick([1, 2, 3, 4, 5, 6].map(n => `assets/gym/gym-${kind}-${n}.jpg`).filter(u => !(kind === 'push' && /-[56]\./.test(u))));
+  const gymPic = kind => pick([1, 2, 3, 4, 5, 6].map(n => `assets/home-cards/gym-${kind}-${n}.jpg`).filter(u => !(kind === 'push' && /-[56]\./.test(u))));
 
   function card(act, title, sub, media) {
     return `<button type="button" class="l1card" data-l1="${act}"><span class="l1cm">${media}</span><span class="l1ct"><b>${title}</b><small>${sub}</small></span>${IC.chev}</button>`;
@@ -115,7 +115,7 @@
       <div class="l1stats">${stat(IC.min, st.mins, 0, 'Minutes')}${stat(IC.gym, st.ex, 0, 'Exercises')}${stat(IC.drop, st.w, st.wg, 'Glasses')}${stat(IC.supps, st.st, st.sg || 0, 'Supps')}</div>
       <div class="l1grid">${sorted([
         card('meals', 'Meals', recipes ? recipes + ' recipes' : 'Recipes', `<img src="${esc(t ? t.url : 'assets/RISEN-Meals/IMAGES/poached-salmon-cucumber.jpg')}" alt="">`),
-        card('coffee', 'Coffee', `$${spent.toFixed(2)} · ${cups.length} ☕`, '<img class="l1logo" src="assets/coffee.png" alt="">'),
+        card('coffee', 'Coffee', `$${spent.toFixed(2)} · ${cups.length} ☕`, '<img class="l1logo" src="assets/app/coffee.png" alt="">'),
         card('water', 'Water', `${litres(g)} / ${litres(goal)} L`, '<img src="assets/RISEN-Meals/IMAGES/mint-green-tea.jpg" alt="">'),
         card('supps', 'Supps', sup, `<img src="${gymPic('rest')}" alt="">`),
         card('classes', 'Classes', cls, `<img src="${esc(pagePic('classes') || '')}" alt="">`),

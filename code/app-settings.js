@@ -180,7 +180,7 @@ if('serviceWorker' in navigator){
     return x+'<h2>Add RISEN to your home screen</h2><p>Do this once. Then RISEN opens like an app and works without internet.</p><ol class="isteps">'
       +step(1,`<div class="ill-bar"><i></i><i></i><span class="ill-hot">${SHARE_ICON}</span><i></i><i></i></div>`,'Tap the Share button','The square with an arrow, in the bar at the bottom or top of the page.')
       +step(2,`<div class="ill-row"><span>Add to Home Screen</span>${PLUS_ICON}</div>`,'Tap Add to Home Screen','Scroll down the list if you do not see it. Then tap Add.')
-      +step(3,'<div class="ill-icon"><img src="assets/icon-180.png" alt=""><span>RISEN</span></div>','Open RISEN from its icon','Always use the icon, not Safari. Your data lives in the app.')
+      +step(3,'<div class="ill-icon"><img src="assets/app/icon-180.png" alt=""><span>RISEN</span></div>','Open RISEN from its icon','Always use the icon, not Safari. Your data lives in the app.')
       +'</ol>';
   }
   function showInstall(kind){ $('installBody').innerHTML=installHtml(kind); $('installBody').dataset.kind=kind; $('installSheet').hidden=false; }

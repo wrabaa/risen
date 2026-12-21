@@ -11,20 +11,20 @@
 <meta name="apple-mobile-web-app-title" content="RISEN">
 <title>RISEN</title>
 <link rel="manifest" href="manifest-me.json">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
+<link rel="icon" href="assets/app/icon-192.png">
 <link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-cond-800i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="styles-2.css">
-<link rel="stylesheet" href="styles-3.css">
-<link rel="stylesheet" href="layouts.css">
+<link rel="stylesheet" href="styles/styles.css">
+<link rel="stylesheet" href="styles/styles-2.css">
+<link rel="stylesheet" href="styles/styles-3.css">
+<link rel="stylesheet" href="styles/layouts.css">
 </head>
 <body>
   <section id="intro" class="screen">
-    <video class="photo" src="assets/bg.mp4" poster="assets/bg.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <div class="brand"><img src="assets/mark.png" alt=""><span>RISEN</span></div>
+    <video class="photo" src="assets/app/bg.mp4" poster="assets/app/bg.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="brand"><img src="assets/app/mark.png" alt=""><span>RISEN</span></div>
     <button id="login" type="button" aria-label="Enter RISEN">ENTER</button>
     <div class="hero">
       <h1>Stronger<em>Every day</em></h1>
@@ -36,7 +36,7 @@
     <!-- THE TOP BAR: one bar for Home, Gym, Meals, Supps and Classes (R mark · page title · profile button). It never scrolls and never moves; only the title changes (show() in app.js).
          What each tab used to show up there (date, WEEK ...) is the small line right under it. Sub-pages cover it with their own "<" bar. -->
     <header class="tbar" id="tbar">
-      <img class="tb-mark" src="assets/mark.png" alt="">
+      <img class="tb-mark" src="assets/app/mark.png" alt="">
       <h1 id="tbTitle">Home</h1>
       <button class="profbtn" type="button" aria-label="Profile"></button>
     </header>
@@ -374,23 +374,23 @@
   </div>
 
 <script>window.RISEN_HOME='me';</script>
-<script src="db.js"></script>
-<script src="shared.js"></script>
-<script src="photo.js"></script>
-<script src="music.js"></script>
-<script src="app.js"></script>
-<script src="app-nav.js"></script>
-<script src="app-settings.js"></script>
-<script src="library.js"></script>
-<script src="programs.js"></script>
-<script src="repofolder.js"></script>
-<script src="media.js"></script>
-<script src="gym.js"></script>
-<script src="meds.js"></script>
-<script src="classes.js"></script>
-<script src="meals.js"></script>
-<script src="profile.js"></script>
-<script src="coach.js"></script>
-<script src="layout1.js"></script>
+<script src="code/db.js"></script>
+<script src="code/shared.js"></script>
+<script src="code/photo.js"></script>
+<script src="code/music.js"></script>
+<script src="code/app.js"></script>
+<script src="code/app-nav.js"></script>
+<script src="code/app-settings.js"></script>
+<script src="code/library.js"></script>
+<script src="code/programs.js"></script>
+<script src="code/repofolder.js"></script>
+<script src="code/media.js"></script>
+<script src="code/gym.js"></script>
+<script src="code/meds.js"></script>
+<script src="code/classes.js"></script>
+<script src="code/meals.js"></script>
+<script src="code/profile.js"></script>
+<script src="code/coach.js"></script>
+<script src="code/layout1.js"></script>
 </body>
 </html>

@@ -171,15 +171,15 @@ const Motion = (() => {
 
 // `2026-12-04.20` ONE PAGE HERO for every tab (Siza: every page must feel like one app): a photo on the right (optional, fades into the black), a lime tag,
 // the title big in italic, a sub line, an optional pill. Same look as the Gym page's TODAY card (`.whero` in styles.css). `act` = data-act on the card (tap), or none.
-// PAGE_PICS: the B&W photos per page (files in assets/pages/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
-// `2026-12-21.7` (Siza: "animating everything, the app should look alive") HEADER CLIPS: each page shuffles its own clips (assets/pages/<page>/),
+// PAGE_PICS: the B&W photos per page (files in assets/headers/, in ASSETS); one per app opening, never the last one (localStorage risen.pp.<page>).
+// `2026-12-21.7` (Siza: "animating everything, the app should look alive") HEADER CLIPS: each page shuffles its own clips (assets/headers/<page>/),
 // Home shuffles ALL of them. Add a clip = drop it in the folder + one line here + one line in ASSETS (sw.js). Every clip has a .jpg first frame next to it.
-const CLIPS = { meals: [1, 2, 3, 4, 5, 6].map(n => 'assets/pages/meals/co' + n + '.mp4'), gym: [1, 2, 3, 4, 5].map(n => 'assets/pages/gym/gm' + n + '.mp4'),
-  rest: [1, 2, 3, 4, 5].map(n => 'assets/pages/rest/re' + n + '.mp4'), supps: ['assets/pages/supps/sup1.mp4'] };
+const CLIPS = { meals: [1, 2, 3, 4, 5, 6].map(n => 'assets/headers/meals/co' + n + '.mp4'), gym: [1, 2, 3, 4, 5].map(n => 'assets/headers/gym/gm' + n + '.mp4'),
+  rest: [1, 2, 3, 4, 5].map(n => 'assets/headers/rest/re' + n + '.mp4'), supps: ['assets/headers/supps/sup1.mp4'] };
 CLIPS.home = [...CLIPS.meals, ...CLIPS.gym, ...CLIPS.rest, ...CLIPS.supps];
 // a header picture or clip: a clip plays silent and looping, its first frame shows until it starts (and in Low Power Mode)
 const heroMedia = (pic, cls = 'dhimg') => !pic ? '' : /\.mp4$/i.test(pic) ? `<video class="${cls}" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="${cls}" alt="" src="${esc(pic)}">`;
-const PAGE_PICS = { supps: [], meals: CLIPS.meals, 'supps-clip': CLIPS.supps, 'gym-clip': CLIPS.gym, 'rest-clip': CLIPS.rest, home: CLIPS.home, classes: ['assets/pages/classes-1.jpg', 'assets/pages/classes-2.jpg', 'assets/pages/classes-3.jpg', 'assets/pages/classes-4.jpg', 'assets/pages/classes-5.jpg', 'assets/pages/classes-6.jpg', 'assets/pages/classes-7.jpg', 'assets/pages/classes-8.jpg'] };
+const PAGE_PICS = { supps: [], meals: CLIPS.meals, 'supps-clip': CLIPS.supps, 'gym-clip': CLIPS.gym, 'rest-clip': CLIPS.rest, home: CLIPS.home, classes: ['assets/headers/classes/classes-1.jpg', 'assets/headers/classes/classes-2.jpg', 'assets/headers/classes/classes-3.jpg', 'assets/headers/classes/classes-4.jpg', 'assets/headers/classes/classes-5.jpg', 'assets/headers/classes/classes-6.jpg', 'assets/headers/classes/classes-7.jpg', 'assets/headers/classes/classes-8.jpg'] };
 const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo of the same shuffle (Classes: one per weekday, all different)
   const L = PAGE_PICS[page] || []; if (!L.length) return '';
   if (step) { const b = L.indexOf(pagePic(page)); return L[(b + step) % L.length]; }
