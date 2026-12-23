@@ -121,7 +121,7 @@ const RecipePack = (() => {
     const t = async (label, url) => { try { const r = await fetch(url, { cache: 'no-store' }); return label + ': ' + r.status; } catch (e) { return label + ': no answer'; } };
     return [await t('GitHub list', 'https://api.github.com/repos/wrabaa/risen/contents/' + DIR), await t('Recipe file', DIR + '/recipes.json?v=' + Date.now()), 'Online: ' + (navigator.onLine ? 'yes' : 'no')].join('\n');
   }
-  return { list, image, imageBlob, images, diag, sync: force => F.sync([], force), set onChange(fn) { F.onChange = fn; } };
+  return { list, image, imageBlob, images, diag, sync: force => F.sync(['recipes.json'], force), set onChange(fn) { F.onChange = fn; } };
 })();
 
 // ---------- Intro clips: assets/app/bg.mp4 (built in) + assets/intro/<any name>.mp4 ----------

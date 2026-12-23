@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   TODAY'S TIMELINE (live timing, NOW line, ✓ ATTENDED, ⭐ star per class); tap a
   weekday circle for another day (no day swipe: a sideways swipe changes the TAB); WEEK button = 7-day list + my stats + instructors list. Chips (one line, scrolls sideways if needed): ALL ·
   ★ (my classes) · Energy/Balance/Power. Tap a class = edit; tap an instructor photo = instructor page.
-- **MEALS** (`meals.js`): Seeds (`2026-12-23.1`, sections via `sub`: Crackers · Bites · Puddings & Bowls · Drinks · Spreads; temporary cover `assets/app/seeds-cover.jpg`) · Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
+- **MEALS** (`meals.js`): Seeds (`2026-12-23.1`, one page like the others, filter buttons via `sub`: Crackers · Bites · Puddings & Bowls · Drinks · Spreads; card fallback `assets/app/seeds-card.jpg`) · Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
   recipe page (photo, ingredients one per line stored as objects `{text}`, how-to, Move to…).
 - **PROFILE PAGE** (`#settings` in `index.html`, `profile.js`; two segments):
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.

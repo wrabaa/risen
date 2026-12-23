@@ -386,14 +386,18 @@
   }
 
   // ---------- start ----------
+  // `2026-12-23.7` (Siza: Baking = empty black screen) the screen never waits without saying so: the book is read with a time limit (one more try), and the
+  // saved pictures are looked up AFTER the screen is drawn, so a slow or stuck phone store can no longer leave it black.
+  const limit = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('too slow')), ms))]);
+  const readAll = () => Promise.all([DB.get('kv', 'book'), DB.get('kv', 'favs'), DB.keys('photos')]);
   (async () => {
     try {
-      const [doc, fv, ph] = await Promise.all([DB.get('kv', 'book'), DB.get('kv', 'favs'), DB.keys('photos')]);
+      const [doc, fv, ph] = await limit(readAll(), 5000).catch(() => limit(readAll(), 8000));
       if (doc && Array.isArray(doc.recipes)) setBook(doc);
       favs = new Set(Array.isArray(fv) ? fv : []); own = new Set(ph || []);
     } catch (e) { main.innerHTML = `${bar('Baking', 'home', 'Back to Home')}<div class="empty">The baking book can't open its data on this phone. Close the app and open it again.</div>`; return; }
-    try { (await Pics.keys()).forEach(x => aiKeys.add(x)); } catch (e) {}
     render();
+    limit(Pics.keys(), 8000).then(k => { k.forEach(x => aiKeys.add(x)); fillPics(); }).catch(() => {});
     setTimeout(() => syncPics(false), 1200);
   })();
   document.addEventListener('visibilitychange', () => syncPics(false));

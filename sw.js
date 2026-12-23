@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-23.6';
+const VERSION = '2026-12-23.7';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -15,6 +15,8 @@ const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiya
 // One image that fails to download never blocks an update: it is fetched the first time it is shown, and tried again
 // at the next release.
 const ASSETS = {
+  'assets/app/baking-cover.jpg': 1,   // the Baking card on Meals
+  'assets/app/seeds-card.jpg': 1,     // the Seeds card on Meals, until a Seeds recipe picture is on the phone
   // `2026-12-21.7` HEADER CLIPS (Siza): meals = cooking, gym = training days, rest = rest days, supps; Home shuffles all of them
   'assets/headers/meals/co1.mp4': 1,
   'assets/headers/meals/co1.jpg': 1,

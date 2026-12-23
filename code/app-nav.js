@@ -33,11 +33,17 @@
   let bakeLayer=null, bakeFrame=null;
   function bakeInsets(){ try{ const d=bakeFrame.contentDocument; if(!d) return; const cs=getComputedStyle(bakeLayer);
       d.documentElement.style.setProperty('--safe-t',cs.paddingTop); d.documentElement.style.setProperty('--safe-b',cs.paddingBottom); }catch(e){} }
-  function openBaking(){
-    if(!bakeLayer){ bakeLayer=document.createElement('div'); bakeLayer.id='bakeLayer'; document.body.appendChild(bakeLayer); }
+  function makeBaking(){
+    if(!bakeLayer){ bakeLayer=document.createElement('div'); bakeLayer.id='bakeLayer'; bakeLayer.hidden=true; document.body.appendChild(bakeLayer); }
     if(!bakeFrame){ bakeFrame=document.createElement('iframe'); bakeFrame.className='bakeframe'; bakeFrame.title='Baking'; bakeFrame.src='baking.html?in=risen';
       bakeFrame.addEventListener('load',()=>{ bakeInsets(); try{ const d=bakeFrame.contentDocument; d.addEventListener('focusin',()=>document.body.classList.toggle('typing',fieldFocused())); d.addEventListener('focusout',()=>setTimeout(()=>document.body.classList.toggle('typing',fieldFocused()),120)); }catch(e){} });
       bakeLayer.appendChild(bakeFrame); }
+  }
+  // `2026-12-23.7` (Siza: nothing in Baking for minutes) his Home only: the Baking page is prepared unseen a few seconds after RISEN opens, so its pictures
+  // come in the background like the other Meals pictures and the first tap shows it ready
+  if(HOME_VARIANT==='me') setTimeout(()=>{ if(!updateWaiting&&!reloading) makeBaking(); },6000);
+  function openBaking(){
+    makeBaking(); bakeInsets();
     bakeLayer.hidden=false; void bakeLayer.offsetWidth; bakeLayer.classList.add('open'); document.body.classList.add('bakeon');
   }
   function closeBaking(){ if(!bakeLayer) return; bakeLayer.classList.remove('open'); document.body.classList.remove('bakeon');
