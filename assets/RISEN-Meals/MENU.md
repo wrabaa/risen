@@ -2,11 +2,11 @@
 
 Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**294 recipes · 293 with a picture · target about 28 per category (~200).**
+**315 recipes · 293 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Seeds | 47 | 46 | 28 |
+| Seeds | 68 | 46 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
@@ -25,7 +25,7 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 6: Cooking the Lebanese Way (Suad Amari) (10 recipes)
 - Book 7: The Lebanese Kitchen: Quick & Healthy (Monique Bassila Zaarour) (16 recipes)
 - Book 8: Everyday Lebanese Cooking (Mona Hamadeh) (15 recipes)
-- Book 9: The Big Book of Juicing (13 recipes)
+- Book 9: The Big Book of Juicing (17 recipes)
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
 - Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
 - Book 12: American Heart Association Healthy Family Meals (29 recipes)
@@ -42,8 +42,11 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 23: California Walnuts, Simple Ways to Use Walnuts (2 recipes)
 - Book 24: Vitamins For Dummies (1 recipes)
 - Book 25: Protein Drinks for Diabetics, Linda Nelson (5 recipes)
+- Book 26: Juice: Over 100 Nutritious (7 recipes)
+- Book 27: Green Smoothies For Dummies (9 recipes)
+- Book 28: In The World of Iced Coffee (1 recipes)
 
-## Seeds (47)
+## Seeds (68)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
@@ -94,6 +97,27 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 300 | Nutty Sandwich Spread | 49 | 1.6 / 2.6 / 3.9 | 19 | ✅ |
 | 301 | Toasted Walnut Hummus | 137 | 3.3 / 8.6 / 10.6 | 23 | ✅ |
 | 302 | Creamy Fruit Dip | 43 | 2.1 / 3.7 / 2.3 | 19 | ✅ |
+| 303 | Raw Cacao Milkshake | 216 | 5.7 / 28.2 / 11.4 | 26 | ❌ |
+| 304 | Date, Nectarine and Strawberry Smoothie | 259 | 6.5 / 54.2 / 5.3 | 27 | ❌ |
+| 305 | Cocoa Mo | 309 | 6.1 / 58.0 / 10.3 | 9 | ❌ |
+| 306 | Cacao Dessert Smoothie | 219 | 2.8 / 35.3 / 10.7 | 9 | ❌ |
+| 307 | Choco Passion | 100 | 2.5 / 17.6 / 3.0 | 9 | ❌ |
+| 308 | Walnut Chocolate Iced Coffee | 549 | 10.4 / 63.9 / 30.0 | 28 | ❌ |
+| 309 | Almond Date Banana Shake | 400 | 8.9 / 56.2 / 19.3 | 26 | ❌ |
+| 310 | Candy Apple Delight | 394 | 7.4 / 64.3 / 16.0 | 27 | ❌ |
+| 311 | Apple Cinnamon Joy | 298 | 5.3 / 58.1 / 7.9 | 27 | ❌ |
+| 312 | Banana and Brazil Nut Smoothie | 262 | 3.7 / 52.0 / 7.4 | 27 | ❌ |
+| 313 | Orange Cinnamon Flax Smoothie | 157 | 2.8 / 22.0 / 8.0 | 27 | ❌ |
+| 314 | Silky Pear and Avocado | 279 | 3.7 / 52.6 / 9.0 | 27 | ❌ |
+| 315 | Go Nuts | 433 | 6.3 / 64.4 / 20.8 | 26 | ❌ |
+| 316 | Sunflower, Banana and Cinnamon Sunrise | 335 | 10.2 / 27.6 / 23.2 | 27 | ❌ |
+| 317 | Berry Power | 300 | 12.1 / 27.1 / 18.2 | 26 | ❌ |
+| 318 | Strawberry Peach Chia | 170 | 4.4 / 32.2 / 4.5 | 27 | ❌ |
+| 319 | Sweet Walnut Ginger Apple | 262 | 3.0 / 49.3 / 8.3 | 27 | ❌ |
+| 320 | Peach Energizer | 284 | 6.8 / 53.2 / 8.2 | 26 | ❌ |
+| 321 | Muesli Motivator | 494 | 15.0 / 70.2 / 20.9 | 26 | ❌ |
+| 322 | Berry Whip | 226 | 6.0 / 24.9 / 12.8 | 26 | ❌ |
+| 323 | Breakfast Filler | 158 | 2.2 / 28.8 / 5.7 | 9 | ❌ |
 
 ## Breakfast (31)
 

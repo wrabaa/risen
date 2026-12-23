@@ -14569,6 +14569,1011 @@
     "book": "Super Seeds, Kim Lutz"
    },
    "portion": "1 portion"
+  },
+  {
+   "no": 303,
+   "id": "seed-raw-cacao-milkshake",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Raw Cacao Milkshake",
+   "serves": 4,
+   "kcal": 216,
+   "macros": {
+    "p": 5.7,
+    "c": 28.2,
+    "f": 11.4
+   },
+   "health": "Per glass: 216 kcal · 5.7 g protein · 28.2 g carbs (18.0 g sugar, 3.7 g fibre) · 11.4 g fat (2.0 g saturated) · 431 mg potassium · 2.5 mg iron. Recipe after Juice: Over 100 Nutritious. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1⅔ cups unsweetened almond milk",
+    "⅔ cup dried dates, pitted",
+    "⅔ cup cashews",
+    "2 tbsp cacao or cocoa powder",
+    "1 tsp cinnamon",
+    "A handful of ice",
+    "1 tbsp orange zest, on top"
+   ],
+   "method": "1. Put the milk, dates, cashews, cacao, cinnamon and ice in the blender.\n2. Blend until thick and smooth.\n3. Pour into cold glasses and put orange zest on top.",
+   "nutrition": {
+    "kcal": 216,
+    "protein_g": 5.7,
+    "carbs_g": 28.2,
+    "fat_g": 11.4,
+    "sat_fat_g": 2.0,
+    "fiber_g": 3.7,
+    "sugar_g": 18.0,
+    "sodium_mg": 75,
+    "potassium_mg": 431,
+    "cholesterol_mg": 0,
+    "calcium_mg": 232,
+    "iron_mg": 2.5,
+    "magnesium_mg": 99,
+    "vitamin_c_mg": 0,
+    "vitamin_d_ug": 1.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 304,
+   "id": "seed-date-nectarine-and-strawberry-smoothie",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Date, Nectarine and Strawberry Smoothie",
+   "serves": 2,
+   "kcal": 259,
+   "macros": {
+    "p": 6.5,
+    "c": 54.2,
+    "f": 5.3
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 259 kcal · 6.5 g protein · 54.2 g carbs (36.0 g sugar, 13.0 g fibre) · 5.3 g fat (0.7 g saturated) · 916 mg potassium · 2.6 mg iron. Recipe after Green Smoothies For Dummies. The book's coconut oil is left out. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 tbsp chia seeds",
+    "4 ripe nectarines (or peaches)",
+    "1½ cups strawberries",
+    "1 Medjool date, pitted",
+    "1 tbsp cacao or cocoa powder",
+    "1½ cups water",
+    "Optional: 2 collard or other green leaves"
+   ],
+   "method": "1. Soak the chia in ¼ cup water for 20 minutes.\n2. Cut the nectarines, take out the stones, keep the skin.\n3. Blend everything except the leaves for 1 minute.\n4. If using greens, add them and blend again.",
+   "nutrition": {
+    "kcal": 259,
+    "protein_g": 6.5,
+    "carbs_g": 54.2,
+    "fat_g": 5.3,
+    "sat_fat_g": 0.7,
+    "fiber_g": 13.0,
+    "sugar_g": 36.0,
+    "sodium_mg": 4,
+    "potassium_mg": 916,
+    "cholesterol_mg": 0,
+    "calcium_mg": 122,
+    "iron_mg": 2.6,
+    "magnesium_mg": 100,
+    "vitamin_c_mg": 83,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min (chia soaks)",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 305,
+   "id": "seed-cocoa-mo",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Cocoa Mo",
+   "serves": 1,
+   "kcal": 309,
+   "macros": {
+    "p": 6.1,
+    "c": 58.0,
+    "f": 10.3
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 309 kcal · 6.1 g protein · 58.0 g carbs (34.1 g sugar, 10.9 g fibre) · 10.3 g fat (1.3 g saturated) · 813 mg potassium · 1.8 mg iron. Recipe after The Big Book of Juicing. Vanilla is left out (extract has alcohol). Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 apple",
+    "1 banana",
+    "1 tbsp almond butter",
+    "1 tbsp cocoa powder",
+    "Water and ice",
+    "Optional: 2–3 kale leaves and a handful of greens"
+   ],
+   "method": "1. Cut the apple and remove the core.\n2. Blend everything with water and ice until as thick as you like.",
+   "nutrition": {
+    "kcal": 309,
+    "protein_g": 6.1,
+    "carbs_g": 58.0,
+    "fat_g": 10.3,
+    "sat_fat_g": 1.3,
+    "fiber_g": 10.9,
+    "sugar_g": 34.1,
+    "sodium_mg": 5,
+    "potassium_mg": 813,
+    "cholesterol_mg": 0,
+    "calcium_mg": 79,
+    "iron_mg": 1.8,
+    "magnesium_mg": 111,
+    "vitamin_c_mg": 19,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 306,
+   "id": "seed-cacao-dessert-smoothie",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Cacao Dessert Smoothie",
+   "serves": 2,
+   "kcal": 219,
+   "macros": {
+    "p": 2.8,
+    "c": 35.3,
+    "f": 10.7
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 219 kcal · 2.8 g protein · 35.3 g carbs (25.1 g sugar, 8.0 g fibre) · 10.7 g fat (1.8 g saturated) · 578 mg potassium · 1.3 mg iron. Recipe after The Big Book of Juicing. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 Medjool dates, pitted",
+    "2 tbsp cacao or cocoa powder",
+    "1 tbsp honey",
+    "1 avocado",
+    "2 cups water",
+    "Optional: 2 handfuls of kale"
+   ],
+   "method": "1. Blend the water with the dates, cacao and honey (and kale if using).\n2. Add the avocado and more water until it is how you like it.",
+   "nutrition": {
+    "kcal": 219,
+    "protein_g": 2.8,
+    "carbs_g": 35.3,
+    "fat_g": 10.7,
+    "sat_fat_g": 1.8,
+    "fiber_g": 8.0,
+    "sugar_g": 25.1,
+    "sodium_mg": 6,
+    "potassium_mg": 578,
+    "cholesterol_mg": 0,
+    "calcium_mg": 31,
+    "iron_mg": 1.3,
+    "magnesium_mg": 58,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 307,
+   "id": "seed-choco-passion",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Choco Passion",
+   "serves": 2,
+   "kcal": 100,
+   "macros": {
+    "p": 2.5,
+    "c": 17.6,
+    "f": 3.0
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 100 kcal · 2.5 g protein · 17.6 g carbs (8.2 g sugar, 2.8 g fibre) · 3.0 g fat (0.2 g saturated) · 419 mg potassium · 1.3 mg iron. Recipe after The Big Book of Juicing. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 frozen banana",
+    "1 passion fruit (the inside)",
+    "1 tsp cocoa powder, or 2 pieces of dark chocolate",
+    "2 cups unsweetened almond milk",
+    "Optional: 2 handfuls of spinach"
+   ],
+   "method": "1. Put everything in the blender.\n2. Blend until smooth.",
+   "nutrition": {
+    "kcal": 100,
+    "protein_g": 2.5,
+    "carbs_g": 17.6,
+    "fat_g": 3.0,
+    "sat_fat_g": 0.2,
+    "fiber_g": 2.8,
+    "sugar_g": 8.2,
+    "sodium_mg": 174,
+    "potassium_mg": 419,
+    "cholesterol_mg": 0,
+    "calcium_mg": 478,
+    "iron_mg": 1.3,
+    "magnesium_mg": 40,
+    "vitamin_c_mg": 8,
+    "vitamin_d_ug": 2.4,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 308,
+   "id": "seed-walnut-chocolate-iced-coffee",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Walnut Chocolate Iced Coffee",
+   "serves": 2,
+   "kcal": 549,
+   "macros": {
+    "p": 10.4,
+    "c": 63.9,
+    "f": 30.0
+   },
+   "health": "⚠️ A very sweet treat, not for every day. Per glass: 549 kcal · 10.4 g protein · 63.9 g carbs (55.0 g sugar, 4.1 g fibre) · 30.0 g fat (12.8 g saturated) · 614 mg potassium · 3.8 mg iron. Recipe after In The World of Iced Coffee. The book uses ½ cup sugar; this is half. The book's list includes ice cream; its steps add it in the blend. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "¼ cup dark chocolate, chopped",
+    "¼ cup walnuts",
+    "¼ cup brown sugar",
+    "1 cup warm water",
+    "2 tsp instant coffee",
+    "1 cup milk",
+    "2 scoops chocolate ice cream",
+    "Ice"
+   ],
+   "method": "1. Mix the warm water and coffee.\n2. Stir in the chocolate and sugar until melted.\n3. Cool for 15 minutes.\n4. Blend with the milk, ice, walnuts and ice cream until smooth.",
+   "nutrition": {
+    "kcal": 549,
+    "protein_g": 10.4,
+    "carbs_g": 63.9,
+    "fat_g": 30.0,
+    "sat_fat_g": 12.8,
+    "fiber_g": 4.1,
+    "sugar_g": 55.0,
+    "sodium_mg": 115,
+    "potassium_mg": 614,
+    "cholesterol_mg": 35,
+    "calcium_mg": 264,
+    "iron_mg": 3.8,
+    "magnesium_mg": 109,
+    "vitamin_c_mg": 1,
+    "vitamin_d_ug": 1.7,
+    "vitamin_b12_ug": 0.8
+   },
+   "time": "25 min",
+   "source": {
+    "book": "In The World of Iced Coffee"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 309,
+   "id": "seed-almond-date-banana-shake",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Almond Date Banana Shake",
+   "serves": 2,
+   "kcal": 400,
+   "macros": {
+    "p": 8.9,
+    "c": 56.2,
+    "f": 19.3
+   },
+   "health": "⚠️ A lot of sugar (about 40 g a glass, mostly from fruit): not every day. Per glass: 400 kcal · 8.9 g protein · 56.2 g carbs (40.5 g sugar, 8.0 g fibre) · 19.3 g fat (1.4 g saturated) · 865 mg potassium · 2.1 mg iron. Recipe after Juice: Over 100 Nutritious. Book name: Vanilla, Almond & Banana. Vanilla is left out. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 cup unsweetened almond milk",
+    "¼ cup almond butter",
+    "1 banana",
+    "4 dates, pitted",
+    "8–10 ice cubes"
+   ],
+   "method": "1. Put everything in the blender.\n2. Blend until smooth and pour into two glasses.",
+   "nutrition": {
+    "kcal": 400,
+    "protein_g": 8.9,
+    "carbs_g": 56.2,
+    "fat_g": 19.3,
+    "sat_fat_g": 1.4,
+    "fiber_g": 8.0,
+    "sugar_g": 40.5,
+    "sodium_mg": 89,
+    "potassium_mg": 865,
+    "cholesterol_mg": 0,
+    "calcium_mg": 381,
+    "iron_mg": 2.1,
+    "magnesium_mg": 140,
+    "vitamin_c_mg": 5,
+    "vitamin_d_ug": 1.2,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 310,
+   "id": "seed-candy-apple-delight",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Candy Apple Delight",
+   "serves": 2,
+   "kcal": 394,
+   "macros": {
+    "p": 7.4,
+    "c": 64.3,
+    "f": 16.0
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. A lot of sugar (about 42 g a glass, mostly from fruit): not every day. Per glass: 394 kcal · 7.4 g protein · 64.3 g carbs (42.3 g sugar, 10.4 g fibre) · 16.0 g fat (2.0 g saturated) · 724 mg potassium · 1.6 mg iron. Recipe after Green Smoothies For Dummies. Hemp seeds swapped for sunflower seeds. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 green apples",
+    "1 ripe banana",
+    "2 Medjool dates, pitted",
+    "3 tbsp tahini",
+    "2 tbsp sunflower seeds",
+    "1½ cups water",
+    "Optional: 4 collard or other green leaves"
+   ],
+   "method": "1. Cut the apples, remove the core, keep the skin.\n2. Blend everything except the leaves for 45 seconds.\n3. If using greens, add them and blend again.",
+   "nutrition": {
+    "kcal": 394,
+    "protein_g": 7.4,
+    "carbs_g": 64.3,
+    "fat_g": 16.0,
+    "sat_fat_g": 2.0,
+    "fiber_g": 10.4,
+    "sugar_g": 42.3,
+    "sodium_mg": 20,
+    "potassium_mg": 724,
+    "cholesterol_mg": 0,
+    "calcium_mg": 131,
+    "iron_mg": 1.6,
+    "magnesium_mg": 89,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 311,
+   "id": "seed-apple-cinnamon-joy",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Apple Cinnamon Joy",
+   "serves": 2,
+   "kcal": 298,
+   "macros": {
+    "p": 5.3,
+    "c": 58.1,
+    "f": 7.9
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 298 kcal · 5.3 g protein · 58.1 g carbs (34.1 g sugar, 15.2 g fibre) · 7.9 g fat (0.9 g saturated) · 589 mg potassium · 2.4 mg iron. Recipe after Green Smoothies For Dummies. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "4 tbsp chia seeds",
+    "2 red apples",
+    "1 Medjool date, pitted",
+    "1 ripe banana",
+    "¼ tsp cinnamon",
+    "1 cup water, plus the soaking water",
+    "Optional: 1 cup spinach, 1 cup watercress"
+   ],
+   "method": "1. Soak the chia in 1 cup water for 20 minutes.\n2. Cut the apples and remove the core.\n3. Blend the chia, apples, date, banana, cinnamon and water for 1 minute.\n4. If using greens, add them and blend again.",
+   "nutrition": {
+    "kcal": 298,
+    "protein_g": 5.3,
+    "carbs_g": 58.1,
+    "fat_g": 7.9,
+    "sat_fat_g": 0.9,
+    "fiber_g": 15.2,
+    "sugar_g": 34.1,
+    "sodium_mg": 6,
+    "potassium_mg": 589,
+    "cholesterol_mg": 0,
+    "calcium_mg": 178,
+    "iron_mg": 2.4,
+    "magnesium_mg": 112,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min (chia soaks)",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 312,
+   "id": "seed-banana-and-brazil-nut-smoothie",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Banana and Brazil Nut Smoothie",
+   "serves": 2,
+   "kcal": 262,
+   "macros": {
+    "p": 3.7,
+    "c": 52.0,
+    "f": 7.4
+   },
+   "health": "⚠️ Brazil nuts have a lot of selenium: no more than 1 or 2 a day. Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 262 kcal · 3.7 g protein · 52.0 g carbs (34.3 g sugar, 6.9 g fibre) · 7.4 g fat (1.8 g saturated) · 772 mg potassium · 1.1 mg iron. Recipe after Green Smoothies For Dummies. The book uses 6 Brazil nuts; this is 4 (2 per glass). Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 ripe bananas",
+    "1 cup strawberries",
+    "2 Medjool dates, pitted",
+    "4 Brazil nuts",
+    "2 cups water",
+    "Optional: parsley and 2 kale leaves"
+   ],
+   "method": "1. Blend the bananas, strawberries, dates, nuts and water for 45 seconds.\n2. If using greens, add them and blend again.",
+   "nutrition": {
+    "kcal": 262,
+    "protein_g": 3.7,
+    "carbs_g": 52.0,
+    "fat_g": 7.4,
+    "sat_fat_g": 1.8,
+    "fiber_g": 6.9,
+    "sugar_g": 34.3,
+    "sodium_mg": 2,
+    "potassium_mg": 772,
+    "cholesterol_mg": 0,
+    "calcium_mg": 49,
+    "iron_mg": 1.1,
+    "magnesium_mg": 92,
+    "vitamin_c_mg": 55,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 313,
+   "id": "seed-orange-cinnamon-flax-smoothie",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Orange Cinnamon Flax Smoothie",
+   "serves": 2,
+   "kcal": 157,
+   "macros": {
+    "p": 2.8,
+    "c": 22.0,
+    "f": 8.0
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 157 kcal · 2.8 g protein · 22.0 g carbs (14.4 g sugar, 6.8 g fibre) · 8.0 g fat (1.0 g saturated) · 426 mg potassium · 0.8 mg iron. Recipe after Green Smoothies For Dummies. Book name: Delightful Orange Cinnamon. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 orange, peeled",
+    "½ avocado",
+    "1 Medjool date, pitted",
+    "2 tbsp ground flaxseed",
+    "½ tsp cinnamon",
+    "1½ cups water",
+    "Optional: 4 romaine lettuce leaves"
+   ],
+   "method": "1. Blend everything except the lettuce for 45 seconds.\n2. Add the lettuce if using and blend again.",
+   "nutrition": {
+    "kcal": 157,
+    "protein_g": 2.8,
+    "carbs_g": 22.0,
+    "fat_g": 8.0,
+    "sat_fat_g": 1.0,
+    "fiber_g": 6.8,
+    "sugar_g": 14.4,
+    "sodium_mg": 5,
+    "potassium_mg": 426,
+    "cholesterol_mg": 0,
+    "calcium_mg": 61,
+    "iron_mg": 0.8,
+    "magnesium_mg": 51,
+    "vitamin_c_mg": 38,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 314,
+   "id": "seed-silky-pear-and-avocado",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Silky Pear and Avocado",
+   "serves": 2,
+   "kcal": 279,
+   "macros": {
+    "p": 3.7,
+    "c": 52.6,
+    "f": 9.0
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 279 kcal · 3.7 g protein · 52.6 g carbs (34.5 g sugar, 13.0 g fibre) · 9.0 g fat (1.2 g saturated) · 589 mg potassium · 1.6 mg iron. Recipe after Green Smoothies For Dummies. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 tbsp chia seeds",
+    "1 ripe pear",
+    "1 red apple",
+    "½ avocado",
+    "1 tbsp lemon juice",
+    "2 Medjool dates, pitted",
+    "1½ cups water",
+    "Optional: romaine leaves and 1 cup spinach"
+   ],
+   "method": "1. Soak the chia in ¼ cup water for 20 minutes.\n2. Cut the pear and apple and remove the cores.\n3. Blend everything except the greens for 1 minute.\n4. If using greens, add them and blend again.",
+   "nutrition": {
+    "kcal": 279,
+    "protein_g": 3.7,
+    "carbs_g": 52.6,
+    "fat_g": 9.0,
+    "sat_fat_g": 1.2,
+    "fiber_g": 13.0,
+    "sugar_g": 34.5,
+    "sodium_mg": 6,
+    "potassium_mg": 589,
+    "cholesterol_mg": 0,
+    "calcium_mg": 109,
+    "iron_mg": 1.6,
+    "magnesium_mg": 74,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min (chia soaks)",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 315,
+   "id": "seed-go-nuts",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Go Nuts",
+   "serves": 1,
+   "kcal": 433,
+   "macros": {
+    "p": 6.3,
+    "c": 64.4,
+    "f": 20.8
+   },
+   "health": "⚠️ Brazil nuts have a lot of selenium: no more than 1 or 2 a day. It is filling: it can be a small meal. A lot of sugar (about 49 g a glass, mostly from fruit): not every day. Per glass: 433 kcal · 6.3 g protein · 64.4 g carbs (48.6 g sugar, 10.7 g fibre) · 20.8 g fat (3.1 g saturated) · 1155 mg potassium · 2.6 mg iron. Recipe after Juice: Over 100 Nutritious. The book uses 4 Brazil nuts; this is 2. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "½ avocado",
+    "2 Brazil nuts",
+    "3 Medjool dates, pitted",
+    "A thin slice of fresh ginger",
+    "1½ cups unsweetened almond milk",
+    "¼ tsp cinnamon",
+    "Crushed ice"
+   ],
+   "method": "1. Blend the avocado, nuts, dates and ginger until creamy.\n2. Add the milk and cinnamon and blend again.\n3. Pour over ice.",
+   "nutrition": {
+    "kcal": 433,
+    "protein_g": 6.3,
+    "carbs_g": 64.4,
+    "fat_g": 20.8,
+    "sat_fat_g": 3.1,
+    "fiber_g": 10.7,
+    "sugar_g": 48.6,
+    "sodium_mg": 262,
+    "potassium_mg": 1155,
+    "cholesterol_mg": 0,
+    "calcium_mg": 790,
+    "iron_mg": 2.6,
+    "magnesium_mg": 123,
+    "vitamin_c_mg": 7,
+    "vitamin_d_ug": 3.6,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 316,
+   "id": "seed-sunflower-banana-and-cinnamon-sunrise",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Sunflower, Banana and Cinnamon Sunrise",
+   "serves": 2,
+   "kcal": 335,
+   "macros": {
+    "p": 10.2,
+    "c": 27.6,
+    "f": 23.2
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 335 kcal · 10.2 g protein · 27.6 g carbs (7.8 g sugar, 9.3 g fibre) · 23.2 g fat (2.5 g saturated) · 476 mg potassium · 2.7 mg iron. Recipe after Green Smoothies For Dummies. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 tbsp chia seeds",
+    "⅓ cup raw sunflower seeds",
+    "1 ripe banana",
+    "2 tbsp tahini",
+    "½ tsp cinnamon",
+    "1½ cups water",
+    "Optional: 5 romaine lettuce leaves"
+   ],
+   "method": "1. Soak the chia in ¼ cup water for 20 minutes.\n2. Blend everything except the lettuce until smooth.\n3. Add the lettuce if using and blend again.",
+   "nutrition": {
+    "kcal": 335,
+    "protein_g": 10.2,
+    "carbs_g": 27.6,
+    "fat_g": 23.2,
+    "sat_fat_g": 2.5,
+    "fiber_g": 9.3,
+    "sugar_g": 7.8,
+    "sodium_mg": 16,
+    "potassium_mg": 476,
+    "cholesterol_mg": 0,
+    "calcium_mg": 165,
+    "iron_mg": 2.7,
+    "magnesium_mg": 147,
+    "vitamin_c_mg": 6,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min (chia soaks)",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 317,
+   "id": "seed-berry-power",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Berry Power",
+   "serves": 2,
+   "kcal": 300,
+   "macros": {
+    "p": 12.1,
+    "c": 27.1,
+    "f": 18.2
+   },
+   "health": "Per glass: 300 kcal · 12.1 g protein · 27.1 g carbs (14.7 g sugar, 9.8 g fibre) · 18.2 g fat (4.1 g saturated) · 553 mg potassium · 2.4 mg iron. Recipe after Juice: Over 100 Nutritious. The book makes 1 big glass with vanilla soy yogurt; this is 2 glasses with plain yogurt. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 tbsp pumpkin seeds",
+    "2 tbsp flaxseed",
+    "3 tbsp almonds",
+    "1 cup raspberries",
+    "¾ cup blueberries",
+    "1 cup plain yogurt",
+    "½ cup cold water"
+   ],
+   "method": "1. Grind the pumpkin seeds, flaxseed and almonds fine.\n2. Add the berries, yogurt and water and blend until smooth.",
+   "nutrition": {
+    "kcal": 300,
+    "protein_g": 12.1,
+    "carbs_g": 27.1,
+    "fat_g": 18.2,
+    "sat_fat_g": 4.1,
+    "fiber_g": 9.8,
+    "sugar_g": 14.7,
+    "sodium_mg": 61,
+    "potassium_mg": 553,
+    "cholesterol_mg": 16,
+    "calcium_mg": 223,
+    "iron_mg": 2.4,
+    "magnesium_mg": 151,
+    "vitamin_c_mg": 22,
+    "vitamin_d_ug": 0.1,
+    "vitamin_b12_ug": 0.5
+   },
+   "time": "10 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 318,
+   "id": "seed-strawberry-peach-chia",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Strawberry Peach Chia",
+   "serves": 2,
+   "kcal": 170,
+   "macros": {
+    "p": 4.4,
+    "c": 32.2,
+    "f": 4.5
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 170 kcal · 4.4 g protein · 32.2 g carbs (21.5 g sugar, 9.1 g fibre) · 4.5 g fat (0.5 g saturated) · 566 mg potassium · 1.8 mg iron. Recipe after Green Smoothies For Dummies. Book name: Strawberry Vanilla. Vanilla is left out. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 tbsp chia seeds",
+    "2 ripe peaches",
+    "1 plum",
+    "1½ cups strawberries",
+    "A small piece of fresh ginger",
+    "A tiny pinch of cayenne (if you like)",
+    "2 cups water",
+    "Optional: 4 Swiss chard leaves"
+   ],
+   "method": "1. Soak the chia in ¼ cup water for 20 minutes.\n2. Cut the peaches and plum and remove the stones.\n3. Blend everything except the chard for 1 minute.\n4. Add the chard if using and blend again.",
+   "nutrition": {
+    "kcal": 170,
+    "protein_g": 4.4,
+    "carbs_g": 32.2,
+    "fat_g": 4.5,
+    "sat_fat_g": 0.5,
+    "fiber_g": 9.1,
+    "sugar_g": 21.5,
+    "sodium_mg": 3,
+    "potassium_mg": 566,
+    "cholesterol_mg": 0,
+    "calcium_mg": 105,
+    "iron_mg": 1.8,
+    "magnesium_mg": 71,
+    "vitamin_c_mg": 80,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "25 min (chia soaks)",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 319,
+   "id": "seed-sweet-walnut-ginger-apple",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Sweet Walnut Ginger Apple",
+   "serves": 2,
+   "kcal": 262,
+   "macros": {
+    "p": 3.0,
+    "c": 49.3,
+    "f": 8.3
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 262 kcal · 3.0 g protein · 49.3 g carbs (35.1 g sugar, 6.8 g fibre) · 8.3 g fat (0.9 g saturated) · 482 mg potassium · 0.8 mg iron. Recipe after Green Smoothies For Dummies. The book's manuka honey: any honey is fine. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "2 red apples",
+    "1 ripe banana",
+    "6 walnuts (about 12 halves)",
+    "2 tbsp apple cider vinegar",
+    "1 tbsp honey",
+    "A small piece of fresh ginger",
+    "2 cups water",
+    "Optional: 2 cups dandelion or other greens"
+   ],
+   "method": "1. Cut the apples and remove the cores.\n2. Blend everything except the greens for 45 seconds.\n3. Add the greens if using and blend again.",
+   "nutrition": {
+    "kcal": 262,
+    "protein_g": 3.0,
+    "carbs_g": 49.3,
+    "fat_g": 8.3,
+    "sat_fat_g": 0.9,
+    "fiber_g": 6.8,
+    "sugar_g": 35.1,
+    "sodium_mg": 4,
+    "potassium_mg": 482,
+    "cholesterol_mg": 0,
+    "calcium_mg": 28,
+    "iron_mg": 0.8,
+    "magnesium_mg": 46,
+    "vitamin_c_mg": 14,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "Green Smoothies For Dummies"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 320,
+   "id": "seed-peach-energizer",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Peach Energizer",
+   "serves": 1,
+   "kcal": 284,
+   "macros": {
+    "p": 6.8,
+    "c": 53.2,
+    "f": 8.2
+   },
+   "health": "⚠️ Grapefruit can clash with some cholesterol and blood pressure medicines: check yours first. Per glass: 284 kcal · 6.8 g protein · 53.2 g carbs (34.6 g sugar, 9.7 g fibre) · 8.2 g fat (1.1 g saturated) · 934 mg potassium · 1.2 mg iron. Recipe after Juice: Over 100 Nutritious. No juicer? Blend everything well instead. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 pink grapefruit, peeled",
+    "1 carrot",
+    "A small piece of fresh ginger",
+    "1 large peach",
+    "1 tbsp tahini",
+    "½ cup cold water (if you like)",
+    "Crushed ice"
+   ],
+   "method": "1. Juice the grapefruit, carrot and ginger.\n2. Blend the juice with the peach, tahini, water and ice.",
+   "nutrition": {
+    "kcal": 284,
+    "protein_g": 6.8,
+    "carbs_g": 53.2,
+    "fat_g": 8.2,
+    "sat_fat_g": 1.1,
+    "fiber_g": 9.7,
+    "sugar_g": 34.6,
+    "sodium_mg": 54,
+    "potassium_mg": 934,
+    "cholesterol_mg": 0,
+    "calcium_mg": 148,
+    "iron_mg": 1.2,
+    "magnesium_mg": 61,
+    "vitamin_c_mg": 92,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "20 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 321,
+   "id": "seed-muesli-motivator",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Muesli Motivator",
+   "serves": 1,
+   "kcal": 494,
+   "macros": {
+    "p": 15.0,
+    "c": 70.2,
+    "f": 20.9
+   },
+   "health": "⚠️ Grapefruit can clash with some cholesterol and blood pressure medicines: check yours first. It is filling: it can be breakfast. Per glass: 494 kcal · 15.0 g protein · 70.2 g carbs (31.1 g sugar, 18.9 g fibre) · 20.9 g fat (1.7 g saturated) · 1088 mg potassium · 3.8 mg iron. Recipe after Juice: Over 100 Nutritious. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "¼ cup rolled oats",
+    "⅓ cup almonds",
+    "½ pink grapefruit",
+    "1¼ cups raspberries",
+    "Juice of 2 oranges",
+    "½ cup cold water"
+   ],
+   "method": "1. Grind the oats and almonds fine.\n2. Add the fruit, juice and water and blend until smooth.",
+   "nutrition": {
+    "kcal": 494,
+    "protein_g": 15.0,
+    "carbs_g": 70.2,
+    "fat_g": 20.9,
+    "sat_fat_g": 1.7,
+    "fiber_g": 18.9,
+    "sugar_g": 31.1,
+    "sodium_mg": 4,
+    "potassium_mg": 1088,
+    "cholesterol_mg": 0,
+    "calcium_mg": 192,
+    "iron_mg": 3.8,
+    "magnesium_mg": 196,
+    "vitamin_c_mg": 164,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 322,
+   "id": "seed-berry-whip",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Berry Whip",
+   "serves": 4,
+   "kcal": 226,
+   "macros": {
+    "p": 6.0,
+    "c": 24.9,
+    "f": 12.8
+   },
+   "health": "⚠️ Brazil nuts have a lot of selenium: no more than 1 or 2 a day. Per glass: 226 kcal · 6.0 g protein · 24.9 g carbs (11.5 g sugar, 3.3 g fibre) · 12.8 g fat (2.2 g saturated) · 352 mg potassium · 2.4 mg iron. Recipe after Juice: Over 100 Nutritious. The book uses 12 Brazil nuts; this is 4 (1 per glass) with more cashews. Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "¾ cup frozen strawberries",
+    "¾ cup frozen blueberries",
+    "4 Brazil nuts",
+    "½ cup cashews",
+    "⅓ cup rolled oats",
+    "2 cups unsweetened almond milk",
+    "2 tbsp maple syrup"
+   ],
+   "method": "1. Blend the fruit, nuts and oats with half the milk.\n2. Add the rest of the milk and the syrup and blend until smooth.\n3. Drink at once: it thickens as it stands.",
+   "nutrition": {
+    "kcal": 226,
+    "protein_g": 6.0,
+    "carbs_g": 24.9,
+    "fat_g": 12.8,
+    "sat_fat_g": 2.2,
+    "fiber_g": 3.3,
+    "sugar_g": 11.5,
+    "sodium_mg": 90,
+    "potassium_mg": 352,
+    "cholesterol_mg": 0,
+    "calcium_mg": 273,
+    "iron_mg": 2.4,
+    "magnesium_mg": 97,
+    "vitamin_c_mg": 18,
+    "vitamin_d_ug": 1.2,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "15 min",
+   "source": {
+    "book": "Juice: Over 100 Nutritious"
+   },
+   "portion": "1 glass"
+  },
+  {
+   "no": 323,
+   "id": "seed-breakfast-filler",
+   "category": "seeds",
+   "sub": "drinks",
+   "name": "Breakfast Filler",
+   "serves": 2,
+   "kcal": 158,
+   "macros": {
+    "p": 2.2,
+    "c": 28.8,
+    "f": 5.7
+   },
+   "health": "⚠️ Greens are optional: leave them out if you take a blood thinner or your kidneys are weak. Per glass: 158 kcal · 2.2 g protein · 28.8 g carbs (17.1 g sugar, 6.9 g fibre) · 5.7 g fat (0.9 g saturated) · 347 mg potassium · 0.8 mg iron. Recipe after The Big Book of Juicing. The book's green tea is replaced by water (tea lowers iron uptake). Nutrition: USDA SR28, without the optional greens.",
+   "ingredients": [
+    "1 apple",
+    "½ avocado",
+    "1 cup blueberries",
+    "1 tsp cocoa powder",
+    "1 tbsp oats",
+    "1 cup water",
+    "Ice",
+    "Optional: 2 handfuls of spinach"
+   ],
+   "method": "1. Cut the apple and remove the core.\n2. Blend everything, then add the ice and crush.",
+   "nutrition": {
+    "kcal": 158,
+    "protein_g": 2.2,
+    "carbs_g": 28.8,
+    "fat_g": 5.7,
+    "sat_fat_g": 0.9,
+    "fiber_g": 6.9,
+    "sugar_g": 17.1,
+    "sodium_mg": 4,
+    "potassium_mg": 347,
+    "cholesterol_mg": 0,
+    "calcium_mg": 17,
+    "iron_mg": 0.8,
+    "magnesium_mg": 29,
+    "vitamin_c_mg": 15,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.0
+   },
+   "time": "5 min",
+   "source": {
+    "book": "The Big Book of Juicing"
+   },
+   "portion": "1 glass"
   }
  ]
 }
