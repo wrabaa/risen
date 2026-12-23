@@ -69,7 +69,7 @@ const Meals = (() => {
   // ================= Pages and the move sheet =================
   const openPage = Pages.open, closePage = Pages.close, onClose = Pages.onClose;
   document.querySelectorAll('[data-meal-close]').forEach(b => b.onclick = () => { document.activeElement.blur(); closePage(b.dataset.mealClose); });
-  const closeAll = () => ['recipePage', 'mealPage'].forEach(id => $(id).classList.contains('open') && closePage(id));
+  const closeAll = () => ['recipePage', 'seedPage', 'mealPage'].forEach(id => $(id).classList.contains('open') && closePage(id));
   const closeSheet = () => { document.activeElement.blur(); $('mealSheet').hidden = true; $('mealSheetBody').innerHTML = ''; };
   $('mealSheet').addEventListener('click', e => { if (e.target === $('mealSheet')) closeSheet(); });
   const flashSaved = () => savedFlash('recipeSaved');
@@ -190,30 +190,53 @@ const Meals = (() => {
 
   // ================= LEVEL 2: A CATEGORY =================
   function openCat(id) {
-    curCat = id; curSub = null; $('mealPageTitle').textContent = cat(id).label; renderCat(); openPage('mealPage');
+    curCat = id; $('mealPageTitle').textContent = cat(id).label; renderCat(); openPage('mealPage');
     onClose.mealPage = () => { curCat = null; renderCats(); };
     loadUrls(inCat(id).map(r => r.id)).then(added => { if (added && curCat === id) renderCat(); });
   }
   const recCard = (r, tag, ic) => `<button class="rcard rcov${urls.get(r.id) ? ' ph' : ''}" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : ic}</div>
           <div class="rtxt"><div class="rtag">${esc(tag)}</div><div class="rname">${esc(r.name)}</div>
           <div class="rmeta">${r.kcal ? `<span class="rkcal">${r.kcal} kcal</span>` : ''}${r.serves ? `<span>Serves ${r.serves}</span>` : ''}<span class="rgo">›</span></div></div></button>`;
+  const inSub = id => inCat('seeds').filter(r => r.sub === id).sort((a, b) => a.name.localeCompare(b.name));
+  function subCards() {                            // the same big card as the MEALS categories
+    return SUBS.map((x, i) => {
+      const list = inSub(x.id), lp = list.filter(pictured).sort((a, b) => (b.created || '').localeCompare(a.created || ''))[0], u = lp && urls.get(lp.id), n = list.length;
+      return `<button class="mcat${u ? ' ph' : ''}" data-sub="${x.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
+        <span class="mno" aria-hidden="true">0${i + 1}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(x.label)}</div></div><span class="rgo">›</span></button>`;
+    }).join('');
+  }
   function renderCat() {
     const c = cat(curCat), list = inCat(curCat).sort((a, b) => a.name.localeCompare(b.name));
-    const seeds = curCat === 'seeds';            // `2026-12-23.7` (Siza: the whole Meals section behaves the same) SEEDS is one page like the others; its 5 groups are small buttons on top
-    const shown = seeds && curSub ? list.filter(r => r.sub === curSub) : list;
-    const chips = seeds ? `<div class="chips" style="margin-top:14px">${[{ id: '', label: 'All' }, ...SUBS].map(x => `<button type="button" data-sub="${x.id}" aria-pressed="${(curSub || '') === x.id}">${esc(x.label)}</button>`).join('')}</div>` : '';
-    $('mealPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>${chips}` + (shown.length
-      ? `<div class="gstack" style="margin-top:18px">${shown.map(r => recCard(r, c.label, c.icon)).join('')}</div>`
+    if (curCat === 'seeds') {                      // SEEDS: the 5 section cards; adding a recipe happens inside a section
+      const loose = list.filter(r => !SUBS.some(x => x.id === r.sub));
+      $('mealPageBody').innerHTML = `<div class="gstack" style="margin-top:6px">${subCards()}${loose.map(r => recCard(r, c.label, c.icon)).join('')}</div>`;
+      if (curSub) renderSub();
+      return;
+    }
+    $('mealPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>` + (list.length
+      ? `<div class="gstack" style="margin-top:18px">${list.map(r => recCard(r, c.label, c.icon)).join('')}</div>`
       : `<div class="card empty" style="margin-top:18px"><div class="wname">No ${c.one} recipes yet</div><div class="sub">Add your first one with the button above.</div></div>`);
+  }
+  function renderSub() {
+    const x = SUBS.find(y => y.id === curSub), list = inSub(curSub);
+    $('seedPageTitle').textContent = x.label;
+    $('seedPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>` + (list.length
+      ? `<div class="gstack" style="margin-top:18px">${list.map(r => recCard(r, x.label, cat('seeds').icon)).join('')}</div>`
+      : `<div class="card empty" style="margin-top:18px"><div class="wname">No recipes here yet</div><div class="sub">Add your first one with the button above.</div></div>`);
+  }
+  function openSub(id) {
+    curSub = id; renderSub(); openPage('seedPage');
+    onClose.seedPage = () => { curSub = null; if (curCat) renderCat(); };
   }
   const listClick = e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.sub !== undefined) { curSub = t.dataset.sub || null; return renderCat(); }
+    if (t.dataset.sub) return openSub(t.dataset.sub);
     if (t.dataset.open) return openRecipe(t.dataset.open);
     if (t.dataset.act === 'add') return openRecipe(null);
   };
   $('mealPageBody').addEventListener('click', listClick);
-  
+  $('seedPageBody').addEventListener('click', listClick);
+
   // ================= LEVEL 3: A RECIPE =================
   let rec = null, persisted = false;               // persisted: written to the database yet? (a new recipe needs a name first)
   const saveRec = debounce(async () => {
