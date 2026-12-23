@@ -108,7 +108,7 @@ const RecipePack = (() => {
           method: typeof r.method === 'string' ? r.method : Array.isArray(r.method) ? r.method.join('\n') : '',
           kcal: Number(r.kcal) > 0 ? Math.round(Number(r.kcal)) : null, serves: Number(r.serves) > 0 ? Number(r.serves) : null,
           macros: m && m.p !== null && m.c !== null && m.f !== null ? m : null,
-          health: typeof r.health === 'string' ? r.health.trim() : '' });
+          health: typeof r.health === 'string' ? r.health.trim() : '', ...(typeof r.sub === 'string' && r.sub ? { sub: r.sub } : {}) });
       }
       parsed = out; parsedSha = s; return out;
     } catch (e) { return null; }

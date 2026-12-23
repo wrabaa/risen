@@ -1,11 +1,12 @@
 # RISEN Meals — the menu
 
-Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
+Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**250 recipes · 250 with a picture · target about 28 per category (~200).**
+**251 recipes · 250 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
+| Seeds | 1 | 0 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
@@ -28,12 +29,18 @@ Built 15 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 10: Protein Drinks for Diabetics (Linda Nelson) (8 recipes)
 - Book 11: Vegetables Illustrated (America's Test Kitchen) (28 recipes)
 - Book 12: American Heart Association Healthy Family Meals (29 recipes)
-- Book 13: RISEN home recipe (17 recipes)
+- Book 13: RISEN home recipe (18 recipes)
 - Book 14: Tasty Fat Loss & Muscle Building Recipes (Will Brink) (5 recipes)
 - Book 15: DASH Diet 365 (9 recipes)
 - Book 16: Superfoods Today Cookbook (2 recipes)
 - Book 17: Renal Diet Cookbook (1 recipes)
 - Book 18: PCOS Diet for Beginners (Adele Tyler) (1 recipes)
+
+## Seeds (1)
+
+| # | Recipe | kcal | P / C / F g | Book | Picture |
+|---|---|---|---|---|---|
+| 259 | Dark Chocolate Seed Bark | 158 | 2.9 / 10.3 / 12.0 | 13 | ❌ |
 
 ## Breakfast (31)
 

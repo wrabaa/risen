@@ -12553,6 +12553,52 @@
     "page": "Island Fruit Salad"
    },
    "portion": "½ cup fruit + sauce"
+  },
+  {
+   "no": 259,
+   "id": "seed-chocolate-bark",
+   "category": "seeds",
+   "sub": "bites",
+   "name": "Dark Chocolate Seed Bark",
+   "serves": 10,
+   "kcal": 158,
+   "macros": {
+    "p": 2.9,
+    "c": 10.3,
+    "f": 12.0
+   },
+   "health": "Per piece: 158 kcal · 2.9 g protein · 10.3 g carbs (5 g sugar, 2.8 g fibre) · 12 g fat (5.3 g saturated) · 2.8 mg iron · 67 mg magnesium. A treat: enjoy a small piece, not every day. Nutrition: USDA SR28.",
+   "ingredients": [
+    "200 g dark chocolate (70% or more)",
+    "20 g walnuts, broken",
+    "20 g almonds, chopped",
+    "15 g green pumpkin seeds",
+    "10 g sesame seeds, toasted"
+   ],
+   "method": "Toast the walnuts, almonds and pumpkin seeds 8 minutes at 170°C. Let them cool.\nMelt 140 g of the chocolate gently to about 50°C.\nOff the heat, add the other 60 g, chopped, and stir until it is 31–32°C.\nSpread on baking paper, about 5 mm thick.\nScatter the nuts and seeds on top at once and press lightly.\nLeave in a cool place until hard, then break into 10 pieces.",
+   "nutrition": {
+    "kcal": 158,
+    "protein_g": 2.9,
+    "carbs_g": 10.3,
+    "fat_g": 12.0,
+    "sat_fat_g": 5.3,
+    "fiber_g": 2.8,
+    "sugar_g": 5.0,
+    "sodium_mg": 4,
+    "potassium_mg": 183,
+    "cholesterol_mg": 1,
+    "calcium_mg": 33,
+    "iron_mg": 2.8,
+    "magnesium_mg": 67,
+    "vitamin_c_mg": 0.1,
+    "vitamin_d_ug": 0.0,
+    "vitamin_b12_ug": 0.1
+   },
+   "time": "25 min + setting",
+   "source": {
+    "book": "RISEN home recipe"
+   },
+   "portion": "1 piece (about 27 g)"
   }
  ]
 }

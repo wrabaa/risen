@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   TODAY'S TIMELINE (live timing, NOW line, ✓ ATTENDED, ⭐ star per class); tap a
   weekday circle for another day (no day swipe: a sideways swipe changes the TAB); WEEK button = 7-day list + my stats + instructors list. Chips (one line, scrolls sideways if needed): ALL ·
   ★ (my classes) · Energy/Balance/Power. Tap a class = edit; tap an instructor photo = instructor page.
-- **MEALS** (`meals.js`): Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
+- **MEALS** (`meals.js`): Seeds (`2026-12-23.1`, sections via `sub`: Crackers · Bites · Puddings & Bowls · Drinks · Spreads; temporary cover `assets/app/seeds-cover.jpg`) · Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
   recipe page (photo, ingredients one per line stored as objects `{text}`, how-to, Move to…).
 - **PROFILE PAGE** (`#settings` in `index.html`, `profile.js`; two segments):
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
@@ -210,7 +210,7 @@ Live release: see `VERSION` on line 3 of `sw.js`.
   My stats = this calendar month. The tab always opens on today, scrolled to the live/next class.
 
 **MEALS**
-- 7 fixed categories since `2026-12-05.2` (breakfast, lunch, dinner, salads, snacks, desserts, drinks). Ingredients stored as objects `{text}` so grams/kcal can be added
+- 8 fixed categories (seeds since `2026-12-23.1`; breakfast, lunch, dinner, salads, snacks, desserts, drinks). Ingredients stored as objects `{text}` so grams/kcal can be added
   later without breaking recipes. RISEN recipes come from `assets/RISEN-Meals/recipes.json` (USDA numbers, kcal + P/C/F per serving; built book by book in the planner chat
   from Siza's cookbooks; rules: no pork, no alcohol (wine / wine vinegar / balsamic → apple cider vinegar), vanilla extract always flagged). Calories/barcode come later, planned in small steps.
 

@@ -5,7 +5,7 @@
 import json, os, datetime
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))      # run from anywhere: works on the repo
 D = 'assets/RISEN-Meals'
-CATS = [('breakfast', 'Breakfast'), ('lunch', 'Lunch'), ('dinner', 'Dinner'), ('salads', 'Salads & Soups'),
+CATS = [('seeds', 'Seeds'), ('breakfast', 'Breakfast'), ('lunch', 'Lunch'), ('dinner', 'Dinner'), ('salads', 'Salads & Soups'),
         ('snacks', 'Snacks'), ('desserts', 'Desserts'), ('drinks', 'Drinks')]
 TARGET = 28
 recs = json.load(open(os.path.join(D, 'recipes.json')))['recipes']

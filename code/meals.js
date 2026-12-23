@@ -6,17 +6,24 @@ const Meals = (() => {
   // stay in the phone's data untouched but are not shown (`live()`). `2026-12-06.8`: the NEW RISEN pack (assets/RISEN-Meals/, ids `meal-…`, `packv: 2`) is shown.
   const PARKED_BEFORE = '2026-12-05T21:00:00.000Z';
   const CATS = [
-    { id: 'breakfast', no: '01', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
-    { id: 'lunch', no: '02', label: 'Lunch', one: 'lunch', icon: icon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>') },
-    { id: 'dinner', no: '03', label: 'Dinner', one: 'dinner', icon: icon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>') },
-    { id: 'salads', no: '04', label: 'Salads & Soups', one: 'salad or soup', icon: icon('<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 2-5 4-5s4 2 4 5"/>') },
-    { id: 'snacks', no: '05', label: 'Snacks', one: 'snack', icon: icon('<path d="M12 7C11 5.6 9 5.2 7.5 6 5.3 7.2 4.6 9.7 5.4 12c.8 2.5 2.3 4.7 4.1 5.5 1 .4 1.6.1 2.5-.2.9.3 1.5.6 2.5.2 1.8-.8 3.3-3 4.1-5.5.8-2.3.1-4.8-2.1-6-1.5-.8-3.5-.4-4.5 1z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/>') },
-    { id: 'desserts', no: '06', label: 'Desserts', one: 'dessert', icon: icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8"/>') },
-    { id: 'drinks', no: '07', label: 'Drinks', one: 'drink', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
+    { id: 'seeds', no: '01', label: 'Seeds', one: 'seed', icon: icon('<path d="M12 3c4 3.5 6 7 6 10.5a6 6 0 0 1-12 0C6 10 8 6.500 12 3z"/><path d="M12 9v8"/>') },
+    { id: 'breakfast', no: '02', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
+    { id: 'lunch', no: '03', label: 'Lunch', one: 'lunch', icon: icon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>') },
+    { id: 'dinner', no: '04', label: 'Dinner', one: 'dinner', icon: icon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>') },
+    { id: 'salads', no: '05', label: 'Salads & Soups', one: 'salad or soup', icon: icon('<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 11c0-3 2-5 4-5s4 2 4 5"/>') },
+    { id: 'snacks', no: '06', label: 'Snacks', one: 'snack', icon: icon('<path d="M12 7C11 5.6 9 5.2 7.5 6 5.3 7.2 4.6 9.7 5.4 12c.8 2.5 2.3 4.7 4.1 5.5 1 .4 1.6.1 2.5-.2.9.3 1.5.6 2.5.2 1.8-.8 3.3-3 4.1-5.5.8-2.3.1-4.8-2.1-6-1.5-.8-3.5-.4-4.5 1z"/><path d="M12 7c0-2 .8-3.3 2.2-4"/>') },
+    { id: 'desserts', no: '07', label: 'Desserts', one: 'dessert', icon: icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8"/>') },
+    { id: 'drinks', no: '08', label: 'Drinks', one: 'drink', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
   ];
   const live = r => (r.pack ? r.packv === 2 : (r.created || '') >= PARKED_BEFORE) && CATS.some(c => c.id === r.category);      // old pack copies (no packv) stay hidden
   const cat = id => CATS.find(c => c.id === id) || CATS[0];
-  let curCat = null;
+  // SEEDS has 5 sections of its own (Siza). A seeds recipe carries `sub`; one without it is listed under the 5 cards.
+  const SUBS = [
+    { id: 'crackers', label: 'Crackers' }, { id: 'bites', label: 'Bites' }, { id: 'bowls', label: 'Puddings & Bowls' },
+    { id: 'drinks', label: 'Drinks' }, { id: 'spreads', label: 'Spreads' },
+  ];
+  let curCat = null, curSub = null;
+  const SEEDS_COVER = 'assets/app/seeds-cover.jpg';     // TEMPORARY cover (Siza): delete it and this line when the real seed recipes are in
 
   // ================= Data selectors =================
   const inCat = id => S.recipes.filter(r => live(r) && r.category === id);
@@ -62,7 +69,7 @@ const Meals = (() => {
   // ================= Pages and the move sheet =================
   const openPage = Pages.open, closePage = Pages.close, onClose = Pages.onClose;
   document.querySelectorAll('[data-meal-close]').forEach(b => b.onclick = () => { document.activeElement.blur(); closePage(b.dataset.mealClose); });
-  const closeAll = () => ['recipePage', 'mealPage'].forEach(id => $(id).classList.contains('open') && closePage(id));
+  const closeAll = () => ['recipePage', 'seedPage', 'mealPage'].forEach(id => $(id).classList.contains('open') && closePage(id));
   const closeSheet = () => { document.activeElement.blur(); $('mealSheet').hidden = true; $('mealSheetBody').innerHTML = ''; };
   $('mealSheet').addEventListener('click', e => { if (e.target === $('mealSheet')) closeSheet(); });
   const flashSaved = () => savedFlash('recipeSaved');
@@ -70,10 +77,10 @@ const Meals = (() => {
   // ================= LEVEL 1: MEALS =================
   function renderCats() {
     const nR = S.recipes.filter(live).length;          // `2026-12-16.5` (Siza) no "Today's pick" here any more: a shuffled B&W kitchen photo (PAGE_PICS.meals); TRY TODAY stays on Home
-    const hero = pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 7 categories' : '7 categories · recipes coming soon' });
+    const hero = pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 8 categories' : '8 categories · recipes coming soon' });
     $('mealCats').innerHTML = hero + `<label class="msearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="mealQ" placeholder="Search a recipe or ingredient" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" value="${esc(mq)}"></label>
       <div id="mealHits"${mq.trim() ? '' : ' hidden'}></div><div class="gstack" id="mealCatList"${mq.trim() ? ' hidden' : ''}>${CATS.map(c => {
-      const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
+      const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = c.id === 'seeds' ? SEEDS_COVER : lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}${bakingCard()}</div>`;
@@ -132,7 +139,7 @@ const Meals = (() => {
         if (have && (have.edited || have.packSig === sig)) continue;
         const now = new Date().toISOString();
         const out = { id, category: CATS.some(c => c.id === p.category) ? p.category : 'lunch', name: p.name, ingredients: p.ingredients.map(text => ({ text })), method: p.method,
-          kcal: p.kcal, serves: p.serves, macros: p.macros, health: p.health, pack: p.id, packv: 2, packSig: sig, created: have ? have.created : now, updated: now };
+          kcal: p.kcal, serves: p.serves, ...(p.sub ? { sub: p.sub } : {}), macros: p.macros, health: p.health, pack: p.id, packv: 2, packSig: sig, created: have ? have.created : now, updated: now };
         await RisenDB.saveRecipe(out); changed = true;
         S.recipes = have ? S.recipes.map(x => x.id === id ? out : x) : [...S.recipes, out];
       }
@@ -186,19 +193,48 @@ const Meals = (() => {
     onClose.mealPage = () => { curCat = null; renderCats(); };
     loadUrls(inCat(id).map(r => r.id)).then(added => { if (added && curCat === id) renderCat(); });
   }
+  const recCard = (r, tag, ic) => `<button class="rcard rcov${urls.get(r.id) ? ' ph' : ''}" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : ic}</div>
+          <div class="rtxt"><div class="rtag">${esc(tag)}</div><div class="rname">${esc(r.name)}</div>
+          <div class="rmeta">${r.kcal ? `<span class="rkcal">${r.kcal} kcal</span>` : ''}${r.serves ? `<span>Serves ${r.serves}</span>` : ''}<span class="rgo">›</span></div></div></button>`;
+  const inSub = id => inCat('seeds').filter(r => r.sub === id).sort((a, b) => a.name.localeCompare(b.name));
+  function subCards() {                            // the same big card as the MEALS categories
+    return SUBS.map((x, i) => {
+      const list = inSub(x.id), lp = list.filter(pictured).sort((a, b) => (b.created || '').localeCompare(a.created || ''))[0], u = lp && urls.get(lp.id), n = list.length;
+      return `<button class="mcat${u ? ' ph' : ''}" data-sub="${x.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
+        <span class="mno" aria-hidden="true">0${i + 1}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(x.label)}</div></div><span class="rgo">›</span></button>`;
+    }).join('');
+  }
   function renderCat() {
     const c = cat(curCat), list = inCat(curCat).sort((a, b) => a.name.localeCompare(b.name));
+    if (curCat === 'seeds') {                      // SEEDS: the 5 section cards; adding a recipe happens inside a section
+      const loose = list.filter(r => !SUBS.some(x => x.id === r.sub));
+      $('mealPageBody').innerHTML = `<div class="gstack" style="margin-top:6px">${subCards()}${loose.map(r => recCard(r, c.label, c.icon)).join('')}</div>`;
+      if (curSub) renderSub();
+      return;
+    }
     $('mealPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>` + (list.length
-      ? `<div class="gstack" style="margin-top:18px">${list.map(r => `<button class="rcard rcov${urls.get(r.id) ? ' ph' : ''}" data-open="${esc(r.id)}"><div class="rimg">${urls.get(r.id) ? `<img alt="" src="${esc(urls.get(r.id))}">` : c.icon}</div>
-          <div class="rtxt"><div class="rtag">${esc(c.label)}</div><div class="rname">${esc(r.name)}</div>
-          <div class="rmeta">${r.kcal ? `<span class="rkcal">${r.kcal} kcal</span>` : ''}${r.serves ? `<span>Serves ${r.serves}</span>` : ''}<span class="rgo">›</span></div></div></button>`).join('')}</div>`
+      ? `<div class="gstack" style="margin-top:18px">${list.map(r => recCard(r, c.label, c.icon)).join('')}</div>`
       : `<div class="card empty" style="margin-top:18px"><div class="wname">No ${c.one} recipes yet</div><div class="sub">Add your first one with the button above.</div></div>`);
   }
-  $('mealPageBody').addEventListener('click', e => {
+  function renderSub() {
+    const x = SUBS.find(y => y.id === curSub), list = inSub(curSub);
+    $('seedPageTitle').textContent = x.label;
+    $('seedPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button>` + (list.length
+      ? `<div class="gstack" style="margin-top:18px">${list.map(r => recCard(r, x.label, cat('seeds').icon)).join('')}</div>`
+      : `<div class="card empty" style="margin-top:18px"><div class="wname">No recipes here yet</div><div class="sub">Add your first one with the button above.</div></div>`);
+  }
+  function openSub(id) {
+    curSub = id; renderSub(); openPage('seedPage');
+    onClose.seedPage = () => { curSub = null; if (curCat) renderCat(); };
+  }
+  const listClick = e => {
     const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.sub) return openSub(t.dataset.sub);
     if (t.dataset.open) return openRecipe(t.dataset.open);
     if (t.dataset.act === 'add') return openRecipe(null);
-  });
+  };
+  $('mealPageBody').addEventListener('click', listClick);
+  $('seedPageBody').addEventListener('click', listClick);
 
   // ================= LEVEL 3: A RECIPE =================
   let rec = null, persisted = false;               // persisted: written to the database yet? (a new recipe needs a name first)
@@ -207,7 +243,7 @@ const Meals = (() => {
     try {
       const out = { id: rec.id, category: rec.category, name: rec.name.trim(), ingredients: ingredientsFrom(rec.ingText, rec.ingredients),
         method: rec.method.replace(/\s+$/, ''), created: rec.created, updated: new Date().toISOString() };
-      for (const k of ['kcal', 'serves', 'macros', 'health']) if (rec[k]) out[k] = rec[k];
+      for (const k of ['sub', 'kcal', 'serves', 'macros', 'health']) if (rec[k]) out[k] = rec[k];
       if (rec.pack) { out.pack = rec.pack; out.packSig = rec.packSig; if (rec.packv) out.packv = rec.packv; out.edited = rec.edited = true; }       // a RISEN recipe he changed is his now: the pack never touches it again
       await RisenDB.saveRecipe(out); persisted = true; rec.ingredients = out.ingredients;
       S.recipes = S.recipes.some(x => x.id === out.id) ? S.recipes.map(x => x.id === out.id ? out : x) : [...S.recipes, out];
@@ -236,7 +272,7 @@ const Meals = (() => {
     const ex = id ? S.recipes.find(r => r.id === id) : null;
     if (ex && !edit) return readRecipe(ex);
     persisted = !!ex;
-    rec = ex ? JSON.parse(JSON.stringify(ex)) : { id: RisenDB.uid(), category: curCat, name: '', ingredients: [], method: '', created: new Date().toISOString() };
+    rec = ex ? JSON.parse(JSON.stringify(ex)) : { id: RisenDB.uid(), category: curCat, ...(curSub ? { sub: curSub } : {}), name: '', ingredients: [], method: '', created: new Date().toISOString() };
     rec.method = rec.method || ''; rec.ingText = lines(rec);
     $('recipeTitle').textContent = ex ? 'Recipe' : 'New recipe';
     $('recipeBody').innerHTML = `<div id="rPhoto"></div>
@@ -349,7 +385,7 @@ const Meals = (() => {
   }
   function openTry() { const t = tryInfo(); if (!t) return; open(); openRecipe(t.id); }      // the Meals tab opens, with this recipe on top (back = the Meals tab)
 
-  function reset() { closeAll(); closeSheet(); curCat = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
+  function reset() { closeAll(); closeSheet(); curCat = null; curSub = null; rec = null; clearUrls(); hasPhoto.clear(); packImgs = new Set(); tryDrop(); }
 
   return { open, flush, reset, applyPack, packSettings, tryInfo, tryPrep, openTry };
 })();
