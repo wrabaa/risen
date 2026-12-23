@@ -6,14 +6,14 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Seeds | 44 | 43 | 28 |
+| Seeds | 47 | 46 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
 | Salads & Soups | 37 | 37 | 28 |
 | Snacks | 30 | 30 | 28 |
 | Desserts | 15 | 15 | 28 |
-| Drinks | 32 | 32 | 28 |
+| Drinks | 29 | 29 | 28 |
 
 ## Books used
 
@@ -43,10 +43,13 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 24: Vitamins For Dummies (1 recipes)
 - Book 25: Protein Drinks for Diabetics, Linda Nelson (5 recipes)
 
-## Seeds (44)
+## Seeds (47)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
+| 15 | Chocolate-Banana Smoothie | 327 | 4.9 / 57.2 / 13.0 | 1 | ✅ |
+| 151 | Daily Shake (Yogurt, Seeds & Blueberries) | 259 | 17.2 / 19.1 / 13.8 | 10 | ✅ |
+| 153 | Oatmeal Breakfast Shake | 424 | 20.4 / 75.4 / 6.3 | 10 | ✅ |
 | 259 | Dark Chocolate Seed Bark | 158 | 2.9 / 10.3 / 12.0 | 13 | ❌ |
 | 260 | Cocoa Date Power Bites | 53 | 1.5 / 8.2 / 2.1 | 19 | ✅ |
 | 261 | Chocolate Truffle Protein Balls | 61 | 2.5 / 9.6 / 2.1 | 20 | ✅ |
@@ -340,12 +343,11 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 257 | Stuffed Baked Apples | 176 | 1.3 / 38.4 / 3.6 | 15 | ✅ |
 | 258 | Island Fruit Salad with Lime Yogurt | 96 | 2.8 / 21.4 / 0.8 | 12 | ✅ |
 
-## Drinks (32)
+## Drinks (29)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
 | 14 | Avocado & Mango Smoothie | 408 | 12.6 / 55.0 / 17.5 | 1 | ✅ |
-| 15 | Chocolate-Banana Smoothie | 327 | 4.9 / 57.2 / 13.0 | 1 | ✅ |
 | 26 | Coffee Avocado Milkshake | 276 | 5.7 / 36.0 / 12.4 | 2 | ✅ |
 | 39 | Mango Pineapple Smoothie | 104 | 1.8 / 21.2 / 2.0 | 3 | ✅ |
 | 40 | Beet & Strawberry Yogurt Smoothie | 248 | 8.8 / 43.4 / 4.7 | 3 | ✅ |
@@ -365,9 +367,7 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 148 | Gazpacho (Savory Tomato Drink) | 59 | 2.6 / 12.3 / 0.6 | 9 | ✅ |
 | 149 | Berry Cinnamon Protein Shake | 179 | 14.2 / 28.6 / 2.0 | 10 | ✅ |
 | 150 | Peanut Butter Banana Protein Shake | 253 | 17.6 / 25.2 / 10.4 | 10 | ✅ |
-| 151 | Daily Shake (Yogurt, Seeds & Blueberries) | 259 | 17.2 / 19.1 / 13.8 | 10 | ✅ |
 | 152 | Strawberry Yogurt Protein Shake | 125 | 15.3 / 10.0 / 2.7 | 10 | ✅ |
-| 153 | Oatmeal Breakfast Shake | 424 | 20.4 / 75.4 / 6.3 | 10 | ✅ |
 | 154 | Chocolate Protein Shake (No Sugar) | 223 | 33.9 / 18.4 / 3.6 | 10 | ✅ |
 | 155 | Mixed Berry Recovery Shake | 143 | 18.1 / 17.2 / 0.7 | 10 | ✅ |
 | 156 | Chocolate Chia Smoothie | 207 | 8.6 / 32.4 / 7.4 | 10 | ✅ |

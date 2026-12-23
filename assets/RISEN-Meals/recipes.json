@@ -747,7 +747,8 @@
   {
    "no": 15,
    "id": "chocolate-banana-smoothie",
-   "category": "drinks",
+   "category": "seeds",
+   "sub": "drinks",
    "name": "Chocolate-Banana Smoothie",
    "serves": 1,
    "kcal": 327,
@@ -7316,7 +7317,8 @@
   {
    "no": 151,
    "id": "daily-protein-shake",
-   "category": "drinks",
+   "category": "seeds",
+   "sub": "drinks",
    "name": "Daily Shake (Yogurt, Seeds & Blueberries)",
    "serves": 1,
    "kcal": 259,
@@ -7413,7 +7415,8 @@
   {
    "no": 153,
    "id": "oatmeal-breakfast-shake",
-   "category": "drinks",
+   "category": "seeds",
+   "sub": "drinks",
    "name": "Oatmeal Breakfast Shake",
    "serves": 2,
    "kcal": 424,
