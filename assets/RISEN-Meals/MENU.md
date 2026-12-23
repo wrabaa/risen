@@ -2,11 +2,11 @@
 
 Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**251 recipes · 250 with a picture · target about 28 per category (~200).**
+**294 recipes · 250 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Seeds | 1 | 0 | 28 |
+| Seeds | 44 | 0 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
@@ -35,12 +35,62 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 - Book 16: Superfoods Today Cookbook (2 recipes)
 - Book 17: Renal Diet Cookbook (1 recipes)
 - Book 18: PCOS Diet for Beginners (Adele Tyler) (1 recipes)
+- Book 19: Super Seeds, Kim Lutz (21 recipes)
+- Book 20: Plant Based Diet for Athlete, Howard Patton (5 recipes)
+- Book 21: Flat Belly Cookbook For Dummies (8 recipes)
+- Book 22: USDA, Nuts in Family Meals (1 recipes)
+- Book 23: California Walnuts, Simple Ways to Use Walnuts (2 recipes)
+- Book 24: Vitamins For Dummies (1 recipes)
+- Book 25: Protein Drinks for Diabetics, Linda Nelson (5 recipes)
 
-## Seeds (1)
+## Seeds (44)
 
 | # | Recipe | kcal | P / C / F g | Book | Picture |
 |---|---|---|---|---|---|
 | 259 | Dark Chocolate Seed Bark | 158 | 2.9 / 10.3 / 12.0 | 13 | ❌ |
+| 260 | Cocoa Date Power Bites | 53 | 1.5 / 8.2 / 2.1 | 19 | ❌ |
+| 261 | Chocolate Truffle Protein Balls | 61 | 2.5 / 9.6 / 2.1 | 20 | ❌ |
+| 262 | Date Energy Bites | 95 | 2.1 / 13.7 / 4.2 | 20 | ❌ |
+| 263 | Seed Chocolates | 124 | 2.4 / 9.0 / 9.0 | 19 | ❌ |
+| 264 | Chocolate Ice Pops | 120 | 4.0 / 14.9 / 6.2 | 19 | ❌ |
+| 265 | Frozen Yogurt Bites | 131 | 6.5 / 20.4 / 3.4 | 21 | ❌ |
+| 266 | Dates Stuffed with Peanut Butter | 274 | 3.9 / 62.5 / 4.2 | 22 | ❌ |
+| 267 | Chocolate Chia Pudding | 187 | 7.0 / 20.2 / 10.3 | 19 | ❌ |
+| 268 | Strawberry Breakfast Pudding | 103 | 4.1 / 12.1 / 4.7 | 19 | ❌ |
+| 269 | Maple Walnut Granola | 206 | 5.7 / 33.8 / 6.5 | 20 | ❌ |
+| 270 | Fruit Granola | 147 | 4.4 / 19.7 / 6.4 | 19 | ❌ |
+| 271 | Coconut Quinoa Granola | 132 | 3.9 / 16.8 / 6.1 | 19 | ❌ |
+| 272 | Cherry Pistachio Granola | 254 | 5.4 / 27.6 / 14.5 | 21 | ❌ |
+| 273 | Blueberry Oatmeal | 248 | 8.1 / 31.8 / 11.1 | 19 | ❌ |
+| 274 | Mango Overnight Oats | 257 | 9.4 / 35.7 / 9.6 | 21 | ❌ |
+| 275 | Cherry Almond Oatmeal | 372 | 14.4 / 51.8 / 12.7 | 21 | ❌ |
+| 276 | Apricot Quinoa Porridge | 333 | 12.3 / 53.1 / 8.6 | 19 | ❌ |
+| 277 | Quinoa with Walnut Cream and Blueberries | 516 | 13.6 / 47.1 / 33.4 | 23 | ❌ |
+| 278 | Apple Cinnamon Yogurt Parfait | 258 | 12.5 / 39.2 / 7.1 | 21 | ❌ |
+| 279 | Berry Smoothie Bowl | 220 | 8.9 / 41.5 / 3.9 | 20 | ❌ |
+| 280 | Mango Smoothie Bowl | 476 | 34.7 / 73.1 / 7.4 | 20 | ❌ |
+| 281 | Superfood Smoothie | 294 | 8.3 / 49.4 / 8.9 | 19 | ❌ |
+| 282 | Pink Beet Yogurt Smoothie | 274 | 10.1 / 39.1 / 9.5 | 19 | ❌ |
+| 283 | Mango Pineapple Carrot Smoothie | 89 | 1.2 / 20.7 / 1.0 | 19 | ❌ |
+| 284 | Carrot Sweet Potato Smoothie | 197 | 5.6 / 33.9 / 5.2 | 19 | ❌ |
+| 285 | Summer Cooler | 207 | 6.7 / 30.2 / 8.0 | 19 | ❌ |
+| 286 | Green Banana Flax Drink | 150 | 2.3 / 32.1 / 2.2 | 24 | ❌ |
+| 287 | Rainbow Green Smoothie | 187 | 5.4 / 36.9 / 3.5 | 21 | ❌ |
+| 288 | Stress-Busting Berry Smoothie | 310 | 18.4 / 29.8 / 14.2 | 21 | ❌ |
+| 289 | Berry Rhubarb Ginger Smoothie | 121 | 3.5 / 24.1 / 1.9 | 21 | ❌ |
+| 290 | Strawberry Banana Protein Smoothie | 363 | 20.8 / 36.7 / 15.9 | 25 | ❌ |
+| 291 | Chocolate Chia Smoothie | 319 | 14.9 / 42.3 / 12.7 | 25 | ❌ |
+| 292 | Chocolate Coffee Protein Shake | 264 | 31.9 / 16.0 / 9.0 | 25 | ❌ |
+| 293 | Cottage Cheese Chocolate Milkshake | 302 | 21.7 / 32.9 / 12.0 | 25 | ❌ |
+| 294 | Peanut Butter and Jam Protein Shake | 242 | 41.6 / 12.7 / 3.2 | 25 | ❌ |
+| 295 | Strawberry Chia Jam | 11 | 0.3 / 1.6 / 0.5 | 19 | ❌ |
+| 296 | Blackberry Chia Jam | 14 | 0.4 / 2.1 / 0.5 | 19 | ❌ |
+| 297 | Blueberry Chia Syrup | 14 | 0.2 / 3.0 / 0.3 | 19 | ❌ |
+| 298 | Sunflower Seed Butter | 102 | 3.4 / 4.2 / 8.7 | 19 | ❌ |
+| 299 | Chocolate Sunflower Spread | 87 | 2.4 / 5.1 / 7.1 | 19 | ❌ |
+| 300 | Nutty Sandwich Spread | 49 | 1.6 / 2.6 / 3.9 | 19 | ❌ |
+| 301 | Toasted Walnut Hummus | 137 | 3.3 / 8.6 / 10.6 | 23 | ❌ |
+| 302 | Creamy Fruit Dip | 43 | 2.1 / 3.7 / 2.3 | 19 | ❌ |
 
 ## Breakfast (31)
 
