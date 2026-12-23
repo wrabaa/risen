@@ -2,11 +2,11 @@
 
 Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**294 recipes · 280 with a picture · target about 28 per category (~200).**
+**294 recipes · 293 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Seeds | 44 | 30 | 28 |
+| Seeds | 44 | 43 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
@@ -78,19 +78,19 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 287 | Rainbow Green Smoothie | 187 | 5.4 / 36.9 / 3.5 | 21 | ✅ |
 | 288 | Stress-Busting Berry Smoothie | 310 | 18.4 / 29.8 / 14.2 | 21 | ✅ |
 | 289 | Berry Rhubarb Ginger Smoothie | 121 | 3.5 / 24.1 / 1.9 | 21 | ✅ |
-| 290 | Strawberry Banana Protein Smoothie | 363 | 20.8 / 36.7 / 15.9 | 25 | ❌ |
-| 291 | Chocolate Chia Smoothie | 319 | 14.9 / 42.3 / 12.7 | 25 | ❌ |
-| 292 | Chocolate Coffee Protein Shake | 264 | 31.9 / 16.0 / 9.0 | 25 | ❌ |
-| 293 | Cottage Cheese Chocolate Milkshake | 302 | 21.7 / 32.9 / 12.0 | 25 | ❌ |
-| 294 | Peanut Butter and Jam Protein Shake | 242 | 41.6 / 12.7 / 3.2 | 25 | ❌ |
-| 295 | Strawberry Chia Jam | 11 | 0.3 / 1.6 / 0.5 | 19 | ❌ |
-| 296 | Blackberry Chia Jam | 14 | 0.4 / 2.1 / 0.5 | 19 | ❌ |
-| 297 | Blueberry Chia Syrup | 14 | 0.2 / 3.0 / 0.3 | 19 | ❌ |
-| 298 | Sunflower Seed Butter | 102 | 3.4 / 4.2 / 8.7 | 19 | ❌ |
-| 299 | Chocolate Sunflower Spread | 87 | 2.4 / 5.1 / 7.1 | 19 | ❌ |
-| 300 | Nutty Sandwich Spread | 49 | 1.6 / 2.6 / 3.9 | 19 | ❌ |
-| 301 | Toasted Walnut Hummus | 137 | 3.3 / 8.6 / 10.6 | 23 | ❌ |
-| 302 | Creamy Fruit Dip | 43 | 2.1 / 3.7 / 2.3 | 19 | ❌ |
+| 290 | Strawberry Banana Protein Smoothie | 363 | 20.8 / 36.7 / 15.9 | 25 | ✅ |
+| 291 | Chocolate Chia Smoothie | 319 | 14.9 / 42.3 / 12.7 | 25 | ✅ |
+| 292 | Chocolate Coffee Protein Shake | 264 | 31.9 / 16.0 / 9.0 | 25 | ✅ |
+| 293 | Cottage Cheese Chocolate Milkshake | 302 | 21.7 / 32.9 / 12.0 | 25 | ✅ |
+| 294 | Peanut Butter and Jam Protein Shake | 242 | 41.6 / 12.7 / 3.2 | 25 | ✅ |
+| 295 | Strawberry Chia Jam | 11 | 0.3 / 1.6 / 0.5 | 19 | ✅ |
+| 296 | Blackberry Chia Jam | 14 | 0.4 / 2.1 / 0.5 | 19 | ✅ |
+| 297 | Blueberry Chia Syrup | 14 | 0.2 / 3.0 / 0.3 | 19 | ✅ |
+| 298 | Sunflower Seed Butter | 102 | 3.4 / 4.2 / 8.7 | 19 | ✅ |
+| 299 | Chocolate Sunflower Spread | 87 | 2.4 / 5.1 / 7.1 | 19 | ✅ |
+| 300 | Nutty Sandwich Spread | 49 | 1.6 / 2.6 / 3.9 | 19 | ✅ |
+| 301 | Toasted Walnut Hummus | 137 | 3.3 / 8.6 / 10.6 | 23 | ✅ |
+| 302 | Creamy Fruit Dip | 43 | 2.1 / 3.7 / 2.3 | 19 | ✅ |
 
 ## Breakfast (31)
 
