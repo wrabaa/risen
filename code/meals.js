@@ -23,7 +23,6 @@ const Meals = (() => {
     { id: 'drinks', label: 'Drinks' }, { id: 'spreads', label: 'Spreads' },
   ];
   let curCat = null, curSub = null;
-  const SEEDS_COVER = 'assets/app/seeds-cover.jpg';     // TEMPORARY cover (Siza): delete it and this line when the real seed recipes are in
 
   // ================= Data selectors =================
   const inCat = id => S.recipes.filter(r => live(r) && r.category === id);
@@ -80,7 +79,7 @@ const Meals = (() => {
     const hero = pageHero({ pic: pagePic('meals'), tag: 'Eat clean', name: 'Fuel', sub: nR ? nR + ' recipe' + (nR === 1 ? '' : 's') + ' · 8 categories' : '8 categories · recipes coming soon' });
     $('mealCats').innerHTML = hero + `<label class="msearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="mealQ" placeholder="Search a recipe or ingredient" aria-label="Search recipes" autocomplete="off" enterkeyhint="search" value="${esc(mq)}"></label>
       <div id="mealHits"${mq.trim() ? '' : ' hidden'}></div><div class="gstack" id="mealCatList"${mq.trim() ? ' hidden' : ''}>${CATS.map(c => {
-      const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = c.id === 'seeds' ? SEEDS_COVER : lp && urls.get(lp.id);
+      const n = inCat(c.id).length, lp = latestWithPhoto(c.id), u = lp && urls.get(lp.id);
       return `<button class="mcat${u ? ' ph' : ''}" data-cat="${c.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">${c.no}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(c.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('')}${bakingCard()}</div>`;
