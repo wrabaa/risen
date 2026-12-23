@@ -206,9 +206,9 @@ const Meals = (() => {
   }
   function renderCat() {
     const c = cat(curCat), list = inCat(curCat).sort((a, b) => a.name.localeCompare(b.name));
-    if (curCat === 'seeds') {                      // SEEDS: the 5 section cards; adding a recipe happens inside a section
+    if (curCat === 'seeds') {                      // SEEDS: + ADD RECIPE, then the 5 section cards; a recipe added here (no section) is listed under them
       const loose = list.filter(r => !SUBS.some(x => x.id === r.sub));
-      $('mealPageBody').innerHTML = `<div class="gstack" style="margin-top:6px">${subCards()}${loose.map(r => recCard(r, c.label, c.icon)).join('')}</div>`;
+      $('mealPageBody').innerHTML = `<button class="primary" data-act="add" style="margin-top:6px">+ ADD RECIPE</button><div class="gstack" style="margin-top:18px">${subCards()}${loose.map(r => recCard(r, c.label, c.icon)).join('')}</div>`;
       if (curSub) renderSub();
       return;
     }
