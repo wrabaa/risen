@@ -171,7 +171,7 @@ const LIBRARY = (() => {
     // Rest (.101): a "day" to put on a rest day, with its own picture or clip (assets/exercises/day-off.mp4 or .jpg)
     { id: 'lib-fz-day-off', name: 'Day Off', muscle: 'Rest', equipment: 'Bodyweight', file: 'day-off' },
   ];
-  const groups = ['Chest', 'Shoulders', 'Back', 'Legs', 'Biceps', 'Triceps', 'Flexibility', 'Glutes', 'Core', 'Cardio', 'Rest'];          // order of the groups on screen
+  const groups = ['Chest', 'Shoulders', 'Back', 'Legs', 'Biceps', 'Triceps', 'Glutes', 'Core', 'Cardio', 'Flexibility', 'Rest'];          // order of the groups on screen
   // Old (generic, pre-.47) exercise -> the same movement in the new list. Plans, history, notes and photos follow.
   const aliases = {
     'lib-bench-press': 'lib-fz-bench-press',   // Bench press -> Bench Press
