@@ -180,7 +180,7 @@ const CLIPS = { meals: [1, 2, 3, 4, 5, 6].map(n => 'assets/headers/meals/co' + n
 CLIPS.loop = [...CLIPS.gym, ...CLIPS.rest];
 // `2026-12-21.11` (Siza: "some clips are far left/right") WHERE THE PERSON IS in each clip, across the frame (0 = left edge, 100 = right edge):
 // the clip is framed on that spot everywhere (Home and the pages). A new clip without a line here is framed at 60.
-const CLIP_FOCUS = { gm1: 70, gm2: 75, gm3: 78, gm4: 62, gm5: 78, co1: 75, co2: 70, co3: 65, co4: 72, co5: 72, co6: 68, re1: 64, re2: 62, re3: 64, re4: 70, re5: 70, re6: 65, re7: 63, re8: 58, re9: 55, re10: 42, re11: 56, re12: 71, sup1: 60, sup2: 70, sup3: 62, sup4: 60, sup5: 58 };      // measured on each clip's first frame
+const CLIP_FOCUS = { gm1: 70, gm2: 75, gm3: 78, gm4: 62, gm5: 78, co1: 75, co2: 70, co3: 65, co4: 72, co5: 72, co6: 68, re1: 64, re2: 62, re3: 64, re4: 70, re5: 70, re6: 65, re7: 63, re8: 58, re9: 55, re10: 42, re11: 82, re12: 71, sup1: 60, sup2: 70, sup3: 62, sup4: 60, sup5: 58 };      // measured on each clip's first frame
 // frameClip: puts that person at the SAME place on every clip (k = how far across the box: Home .62, page tops .70), whatever the clip's own framing
 function frameClip(v) {
   try {
