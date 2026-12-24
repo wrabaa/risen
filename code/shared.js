@@ -175,11 +175,11 @@ const Motion = (() => {
 // `2026-12-21.7` (Siza: "animating everything, the app should look alive") HEADER CLIPS: each page shuffles its own clips (assets/headers/<page>/),
 // Home shuffles ALL of them. Add a clip = drop it in the folder + one line here + one line in ASSETS (sw.js). Every clip has a .jpg first frame next to it.
 const CLIPS = { meals: [1, 2, 3, 4, 5, 6].map(n => 'assets/headers/meals/co' + n + '.mp4'), gym: [1, 2, 3, 4, 5].map(n => 'assets/headers/gym/gm' + n + '.mp4'),
-  rest: [1, 2, 3, 4, 5].map(n => 'assets/headers/rest/re' + n + '.mp4'), supps: ['assets/headers/supps/sup1.mp4'] };
+  rest: [1, 2, 3, 4, 5, 6, 7, 8].map(n => 'assets/headers/rest/re' + n + '.mp4'), supps: ['assets/headers/supps/sup1.mp4'] };
 CLIPS.home = [...CLIPS.meals, ...CLIPS.gym, ...CLIPS.rest, ...CLIPS.supps];
 // `2026-12-21.11` (Siza: "some clips are far left/right") WHERE THE PERSON IS in each clip, across the frame (0 = left edge, 100 = right edge):
 // the clip is framed on that spot everywhere (Home and the pages). A new clip without a line here is framed at 60.
-const CLIP_FOCUS = { gm1: 70, gm2: 75, gm3: 78, gm4: 62, gm5: 78, co1: 75, co2: 70, co3: 65, co4: 72, co5: 72, co6: 68, re1: 68, re2: 64, re3: 65, re4: 70, re5: 75, sup1: 62 };      // measured on each clip's first frame
+const CLIP_FOCUS = { gm1: 70, gm2: 75, gm3: 78, gm4: 62, gm5: 78, co1: 75, co2: 70, co3: 65, co4: 72, co5: 72, co6: 68, re1: 64, re2: 62, re3: 64, re4: 70, re5: 70, re6: 65, re7: 63, re8: 58, sup1: 60 };      // measured on each clip's first frame
 // frameClip: puts that person at the SAME place on every clip (k = how far across the box: Home .62, page tops .70), whatever the clip's own framing
 function frameClip(v) {
   try {
