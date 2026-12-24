@@ -248,3 +248,6 @@ Biceps: Reverse Curl `reverse-curl` (still only) · Wrist Curl `wrist-curl` (sti
 Core: Dead Bug `dead-bug` · Bird Dog `bird-dog` · Hanging Leg Raise `hanging-leg-raise` · Ab Wheel Rollout `ab-wheel-rollout` · Pallof Press `pallof-press` · Farmer's Carry `farmers-carry`
 Cardio (logged by MIN; Sled Push MIN + LEVEL): Battle Ropes `battle-ropes` · Jump Rope `jump-rope` · Sled Push `sled-push`
 Retired Hanging leg raise, Ab wheel rollout, Jump rope now follow their new exercise (aliases). Glute Machine got its clip + still.
+
+## 2026-12-24 — 10 more (128 in all)
+Decline Dumbbell Press `decline-db-press` · Chest Dip `chest-dip` · Rack Pull `rack-pull` · Push Press `push-press` · Dumbbell Reverse Lunge `db-reverse-lunge` · Dumbbell Calf Raise `db-calf-raise` · Dumbbell Sumo Squat `db-sumo-squat` · Single-Leg Glute Bridge `single-leg-glute-bridge` · Kettlebell Swing `kettlebell-swing` · Side Plank `side-plank` (still only)

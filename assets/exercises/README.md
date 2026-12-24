@@ -156,6 +156,16 @@ Add `.mp4` for a clip or `.jpg` for a picture.
 | Exercise | File name |
 |---|---|
 | Day Off | `day-off` |
+| Decline Dumbbell Press | `decline-db-press` |
+| Chest Dip | `chest-dip` |
+| Rack Pull | `rack-pull` |
+| Push Press | `push-press` |
+| Dumbbell Reverse Lunge | `db-reverse-lunge` |
+| Dumbbell Calf Raise | `db-calf-raise` |
+| Dumbbell Sumo Squat | `db-sumo-squat` |
+| Single-Leg Glute Bridge | `single-leg-glute-bridge` |
+| Kettlebell Swing | `kettlebell-swing` |
+| Side Plank | `side-plank` |
 
 
 ---

@@ -1,4 +1,4 @@
-// RISEN built-in exercise library: Fitness Zone's real gym (118 since 2026-12-24; 119 since 2026-12-20, 106 since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
+// RISEN built-in exercise library: Fitness Zone's real gym (128 since 2026-12-24; 119 since 2026-12-20, 106 since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
 // Every exercise has a FIXED id, written here. The id never changes and is never reused: history, "Last time", plans and
 // photos are linked to it. The NAME, the muscle group and the equipment can be changed freely at any time.
 // Custom exercises live in the `exercises` store and use random IDs.
@@ -34,6 +34,9 @@ const LIBRARY = (() => {
     // 2026-12-13: free-weight additions (Siza's own clips / stills)
     { id: 'lib-fz-incline-db-fly', name: 'Incline Dumbbell Fly', muscle: 'Chest', equipment: 'Dumbbell', file: 'incline-db-fly' },
     { id: 'lib-fz-push-up', name: 'Push-Up', muscle: 'Chest', equipment: 'Bodyweight', file: 'push-up' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-decline-db-press', name: 'Decline Dumbbell Press', muscle: 'Chest', equipment: 'Dumbbell', file: 'decline-db-press' },
+    { id: 'lib-fz-chest-dip', name: 'Chest Dip', muscle: 'Chest', equipment: 'Bodyweight', file: 'chest-dip' },
     // Back
     { id: 'lib-fz-lat-machine', name: 'Lat Machine', muscle: 'Back', equipment: 'Machine', file: 'lat-machine' },
     { id: 'lib-fz-pulldown', name: 'Pulldown', muscle: 'Back', equipment: 'Machine', file: 'pulldown' },
@@ -56,6 +59,8 @@ const LIBRARY = (() => {
     { id: 'lib-fz-pendlay-row', name: 'Pendlay Row', muscle: 'Back', equipment: 'Barbell', file: 'pendlay-row' },
     { id: 'lib-fz-good-morning', name: 'Good Morning', muscle: 'Back', equipment: 'Barbell', file: 'good-morning' },
     { id: 'lib-fz-db-pullover', name: 'Dumbbell Pullover', muscle: 'Back', equipment: 'Dumbbell', file: 'db-pullover' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-rack-pull', name: 'Rack Pull', muscle: 'Back', equipment: 'Barbell', file: 'rack-pull' },
     // Shoulders
     { id: 'lib-fz-shoulder-press', name: 'Shoulder Press', muscle: 'Shoulders', equipment: 'Machine', file: 'shoulder-press' },
     { id: 'lib-fz-delts-machine', name: 'Delts Machine (Lateral Raise)', muscle: 'Shoulders', equipment: 'Machine', file: 'delts-machine' },
@@ -72,6 +77,8 @@ const LIBRARY = (() => {
     { id: 'lib-fz-arnold-press', name: 'Arnold Press', muscle: 'Shoulders', equipment: 'Dumbbell', file: 'arnold-press' },
     { id: 'lib-fz-barbell-upright-row', name: 'Barbell Upright Row', muscle: 'Shoulders', equipment: 'Barbell', file: 'barbell-upright-row' },
     { id: 'lib-fz-barbell-shrug', name: 'Barbell Shrug', muscle: 'Shoulders', equipment: 'Barbell', file: 'barbell-shrug' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-push-press', name: 'Push Press', muscle: 'Shoulders', equipment: 'Barbell', file: 'push-press' },
     // Legs
     { id: 'lib-fz-leg-press', name: 'Leg Press', muscle: 'Legs', equipment: 'Machine', file: 'leg-press' },
     { id: 'lib-fz-leg-extension', name: 'Leg Extension', muscle: 'Legs', equipment: 'Machine', file: 'leg-extension' },
@@ -93,6 +100,9 @@ const LIBRARY = (() => {
     { id: 'lib-fz-walking-lunge', name: 'Walking Lunge', muscle: 'Legs', equipment: 'Dumbbell', file: 'walking-lunge' },
     { id: 'lib-fz-single-leg-rdl', name: 'Single-Leg Romanian Deadlift', muscle: 'Legs', equipment: 'Dumbbell', file: 'single-leg-rdl' },
     { id: 'lib-fz-seated-calf-raise', name: 'Seated Calf Raise', muscle: 'Legs', equipment: 'Machine', file: 'seated-calf-raise' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-db-reverse-lunge', name: 'Dumbbell Reverse Lunge', muscle: 'Legs', equipment: 'Dumbbell', file: 'db-reverse-lunge' },
+    { id: 'lib-fz-db-calf-raise', name: 'Dumbbell Calf Raise', muscle: 'Legs', equipment: 'Dumbbell', file: 'db-calf-raise' },
     // Glutes
     { id: 'lib-fz-glute-machine', name: 'Glute Machine', muscle: 'Glutes', equipment: 'Machine', file: 'glute-machine' },
     { id: 'lib-fz-cable-glute-kickback', name: 'Cable Glute Kickback', muscle: 'Glutes', equipment: 'Cable', file: 'cable-glute-kickback' },
@@ -101,6 +111,10 @@ const LIBRARY = (() => {
     // 2026-12-13: free-weight additions (Siza's own clips / stills)
     { id: 'lib-fz-db-hip-thrust', name: 'Dumbbell Hip Thrust', muscle: 'Glutes', equipment: 'Dumbbell', file: 'db-hip-thrust' },
     { id: 'lib-fz-kettlebell-sumo-squat', name: 'Kettlebell Sumo Squat', muscle: 'Glutes', equipment: 'Dumbbell', file: 'kettlebell-sumo-squat' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-db-sumo-squat', name: 'Dumbbell Sumo Squat', muscle: 'Glutes', equipment: 'Dumbbell', file: 'db-sumo-squat' },
+    { id: 'lib-fz-single-leg-glute-bridge', name: 'Single-Leg Glute Bridge', muscle: 'Glutes', equipment: 'Bodyweight', file: 'single-leg-glute-bridge' },
+    { id: 'lib-fz-kettlebell-swing', name: 'Kettlebell Swing', muscle: 'Glutes', equipment: 'Dumbbell', file: 'kettlebell-swing' },
     // Arms
     { id: 'lib-fz-arm-curl', name: 'Arm Curl', muscle: 'Biceps', equipment: 'Machine', file: 'arm-curl' },
     { id: 'lib-fz-arm-extension', name: 'Arm Extension', muscle: 'Triceps', equipment: 'Machine', file: 'arm-extension' },
@@ -142,6 +156,8 @@ const LIBRARY = (() => {
     { id: 'lib-fz-ab-wheel-rollout', name: 'Ab Wheel Rollout', muscle: 'Core', equipment: 'Bodyweight', file: 'ab-wheel-rollout' },
     { id: 'lib-fz-pallof-press', name: 'Pallof Press', muscle: 'Core', equipment: 'Cable', file: 'pallof-press' },
     { id: 'lib-fz-farmers-carry', name: "Farmer's Carry", muscle: 'Core', equipment: 'Dumbbell', file: 'farmers-carry' },
+    // 2026-12-24: more free weights (Siza)
+    { id: 'lib-fz-side-plank', name: 'Side Plank', muscle: 'Core', equipment: 'Bodyweight', file: 'side-plank' },
     // Cardio
     { id: 'lib-fz-treadmill', name: 'Treadmill', muscle: 'Cardio', equipment: 'Cardio', file: 'treadmill' },
     { id: 'lib-fz-elliptical', name: 'Elliptical', muscle: 'Cardio', equipment: 'Cardio', file: 'elliptical' },
@@ -219,16 +235,16 @@ const LIBRARY = (() => {
     'lib-hanging-leg-raise': 'lib-fz-hanging-leg-raise',   // 2026-12-20: retired, now has a match
     'lib-ab-wheel-rollout': 'lib-fz-ab-wheel-rollout',   // 2026-12-20: retired, now has a match
     'lib-jump-rope': 'lib-fz-jump-rope',   // 2026-12-20: retired, now has a match
+    'lib-dips-chest': 'lib-fz-chest-dip',   // 2026-12-24: retired, now has a match
+    'lib-side-plank': 'lib-fz-side-plank',   // 2026-12-24: retired, now has a match
   };
   // Old exercises with no counterpart (T-bar row and Preacher curl wait for the gym to confirm). One that somebody uses stays
   // theirs under "My exercises", with its history and photo.
   const retired = [
     { id: 'lib-fz-multi-hip', name: 'Multi Hip', muscle: 'Glutes' },   // 2026-12-24 (Siza: remove)
-    { id: 'lib-dips-chest', name: 'Dips (chest)', muscle: 'Chest' },
     { id: 'lib-t-bar-row', name: 'T-bar row', muscle: 'Back' },
     { id: 'lib-front-squat', name: 'Front squat', muscle: 'Legs' },
     { id: 'lib-preacher-curl', name: 'Preacher curl', muscle: 'Biceps' },
-    { id: 'lib-side-plank', name: 'Side plank', muscle: 'Core' },
     { id: 'lib-cable-crunch', name: 'Cable crunch', muscle: 'Core' },
   ];
   return { groups, list, byId: Object.fromEntries(list.map(e => [e.id, e])), aliases, retired };
