@@ -55,7 +55,6 @@ const LIBRARY = (() => {
     { id: 'lib-fz-chest-supported-db-row', name: 'Chest-Supported Dumbbell Row', muscle: 'Back', equipment: 'Dumbbell', file: 'chest-supported-db-row' },
     // 2026-12-13: free-weight additions (Siza's own clips / stills)
     { id: 'lib-fz-pull-up', name: 'Pull-Up', muscle: 'Back', equipment: 'Bodyweight', file: 'pull-up' },
-    { id: 'lib-fz-chin-up', name: 'Chin-Up', muscle: 'Back', equipment: 'Bodyweight', file: 'chin-up' },
     { id: 'lib-fz-pendlay-row', name: 'Pendlay Row', muscle: 'Back', equipment: 'Barbell', file: 'pendlay-row' },
     { id: 'lib-fz-good-morning', name: 'Good Morning', muscle: 'Back', equipment: 'Barbell', file: 'good-morning' },
     { id: 'lib-fz-db-pullover', name: 'Dumbbell Pullover', muscle: 'Back', equipment: 'Dumbbell', file: 'db-pullover' },
@@ -228,7 +227,6 @@ const LIBRARY = (() => {
     'lib-close-grip-bench-press': 'lib-fz-close-grip-bench',   // Close-grip bench press -> Close-Grip Bench Press
     'lib-push-up': 'lib-fz-push-up',   // 2026-12-13: retired, now has a match
     'lib-pull-up': 'lib-fz-pull-up',   // 2026-12-13: retired, now has a match
-    'lib-chin-up': 'lib-fz-chin-up',   // 2026-12-13: retired, now has a match
     'lib-overhead-press': 'lib-fz-barbell-overhead-press',   // 2026-12-13: retired, now has a match
     'lib-arnold-press': 'lib-fz-arnold-press',   // 2026-12-13: retired, now has a match
     'lib-russian-twist': 'lib-fz-russian-twist',   // 2026-12-13: retired, now has a match
@@ -241,6 +239,8 @@ const LIBRARY = (() => {
   // Old exercises with no counterpart (T-bar row and Preacher curl wait for the gym to confirm). One that somebody uses stays
   // theirs under "My exercises", with its history and photo.
   const retired = [
+    { id: 'lib-fz-chin-up', name: 'Chin-Up', muscle: 'Back' },   // 2026-12-24 (Siza: remove)
+    { id: 'lib-chin-up', name: 'Chin-Up', muscle: 'Back' },
     { id: 'lib-fz-multi-hip', name: 'Multi Hip', muscle: 'Glutes' },   // 2026-12-24 (Siza: remove)
     { id: 'lib-t-bar-row', name: 'T-bar row', muscle: 'Back' },
     { id: 'lib-front-squat', name: 'Front squat', muscle: 'Legs' },
