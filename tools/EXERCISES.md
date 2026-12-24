@@ -91,7 +91,6 @@ Source: `RISEN_Master_Gym_Equipment_Inventory.pdf` + Siza's photos of the Techno
 | Name | equipment | file |
 |------|-----------|------|
 | Glute Machine | Machine | glute-machine |
-| Multi Hip | Machine | multi-hip |
 | Cable Glute Kickback (NEW) | Cable | cable-glute-kickback |
 | Barbell Hip Thrust (NEW) | Barbell | barbell-hip-thrust |
 | Glute Bridge (NEW) | Bodyweight | glute-bridge |

@@ -1,4 +1,4 @@
-// RISEN built-in exercise library: Fitness Zone's real gym (119 exercises since 2026-12-20, 106 since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
+// RISEN built-in exercise library: Fitness Zone's real gym (118 since 2026-12-24; 119 since 2026-12-20, 106 since 2026-12-13, see EXERCISES.md). .47 replaced the 66 generic ones with 62; .48 made it 82.
 // Every exercise has a FIXED id, written here. The id never changes and is never reused: history, "Last time", plans and
 // photos are linked to it. The NAME, the muscle group and the equipment can be changed freely at any time.
 // Custom exercises live in the `exercises` store and use random IDs.
@@ -95,7 +95,6 @@ const LIBRARY = (() => {
     { id: 'lib-fz-seated-calf-raise', name: 'Seated Calf Raise', muscle: 'Legs', equipment: 'Machine', file: 'seated-calf-raise' },
     // Glutes
     { id: 'lib-fz-glute-machine', name: 'Glute Machine', muscle: 'Glutes', equipment: 'Machine', file: 'glute-machine' },
-    { id: 'lib-fz-multi-hip', name: 'Multi Hip', muscle: 'Glutes', equipment: 'Machine', file: 'multi-hip' },
     { id: 'lib-fz-cable-glute-kickback', name: 'Cable Glute Kickback', muscle: 'Glutes', equipment: 'Cable', file: 'cable-glute-kickback' },
     { id: 'lib-fz-barbell-hip-thrust', name: 'Barbell Hip Thrust', muscle: 'Glutes', equipment: 'Barbell', file: 'barbell-hip-thrust' },
     { id: 'lib-fz-glute-bridge', name: 'Glute Bridge', muscle: 'Glutes', equipment: 'Bodyweight', file: 'glute-bridge' },
@@ -224,6 +223,7 @@ const LIBRARY = (() => {
   // Old exercises with no counterpart (T-bar row and Preacher curl wait for the gym to confirm). One that somebody uses stays
   // theirs under "My exercises", with its history and photo.
   const retired = [
+    { id: 'lib-fz-multi-hip', name: 'Multi Hip', muscle: 'Glutes' },   // 2026-12-24 (Siza: remove)
     { id: 'lib-dips-chest', name: 'Dips (chest)', muscle: 'Chest' },
     { id: 'lib-t-bar-row', name: 'T-bar row', muscle: 'Back' },
     { id: 'lib-front-squat', name: 'Front squat', muscle: 'Legs' },

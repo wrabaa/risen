@@ -94,7 +94,6 @@ Add `.mp4` for a clip or `.jpg` for a picture.
 | Exercise | File name |
 |---|---|
 | Glute Machine | `glute-machine` |
-| Multi Hip | `multi-hip` |
 | Cable Glute Kickback | `cable-glute-kickback` |
 | Barbell Hip Thrust | `barbell-hip-thrust` |
 | Glute Bridge | `glute-bridge` |
