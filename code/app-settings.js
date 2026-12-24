@@ -98,8 +98,12 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
   $('importFile').onchange=async()=>{
     const f=$('importFile').files[0]; if(!f) return;
     if(S.settings.activeSession){ $('importFile').value=''; toast('Finish or discard the workout in progress first'); return; }   // `2026-12-06.18`
-    let b; try{ b=JSON.parse(await f.text()) }catch(e){ toast('That file is not a RISEN backup'); return; }
-    if(!b||b.app!=='RISEN'){ toast('That file is not a RISEN backup'); return; }
+    // `2026-12-24.12` a failed import stays on screen with the reason, the file size and the version (a 2.6 s toast was gone before it could be read)
+    const fail=why=>ask({title:'Could not restore',text:why+'\n\nFile: '+(f.size/1048576).toFixed(1)+' MB\nRISEN '+($('version').textContent||'version unknown')+'\n\nTake a screenshot of this.',ok:'OK',cancel:'Close'});
+    let txt; try{ txt=await f.text() }catch(e){ await fail('This phone could not read the file ('+e.name+'). It may be too big, or not fully downloaded from iCloud.'); return; }
+    let b; try{ b=JSON.parse(txt) }catch(e){ await fail(/^\s*\{"app":"RISEN"/.test(txt)?'This phone could not open the whole file ('+e.name+'). It is too big for it, or the copy is incomplete.':'That file is not a RISEN backup.'); return; }
+    txt=null;
+    if(!b||b.app!=='RISEN'){ await fail('That file is not a RISEN backup.'); return; }
     const when=b.exported?new Date(b.exported).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'an earlier date';
   // Say what is in the file before anything is replaced
   const st=b.stores||{}, cnt=k=>Array.isArray(st[k])?st[k].length:0, plural=(n,w)=>n+' '+w+(n===1?'':w.endsWith('s')?'es':'s');
@@ -117,7 +121,7 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
       if(!r) return; break;
     }
   }
-  let res; try{ res=await RisenDB.importAll(b); }catch(e){ toast(e.message==='Not a RISEN backup'?'That file is not a RISEN backup':e.message); return; }
+  let res; try{ res=await RisenDB.importAll(b); }catch(e){ await fail(e.message==='Not a RISEN backup'?'That file is not a RISEN backup.':e.message||String(e)); return; }
   dropDeen(); await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
     openSettings(); renderHome(); redrawTabUnder(); toast(res&&res.settingsOnly?'Name and rest timer restored':'Backup restored');
 };

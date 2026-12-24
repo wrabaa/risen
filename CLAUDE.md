@@ -77,7 +77,7 @@ Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · ME
   TODAY'S TIMELINE (live timing, NOW line, ✓ ATTENDED, ⭐ star per class); tap a
   weekday circle for another day (no day swipe: a sideways swipe changes the TAB); WEEK button = 7-day list + my stats + instructors list. Chips (one line, scrolls sideways if needed): ALL ·
   ★ (my classes) · Energy/Balance/Power. Tap a class = edit; tap an instructor photo = instructor page.
-- **MEALS** (`meals.js`): Seeds (`2026-12-23.1`, 5 section cards then the recipes, via `sub`: Crackers · Bites · Puddings & Bowls · Drinks · Spreads; card fallback `assets/app/seeds-card.jpg`) · Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
+- **MEALS** (`meals.js`): Seeds (`2026-12-23.1`, 5 section cards then the recipes, via `sub`: Crackers · Bites · Puddings & Bowls · Drinks · Spreads; card fallback `assets/app/seeds-card.jpg`; a section with its own `pic`, today Crackers, shows that until it has a recipe picture) · Breakfast · Lunch · Dinner · Salads & Soups · Snacks · Desserts · Drinks (`2026-12-05.2`) → recipes →
   recipe page (photo, ingredients one per line stored as objects `{text}`, how-to, Move to…).
 - **PROFILE PAGE** (`#settings` in `index.html`, `profile.js`; two segments):
   **SETTINGS**: rest timer, Export/Import backup, View intro, Reload gym schedule, Clear all classes, Reset all data, version line.
@@ -149,6 +149,7 @@ Live release: see `VERSION` on line 3 of `sw.js`.
   never opens looking empty. Home redraws whenever the app returns to the front.
 - Delete levels: 🗑 exercise (history kept) · 🗑 day/workout · "New program" (archives,
   history kept) · Settings "Reset all data" (export first, double confirm).
+- A failed Import shows a sheet that stays (reason, file size, version), not a toast (`2026-12-24.12`).
 - Import is all-or-nothing: the file is checked first and any failure undoes everything.
   A release-.13 backup restores only name + rest timer. The confirm lists what is in the file.
 - Weekly "Back up now?" sheet on opening (`.41`): only with data, last backup 7+ days old or
