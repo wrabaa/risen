@@ -1,8 +1,8 @@
 # PLANNED exercises — HOLD (not in the app yet)
 
-**2026-12-24: 10 more are IN the app** (see `EXERCISES.md`). Still waiting: Preacher Curl, Curtsy Lunge.
+**2026-12-24: 10 more are IN the app** (see `EXERCISES.md`). Preacher Curl and Curtsy Lunge dropped by Siza (24 Dec).
 
-**2026-12-13: 23 of these are now IN the app** (see `EXERCISES.md`, last section). Changes vs this plan: Upright Row is the BARBELL version (`barbell-upright-row`), the kettlebell item is a Kettlebell Sumo Squat (`kettlebell-sumo-squat`), Dumbbell Pullover sits under Back. **STILL TO FIX (Siza will redo these files):** Chin-Up has a clip but NO still (`still/chin-up.jpg`) · Pull-Up has a still but NO clip (`back/pull-up.mp4`) · Single-Arm Overhead Extension has a still but NO clip (`triceps/one-arm-overhead-extension.mp4`). Still waiting: Decline Dumbbell Press, Chest Dip, Rack Pull, Push Press, Dumbbell Reverse Lunge, Dumbbell Calf Raise, Dumbbell Sumo Squat, Single-Leg Glute Bridge, Single-Leg RDL, Curtsy Lunge, Kettlebell Swing, Preacher Curl, Reverse Curl, Hanging Leg Raise, Ab Wheel Rollout, Side Plank, Dead Bug, Farmer's Carry, Jump Rope.
+**2026-12-13: 23 of these are now IN the app** (see `EXERCISES.md`, last section). Changes vs this plan: Upright Row is the BARBELL version (`barbell-upright-row`), the kettlebell item is a Kettlebell Sumo Squat (`kettlebell-sumo-squat`), Dumbbell Pullover sits under Back. **STILL TO FIX (Siza will redo these files):** Chin-Up has a clip but NO still (`still/chin-up.jpg`) · Pull-Up has a still but NO clip (`back/pull-up.mp4`) · Single-Arm Overhead Extension has a still but NO clip (`triceps/one-arm-overhead-extension.mp4`). Still waiting: Decline Dumbbell Press, Chest Dip, Rack Pull, Push Press, Dumbbell Reverse Lunge, Dumbbell Calf Raise, Dumbbell Sumo Squat, Single-Leg Glute Bridge, Single-Leg RDL, Kettlebell Swing, Reverse Curl, Hanging Leg Raise, Ab Wheel Rollout, Side Plank, Dead Bug, Farmer's Carry, Jump Rope.
 
 Siza, 2 Dec 2026: **hold these for now, add soon.** Nothing here is in `library.js` or in the app. When you say GO, each one gets a new fixed id `lib-fz-<file name>` and is added to the app; its clip and still then appear by themselves once uploaded.
 
@@ -59,7 +59,6 @@ Equipment: **DB** = dumbbell · **BB** = barbell (or EZ-bar) · **BW** = bodywei
 | Dumbbell Sumo Squat | DB | `glutes/db-sumo-squat.mp4` | `still/db-sumo-squat.jpg` |
 | Single-Leg Glute Bridge | BW | `glutes/single-leg-glute-bridge.mp4` | `still/single-leg-glute-bridge.jpg` |
 | Single-Leg Romanian Deadlift | DB | `glutes/single-leg-rdl.mp4` | `still/single-leg-rdl.jpg` |
-| Curtsy Lunge | DB | `glutes/curtsy-lunge.mp4` | `still/curtsy-lunge.jpg` |
 | Kettlebell Swing | KB | `glutes/kettlebell-swing.mp4` | `still/kettlebell-swing.jpg` |
 
 ## Biceps (5) — folder `biceps/`
@@ -68,7 +67,6 @@ Equipment: **DB** = dumbbell · **BB** = barbell (or EZ-bar) · **BW** = bodywei
 |---|---|---|---|
 | Incline Dumbbell Curl | DB | `biceps/incline-db-curl.mp4` | `still/incline-db-curl.jpg` |
 | EZ-Bar Curl | BB | `biceps/ez-bar-curl.mp4` | `still/ez-bar-curl.jpg` |
-| Preacher Curl (EZ-bar) | BB | `biceps/preacher-curl.mp4` | `still/preacher-curl.jpg` |
 | Zottman Curl | DB | `biceps/zottman-curl.mp4` | `still/zottman-curl.jpg` |
 | Reverse Curl | BB | `biceps/reverse-curl.mp4` | `still/reverse-curl.jpg` |
 
