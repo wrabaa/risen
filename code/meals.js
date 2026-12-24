@@ -19,7 +19,7 @@ const Meals = (() => {
   const cat = id => CATS.find(c => c.id === id) || CATS[0];
   // SEEDS has 5 sections of its own (Siza). A seeds recipe carries `sub`; one without it is listed under the 5 cards.
   const SUBS = [
-    { id: 'crackers', label: 'Crackers' }, { id: 'bites', label: 'Bites' }, { id: 'bowls', label: 'Puddings & Bowls' },
+    { id: 'crackers', label: 'Crackers', pic: 'assets/app/crackers-card.jpg' }, { id: 'bites', label: 'Bites' }, { id: 'bowls', label: 'Puddings & Bowls' },
     { id: 'drinks', label: 'Drinks' }, { id: 'spreads', label: 'Spreads' },
   ];
   let curCat = null, curSub = null;
@@ -200,7 +200,7 @@ const Meals = (() => {
   const inSub = id => inCat('seeds').filter(r => r.sub === id).sort((a, b) => a.name.localeCompare(b.name));
   function subCards() {                            // the same big card as the MEALS categories
     return SUBS.map((x, i) => {
-      const list = inSub(x.id), lp = list.filter(pictured).sort((a, b) => (b.created || '').localeCompare(a.created || ''))[0], u = lp && urls.get(lp.id), n = list.length;
+      const list = inSub(x.id), lp = list.filter(pictured).sort((a, b) => (b.created || '').localeCompare(a.created || ''))[0], u = (lp && urls.get(lp.id)) || x.pic, n = list.length;      // a saved picture while a section has none of its own
       return `<button class="mcat${u ? ' ph' : ''}" data-sub="${x.id}"${u ? ` style="background-image:url('${esc(u)}')"` : ''}>
         <span class="mno" aria-hidden="true">0${i + 1}</span><div class="mtxt"><div class="rtag">${n ? `${n} recipe${n === 1 ? '' : 's'}` : 'Coming soon'}</div><div class="mt">${esc(x.label)}</div></div><span class="rgo">›</span></button>`;
     }).join('');

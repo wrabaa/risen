@@ -1,12 +1,12 @@
 # RISEN Meals — the menu
 
-Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
+Built 24 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 
-**315 recipes · 314 with a picture · target about 28 per category (~200).**
+**315 recipes · 315 with a picture · target about 28 per category (~200).**
 
 | Category | Recipes | Pictures | Target |
 |---|---|---|---|
-| Seeds | 68 | 67 | 28 |
+| Seeds | 68 | 68 | 28 |
 | Breakfast | 31 | 31 | 28 |
 | Lunch | 41 | 41 | 28 |
 | Dinner | 64 | 64 | 28 |
@@ -53,7 +53,7 @@ Built 23 Dec 2026 by `make-menu.py` from `recipes.json`. Do not edit by hand.
 | 15 | Chocolate-Banana Smoothie | 327 | 4.9 / 57.2 / 13.0 | 1 | ✅ |
 | 151 | Daily Shake (Yogurt, Seeds & Blueberries) | 259 | 17.2 / 19.1 / 13.8 | 10 | ✅ |
 | 153 | Oatmeal Breakfast Shake | 424 | 20.4 / 75.4 / 6.3 | 10 | ✅ |
-| 259 | Dark Chocolate Seed Bark | 158 | 2.9 / 10.3 / 12.0 | 13 | ❌ |
+| 259 | Dark Chocolate Seed Bark | 158 | 2.9 / 10.3 / 12.0 | 13 | ✅ |
 | 260 | Cocoa Date Power Bites | 53 | 1.5 / 8.2 / 2.1 | 19 | ✅ |
 | 261 | Chocolate Truffle Protein Balls | 61 | 2.5 / 9.6 / 2.1 | 20 | ✅ |
 | 262 | Date Energy Bites | 95 | 2.1 / 13.7 / 4.2 | 20 | ✅ |
