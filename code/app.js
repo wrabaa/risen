@@ -259,7 +259,7 @@
     const last=S.settings.lastExport, days=last?Math.floor((Date.now()-new Date(last))/864e5):null, el=$('backupLine');
     const worth=activeRoutine()||S.meds.length||S.body.length;
     el.hidden=!worth||(days!=null&&days<7);
-    el.innerHTML=`<span><b>${days==null?'No backup yet':`Last backup ${days} days ago`}</b><small>Your data is only on this phone</small></span><i>BACK UP</i>`;
+    el.innerHTML=`<span><em>Backup</em><b>${days==null?'No backup yet':`${days} days ago`}</b><small>Tap to save a copy of your data</small></span>${ICONS.chev}`;
   }
   let homeDrawn=false, homeDay=dayKey(new Date()), lastTiles='';      // lastTiles: what the cards showed at the last full draw ('' = redraw next time)
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();       // what a tile SAYS (to tell whether it really changed)
