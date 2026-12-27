@@ -14,7 +14,7 @@
     // (5 Dec 2026). Runs at every load, so an old backup restored later is cleaned too. The baking book (its own database `risen-baking`) is never touched.
     // `2026-12-06.18` runs ONCE per phone (setting oldRecipesGone), not at every start. Importing an old backup brings its settings, so it runs once more then.
     if(!S.settings.oldRecipesGone){
-      const oldRec=r=>r.pack?r.packv!==2:(r.created||'')<'2026-12-05T21:00:00.000Z';
+      const oldRec=r=>r.pack&&r.packv!==2;          // only the old pack's copies: a recipe he typed himself is never deleted
       for(const r of S.recipes.filter(oldRec)){ try{ await RisenDB.deleteRecipe(r.id); }catch(e){} }
       S.recipes=S.recipes.filter(r=>!oldRec(r));
       S.settings.oldRecipesGone=1; try{ await RisenDB.setSetting('oldRecipesGone',1); }catch(e){}

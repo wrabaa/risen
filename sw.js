@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-24.12';
+const VERSION = '2026-12-27.1';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -138,21 +138,16 @@ const SCOPE = self.registration.scope;
 const abs = path => SCOPE + path;
 const INDEX = abs('__asset-index');            // remembers which number of each file this phone has
 
-// `2026-12-06.27` Siza's Home portraits (`assets/hero*`) are shown ONLY on me.html: the install skips them; me.html asks for them ('portraits'),
-// the friends' Home asks to drop any copy already on the phone ('dropPortraits').
-const isPortrait = p => p.startsWith('assets/hero');
-async function syncAssets(withMe = false) {
+async function syncAssets() {
   const cache = await caches.open(ASSET_CACHE);
   const idxRes = await cache.match(INDEX);
   const idx = idxRes ? await idxRes.json().catch(() => ({})) : {};
-  if (!withMe && idx.__v === VERSION) return;          // `2026-12-21.7` already complete for this release: nothing to check
+  if (idx.__v === VERSION) return;          // `2026-12-21.7` already complete for this release: nothing to check
   const firstRun = !Object.keys(idx).length;   // moving from the old single cache: copy what is already on the phone
   await Promise.allSettled(Object.entries(ASSETS).map(async ([path, rev]) => {
     const url = abs(path);
-    if (isPortrait(path) && !withMe) return;             // left as it is: downloaded only when me.html asks
-    if (withMe && !isPortrait(path)) return;             // `2026-12-06.29` the portraits pass touches nothing else
     let have = idx[path] === rev ? await cache.match(url) : null;
-    if (have && !withMe) {                                // replaced without raising the number? the size gives it away
+    if (have) {                                // replaced without raising the number? the size gives it away
       try {
         const head = await fetch(url, { method: 'HEAD', cache: 'no-store' });
         const a = head.ok && head.headers.get('content-length'), b = have.headers.get('content-length');
@@ -167,17 +162,12 @@ async function syncAssets(withMe = false) {
     }
     await cache.put(url, res); idx[path] = rev;
   }));
-  if (withMe) {                                // merge into the index as it is NOW (a release install may have written it meanwhile)
-    const cur = await cache.match(INDEX), now = cur ? await cur.json().catch(() => ({})) : {};
-    for (const p of Object.keys(idx)) if (isPortrait(p)) now[p] = idx[p];
-    return cache.put(INDEX, new Response(JSON.stringify(now), { headers: { 'content-type': 'application/json' } }));
-  }
   for (const req of await cache.keys()) {      // files taken off the list
     const rel = req.url.slice(SCOPE.length);
     if (req.url !== INDEX && ASSETS[rel] == null) { await cache.delete(req); delete idx[rel]; }
   }
   for (const k of Object.keys(idx)) if (ASSETS[k] == null) delete idx[k];
-  if (Object.keys(ASSETS).every(p => isPortrait(p) || idx[p] === ASSETS[p])) idx.__v = VERSION;      // every file is in: the next opening skips the check
+  if (Object.keys(ASSETS).every(p => idx[p] === ASSETS[p])) idx.__v = VERSION;      // every file is in: the next opening skips the check
   await cache.put(INDEX, new Response(JSON.stringify(idx), { headers: { 'content-type': 'application/json' } }));
 }
 
@@ -203,8 +193,6 @@ self.addEventListener('install', e => {
 // The page asks "which version are you?" (Settings shows the answer). Answers on the message port, or straight back to the sender.
 self.addEventListener('message', e => {
   if (e.data === 'sync') { e.waitUntil(syncAssets().catch(() => {})); return; }      // `2026-12-21.7` the app opened: fetch any picture / clip still missing
-  if (e.data === 'portraits') { e.waitUntil(syncAssets(true).catch(() => {})); return; }
-  if (e.data === 'dropPortraits') { e.waitUntil(caches.open(ASSET_CACHE).then(async c => { for (const p of Object.keys(ASSETS)) if (isPortrait(p)) await c.delete(abs(p)); }).catch(() => {})); return; }
   if (e.data !== 'version') return;
   if (e.ports && e.ports[0]) e.ports[0].postMessage({ version: VERSION });
   else if (e.source) e.source.postMessage({ version: VERSION });

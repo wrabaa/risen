@@ -1,46 +1,42 @@
 # RISEN — NEVER TOO LATE
 
-Personal health app for iPhone (PWA): gym training, meds, gym classes and meals.
-Offline, no accounts, no server — all data stays on the phone.
+Personal health app for iPhone (PWA): gym training, supplements, gym classes and meals.
+No accounts, no server. Your data stays on the phone and works offline.
 
 Live: https://wrabaa.github.io/risen/
 
-**Read `CLAUDE.md` first** — it is the project brief (what the app is, the brand, the decisions and the
-to-do list). `UPGRADES.md` lists the upgrade ideas and where each one stands.
+**Read `CLAUDE.md` first**: the project brief (what the app is, the brand, the decisions).
 
 ## Install on iPhone
 1. Open the link above in **Safari**
 2. Tap **Share → Add to Home Screen**
-3. Open RISEN from the home screen icon — it works offline
+3. Open RISEN from the home screen icon
 
-Always use the home-screen icon. A Safari tab keeps its own, separate data, so in a browser the app shows a pop-up with the install steps.
+A Safari tab keeps its own, separate data, so always use the icon.
 
-## Files
-| File | What it holds |
+## Folders
+| Folder / file | What it holds |
 |---|---|
-| `index.html` | page markup only |
-| `styles.css` | all styles; colours are named on `:root` |
-| `shared.js` | helpers every tab uses (`$`, `esc`, `debounce`, `Pages`, `savedFlash`, `ask`, icons) |
-| `app.js` | data in memory, Home, tabs, Settings, backup, updates |
-| `db.js` | all storage (IndexedDB), backup export/import, one-time data migrations |
-| `photo.js` | photo slot (resize to 1000 px JPEG, stored on the phone) |
-| `library.js` | built-in exercise list with fixed IDs |
-| `gym.js` `meds.js` `classes.js` `meals.js` | one file per tab |
-| `data/gym-classes.json` | the gym's class schedule, fixed IDs |
+| `index.html`, `me.html`, `baking.html` | the pages (`me.html` is made by `tools/make-me.sh`) |
+| `code/` | all JavaScript (`db.js` = storage and backup) |
+| `styles/` | all CSS |
+| `data/` | gym class schedule |
+| `assets/`, `music/` | pictures, clips, fonts, songs |
+| `qiyam/` | the Deen page |
+| `tools/` | scripts and design notes |
+| `tests/` | backup and restore tests |
 | `sw.js` | offline cache and updates |
 
 ## Releasing an update
-1. Change `VERSION` at the top of `sw.js` (format `YYYY-MM-DD.N`, the number keeps counting up).
-2. A new file must be added to `CORE` in `sw.js`; a new or replaced image to `ASSETS` (replace = raise its number).
-3. Push to `main`. GitHub Pages publishes it in about a minute.
+1. Run the tests (below).
+2. Change `VERSION` at the top of `sw.js` (`YYYY-MM-DD.N`).
+3. A new code file goes in `CORE` in `sw.js`; a new or replaced picture in `ASSETS` (replace = raise its number).
+4. Push to `main`.
 
-The phone checks for a new version when the app opens or comes back to the front, downloads it, and reloads at a
-quiet moment (never in the middle of a workout or an editor). The installed version shows at the bottom of Settings.
+## Tests
+In this folder run `python3 -m http.server 8765`, then open http://localhost:8765/tests/backup.html.
+They run only on localhost, because they erase the data of the address they run on.
 
 ## Data
-All data is stored in IndexedDB on the phone (`db.js`), never on a server. The model is described at the top of `db.js`.
-To change the data layout, raise `DB_VERSION` and add an upgrade step. Never delete or rename a store, and add every
-new store to Export / Import / Reset. Settings → Export backup saves everything to one file; Import backup restores it.
-
-## Fonts
-Oswald and Inter are stored in `assets/fonts/` (SIL Open Font License), so they work offline from the first launch.
+Stored in IndexedDB on the phone (`code/db.js`). Never delete or rename a store; add every new store to Export / Import / Reset.
+Songs added from the phone are not in the backup.

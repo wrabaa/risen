@@ -40,9 +40,7 @@ function RepoFolder({ dir, cache: CACHE, pick, deep = false, fallback = null }) 
     if (/^p\d+$/.test(sha)) return true;                         // .126: a stand-in "sha" from the fallback list (p + size in bytes): nothing to check against
     try {
       if (typeof crypto === 'undefined' || !crypto.subtle) return true;
-      const body = new Uint8Array(await b.arrayBuffer()), head = new TextEncoder().encode('blob ' + body.length + '\0'), all = new Uint8Array(head.length + body.length);
-      all.set(head); all.set(body, head.length);
-      return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map(x => x.toString(16).padStart(2, '0')).join('') === sha;
+      return await gitSha(b) === sha;
     } catch (e) { return true; }
   }
   const stamp = r => r.sha + ':' + (r.at || 0);                // changes whenever the stored file changes

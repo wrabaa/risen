@@ -423,7 +423,14 @@ const RisenDB = (() => {
     }
     const db = await open(), t = db.transaction(STORES, 'readwrite'), finished = done(t);
     try {
+      // Pictures of his own "Mine" items are never in a backup (see exportBlob), so the ones on this phone are kept across a restore
+      const keep = [];
+      if (stores.photos) {
+        const inFile = new Set(stores.photos.map(p => p.exerciseId));
+        for (const x of stores.exercises || []) if (x.custom && x.muscle === 'Rest' && !inFile.has(x.id)) { const p = await req(t.objectStore('photos').get(x.id)); if (p) keep.push(p); }
+      }
       for (const s of STORES) { if (!stores[s]) continue; const st = t.objectStore(s); st.clear(); for (const row of stores[s]) st.put(row); }
+      for (const p of keep) t.objectStore('photos').put(p);
     } catch (e) { try { t.abort(); } catch (x) {} await finished.catch(() => {}); throw new Error(DAMAGED); }
     try { await finished; } catch (e) { throw new Error('Could not restore the backup. Nothing was changed.'); }
     if (bake) { try { await Bake.write(bake); } catch (e) { throw new Error('Your data was restored, but the baking book could not be. Try the import again.'); } }

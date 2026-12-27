@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RISEN backup tests</title></head>
+<body style="font:16px/1.5 monospace;padding:16px">
+<h1>Backup and restore tests</h1>
+<pre id="out">Running…</pre>
+<script>
+// These tests ERASE the RISEN data of the address they run on, so they refuse to run anywhere but this computer.
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getElementById('out').textContent = 'Only runs on localhost.'; throw new Error('not localhost'); }
+</script>
+<script src="../code/db.js"></script>
+<script>
+(async () => {
+  const out = [], D = RisenDB;
+  let failed = 0;
+  const check = (name, ok) => { out.push((ok ? 'PASS  ' : 'FAIL  ') + name); if (!ok) failed++; };
+  const bytes = async id => { const p = await D.getPhoto(id); return p ? p.data.byteLength : 0; };
+  const photo = (id, n) => D.setPhoto(id, new Blob([new Uint8Array(n)], { type: 'image/jpeg' }), 1, 1);
+  const file = async () => JSON.parse(await (await D.exportBlob()).text());
+  try {
+    await D.init(); await D.resetAll();
+    await D.setSetting('name', 'Test');
+    await D.saveExercise({ id: 'mine', name: 'Walk', custom: true, muscle: 'Rest' });
+    await D.saveRecipe({ id: 'own', category: 'breakfast', name: 'Mine', ingredients: [], method: '', created: '2026-01-01T00:00:00.000Z' });
+    await photo('mine', 10); await photo('other', 20);
+    const backup = await file();
+    check('the picture of a "Mine" item stays out of the backup', !backup.stores.photos.some(p => p.exerciseId === 'mine'));
+    await D.setSetting('name', 'Changed'); await photo('other', 5);
+    await D.importAll(backup);
+    check('restore brings the name back', (await D.getSettings()).name === 'Test');
+    check('restore brings a photo back', await bytes('other') === 20);
+    check('restore keeps the picture of a "Mine" item', await bytes('mine') === 10);
+    check('restore brings an own old recipe back', (await D.all('recipes')).some(r => r.id === 'own'));
+    const rejects = async b => { try { await D.importAll(b); return false; } catch (e) { return true; } };
+    check('a wrong file is refused', await rejects({ app: 'OTHER' }));
+    check('a damaged file is refused', await rejects({ app: 'RISEN', format: 2, stores: { recipes: [{}] } }));
+    check('a file from a newer app is refused', await rejects({ ...backup, schema: D.DB_VERSION + 1 }));
+    check('a refused file changes nothing', (await D.getSettings()).name === 'Test' && await bytes('other') === 20);
+    await D.resetAll();
+  } catch (e) { check('no crash: ' + e.message, false); }
+  document.getElementById('out').textContent = out.join('\n') + '\n\n' + (failed ? failed + ' FAILED' : 'ALL PASSED');
+})();
+</script>
+</body>
+</html>

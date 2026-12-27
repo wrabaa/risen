@@ -8,7 +8,7 @@
     Profile.showPane(seg==='info'?'info':'settings');            // the profile page opens on SETTINGS
     $('restVal').textContent=fmtRest(S.settings.restSec);
     $('settings').classList.add('open'); $('settings').setAttribute('aria-hidden','false'); $('settings').scrollTop=0;
-    paintRole(); paintPack();
+    paintRole(); paintPack(); paintBackupAge();
     showVersion();                                  // look again each time Settings opens
     if(typeof Coach!=='undefined') Coach.refresh();               // .124: the Users list (instructor), only on Siza's page for now
   }
@@ -55,7 +55,9 @@
   };
 
   // ---- Backup: export to a file, import from a file ----
-  async function exported(){ S.settings.lastExport=new Date().toISOString(); await RisenDB.setSetting('lastExport',S.settings.lastExport); renderHome(); }
+  function paintBackupAge(){ const last=S.settings.lastExport, d=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+    $('backupAge').textContent=d===null?'Last backup: never':d<1?'Last backup: today':'Last backup: '+d+(d===1?' day':' days')+' ago'; }
+  async function exported(){ S.settings.lastExport=new Date().toISOString(); await RisenDB.setSetting('lastExport',S.settings.lastExport); paintBackupAge(); renderHome(); }
   $('backupLine').onclick=()=>doExport();
   // The backup date is saved ONLY when the phone confirms the file went out (share sheet finished). If the share sheet
   // can't open (it only opens right after a tap, and preparing a big backup can take too long), the prepared file is
@@ -97,7 +99,7 @@
 $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
   $('importFile').onchange=async()=>{
     const f=$('importFile').files[0]; if(!f) return;
-    if(S.settings.activeSession){ $('importFile').value=''; toast('Finish or discard the workout in progress first'); return; }   // `2026-12-06.18`
+    if(S.settings.activeSession){ $('importFile').value=''; await ask({title:'Workout still open',text:'Open Gym and finish or discard the workout, then import again. Nothing was changed.',ok:'OK',cancel:'Close'}); return; }   // `2026-12-06.18`
     // `2026-12-24.12` a failed import stays on screen with the reason, the file size and the version (a 2.6 s toast was gone before it could be read)
     const fail=why=>ask({title:'Could not restore',text:why+'\n\nFile: '+(f.size/1048576).toFixed(1)+' MB\nRISEN '+($('version').textContent||'version unknown')+'\n\nTake a screenshot of this.',ok:'OK',cancel:'Close'});
     let txt; try{ txt=await f.text() }catch(e){ await fail('This phone could not read the file ('+e.name+'). It may be too big, or not fully downloaded from iCloud.'); return; }
@@ -122,8 +124,10 @@ $('importBtn').onclick=()=>{$('importFile').value=''; $('importFile').click()};
     }
   }
   let res; try{ res=await RisenDB.importAll(b); }catch(e){ await fail(e.message==='Not a RISEN backup'?'That file is not a RISEN backup.':e.message||String(e)); return; }
-  dropDeen(); await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
+  try{
+    dropDeen(); await load(); await Gym.followLibrary({force:true}); await Classes.matchSeed(); // an older backup follows the current exercise list and class ids
     openSettings(); renderHome(); redrawTabUnder(); toast(res&&res.settingsOnly?'Name and rest timer restored':'Backup restored');
+  }catch(e){ await ask({title:'Restored, but the screen did not refresh',text:'Close RISEN fully and open it again.\n\n'+(e.message||e),ok:'OK',cancel:'Close'}); }
 };
 
 // `2026-12-17.4` (Siza: after Import the Gym week still showed the old, empty program until a day was opened) the tab page that sits under Settings is
@@ -229,5 +233,5 @@ if('serviceWorker' in navigator){
   showVersion();
 // `2026-12-06.20` the page is never left shifted sideways (off-screen sub-pages make it wider than the screen; taps then land beside the finger)
 addEventListener('scroll',()=>{ if(scrollX) scrollTo(0,scrollY); },{passive:true});
-// `2026-12-06.27` portraits only on Siza's Home: me.html asks the service worker for them, the friends' Home lets go of any copy
-if('serviceWorker' in navigator) navigator.serviceWorker.ready.then(r=>{ if(r.active){ r.active.postMessage('dropPortraits'); r.active.postMessage('sync'); } }).catch(()=>{});
+// the service worker fetches any picture / clip still missing each time the app opens
+if('serviceWorker' in navigator) navigator.serviceWorker.ready.then(r=>{ if(r.active) r.active.postMessage('sync'); }).catch(()=>{});

@@ -4,7 +4,6 @@ const Meals = (() => {
   const icon = p => `<svg class="icon" viewBox="0 0 24 24">${p}</svg>`;
   // `2026-12-05.2` MEALS RESTART (Siza): 7 new categories, starting EMPTY. Old recipes (the parked pack, and anything made before the restart)
   // stay in the phone's data untouched but are not shown (`live()`). `2026-12-06.8`: the NEW RISEN pack (assets/RISEN-Meals/, ids `meal-…`, `packv: 2`) is shown.
-  const PARKED_BEFORE = '2026-12-05T21:00:00.000Z';
   const CATS = [
     { id: 'seeds', no: '01', label: 'Seeds', one: 'seed', icon: icon('<path d="M12 3c4 3.5 6 7 6 10.5a6 6 0 0 1-12 0C6 10 8 6.500 12 3z"/><path d="M12 9v8"/>') },
     { id: 'breakfast', no: '02', label: 'Breakfast', one: 'breakfast', icon: icon('<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>') },
@@ -15,7 +14,7 @@ const Meals = (() => {
     { id: 'desserts', no: '07', label: 'Desserts', one: 'dessert', icon: icon('<path d="M4 20h16M5 20v-6h14v6M5 14c0-2 1.5-3 3.5-3h7c2 0 3.5 1 3.5 3"/><path d="M12 11V8"/>') },
     { id: 'drinks', no: '08', label: 'Drinks', one: 'drink', icon: icon('<path d="M7 8h10l-1.2 11a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8z"/><path d="M6 8h12"/><path d="m13 8 2-5h3"/>') },
   ];
-  const live = r => (r.pack ? r.packv === 2 : (r.created || '') >= PARKED_BEFORE) && CATS.some(c => c.id === r.category);      // old pack copies (no packv) stay hidden
+  const live = r => (!r.pack || r.packv === 2) && CATS.some(c => c.id === r.category);      // old pack copies (no packv) stay hidden
   const cat = id => CATS.find(c => c.id === id) || CATS[0];
   // SEEDS has 5 sections of its own (Siza). A seeds recipe carries `sub`; one without it is listed under the 5 cards.
   const SUBS = [

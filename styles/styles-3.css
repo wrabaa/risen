@@ -789,11 +789,11 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .lname{flex:1;min-width:0}
 .lname b{display:block;font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lname span{font-size:12px;color:var(--muted)}
-.ldots{display:flex;gap:4px;max-width:46%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ldots{display:flex;gap:0;max-width:46%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ldots::-webkit-scrollbar{display:none}
-.ldot{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:none;display:grid;place-items:center;font:600 12px Oswald,sans-serif;color:var(--faint);padding:0}
-.ldot.ok{background:rgba(204,255,0,.16);color:var(--volt)}
-.ldot.on{background:var(--volt);color:#0B0B0B}
+.ldot{flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:7px;background:none;background-clip:content-box;display:grid;place-items:center;font:600 12px Oswald,sans-serif;color:var(--faint);padding:0}
+.ldot.ok{background-color:rgba(204,255,0,.16);color:var(--volt)}
+.ldot.on{background-color:var(--volt);color:#0B0B0B}
 @media (prefers-reduced-motion:reduce){#gymLog.flog .card.ex.slin-l,#gymLog.flog .card.ex.slin-r{animation:none}}
 /* `2026-12-14.21` THE NUMBER PILLS in the workout (no more − / +): tap = the wheel. The number is a read-only field inside (pointer-events off) */
 .setrow.pills{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 52px;gap:10px;margin-bottom:10px}
@@ -978,3 +978,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
    scenes, so each clip is zoomed in on the person the same way as Meals (photos, e.g. Classes, are not zoomed) */
 :is(#view-gym,#view-meds,#view-classes) .whero.withpic{min-height:330px}
 :is(#view-gym,#view-meds) .whero video.dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}
+
+/* short phones (iPhone SE): a shorter Home picture, so more than one card shows */
+@media (max-height:700px){.greet.withhero:not(.witharc){min-height:230px}.greet.withhero:not(.witharc) .hero{height:300px}}
