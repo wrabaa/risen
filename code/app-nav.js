@@ -36,7 +36,9 @@
   function makeBaking(){
     if(!bakeLayer){ bakeLayer=document.createElement('div'); bakeLayer.id='bakeLayer'; bakeLayer.hidden=true; document.body.appendChild(bakeLayer); }
     if(!bakeFrame){ bakeFrame=document.createElement('iframe'); bakeFrame.className='bakeframe'; bakeFrame.title='Baking'; bakeFrame.src='baking.html?in=risen';
-      bakeFrame.addEventListener('load',()=>{ bakeInsets(); try{ const d=bakeFrame.contentDocument; d.addEventListener('focusin',()=>document.body.classList.toggle('typing',fieldFocused())); d.addEventListener('focusout',()=>setTimeout(()=>document.body.classList.toggle('typing',fieldFocused()),120)); }catch(e){} });
+      bakeFrame.addEventListener('load',()=>{ bakeInsets(); try{ const d=bakeFrame.contentDocument;
+        d.addEventListener('focusin',()=>document.body.classList.toggle('typing',fieldFocused()));
+        d.addEventListener('focusout',()=>setTimeout(()=>document.body.classList.toggle('typing',fieldFocused()),120)); }catch(e){} });
       bakeLayer.appendChild(bakeFrame); }
   }
   // `2026-12-23.7` (Siza: nothing in Baking for minutes) his Home only: the Baking page is prepared unseen a few seconds after RISEN opens, so its pictures
@@ -67,7 +69,9 @@
   }
   if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6);
     setTimeout(()=>{ if(deenFrame||updateWaiting||reloading||!$('view-deen').hidden) return; $('view-deen').classList.add('preload'); makeDeen(); },4000); } }
-  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ openDeen(); return; } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open(); else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
+  document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ openDeen(); return;
+    } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open();
+    else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
   // The floating tab bar steps aside while a text field is focused (keyboard up), and comes back as soon as none is.
   // The state is never trusted to "focus lost" alone: a field that is redrawn away while still focused (iPhone: tapping a button
   // does not leave the field) sends no such event. So it is simply re-checked on every focus change, tap and redraw.
@@ -222,7 +226,9 @@
   $('tiles').onclick=e=>{
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }          // the chevron on a card
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
-    if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev(); else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='repeat') Music.setRepeat(!Music.state().repeat); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
+    if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev();
+      else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='repeat') Music.setRepeat(!Music.state().repeat);
+      else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }        // a tap anywhere on a minimized card shows it again (never presses its buttons)
     const w=e.target.closest('[data-water]');                                        // the − and the gear never add a glass
     if(w){ if(w.dataset.water==='minus'&&waterToday()>0){ setWaterToday(waterToday()-1); renderHome(); Motion.count(document.querySelector('.tile.water'),380); } else if(w.dataset.water==='goal') openWaterGoal(); return; }

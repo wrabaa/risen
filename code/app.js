@@ -78,7 +78,8 @@
     const row=s=>{ const mb=(s.size/1048576).toFixed(1)+' MB';
       if(!s.repo) return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${mb}</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}">${ICON.del}</button></div>`;
       const sv=Music.isSaved(s), busy=Music.saving(s.id);
-      return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`; };
+      return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`;
+        };
     const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
     $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
     paintLooks();
@@ -197,7 +198,9 @@
       // one small glass per glass of the goal (lime = drunk, outline = still to go); wrapped into evenly filled rows when they do not fit on one line; over the goal: +N at the end
       const cap=Math.max(1,Math.floor((($('tiles').clientWidth||335)-40-(extra?40:0)+6)/28)),       // (room kept for the +N)
          rows=Math.ceil(goal/cap), per=Math.ceil(goal/rows);
-      let glasses=''; for(let r=0;r<rows;r++){ let cells=''; for(let k=r*per;k<Math.min(goal,(r+1)*per);k++) cells+=`<svg class="wg${k<shown?' on':''}" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2.5h18l-2.2 21a4 4 0 0 1-4 3.5H8.2a4 4 0 0 1-4-3.5z"/></svg>`; if(r===rows-1&&extra) cells+=`<span class="wover">+${extra}</span>`; glasses+=`<div class="wgrow">${cells}</div>`; }
+      let glasses=''; for(let r=0;r<rows;r++){ let cells='';
+        for(let k=r*per;k<Math.min(goal,(r+1)*per);k++) cells+=`<svg class="wg${k<shown?' on':''}" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2.5h18l-2.2 21a4 4 0 0 1-4 3.5H8.2a4 4 0 0 1-4-3.5z"/></svg>`;
+        if(r===rows-1&&extra) cells+=`<span class="wover">+${extra}</span>`; glasses+=`<div class="wgrow">${cells}</div>`; }
       return `<div class="wtools"><button type="button" class="wminus" data-water="minus" aria-label="Delete a glass"${g?'':' disabled'}>&minus;</button><button type="button" class="wgear" data-water="goal" aria-label="Water goal"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
         <div class="wbody"><div class="wline"><div class="big"><span data-count="${L}" data-dec="2">${litres(L)}</span><small> L</small></div><div class="wcount">${g} of ${goal} glasses</div></div>
         <div class="wglasses" role="img" aria-label="${g} of ${goal} glasses">${glasses}</div></div>`;
@@ -264,12 +267,16 @@
   // `2026-12-13.15` THE MUSIC WAVE: thin lime bars, tall in the middle, low at the ends; they move only while a song plays (transform only, still under reduced motion)
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
   // still and almost flat when paused. Only transform moves. (The bar wave of `.15` is kept below as musicBars, to go back to if Siza prefers it.)
-  const WAVES=[[60,6,.95,1.6,'2.6s',''],[42,4.5,.55,1.2,'1.9s',' rev'],[95,8,.3,1,'4.2s','']].map(([P,A,o,w,t,r])=>{ let d=''; for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2); return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
+  const WAVES=[[60,6,.95,1.6,'2.6s',''],[42,4.5,.55,1.2,'1.9s',' rev'],[95,8,.3,1,'4.2s','']].map(([P,A,o,w,t,r])=>{ let d='';
+    for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2);
+    return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
   // `2026-12-14.5` (Siza) he chooses: LIQUID wave (.18, default) or BARS (.15), in the song sheet; setting `musicLook`
   const LOOKS=[['liquid','Liquid wave'],['bars','Bars']], musicLook=()=>S.settings.musicLook==='bars'?'bars':'liquid';
   function musicWave(on,look){ return (look||musicLook())==='bars'?musicBars(on):musicLiquid(on); }
   function musicLiquid(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
-  function musicBars(on){ let b=''; for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63)))); b+=`<i style="--h:${h.toFixed(2)};--d:-${((k*137)%900)/1000}s"></i>`; } return `<div class="mwave${on?' on':''}" aria-hidden="true">${b}</div>`; }
+  function musicBars(on){ let b='';
+    for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63))));
+    b+=`<i style="--h:${h.toFixed(2)};--d:-${((k*137)%900)/1000}s"></i>`; } return `<div class="mwave${on?' on':''}" aria-hidden="true">${b}</div>`; }
   const MI={list:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><path d="M15 15.5v5l4.5-2.5z" fill="currentColor"/></svg>',prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>',pause:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>'};
   const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   // .117 the PEEK: what a minimized card still says, in one short line at the right of its title (nothing for Try today / This week / Week summary)
@@ -355,7 +362,9 @@
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
     // `2026-12-21.7` (Siza: "animate everything, the app should look alive") the top of Home = one of the gym / rest header clips (CLIPS.loop), a new one at every
     // app opening, never the same twice in a row; on both Homes (the portraits are no longer used)
-    if(!$('hero').dataset.pick){ const pick=pagePic('home'); if(pick){ $('hero').poster=pick.replace(/\.mp4$/i,'.jpg'); const hv=$('hero'); hv.dataset.focus=clipFocus(pick); hv.dataset.k='.62'; hv.dataset.y='20%'; hv.style.objectPosition=clipFocus(pick)+'% 20%'; hv.onloadedmetadata=()=>frameClip(hv); hv.src=pick; $('hero').dataset.pick=pick; } }
+    if(!$('hero').dataset.pick){ const pick=pagePic('home'); if(pick){ $('hero').poster=pick.replace(/\.mp4$/i,'.jpg'); const hv=$('hero');
+      hv.dataset.focus=clipFocus(pick); hv.dataset.k='.62'; hv.dataset.y='20%'; hv.style.objectPosition=clipFocus(pick)+'% 20%';
+      hv.onloadedmetadata=()=>frameClip(hv); hv.src=pick; $('hero').dataset.pick=pick; } }
     $('hero').hidden=!$('hero').dataset.pick; $('greet').classList.toggle('withhero',!!$('hero').dataset.pick);
     paintArc();                                                            // `2026-12-14.10` the THIS WEEK half-arc on the photo (his Home)
     $('today').textContent=todayText();      // `2026-12-06.3` same date as every page

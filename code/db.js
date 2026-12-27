@@ -417,7 +417,8 @@ const RisenDB = (() => {
     if (b.baking != null) {
       const k = b.baking.kv || {}, ph = b.baking.photos;
       if (typeof b.baking !== 'object' || !Array.isArray(ph)) throw new Error(DAMAGED);
-      try { bake = { kv: { book: k.book && Array.isArray(k.book.recipes) ? k.book : null, favs: Array.isArray(k.favs) && k.favs.length ? k.favs : null }, photos: ph.map(x => { if (!x || typeof x.id !== 'string') throw 0; return { id: x.id, blob: new Blob([fromB64(x.data)], { type: x.type || 'image/jpeg' }) }; }) }; }
+      try { bake = { kv: { book: k.book && Array.isArray(k.book.recipes) ? k.book : null, favs: Array.isArray(k.favs) && k.favs.length ? k.favs : null }, photos: ph.map(x => { if (!x || typeof x.id !== 'string') throw 0;
+        return { id: x.id, blob: new Blob([fromB64(x.data)], { type: x.type || 'image/jpeg' }) }; }) }; }
       catch (e) { throw new Error(DAMAGED); }
       if (!bake.kv.book && !bake.kv.favs && !bake.photos.length) bake = null;        // `2026-12-06.12` an empty baking part (a phone with no baking) never wipes this phone's book
     }

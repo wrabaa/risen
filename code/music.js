@@ -30,7 +30,8 @@ const Music=(()=>{
     if(!R()||!online()) return; if(!force&&Date.now()-repoAt<TEN) return; if(repoBusy) return repoBusy;
     repoBusy=(async()=>{
       let files=null;
-      try{ const r=await fetch(R().api+'?t='+Date.now(),{cache:'no-store',headers:{accept:'application/vnd.github+json'}}); if(r.ok){ const j=await r.json(); if(Array.isArray(j)) files=j.filter(f=>f.type==='file').map(f=>({name:f.name,sha:f.sha,size:f.size})); } else if(r.status===404) files=[]; }catch(e){}
+      try{ const r=await fetch(R().api+'?t='+Date.now(),{cache:'no-store',headers:{accept:'application/vnd.github+json'}}); if(r.ok){ const j=await r.json();
+        if(Array.isArray(j)) files=j.filter(f=>f.type==='file').map(f=>({name:f.name,sha:f.sha,size:f.size})); } else if(r.status===404) files=[]; }catch(e){}
       if(!files){ try{ const r=await fetch(R().base+'list.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); if(j&&Array.isArray(j.files)) files=j.files; } }catch(e){} }      // backup list (GitHub's 60 asks an hour used up)
       if(!files) return;
       repoAt=Date.now(); try{ localStorage.setItem(R().key,JSON.stringify({at:repoAt,files})); }catch(e){}
