@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RISEN tests</title></head>
+<body style="font:16px/1.5 monospace;padding:16px">
+<h1>RISEN tests</h1>
+<pre id="out">Running…</pre>
+<script>
+// These tests ERASE the RISEN data of the address they run on, so they refuse to run anywhere but this computer.
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getElementById('out').textContent = 'Only runs on localhost.'; throw new Error('not localhost'); }
+</script>
+<script src="../code/db.js"></script>
+<script src="../code/shared.js"></script>
+<script>
+(async () => {
+  const out = [], D = RisenDB;
+  let failed = 0;
+  const check = (name, ok) => { out.push((ok ? 'PASS  ' : 'FAIL  ') + name); if (!ok) failed++; };
+  const bytes = async id => { const p = await D.getPhoto(id); return p ? p.data.byteLength : 0; };
+  const photo = (id, n) => D.setPhoto(id, new Blob([new Uint8Array(n)], { type: 'image/jpeg' }), 1, 1);
+  const file = async () => JSON.parse(await (await D.exportBlob()).text());
+
+  const group = t => out.push('\n' + t);
+  const count = async s => (await D.all(s)).length;
+
+  // ---- updates: a phone with the very first database keeps its data ----
+  async function updates() {
+    group('UPDATES');
+    await new Promise((res, rej) => { const r = indexedDB.deleteDatabase('risen'); r.onsuccess = res; r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('close other RISEN tabs on localhost')); });
+    await new Promise((res, rej) => {
+      const r = indexedDB.open('risen', 1);
+      r.onupgradeneeded = () => { const d = r.result;
+        d.createObjectStore('settings', { keyPath: 'key' });
+        d.createObjectStore('routines', { keyPath: 'id' }).createIndex('status', 'status');
+        d.createObjectStore('workouts', { keyPath: 'id' }).createIndex('routineId', 'routineId');
+        d.createObjectStore('exercises', { keyPath: 'id' });
+        const s = d.createObjectStore('sessions', { keyPath: 'id' }); s.createIndex('date', 'date'); s.createIndex('workoutId', 'workoutId');
+        const l = d.createObjectStore('logs', { keyPath: 'id' }); l.createIndex('exerciseId', 'exerciseId'); l.createIndex('sessionId', 'sessionId'); };
+      r.onsuccess = () => { const d = r.result, t = d.transaction(['settings', 'routines', 'workouts'], 'readwrite');
+        t.objectStore('settings').put({ key: 'name', value: 'Old' });
+        t.objectStore('routines').put({ id: 'r', name: 'P', status: 'active' });
+        t.objectStore('workouts').put({ id: 'w', routineId: 'r', days: [1, 3], exercises: [{ exerciseId: 'a', sets: 3, kg: 20, reps: 10 }] });
+        t.oncomplete = () => { d.close(); res(); }; };
+      r.onerror = () => rej(r.error);
+    });
+    await D.init();
+    check('an old database opens and keeps the name', (await D.getSettings()).name === 'Old');
+    const w = await D.all('workouts');
+    check('an old two-day workout becomes one per day, exercises kept', w.length === 2 && w.every(x => x.days.length === 1 && x.exercises.length === 1));
+  }
+
+  // ---- updates: every file the app needs offline is really there ----
+  async function release() {
+    group('RELEASE');
+    const text = async f => (await fetch('../' + f, { cache: 'no-store' })).text();
+    const sw = await text('sw.js');
+    const core = [...sw.split('const CORE = [')[1].split('];')[0].matchAll(/'([^']+)'/g)].map(m => m[1]);
+    const assets = [...sw.matchAll(/'(assets\/[^']+)':\s*\d+/g)].map(m => m[1]);
+    const missing = [];
+    for (const f of core.concat(assets)) if (!(await fetch('../' + f.replace(/^\.\/$/, ''), { method: 'HEAD', cache: 'no-store' })).ok) missing.push(f);
+    check('every file in sw.js exists' + (missing.length ? ': ' + missing.join(', ') : ''), core.length > 30 && !missing.length);
+    for (const page of ['index.html', 'me.html', 'baking.html']) {
+      const used = [...(await text(page)).matchAll(/(?:src|href)="((?:code|styles)\/[^"]+)"/g)].map(m => m[1]);
+      const out2 = used.filter(f => !core.includes(f));
+      check(page + ': all its code works offline' + (out2.length ? ', missing ' + out2.join(', ') : ''), used.length > 0 && !out2.length);
+    }
+    const strip = s => s.replace(/<link rel="manifest"[^>]*>|<script>window\.RISEN_HOME='me';<\/script>\n?/g, '');
+    check('me.html is up to date with index.html', strip(await text('me.html')) === strip(await text('index.html')));
+  }
+
+  async function workouts() {
+    group('WORKOUTS');
+    await D.resetAll();
+    const r = await D.createRoutine('One'), w = await D.saveWorkout({ routineId: r.id, days: [1], exercises: [] });
+    const s = await D.logSession({ date: '2026-01-05', workoutId: w.id, routineId: r.id, entries: [{ exerciseId: 'a', sets: [{ kg: 40, reps: 10 }] }, { exerciseId: 'b', sets: [{ kg: 5, reps: 8 }] }] });
+    check('a finished workout is saved with each exercise', await count('sessions') === 1 && await count('logs') === 2);
+    check('"Last time" reads it back', (await D.historyOf('a'))[0].sets[0].kg === 40);
+    check('the open workout is cleared by the same save', (await D.getSettings()).activeSession === null);
+    await D.deleteLog((await D.historyOf('a'))[0].id);
+    check('deleting one entry keeps the rest', await count('logs') === 1 && await count('sessions') === 1);
+    await D.deleteSession(s.id);
+    check('deleting a workout removes all of it', await count('logs') === 0 && await count('sessions') === 0);
+    await D.createRoutine('Two');
+    check('a new program archives the old one', (await D.activeRoutine()).name === 'Two' && await count('routines') === 2);
+    let refused = false; try { await D.saveWorkout({ ...w }); } catch (e) { refused = true; }
+    check('an archived program cannot be changed', refused);
+    await D.saveExercise({ id: 'x', notes: 'seat 4' });
+    await D.logSession({ date: '2026-01-06', entries: [{ exerciseId: 'x', sets: [{ kg: 1, reps: 1 }] }] });
+    await D.migrateLibrary({ aliases: { x: 'y' } });
+    check('a renamed exercise keeps history and notes', (await D.historyOf('y')).length === 1 && (await D.all('exercises')).some(e => e.id === 'y' && e.notes === 'seat 4'));
+  }
+
+  async function supplements() {
+    group('SUPPLEMENTS');
+    await D.resetAll();
+    await D.saveMed({ id: 'm', name: 'A', times: ['08:00'] }); await D.saveMed({ id: 'm2', name: 'B', times: ['08:00'] });
+    await D.logDose('m', '2026-01-05', '08:00'); await D.logDose('m2', '2026-01-05', '08:00');
+    await D.logDose('m', '2026-01-05', '08:00');
+    check('ticking a dose twice counts once', await count('medlogs') === 2);
+    await D.moveDose('m|2026-01-05|08:00', '09:00');
+    check('a taken dose follows a new time', (await D.all('medlogs')).some(l => l.id === 'm|2026-01-05|09:00') && await count('medlogs') === 2);
+    await D.undoDose('m|2026-01-05|09:00');
+    check('a dose can be unticked', await count('medlogs') === 1);
+    await D.logDose('m', '2026-01-05', '08:00'); await photo('med-m', 3); await D.deleteMed('m');
+    check('deleting a supplement leaves the others alone', await count('meds') === 1 && await count('medlogs') === 1 && !(await D.getPhoto('med-m')));
+  }
+
+  async function classes() {
+    group('CLASSES');
+    await D.resetAll();
+    const seed = { instructors: [{ id: 'i', name: 'I' }], classes: [{ id: 'c1', name: 'Spin', day: 1, time: '09:00', instructor: 'i' }] };
+    await D.reloadSeedClasses(seed);
+    await D.saveClass({ ...(await D.all('classes'))[0], star: true, notes: 'bike 3' });
+    await D.saveClass({ id: 'own', name: 'Mine', day: 2, time: '10:00' });
+    await D.attendClass('c1', '2026-01-05');
+    await D.reloadSeedClasses({ ...seed, classes: [{ ...seed.classes[0], time: '10:00' }] });
+    const c = (await D.all('classes')).find(x => x.id === 'c1');
+    check('reloading the schedule keeps star, notes and attendance', c.time === '10:00' && c.star && c.notes === 'bike 3' && await count('classlogs') === 1);
+    check('reloading keeps your own classes', (await D.all('classes')).some(x => x.id === 'own'));
+    await D.deleteInstructor('i');
+    check('deleting an instructor keeps the classes', await count('classes') === 2);
+    await D.saveRecipe({ id: 'keep', name: 'K' });
+    await D.clearClasses();
+    check('delete all classes leaves recipes alone', await count('classes') === 0 && await count('classlogs') === 0 && await count('recipes') === 1);
+  }
+  try {
+    await updates(); await release();
+    group('WEIGHT HINT AND BACKUP');
+    check('hint: all reps reached = heavier', nextHint([{ kg: 40, reps: 12 }, { kg: 40, reps: 12 }], 12) === 'Try 42.5 kg × 12');
+    check('hint: a set short = one more rep', nextHint([{ kg: 40, reps: 12 }, { kg: 40, reps: 9 }], 12) === 'Try 40 kg × 10');
+    check('hint: light weight goes up by 1', nextHint([{ kg: 6, reps: 10 }], 10) === 'Try 7 kg × 10');
+    check('hint: no weight = one more rep', nextHint([{ kg: 0, reps: 15 }], 12) === 'Try 16 reps');
+    check('hint: nothing to go on = no hint', nextHint([], 10) === '');
+    await D.init(); await D.resetAll();
+    await D.setSetting('name', 'Test');
+    await D.saveExercise({ id: 'mine', name: 'Walk', custom: true, muscle: 'Rest' });
+    await D.saveRecipe({ id: 'own', category: 'breakfast', name: 'Mine', ingredients: [], method: '', created: '2026-01-01T00:00:00.000Z' });
+    await photo('mine', 10); await photo('other', 20);
+    const backup = await file();
+    check('the picture of a "Mine" item stays out of the backup', !backup.stores.photos.some(p => p.exerciseId === 'mine'));
+    await D.setSetting('name', 'Changed'); await photo('other', 5);
+    await D.importAll(backup);
+    check('restore brings the name back', (await D.getSettings()).name === 'Test');
+    check('restore brings a photo back', await bytes('other') === 20);
+    check('restore keeps the picture of a "Mine" item', await bytes('mine') === 10);
+    check('restore brings an own old recipe back', (await D.all('recipes')).some(r => r.id === 'own'));
+    const rejects = async b => { try { await D.importAll(b); return false; } catch (e) { return true; } };
+    check('a wrong file is refused', await rejects({ app: 'OTHER' }));
+    check('a damaged file is refused', await rejects({ app: 'RISEN', format: 2, stores: { recipes: [{}] } }));
+    check('a file from a newer app is refused', await rejects({ ...backup, schema: D.DB_VERSION + 1 }));
+    check('a refused file changes nothing', (await D.getSettings()).name === 'Test' && await bytes('other') === 20);
+    await workouts(); await supplements(); await classes();
+    await D.resetAll();
+  } catch (e) { check('stopped early: ' + e.message, false); }
+  document.getElementById('out').textContent = out.join('\n') + '\n\n' + (failed ? failed + ' FAILED' : 'ALL PASSED');
+})();
+</script>
+</body>
+</html>

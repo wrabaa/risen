@@ -24,7 +24,7 @@ A Safari tab keeps its own, separate data, so always use the icon.
 | `assets/`, `music/` | pictures, clips, fonts, songs |
 | `qiyam/` | the Deen page |
 | `tools/` | scripts and design notes |
-| `tests/` | backup and restore tests |
+| `tests/` | tests: updates, workouts, supplements, classes, backup |
 | `sw.js` | offline cache and updates |
 
 ## Releasing an update
@@ -34,7 +34,7 @@ A Safari tab keeps its own, separate data, so always use the icon.
 4. Push to `main`.
 
 ## Tests
-In this folder run `python3 -m http.server 8765`, then open http://localhost:8765/tests/backup.html.
+In this folder run `python3 -m http.server 8765`, then open http://localhost:8765/tests/.
 They run only on localhost, because they erase the data of the address they run on.
 
 ## Data
