@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-27.1';
+const VERSION = '2026-12-27.2';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'manifest.json', 'data/gym-classes.json', 'layout-tests/1.html', 'layout-tests/2.html', 'layout-tests/3.html', 'layout-tests/4.html', 'styles/layouts.css', 'code/layout1.js'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/progress.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'manifest.json', 'data/gym-classes.json', 'layout-tests/1.html', 'layout-tests/2.html', 'layout-tests/3.html', 'layout-tests/4.html', 'styles/layouts.css', 'code/layout1.js'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.

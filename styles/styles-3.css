@@ -981,3 +981,20 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 
 /* short phones (iPhone SE): a shorter Home picture, so more than one card shows */
 @media (max-height:700px){.greet.withhero:not(.witharc){min-height:230px}.greet.withhero:not(.witharc) .hero{height:300px}}
+
+/* next weight hint */
+.nexthint{display:inline-block;margin-left:6px;color:var(--volt);font-weight:600;white-space:nowrap}
+/* backup reminder, above the Home cards */
+.backup-line{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 12px;padding:12px 16px;border:1px solid var(--volt);border-radius:var(--r-card);background:var(--card);color:var(--text);text-align:left;position:relative;z-index:3}
+.backup-line b{display:block;font-size:14px}
+.backup-line small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.backup-line i{font:700 13px Oswald,sans-serif;font-style:normal;background:var(--volt);color:#0B0B0B;border-radius:999px;padding:8px 14px;white-space:nowrap}
+/* My progress */
+.weeks{display:flex;align-items:flex-end;gap:8px;height:110px;padding:14px}
+.weeks div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--muted)}
+.weeks i{width:100%;min-height:3px;border-radius:6px;background:var(--volt)}
+.mprow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.mprow .nm{flex:1;min-width:0}
+.mprow .nm small{display:block;color:var(--muted);font-size:13px}
+.mprow svg{width:76px;height:30px;flex:none;fill:none;stroke:var(--volt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mprow .ch{font:600 14px Oswald,sans-serif;color:var(--volt);white-space:nowrap}

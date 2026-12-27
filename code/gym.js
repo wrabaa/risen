@@ -95,7 +95,7 @@ const Gym = (() => {
   }
   function closeSheet() { document.activeElement.blur(); $('gymSheet').hidden = true; $('gymSheetBody').innerHTML = ''; }
   $('gymSheet').addEventListener('click', e => { if (e.target === $('gymSheet') && $('gymSheet').dataset.dismiss) closeSheet(); });
-  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage', 'progPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
+  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage', 'progPage', 'myPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
 
   // ================= Plan data: one record per weekday in the active program =================
   function dayRec(d) {
@@ -155,7 +155,7 @@ const Gym = (() => {
     lastDay = dayKey(new Date());
     const el = $('gymWeek'), r = activeRoutine(), tIso = isoDay(new Date()), today = new Date(), wk = weekDays();
     const ids = doneIds(today), sk = skippedIds(today), fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = weekHero(tIso) + `<button type="button" class="card progcard" data-act="programs"><div class="pctxt"><div class="pctag">Ready programs</div><div class="pcname">Pick a program</div><div class="s">9 programs · beginner to advanced · 3 to 5 days</div></div>${I.chev}</button>`;      // `2026-12-13.4` (Siza) READY PROGRAMS = the first card, above the week
+    let h = weekHero(tIso) + `<button type="button" class="card progcard" data-act="myprogress"><div class="pctxt"><div class="pctag">My progress</div><div class="pcname">See how far you came</div><div class="s">Workouts · strength · body</div></div>${I.chev}</button>` + `<button type="button" class="card progcard" data-act="programs"><div class="pctxt"><div class="pctag">Ready programs</div><div class="pcname">Pick a program</div><div class="s">9 programs · beginner to advanced · 3 to 5 days</div></div>${I.chev}</button>`;      // `2026-12-13.4` (Siza) READY PROGRAMS = the first card, above the week
     h += `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
     let pending = false;
     for (let d = 1; d <= 7; d++) {
@@ -185,6 +185,7 @@ const Gym = (() => {
       case 'skip': return skipSheet();
       case 'rename': return routineSheet('rename');
       case 'programs': return openPrograms();
+      case 'myprogress': return openProgress();
       case 'newprogram': {
         const r = activeRoutine();
         ask({ title: 'Start a new program?', text: `“${r.name}” will be archived (read-only). Your history, including “Last time”, is kept.`, ok: 'CONTINUE' }).then(y => { if (y) routineSheet('new'); });
@@ -485,7 +486,7 @@ const Gym = (() => {
       progressChart(hs, cardio);
       if (cardio) { el.innerHTML = l ? `Last time: <b>${esc(cardioText(l))}</b>` : 'No history yet'; return; }       // no PR on cardio
       const s = l && topSet(l.sets);
-      el.innerHTML = (l ? `Last time: <b>${fmtN(s.kg)} kg × ${fmtN(s.reps)}</b>` : 'No history yet') + (prToday(it.exerciseId) ? ' <span class="prtoday">▲ PR today</span>' : '')
+      el.innerHTML = (l ? `Last time: <b>${fmtN(s.kg)} kg × ${fmtN(s.reps)}</b> <span class="nexthint">${esc(nextHint(l.sets, it.reps))}</span>` : 'No history yet') + (prToday(it.exerciseId) ? ' <span class="prtoday">▲ PR today</span>' : '')
         + (l ? ` <button class="textbtn" data-dellog="${esc(l.id)}" data-when="${esc(l.date)}" style="display:inline;padding:0 0 0 8px;font-size:13px">Wrong? Delete</button>` : '');   // `2026-12-06.24`
     });
   }
@@ -542,7 +543,7 @@ const Gym = (() => {
       const src = last ? (last.sets[i] || last.sets[last.sets.length - 1]) : (target ? { kg: target.kg, reps: target.reps } : {});
       return { kg: fmtN(src.kg), reps: fmtN(src.reps), done: false };
     });
-    return { exerciseId, sets, last: last ? topSet(last.sets) : null };
+    return { exerciseId, sets, last: last ? topSet(last.sets) : null, hint: last ? nextHint(last.sets, target && target.reps) : '' };
   }
 
   async function start(workoutId, { extra = false } = {}) {
@@ -641,7 +642,7 @@ const Gym = (() => {
       const fin = e.sets.length && e.sets.every(s => s.done);            // `2026-12-06.35` a finished exercise folds to its title line (not the one on screen)
       h += `<div class="card ex${fin && i !== f ? ' folded' : ''}${i === f ? ' cur' : ''}" data-exi="${i}" data-noswipe><button class="exsum" data-unfold="${i}">${foldText(e)}</button><div class="exhead"><div><h3>${esc(x.name)}</h3>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}</div>
         <div class="tools"><button data-rmex="${i}" aria-label="Delete from this workout">${I.trash}</button></div></div>
-        <div class="last">${e.last ? `Last time: <b>${e.cardio ? esc(cardioText(e.last)) : fmtN(e.last.kg) + ' kg × ' + fmtN(e.last.reps)}</b>` : 'First time'}</div>
+        <div class="last">${e.last ? `Last time: <b>${e.cardio ? esc(cardioText(e.last)) : fmtN(e.last.kg) + ' kg × ' + fmtN(e.last.reps)}</b>` : 'First time'}${e.hint ? ` <span class="nexthint">${esc(e.hint)}</span>` : ''}</div>
         <div data-photo="${esc(e.exerciseId)}"></div>
         <div class="sets">${setsHtml(e, i)}</div>${setBtnsHtml(e, i)}</div>`;
     });

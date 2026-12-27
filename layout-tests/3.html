@@ -58,8 +58,8 @@
         </div>
         <div class="harc" id="harc" hidden></div>
       </div>
-      <div class="tiles" id="tiles"></div>
       <button class="backup-line" id="backupLine" hidden></button>
+      <div class="tiles" id="tiles"></div>
     </div>
 
     <!-- GYM, MEALS, SUPPS (meds.js), CLASSES: each tab draws itself (gym.js, meals.js, meds.js, classes.js) -->
@@ -160,6 +160,10 @@
     <section class="subpage" id="progPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" data-close="progPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Ready programs</h1></div>
       <div id="progBody"></div>
+    </section>
+    <section class="subpage" id="myPage" aria-hidden="true">
+      <div class="subtop"><button class="iconbtn" data-close="myPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>My progress</h1></div>
+      <div id="myBody"></div>
     </section>
     <section class="subpage" id="libPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" data-close="libPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Add exercise</h1></div>
@@ -390,6 +394,7 @@
 <script src="code/programs.js"></script>
 <script src="code/repofolder.js"></script>
 <script src="code/media.js"></script>
+<script src="code/progress.js"></script>
 <script src="code/gym.js"></script>
 <script src="code/meds.js"></script>
 <script src="code/classes.js"></script>

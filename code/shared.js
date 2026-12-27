@@ -15,6 +15,17 @@ const ICONS = {
   star: '<svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
 };
 
+// What to try next, from the sets of "Last time" and the reps planned. All sets at the top weight reached the plan = a bit heavier; else one more rep.
+function nextHint(sets, planReps) {
+  const done = (sets || []).map(s => ({ kg: Number(s.kg) || 0, reps: Number(s.reps) || 0 })).filter(s => s.reps > 0);
+  if (!done.length) return '';
+  const kg = Math.max(...done.map(s => s.kg)), top = done.filter(s => s.kg === kg);
+  const low = Math.min(...top.map(s => s.reps)), goal = Number(planReps) > 0 ? Number(planReps) : low;
+  if (!kg) return 'Try ' + (Math.max(...top.map(s => s.reps)) + 1) + ' reps';
+  if (low >= goal) return 'Try ' + (Math.round((kg + (kg < 10 ? 1 : 2.5)) * 10) / 10) + ' kg × ' + goal;
+  return 'Try ' + kg + ' kg × ' + (low + 1);
+}
+
 // Auto-save: runs fn after ms of quiet. flush() runs it now, but only if a change is waiting.
 function debounce(fn, ms) {
   let t = null, args = [];

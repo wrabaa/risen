@@ -9,6 +9,7 @@
 if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getElementById('out').textContent = 'Only runs on localhost.'; throw new Error('not localhost'); }
 </script>
 <script src="../code/db.js"></script>
+<script src="../code/shared.js"></script>
 <script>
 (async () => {
   const out = [], D = RisenDB;
@@ -18,6 +19,11 @@ if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getEleme
   const photo = (id, n) => D.setPhoto(id, new Blob([new Uint8Array(n)], { type: 'image/jpeg' }), 1, 1);
   const file = async () => JSON.parse(await (await D.exportBlob()).text());
   try {
+    check('hint: all reps reached = heavier', nextHint([{ kg: 40, reps: 12 }, { kg: 40, reps: 12 }], 12) === 'Try 42.5 kg × 12');
+    check('hint: a set short = one more rep', nextHint([{ kg: 40, reps: 12 }, { kg: 40, reps: 9 }], 12) === 'Try 40 kg × 10');
+    check('hint: light weight goes up by 1', nextHint([{ kg: 6, reps: 10 }], 10) === 'Try 7 kg × 10');
+    check('hint: no weight = one more rep', nextHint([{ kg: 0, reps: 15 }], 12) === 'Try 16 reps');
+    check('hint: nothing to go on = no hint', nextHint([], 10) === '');
     await D.init(); await D.resetAll();
     await D.setSetting('name', 'Test');
     await D.saveExercise({ id: 'mine', name: 'Walk', custom: true, muscle: 'Rest' });
