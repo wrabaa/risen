@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RISEN screen tests</title></head>
+<body style="font:16px/1.5 monospace;padding:16px">
+<h1>RISEN screen tests</h1>
+<p>Taps through the real app in the frame below. <a href="./">Data tests</a></p>
+<pre id="out">Running…</pre>
+<iframe id="app" style="width:390px;height:844px;border:1px solid #888"></iframe>
+<script>
+// These tests ERASE the RISEN data of the address they run on, so they refuse to run anywhere but this computer.
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getElementById('out').textContent = 'Only runs on localhost.'; throw new Error('not localhost'); }
+</script>
+<script src="../code/db.js"></script>
+<script>
+(async () => {
+  const frame = document.getElementById('app'), out = [], errors = [];
+  let failed = 0, win, doc;
+  const check = (name, ok) => { out.push((ok ? 'PASS  ' : 'FAIL  ') + name); if (!ok) failed++; document.getElementById('out').textContent = out.join('\n'); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const until = async (fn, ms = 6000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) { try { const v = fn(); if (v) return v; } catch (e) {} } return null; };
+  const seen = el => el && el.getClientRects().length > 0;
+  const find = (sel, text) => [...doc.querySelectorAll(sel)].find(el => seen(el) && (!text || text.test(el.textContent)));
+  const tap = async (sel, text) => { const el = await until(() => find(sel, text)); if (!el) throw new Error('nothing to tap: ' + sel + (text ? ' ' + text : '')); el.click(); await sleep(450); return el; };
+  const type = async (sel, value) => { const el = await until(() => find(sel)); el.value = value; el.dispatchEvent(new win.Event('input', { bubbles: true })); await sleep(150); };
+  const all = s => win.eval('RisenDB').all(s);
+
+  async function start() {
+    frame.src = '../index.html?t=' + Date.now();
+    await new Promise(r => frame.onload = r);
+    win = frame.contentWindow; doc = frame.contentDocument;
+    win.addEventListener('error', e => errors.push(e.message));
+    win.addEventListener('unhandledrejection', e => errors.push(String(e.reason)));
+    await until(() => doc.querySelector('#tiles .tile'));
+    const install = doc.getElementById('installSheet'); if (install) install.hidden = true;
+    const intro = doc.getElementById('intro'); if (!intro.classList.contains('hidden')) intro.click();
+    await sleep(900);
+  }
+
+  try {
+    await RisenDB.init(); await RisenDB.resetAll();
+    await start();
+    check('the app opens on Home', seen(doc.querySelector('#tiles .tile')));
+    for (const v of ['gym', 'meals', 'meds', 'classes', 'home']) {
+      await tap('.tab[data-view="' + v + '"]');
+      const page = doc.getElementById('view-' + v);
+      check('tab ' + v + ' shows its page', seen(page) && page.textContent.trim().length > 20);
+    }
+
+    // a supplement: add it, tick it
+    await tap('.tab[data-view="meds"]');
+    await tap('#view-meds [data-act="add"]');
+    await type('#mName', 'Test vitamin');
+    await tap('#medDone');
+    check('a new supplement is saved', !!(await until(() => find('#view-meds [data-dose]'))) && (await all('meds'))[0].name === 'Test vitamin');
+    await tap('#view-meds [data-dose]');
+    check('ticking it records the dose', (await all('medlogs')).length === 1);
+
+    // a workout: build today, start it, tick a set, finish
+    const Gym = win.eval('Gym'), exercise = win.eval('LIBRARY').list[0].id;
+    await Gym.loadDays({ [new Date().getDay() || 7]: [{ exerciseId: exercise, sets: 1, kg: 20, reps: 10 }] }, {});
+    await tap('.tab[data-view="gym"]');
+    Gym.openToday(); await sleep(700);
+    await tap('button', /start workout/i);
+    await tap('#view-gym [aria-label="Confirm set 1"]');
+    await tap('[data-act="finish"]');
+    if (find('.sheet-wrap button', /^\s*finish/i)) await tap('.sheet-wrap button', /^\s*finish/i);
+    check('finishing shows "Workout done"', !!(await until(() => find('.sheet-wrap h2', /workout done/i))));
+    check('the workout is saved', (await all('sessions')).length === 1);
+    await tap('.sheet-wrap button', /back to home/i);
+
+    // next time: the hint, and My progress
+    await tap('.tab[data-view="gym"]');
+    await tap('[data-act="myprogress"]');
+    check('My progress lists the exercise', !!(await until(() => find('#myBody .mprow'))));
+    await tap('#myPage .iconbtn');
+
+    // water and settings
+    await tap('.tab[data-view="home"]');
+    await tap('#tiles [data-tap="water"]');
+    check('a glass of water is counted', ((await all('waterlogs'))[0] || {}).glasses === 1);
+    await tap('header .profbtn, #profileBtn, [aria-label="Profile"]');
+    check('Settings opens with Export backup', !!(await until(() => find('#exportBtn'))));
+
+    // everything is still there after closing and opening again
+    await start();
+    check('after reopening, the data is still there', (await all('sessions')).length === 1 && (await all('meds')).length === 1);
+  } catch (e) { check('stopped early: ' + e.message, false); }
+  check('no errors in the app' + (errors.length ? ': ' + errors.join(' | ') : ''), !errors.length);
+  frame.src = 'about:blank';
+  try { await RisenDB.resetAll(); } catch (e) {}
+  document.getElementById('out').textContent = out.join('\n') + '\n\n' + (failed ? failed + ' FAILED' : 'ALL PASSED');
+})();
+</script>
+</body>
+</html>
