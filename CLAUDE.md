@@ -63,7 +63,7 @@ No dot-matrix font. Intro = Siza's photo + logo + "STRONGER EVERY DAY" + no ENTE
 Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · MEALS · SUPPS · CLASSES** (+ on me.html a crescent = the DEEN page `qiyam/`, see `2026-12-04.1`). A round profile button (top right of the shared top bar) opens the profile page: SETTINGS · PERSONAL INFO.
 - **HOME** (`app.js`): greeting (GOOD MORNING + name; on me.html a shuffled B&W portrait), tiles TODAY'S WORKOUT (shortcut to today's gym day),
   WEEKLY PROGRESS, SUPPLEMENTS, WATER, COFFEE, TRY TODAY (a recipe card, `.98`), CLASSES, MUSIC, WEEK SUMMARY (four big rings: workouts · supplements taken/due ·
-  classes attended · water), backup reminder line. Every card can be minimized (`.114`). The old STREAK tile is gone (`2026-12-04.7`, code removed `.14`).
+  classes attended · water). Every card can be minimized (`.114`). The old STREAK tile is gone (`2026-12-04.7`, code removed `.14`).
 - **GYM** (`gym.js`, `library.js`): Week (Mon–Sun, today lime) → Day (+ ADD EXERCISE,
   list, Copy to…, START WORKOUT on today) → Exercise (photo, sets/kg/reps, notes,
   "Last time"). Logging: pre-filled sets, ✓, auto rest timer, finish. History per exercise ID.
@@ -98,8 +98,8 @@ Live release: see `VERSION` on line 3 of `sw.js`.
   Lebanon. Later it may be wrapped as a native app (Capacitor) for iCloud sync + Apple Health.
 - Personal + a few friends. Each phone is separate; friends can't affect each other's data.
 - Storage moved from localStorage to IndexedDB early (photos would exceed ~5 MB).
-- `persisted()` is false on iPhone → that's why Home shows a backup reminder after 7 days
-  (only when there's a plan; date saved only when export really completes).
+- `persisted()` is false on iPhone → backups are manual (Settings → Export backup).
+  No reminders anywhere (Siza, `2026-12-27.4`). The last-backup date is saved only when export really completes.
 - Full-screen bug history: iOS standalone with `black-translucent` paints only 812 of 874 pt
   → 62 pt dead strip at the bottom. `100lvh` made it worse (content cut). Fix = opaque
   `black` status bar. Debug panel was removed after the fix.
@@ -152,9 +152,6 @@ Live release: see `VERSION` on line 3 of `sw.js`.
 - A failed Import shows a sheet that stays (reason, file size, version), not a toast (`2026-12-24.12`).
 - Import is all-or-nothing: the file is checked first and any failure undoes everything.
   A release-.13 backup restores only name + rest timer. The confirm lists what is in the file.
-- Weekly "Back up now?" sheet on opening (`.41`): only with data, last backup 7+ days old or
-  missing, not asked in the last 7 days, never during a workout. The file is prepared while
-  the sheet shows, so one tap opens the share sheet. Backup files are built piece by piece.
 - The backup date is stored only when the share sheet really finishes. If it cannot open,
   the file is kept two minutes and the next tap on Export opens it.
 - Safari tab vs home-screen app = two separate data stores on iPhone (Siza's meds once looked

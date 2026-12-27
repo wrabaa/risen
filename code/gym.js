@@ -786,11 +786,9 @@ const Gym = (() => {
     openSheet(`<h2>Workout done</h2><p>${esc(d.name)}</p>
       <div class="stats"><div><b>${entries.length}</b><span>Exercises</span></div><div><b>${doneN}</b><span>Sets</span></div>
       <div><b>${fmtDur(new Date(ses.finishedAt) - new Date(d.startedAt))}</b><span>Time</span></div></div>
-      ${backupDue() ? '<button class="primary" data-sheet="backup">BACK UP NOW</button><p style="color:var(--muted)">Your last backup is over a week old.</p>' : ''}
-      <button class="${backupDue() ? 'textbtn' : 'primary'}" data-sheet="home">BACK TO HOME</button>`, { dismiss: false });
+      <button class="primary" data-sheet="home">BACK TO HOME</button>`, { dismiss: false });
   }
 
-  const backupDue = () => { const l = S.settings.lastExport; return !l || Date.now() - new Date(l) > 7 * 864e5; };   // `2026-12-06.18`
   function skipSheet() {
     openSheet(`<h2>Skip today?</h2><p>Pick a reason.</p>
       <div class="chips">${['Sick', 'Travel', 'Family', 'Rest needed'].map(c => `<button type="button" aria-pressed="false" data-chip="${c}">${c}</button>`).join('')}</div>
@@ -818,7 +816,6 @@ const Gym = (() => {
     switch (t.dataset.sheet) {
       case 'cancel': return closeSheet();
       case 'home': closeSheet(); renderHome(); return show('home');
-      case 'backup': if (typeof doExport === 'function') doExport(); return;          // `2026-12-06.29` not awaited: BACK TO HOME stays free while the share sheet is open
       case 'doskip': {
         const chip = $('gymSheetBody').querySelector('[data-chip][aria-pressed="true"]'), note = $('skipNote').value.trim();
         const reason = [chip && chip.dataset.chip, note].filter(Boolean).join(': ');

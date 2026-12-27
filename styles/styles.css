@@ -132,11 +132,6 @@
   .days .done{background:var(--volt);border-color:var(--volt);color:var(--bg)}
   .days span{position:relative}
   .days .today::after{content:"";position:absolute;left:50%;bottom:-10px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--volt)}
-  .backup-line{display:block;margin:22px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);
-    font:400 13px Inter,sans-serif;cursor:pointer}
-  .backup-line[hidden]{display:none}
-  .backup-line u{color:var(--text);text-decoration-color:var(--dim);text-underline-offset:3px}
-
   /* Placeholder views (Plan, Calendar, Progress come in a later step) */
 
   /* Bottom tab bar: a floating glass pill (like iOS 26). Detached from the edges, above the home bar, icons only. Content scrolls

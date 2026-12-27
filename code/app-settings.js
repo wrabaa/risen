@@ -58,7 +58,6 @@
   function paintBackupAge(){ const last=S.settings.lastExport, d=last?Math.floor((Date.now()-new Date(last))/864e5):null;
     $('backupAge').textContent=d===null?'Last backup: never':d<1?'Last backup: today':'Last backup: '+d+(d===1?' day':' days')+' ago'; }
   async function exported(){ S.settings.lastExport=new Date().toISOString(); await RisenDB.setSetting('lastExport',S.settings.lastExport); paintBackupAge(); renderHome(); }
-  $('backupLine').onclick=()=>doExport();
   // The backup date is saved ONLY when the phone confirms the file went out (share sheet finished). If the share sheet
   // can't open (it only opens right after a tap, and preparing a big backup can take too long), the prepared file is
   // kept for two minutes so the next tap on Export opens the share sheet at once.

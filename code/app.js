@@ -254,13 +254,6 @@
       return `<div class="wsum">${ring(share(workouts,planned),`<span data-count="${workouts}">${workouts}</span>`,'Workouts')}${ring(share(m.taken,m.total),`<span data-count="${m.taken}">${m.taken}</span><small>/${m.total}</small>`,'Supplements')}${ring(share(classes,starred),`<span data-count="${classes}">${classes}</span>`,'Classes')}${ring(share(wDrunk,wGoal),`<span data-count="${wDrunk}">${wDrunk}</span><small>/${wGoal}</small>`,'Water')}</div>`;
     }},
   ];
-  // Quiet backup reminder: shows when there's a plan and the last export is missing or older than 7 days
-  function renderBackupLine(){
-    const last=S.settings.lastExport, days=last?Math.floor((Date.now()-new Date(last))/864e5):null, el=$('backupLine');
-    const worth=activeRoutine()||S.meds.length||S.body.length;
-    el.hidden=!worth||(days!=null&&days<7);
-    el.innerHTML=`<span><em>Backup</em><b>${days==null?'No backup yet':`${days} days ago`}</b><small>Tap to save a copy of your data</small></span>${ICONS.chev}`;
-  }
   let homeDrawn=false, homeDay=dayKey(new Date()), lastTiles='';      // lastTiles: what the cards showed at the last full draw ('' = redraw next time)
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();       // what a tile SAYS (to tell whether it really changed)
   const tileSaid={};
@@ -358,7 +351,6 @@
     if(typeof Motion!=='undefined') Motion.count(el);
   }
   function drawHome(){                               // the greeting, the date and every tile (never the top bar or the profile photo)
-    renderBackupLine();
     const nm=(S.settings.name||'').trim(), hr=new Date().getHours(), gm=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';      // `2026-12-04.7` A-style hero greeting
     $('gm').textContent=gm; $('gm').hidden=!nm; $('hello').textContent=nm||'Hello';
     // `2026-12-21.7` (Siza: "animate everything, the app should look alive") the top of Home = one of the gym / rest header clips (CLIPS.loop), a new one at every
