@@ -205,14 +205,14 @@
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
-      return gear+`<div class="mbody"><div class="mhead" data-noswipe>${m.art||m.active?musicDisc(m):''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
+      return gear+`<div class="mbody">${m.art?`<img class="mpbg" alt="" src="${esc(m.art)}">`:''}<div class="mhead" data-noswipe>${m.art||m.active?musicDisc(m):''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
         <div class="msub">${m.count} song${m.count===1?'':'s'} · Shuffle ${m.shuffle?'on':'off'}</div></div></div>
         <div class="mctl"><button type="button" class="mbtn sh${m.shuffle?' on':''}" data-music="shuffle" aria-label="Shuffle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
           <button type="button" class="mbtn" data-music="prev" aria-label="Previous song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg></button>
           <button type="button" class="mbtn big" data-music="play" aria-label="${m.playing?'Pause':'Play'}">${m.playing?'<svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>':'<svg class="icon" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>'}</button>
           <button type="button" class="mbtn" data-music="next" aria-label="Next song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg></button>
           <button type="button" class="mbtn rp${m.repeat?' on':''}" data-music="repeat" aria-label="Repeat one"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><path d="M11.5 10.5 13 9.5v5" stroke-width="1.8"/></svg></button></div>
-        ${musicWave(m.playing)}<div class="mbar"><i style="width:${pct}%"></i></div><div class="mtimes"><span class="mpos">${fmtT(m.pos)}</span><span>${m.dur?fmtT(m.dur):''}</span></div></div>`;
+        <div class="mscr">${musicWave(m.playing)}</div><div class="mlamps" aria-hidden="true">${Array.from({length:10},(_,k)=>`<i style="--o:${lamp(pct,k)}"></i>`).join('')}</div><div class="mtimes"><span class="mpos">${fmtT(m.pos)}</span><span>${m.dur?fmtT(m.dur):''}</span></div></div>`;
     }},
     {title:'Water', tap:'water', cls:'water', html(){       // tap anywhere on the tile = one more glass (250 ml); − takes the last one back; the gear sets the goal
       const g=waterToday(), goal=waterGoal(), L=g*GLASS_L, shown=Math.min(g,goal), extra=Math.max(0,g-goal);
@@ -472,13 +472,15 @@
   // `2026-12-13.10` (Siza: the card "popped" on play / next) the Music card is redrawn only when what it shows really changed, and the cover does not
   // fade in again when it is the same picture (play / pause only swaps the button); while a new song's cover is looked up, an empty square keeps the card's size
   let musicHtml='';
+  // `2026-12-28.18` (Siza) the song's progress = ten lamps, like the rest timer (the one being reached fades in)
+  const lamp=(pct,k)=>Math.min(1,Math.max(0,pct/10-k)).toFixed(2);
   function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return;
     const html=tileHtml(TILES[i],i); if(html===musicHtml&&art.isConnected) return; musicHtml=html;
     const oldSrc=(art.querySelector('img.mart')||{}).src||''; lastTiles=''; art.outerHTML=html;
     const n=document.querySelector('#tiles [data-tile="Music"]'), im=n&&n.querySelector('img.mart'); if(im&&im.src===oldSrc) im.classList.add('nofade');
     if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
-  Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const w=document.querySelector('#tiles .tile.music .mdwrap'); if(w){ w.style.setProperty('--arm',armDeg(m)); if(armSwap(m)){ w.style.setProperty('--prev',discAt.prev); w.style.setProperty('--dsw','0s'); w.classList.remove('md-swap'); void w.offsetWidth; w.classList.add('md-swap'); } } const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
+  Music.onTick(()=>{ const m=Music.state(), l=document.querySelector('#tiles .tile.music .mlamps'); if(!l||!m.dur) return; [...l.children].forEach((s,k)=>s.style.setProperty('--o',lamp(m.pos/m.dur*100,k))); const w=document.querySelector('#tiles .tile.music .mdwrap'); if(w){ w.style.setProperty('--arm',armDeg(m)); if(armSwap(m)){ w.style.setProperty('--prev',discAt.prev); w.style.setProperty('--dsw','0s'); w.classList.remove('md-swap'); void w.offsetWidth; w.classList.add('md-swap'); } } const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)
   const tryReady=()=>{ if(!app.classList.contains('hidden')&&!$('view-home').hidden) drawHome(); };       // (also under a pop-up: it only draws the tiles behind it)
