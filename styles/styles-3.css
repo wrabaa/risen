@@ -1041,7 +1041,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mdwrap{position:relative;flex:none;width:100%;height:0;padding-top:64%}
 #tiles .tile.music:not(.min) .mdwrap .mart{position:absolute;left:0;top:0;width:64%;z-index:2;box-shadow:12px 0 24px rgba(0,0,0,.7)}
 .mdisc{position:absolute;top:1%;left:20%;height:98%;aspect-ratio:1;border-radius:50%;z-index:1}
-.md-out .mdisc{left:36%;animation:mdout .9s cubic-bezier(.22,1,.36,1) var(--dout) both}
+.md-out .mdisc{left:31%;animation:mdout .9s cubic-bezier(.22,1,.36,1) var(--dout) both}
 .mspin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#030303 1.5px 3px);box-shadow:0 0 0 1px #222,0 8px 22px #000;animation:mdspin 1.8s linear var(--dpos) infinite paused}
 .md-on .mspin{animation-play-state:running}
 .mspin img{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;object-fit:cover;filter:brightness(.55) saturate(.8);box-shadow:0 0 0 3px #000}
@@ -1056,7 +1056,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mdwrap.md-swap .marm .arm{animation:mdswap 2s cubic-bezier(.4,0,.2,1) var(--dsw) backwards}      /* next song: out, then back to the edge */
 @keyframes mdswap{from{transform:translateY(0) rotate(var(--prev))}35%,65%{transform:translateY(-5px) rotate(-27deg)}}
 @keyframes mdspin{to{transform:rotate(360deg)}}
-@keyframes mdout{from{left:20%}to{left:36%}}
+@keyframes mdout{from{left:20%}to{left:31%}}
 @keyframes mddrop{from{transform:translateY(-5px) rotate(-27deg)}}
 @keyframes mdlift{from{transform:translateY(0) rotate(var(--arm))}}
 @media (prefers-reduced-motion:reduce){ .md-out .mdisc,.marm .arm,.mdwrap.md-swap .marm .arm{animation:none} .md-on .mspin{animation-play-state:paused} }
@@ -1111,4 +1111,4 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mwatch .mcltxt{gap:11px;top:-6px}      /* the word sits higher, the numbers breathe */
 /* `2026-12-28.11` My Progress is a normal Home card */
 #tiles .tile[data-tile="Progress"] .tile-body{display:block}
-.marm{top:9px}      /* the top of the arm stays clear of the card arrow */
+.marm{left:-5%;top:calc(9px - 10.1%);width:109.7%;height:110.1%}      /* the top of the arm stays clear of the card arrow; the box is bigger than the arm, iPhone cuts what sticks out of it */
