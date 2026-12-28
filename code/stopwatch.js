@@ -54,8 +54,8 @@ const Watch=(()=>{
   // the box moves into the card every time Home draws itself again (the same box, so nothing restarts)
   new MutationObserver(()=>{ const slot=document.querySelector('#tiles .swslot'); if(slot&&!slot.firstChild){ slot.appendChild(page); last=null; sec=null; clock(); settings(); draw(); } }).observe(document.getElementById('tiles'),{childList:true,subtree:true});
   // the little clock on the small card: the real time, three hands
-  function face(){ const d=new Date(), h=d.getHours()%12*30+d.getMinutes()/2, m=d.getMinutes()*6, s=d.getSeconds()*6, hand=(c,a,len)=>'<line class="'+c+'" x1="50" y1="50" x2="50" y2="'+(50-len)+'" transform="rotate('+a+' 50 50)"/>';
-    return '<svg class="mcov mface" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="46"/><text x="50" y="22">12</text><text x="82" y="55">3</text><text x="50" y="87">6</text><text x="18" y="55">9</text>'+hand('hh',h,22)+hand('hm',m,32)+hand('hs',s,36)+'<circle class="pin" cx="50" cy="50" r="4"/></svg>'; }
+  function face(){ const d=new Date(), h=d.getHours()%12*30+d.getMinutes()/2, m=d.getMinutes()*6, hand=(c,a,len,w)=>'<path class="'+c+'" d="M50 '+(50-len)+'L'+(50+w)+' 49L50 58L'+(50-w)+' 49Z" transform="rotate('+a+' 50 50)"/>';   // `2026-12-28.10` (Siza) two pointed hands, no seconds hand
+    return '<svg class="mcov mface" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="46"/><text x="50" y="22">12</text><text x="82" y="55">3</text><text x="50" y="87">6</text><text x="18" y="55">9</text>'+hand('hh',h,23,4.2)+hand('hm',m,34,3)+'<circle class="pin" cx="50" cy="50" r="4"/></svg>'; }
   page.querySelector('.swtabs').onclick=e=>{ const b=e.target.closest('button'); if(b){ st.mode=b.dataset.m; change(); } };
   $('swGo').onclick=()=>{ go(); draw(); };
   function go(){ prime(); const c=cur();

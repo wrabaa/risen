@@ -204,8 +204,15 @@ function frameClip(v) {
 }
 addEventListener('resize', () => document.querySelectorAll('video[data-focus]').forEach(frameClip));
 const clipFocus = pic => { const m = /([a-z]+\d+)\.mp4$/i.exec(pic || ''); return m && CLIP_FOCUS[m[1]] != null ? CLIP_FOCUS[m[1]] : 60; };
+// `2026-12-28.9` (Siza: "the clip jumps") the framing is worked out BEFORE the clip is drawn (its shape is known: meals clips 728×560, the rest 852×480;
+// the header box is the screen's width × 330), so nothing moves when the clip has loaded
+function clipPos(pic) {
+  const s = clipFocus(pic) / 100, bw = Math.min(innerWidth, 500), bh = 330, k = .7, W = Math.max(bw, bh * (/\/co\d+\./.test(pic) ? 728 / 560 : 852 / 480));
+  const x = W <= bw + 1 ? .5 : Math.min(1, Math.max(0, (s * W - k * bw) / (W - bw)));
+  return (x * 100).toFixed(1) + '% 25%';
+}
 // a header picture or clip: a clip plays silent and looping, its first frame shows until it starts (and in Low Power Mode)
-const heroMedia = (pic, cls = 'dhimg') => !pic ? '' : /\.mp4$/i.test(pic) ? `<video class="${cls}" data-focus="${clipFocus(pic)}" data-k=".7" onloadedmetadata="frameClip(this)" style="object-position:${clipFocus(pic)}% 25%;transform-origin:70% 35%" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="${cls}" alt="" src="${esc(pic)}">`;
+const heroMedia = (pic, cls = 'dhimg') => !pic ? '' : /\.mp4$/i.test(pic) ? `<video class="${cls}" data-focus="${clipFocus(pic)}" data-k=".7" onloadedmetadata="frameClip(this)" style="object-position:${clipPos(pic)};transform-origin:70% 35%" src="${esc(pic)}" poster="${esc(pic.replace(/\.mp4$/i, '.jpg'))}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>` : `<img class="${cls}" alt="" src="${esc(pic)}">`;
 const PAGE_PICS = { supps: [], meals: CLIPS.meals, 'supps-clip': CLIPS.supps, 'gym-clip': CLIPS.loop, 'rest-clip': CLIPS.loop, home: CLIPS.loop, loop: CLIPS.loop, classes: ['assets/headers/classes/classes-1.jpg', 'assets/headers/classes/classes-2.jpg', 'assets/headers/classes/classes-3.jpg', 'assets/headers/classes/classes-4.jpg', 'assets/headers/classes/classes-5.jpg', 'assets/headers/classes/classes-6.jpg', 'assets/headers/classes/classes-7.jpg', 'assets/headers/classes/classes-8.jpg'] };
 const pagePic = (page, step = 0) => {      // `2026-12-06.7` step: another photo of the same shuffle (Classes: one per weekday, all different)
   const L = PAGE_PICS[page] || []; if (!L.length) return '';

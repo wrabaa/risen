@@ -944,7 +944,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-21.10` (Siza) EVERY tab page's top = the same size as Meals (330): Gym, Supplements and Classes were 250-270. The header CLIPS are wide
    scenes, so each clip is zoomed in on the person the same way as Meals (photos, e.g. Classes, are not zoomed) */
 :is(#view-gym,#view-meds,#view-classes) .whero.withpic{min-height:330px}
-:is(#view-gym,#view-meds) .whero video.dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}
+:is(#view-gym,#view-meds,#view-classes) .whero video.dhimg{object-position:80% 22%;transform:scale(1.18);transform-origin:100% 35%}
 
 /* short phones (iPhone SE): a shorter Home picture, so more than one card shows */
 @media (max-height:700px){.greet.withhero:not(.witharc){min-height:230px}.greet.withhero:not(.witharc) .hero{height:300px}}
@@ -1029,9 +1029,9 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mwatch .tchev{margin:0 -4px 0 0}
 .mface{background:radial-gradient(#1a1226,#000);border:1px solid #8a1fff66;border-radius:50%}
 .mface .rim{fill:none;stroke:#ff9a1f;stroke-width:3}
-.mface text{font:600 13px Inter,sans-serif;fill:#ffe3cc;text-anchor:middle}
-.mface line{stroke-linecap:round}.mface .hh{stroke:#fff;stroke-width:6}.mface .hm{stroke:#ffc56b;stroke-width:4}.mface .hs{stroke:#b06bff;stroke-width:2}
-.mface .pin{fill:#ffb347}
+.mface text{font:600 13px Inter,sans-serif;fill:var(--text);text-anchor:middle}
+.mface .hh{fill:var(--text)}.mface .hm{fill:var(--volt)}
+.mface .pin{fill:var(--bg);stroke:var(--volt);stroke-width:2}
 
 /* REST BLOCKS (`2026-12-28.4`, Siza's picture): a row of pills UNDER the rest time; lime, then orange, then red (his ask: red here too) */
 .restbar{flex-wrap:wrap}
@@ -1099,3 +1099,20 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mpick button[aria-pressed="true"]{border-color:var(--volt);color:var(--volt)}
 .mpick svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tile.music:not(.min) .mhead{margin-top:18px}      /* room for the 3 wave boxes above the cover */
+/* `2026-12-28.9` (Siza) ONE place for the clip on top of every page: same box, same size, same fade on Home as on the other tabs */
+.whero{margin-top:-8px}
+#view-home .greet video.hero{top:0;left:0;right:auto;width:100%;height:330px;object-position:center 25%;transform:scale(1.18);transform-origin:70% 35%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 40%),linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to right,transparent 0,#000 40%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* `2026-12-28.10` (Siza) the closed watch is as tall as the closed music card, with a big clock face, a lime ring and the words a bit higher */
+#tiles .tile.min.mclosed.mwatch{min-height:112px;display:flex;flex-direction:column;justify-content:center;padding:10px 12px}
+.mwatch .mcl{grid-template-columns:90px minmax(0,1fr) auto;gap:10px;width:100%}
+.mwatch .mcov.mface{width:90px;height:90px;border-radius:50%}
+.mwatch .mcltxt{position:relative;top:-6px}
+.mface{border-color:var(--volt-edge);background:radial-gradient(#14180a,#000)}
+.mface .rim{stroke:var(--volt)}
+@media (max-width:380px){#tiles .tile.min.mclosed.mwatch{min-height:108px}.mwatch .mcl{grid-template-columns:82px minmax(0,1fr) auto;gap:8px}.mwatch .mcov.mface{width:82px;height:82px}}
+.mwatch .mwtime{font-size:22px}
+.mwatch .mclctl{gap:6px}
+@media (max-width:380px){.mwatch .mwtime{font-size:19px}.mwatch .mclctl{gap:2px}}
+.mface .rim{stroke-width:1.8}
+.mwatch .mcltxt{gap:11px;top:-6px}      /* the word sits higher, the numbers breathe */

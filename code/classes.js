@@ -120,25 +120,33 @@ const Classes = (() => {
   function render() {
     lastDay = dayKey(new Date()); lastMin = nowMinutes();
     if (filter !== 'ALL' && filter !== 'MINE' && !studios().includes(filter)) filter = 'ALL';
-    $('clsWeek').innerHTML = mode === 'week' ? weekHtml() : dayHtml();
+    const box = $('clsWeek'), old = box.querySelector('video.dhimg');
+    box.innerHTML = mode === 'week' ? weekHtml() : dayHtml();
+    const nu = box.querySelector('video.dhimg');      // `2026-12-28.9` (Siza) the same clip stays on top (not restarted): only what is under it changes
+    if (old && nu && old.getAttribute('src') === nu.getAttribute('src')) { nu.replaceWith(old); old.play().catch(() => {}); }
   }
 
   // ---- a day: header, filter, weekday strip, timeline ----
-  function dayHtml() {
-    const d = viewDay, tIso = isoDay(new Date()), isToday = d === tIso, date = new Date(); date.setDate(date.getDate() + ((d - tIso + 7) % 7));      // `2026-12-06.13` another weekday = its COMING date, never a past one
+  // the clip / photo on top: the SAME for the day and for the week of that day; only the button in its corner differs
+  function heroHtml(d, btn) {
+    const tIso = isoDay(new Date()), isToday = d === tIso, date = new Date(); date.setDate(date.getDate() + ((d - tIso + 7) % 7));
     const meta = todayText(date);      // `2026-12-06.3` the app's one date format
-    const weekBtn = `<button type="button" class="ghost sm" data-act="week">WEEK</button>`;
     const n = isToday && S.classes.length ? next() : { none: true };
     let h = '';
     if (!n.none) {          // `2026-12-04.20` the page hero: the class running now / next (class photos, B&W like the rest of the app)
       const dn = n.dayOffset ? (n.dayOffset === 1 ? 'Tomorrow' : DAYNAMES[n.day - 1]) : '';
-      h += pageHero({ pic: pagePic('loop', (d - tIso + 7) % 7) || photoSrc(n.i) || '', date: meta, corner: weekBtn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
+      h += pageHero({ pic: pagePic('loop', (d - tIso + 7) % 7) || photoSrc(n.i) || '', date: meta, corner: btn, tag: n.now ? 'Live now' : dn ? dn : 'Next class', name: esc(n.c.name),
         sub: `${esc(n.c.time)}${n.i ? ' · ' + esc(n.i.name) : ''}` });
     } else if (S.classes.length) {   // `2026-12-06.6` (Siza) every day keeps the photo: another day (or today with nothing left) shows that day's FIRST class, or "No classes"
       const first = S.classes.filter(c => c.day === d).sort(byTime)[0], fi = first ? inst(first.instructorId) : null;
-      h += pageHero({ pic: pagePic('loop', (d - tIso + 7) % 7) || '', date: meta, corner: weekBtn, tag: isToday ? 'Today' : DAYNAMES[d - 1], name: first ? esc(first.name) : 'No classes',
+      h += pageHero({ pic: pagePic('loop', (d - tIso + 7) % 7) || '', date: meta, corner: btn, tag: isToday ? 'Today' : DAYNAMES[d - 1], name: first ? esc(first.name) : 'No classes',
         sub: first ? `First class ${esc(first.time)}${fi ? ' · ' + esc(fi.name) : ''}` : 'Rest · recharge · come back stronger' });
-    } else h += `<div class="subline"><span class="meta">${meta}</span>${weekBtn}</div>`;      // no schedule loaded at all: the plain line
+    } else h += `<div class="subline"><span class="meta">${meta}</span>${btn}</div>`;      // no schedule loaded at all: the plain line
+    return h;
+  }
+  function dayHtml() {
+    const d = viewDay, tIso = isoDay(new Date()), isToday = d === tIso, date = new Date(); date.setDate(date.getDate() + ((d - tIso + 7) % 7));      // `2026-12-06.13` another weekday = its COMING date, never a past one
+    let h = heroHtml(d, `<button type="button" class="ghost sm" data-act="week">WEEK</button>`);
     h += chipsHtml();
     h += `<div class="dstrip">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" class="dsd${n === d ? ' sel' : ''}${n === tIso ? ' tod' : ''}" data-goday="${n}" aria-label="${DAYNAMES[n - 1]}"${n === d ? ' aria-current="true"' : ''}>${'MTWTFSS'[n - 1]}</button>`).join('')}</div>`;
     const list = classesOn(d), att = attMap(), k = dayKey(new Date()), nowM = nowMinutes();
@@ -178,7 +186,8 @@ const Classes = (() => {
   function weekHtml() {
     const tIso = isoDay(new Date()), wk = weekDays();
     const fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = `<div class="subline"><span class="meta">${fm(wk[0])} – ${fm(wk[6])}</span><button type="button" class="ghost sm" data-act="today">TODAY</button></div>` + chipsHtml() + '<div class="gstack">';
+    const todayBtn = `<button type="button" class="ghost sm" data-act="today">TODAY</button>`, top = S.classes.length ? heroHtml(viewDay, todayBtn) : '';
+    let h = top + `<div class="subline"><span class="meta">${fm(wk[0])} – ${fm(wk[6])}</span>${top ? '' : todayBtn}</div>` + chipsHtml() + '<div class="gstack">';
     for (let d = 1; d <= 7; d++) {
       const list = classesOn(d), n = list.length;
       h += `<button class="card dayrow${d === tIso ? ' today' : ''}" data-day="${d}"><div class="wrow"><span class="wdn">${DAYS[d - 1].toUpperCase()}</span>
