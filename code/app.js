@@ -194,7 +194,7 @@
         <div class="wstats">${box('<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
     }},
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
-      const m=Music.state(), gear=`<div class="wtools">${m.ready&&m.count?lookPick():''}<button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
+      const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
@@ -270,14 +270,16 @@
         <circle class="rfill" cx="32" cy="32" r="26" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}" data-ring="${frac}" transform="rotate(-90 32 32)"/></svg><div class="rn"><span>${inner}</span></div></div><span>${label}</span></div>`;
       return `<div class="wsum">${ring(share(workouts,planned),`<span data-count="${workouts}">${workouts}</span>`,'Workouts')}${ring(share(m.taken,m.total),`<span data-count="${m.taken}">${m.taken}</span><small>/${m.total}</small>`,'Supplements')}${ring(share(classes,starred),`<span data-count="${classes}">${classes}</span>`,'Classes')}${ring(share(wDrunk,wGoal),`<span data-count="${wDrunk}">${wDrunk}</span><small>/${wGoal}</small>`,'Water')}</div>`;
     }},
+    {title:'Progress', label:'My progress', html(){ return '<div id="myBody"></div>'; }},      // `2026-12-28.11` (Siza) a card like the others: number, arrow, can be moved
   ];
+  const fillProgress=()=>{ if($('myBody')&&typeof openProgress==='function') openProgress(); };
   let homeDrawn=false, homeDay=dayKey(new Date()), lastTiles='';      // lastTiles: what the cards showed at the last full draw ('' = redraw next time)
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();       // what a tile SAYS (to tell whether it really changed)
   const tileSaid={};
   const HOME_VARIANT=window.RISEN_HOME||'friends';           // .107: index.html = 'friends', me.html = 'me' (Siza's own Home). A tile with `only:'me'` appears only on me.html
   const shown=t=>(!t.only||t.only===HOME_VARIANT)&&(!t.show||t.show());                   // a tile with a `show()` appears only while it says so (the numbers then close up)
   const tileNo=i=>1+TILES.slice(0,i).filter(shown).length;
-  const collapsed=t=>t.title==='Watch'?!S.settings.watchOpen:(S.settings.homeCollapsed||[]).includes(t.title);     // (the WATCH card starts small)
+  const collapsed=t=>t.title==='Watch'?!S.settings.watchOpen:t.title==='Progress'?!S.settings.progOpen:(S.settings.homeCollapsed||[]).includes(t.title);     // (the WATCH card starts small)
                        // .114: a card can be made small (only its title line) and back, per phone, remembered
   // `2026-12-13.15` THE MUSIC WAVE: thin lime bars, tall in the middle, low at the ends; they move only while a song plays (transform only, still under reduced motion)
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
@@ -287,12 +289,9 @@
     return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
   // `2026-12-14.5` (Siza) he chooses: LIQUID wave (.18, default) or BARS (.15), in the song sheet; setting `musicLook`
   const LOOKS=[['liquid','Liquid wave'],['bars','Bars'],['silver','Glitter']], musicLook=()=>LOOKS.some(l=>l[0]===S.settings.musicLook)?S.settings.musicLook:'liquid';
-  // `2026-12-28.9` (Siza, on test: keep or remove) GLITTER (key silver) = his particle-wave clip, tinted lime, sides faded to black, plays only while a song plays; 3 tiny boxes on the card pick the wave
-  const LOOKIC={liquid:'<path d="M2 12q3.5-6 7 0t7 0 6 0"/>',bars:'<path d="M5 10v4M9 6v12M13 8v8M17 5v14M21 10v4"/>',silver:'<path d="M3 9h.01M9 7h.01M15 9h.01M21 7h.01M6 13h.01M12 12h.01M18 13h.01M3 17h.01M9 18h.01M15 17h.01M21 18h.01"/>'};
-  const lookPick=()=>`<div class="mpick" role="group" aria-label="Wave">${LOOKS.map(([k,n])=>`<button type="button" data-music="look" data-look="${k}" aria-label="${n}" aria-pressed="${k===musicLook()}"><svg viewBox="0 0 24 24" aria-hidden="true">${LOOKIC[k]}</svg></button>`).join('')}</div>`;
+  // `2026-12-28.9` (Siza, on test: keep or remove) GLITTER (key silver) = his particle-wave clip, tinted lime, sides faded to black, plays only while a song plays; picked in the song sheet (the ♫ button) only
   const stillOnly=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function musicSilver(on){ return `<div class="msil${on?' on':''}" aria-hidden="true"><video muted loop playsinline${on&&!stillOnly()?' autoplay':''} preload="auto" poster="assets/app/wave-silver.jpg" src="assets/app/wave-silver.mp4"></video></div>`; }
-  function setLook(k){ if(k===musicLook()) return; S.settings.musicLook=k; RisenDB.setSetting('musicLook',k).catch(()=>{}); redrawMusic(); }
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!stillOnly()) document.querySelectorAll('.msil.on video').forEach(v=>v.play().catch(()=>{})); });
   function musicWave(on,look){ const k=look||musicLook(); return k==='bars'?musicBars(on):k==='silver'?musicSilver(on):musicLiquid(on); }
   function musicLiquid(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
@@ -346,6 +345,7 @@
   function toggleTile(title){                        // the small chevron on every card: minimize / show again
     const i=TILES.findIndex(x=>x.title===title); if(i<0) return;
     if(title==='Watch'){ S.settings.watchOpen=!S.settings.watchOpen; RisenDB.setSetting('watchOpen',S.settings.watchOpen).catch(()=>{}); renderHome(); return; }
+    if(title==='Progress'){ S.settings.progOpen=!S.settings.progOpen; RisenDB.setSetting('progOpen',S.settings.progOpen).catch(()=>{}); lastTiles=''; const old=document.querySelector('#tiles [data-tile="Progress"]'); if(old){ old.outerHTML=tileHtml(TILES[i],i); fillProgress(); } return; }
     const set=new Set(S.settings.homeCollapsed||[]); set.has(title)?set.delete(title):set.add(title);
     S.settings.homeCollapsed=[...set]; RisenDB.setSetting('homeCollapsed',S.settings.homeCollapsed).catch(e=>toast('Could not save: '+e.message));
     const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;
@@ -402,7 +402,7 @@
     applyOrder();
     const tilesHtml=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join('');
     if(tilesHtml===lastTiles) return;           // `2026-12-13.7` (Siza: the app "popped" on coming back) nothing changed: the cards and their photos stay as they are, no flash
-    lastTiles=tilesHtml; $('tiles').innerHTML=tilesHtml;
+    lastTiles=tilesHtml; $('tiles').innerHTML=tilesHtml; fillProgress();
     if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));                                  // the box photos on the SUPPLEMENTS tile (same loader as the Supps tab)
   }
   // `2026-12-06.40` (Siza) MOVE THE HOME CARDS: HOLD a card (0.45 s) until it lifts, drag it up / down, let go. The order is per phone (setting `homeOrder`,
@@ -438,7 +438,7 @@
       const vis=[...box.children].map(x=>x.dataset.tile); let k=0; const full=TILES.map(t=>vis.includes(t.title)?vis[k++]:t.title);
       el.style.transform=''; el.classList.remove('dragging'); el=null; document.body.classList.remove('tiledrag'); eatClick=true; setTimeout(()=>eatClick=false,400);
       S.settings.homeOrder=full; RisenDB.setSetting('homeOrder',full).catch(er=>toast('Could not save: '+er.message));
-      applyOrder(); lastTiles=''; $('tiles').classList.add('still'); $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join(''); if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));
+      applyOrder(); lastTiles=''; $('tiles').classList.add('still'); $('tiles').innerHTML=TILES.map((t,i)=>shown(t)?tileHtml(t,i):'').join(''); fillProgress(); if(typeof Meds!=='undefined') Meds.loadThumbs($('tiles'));
     };
     box.addEventListener('touchend',drop); box.addEventListener('touchcancel',drop);
     box.addEventListener('click',e=>{ if(eatClick){ e.stopPropagation(); e.preventDefault(); eatClick=false; } },true);
@@ -447,7 +447,7 @@
   function renderHome(){
     if(typeof Profile!=='undefined') Profile.avatars();
     drawHome();
-    if(typeof openProgress==='function'&&!$('myBody').hidden) openProgress();
+    fillProgress();      // (drawHome only redraws changed cards: the numbers inside are read again)
   }
   // The minute timer: only the tiles that depend on the clock (SUPPLEMENTS, CLASSES, WATER) are looked at, and one is redrawn only when what it says has really
   // changed. A new day redraws the greeting and the tiles. It never touches the top bar or the profile photo.

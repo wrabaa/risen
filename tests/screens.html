@@ -70,9 +70,9 @@ if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getEleme
 
     // next time: the hint, and My progress
     await tap('.tab[data-view="home"]');
-    await tap('#homeProg');
+    await tap('#tiles [data-tile="Progress"] .tchev');
     check('My progress lists the exercise', !!(await until(() => find('#myBody .mprow'))));
-    await tap('#homeProg');
+    await tap('#tiles [data-tile="Progress"] .tchev');
 
     // water and settings
     await tap('.tab[data-view="home"]');

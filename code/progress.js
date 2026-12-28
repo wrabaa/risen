@@ -33,6 +33,7 @@ async function openProgress() {
   const NAMES = { weight: 'Weight', height: 'Height', neck: 'Neck', chest: 'Chest', waist: 'Waist', hips: 'Hips', armL: 'Arm · left', armR: 'Arm · right', foreL: 'Forearm · left', foreR: 'Forearm · right', thighL: 'Thigh · left', thighR: 'Thigh · right', calfL: 'Calf · left', calfR: 'Calf · right' };
   const measures = [...kinds].filter(([k]) => k !== 'height').map(([k, l]) => row(NAMES[k] || l[0].label || 'Measurement', l.slice(-12).map(r => r.value), k === 'weight' ? 'kg' : 'cm')).join('');
   const none = t => `<p class="note">${t}</p>`;
+  if (!$('myBody')) return;
   $('myBody').innerHTML = `<div class="label">Workouts per week</div><div class="card weeks">${weeks.map(w => `<div><span>${w.n || ''}</span><i style="height:${w.n / max * 60}%"></i>${w.label}</div>`).join('')}</div>
     <div class="label">Strength · best weight</div>${strength || none('Finish a workout with weights and it shows here.')}
     <div class="label">Body</div>${measures || none('Add your weight in Profile → Personal info.')}`;

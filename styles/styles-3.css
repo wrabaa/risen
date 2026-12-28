@@ -961,12 +961,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mprow svg{width:76px;height:30px;flex:none;fill:none;stroke:var(--volt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mprow .ch{font:600 14px Oswald,sans-serif;color:var(--volt);white-space:nowrap}
 /* MY PROGRESS on Home: one slim button in the Home cards' look, after the last card */
-.homeprog{display:block;width:100%;margin-top:12px;padding:0}
-.homeprog>button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:16px 20px;color:var(--text);text-align:left;font-family:var(--ital);font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase;cursor:pointer}
-.homeprog>button .icon{width:18px;height:18px;color:var(--volt);transform:rotate(-90deg);transition:transform .25s ease}
-.homeprog>button[aria-expanded="true"] .icon{transform:none}
-#myBody{padding:0 14px 14px}
-@media (prefers-reduced-motion:reduce){.homeprog>button .icon{transition:none}}
 
 /* WATCH (`2026-12-28.4`): its own colours (GPT's orange and purple, Siza's picture), black behind so the picture has no edges */
 .swclock{display:flex;align-items:center;gap:1.8cqw;margin-bottom:5cqw;padding:1.2cqw 3.6cqw;border-radius:999px;border:1px solid #ff9a1f55;background:linear-gradient(100deg,#8a1fff26,transparent 50%,#ff9a1f26);color:#ffe3cc}
@@ -1089,16 +1083,11 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-28.7` (Siza) the open watch is 8% smaller; its ring picture is see-through where it was black, so the glow sits right on the card */
 .swstage{width:92%}
 
-/* `2026-12-28.9` GLITTER wave (a clip; black = see-through by `screen`) and the 3 tiny wave boxes on the Music card */
+/* `2026-12-28.9` GLITTER wave (a clip; black = see-through by `screen`) */
 .msil{height:26px;margin:6px 0 2px;mix-blend-mode:screen;pointer-events:none}
 .msil video{display:block;width:100%;height:100%;object-fit:fill;opacity:.55;transition:opacity .6s}
 .msil.on video{opacity:1}
 .tile.music:not(.min) .msil{height:58px;margin:4px 0 -2px}
-.mpick{display:flex;gap:5px;margin-right:8px}
-.mpick button{width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--muted)}
-.mpick button[aria-pressed="true"]{border-color:var(--volt);color:var(--volt)}
-.mpick svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.tile.music:not(.min) .mhead{margin-top:18px}      /* room for the 3 wave boxes above the cover */
 /* `2026-12-28.9` (Siza) ONE place for the clip on top of every page: same box, same size, same fade on Home as on the other tabs */
 .whero{margin-top:-8px}
 #view-home .greet video.hero{top:0;left:0;right:auto;width:100%;height:330px;object-position:center 25%;transform:scale(1.18);transform-origin:70% 35%;
@@ -1116,3 +1105,5 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 @media (max-width:380px){.mwatch .mwtime{font-size:19px}.mwatch .mclctl{gap:2px}}
 .mface .rim{stroke-width:1.8}
 .mwatch .mcltxt{gap:11px;top:-6px}      /* the word sits higher, the numbers breathe */
+/* `2026-12-28.11` My Progress is a normal Home card */
+#tiles .tile[data-tile="Progress"] .tile-body{display:block}
