@@ -474,11 +474,18 @@
   let musicHtml='';
   // `2026-12-28.18` (Siza) the song's progress = ten lamps, like the rest timer (the one being reached fades in)
   const lamp=(pct,k)=>Math.min(1,Math.max(0,pct/10-k)).toFixed(2);
+  // `2026-12-28.19` (Siza) a pressed button of the player or the rest timer lights green for half a second. The music card is redrawn by the press itself,
+  // so the light is remembered and put back on the new button where it was (negative delay)
+  const lit={key:'',t:-1e9};
+  const light=(b,age)=>{ b.classList.remove('lit'); void b.offsetWidth; b.style.animationDelay=-age+'ms'; b.classList.add('lit'); };
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.tile.music .mctl [data-music], #restbar [data-rest]'); if(!b) return;
+    if(b.dataset.music){ lit.key=b.dataset.music; lit.t=performance.now(); } light(b,0); },true);
+  function relight(){ const age=performance.now()-lit.t; if(age>600) return; const b=document.querySelector('#tiles .tile.music .mctl [data-music="'+lit.key+'"]'); if(b&&!b.classList.contains('lit')) light(b,age); }
   function redrawMusic(){ const i=TILES.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art||$('view-home').hidden) return;
     const html=tileHtml(TILES[i],i); if(html===musicHtml&&art.isConnected) return; musicHtml=html;
     const oldSrc=(art.querySelector('img.mart')||{}).src||''; lastTiles=''; art.outerHTML=html;
     const n=document.querySelector('#tiles [data-tile="Music"]'), im=n&&n.querySelector('img.mart'); if(im&&im.src===oldSrc) im.classList.add('nofade');
-    if(!$('musicSheet').hidden) paintSongs(); }
+    relight(); if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
   Music.onTick(()=>{ const m=Music.state(), l=document.querySelector('#tiles .tile.music .mlamps'); if(!l||!m.dur) return; [...l.children].forEach((s,k)=>s.style.setProperty('--o',lamp(m.pos/m.dur*100,k))); const w=document.querySelector('#tiles .tile.music .mdwrap'); if(w){ w.style.setProperty('--arm',armDeg(m)); if(armSwap(m)){ w.style.setProperty('--prev',discAt.prev); w.style.setProperty('--dsw','0s'); w.classList.remove('md-swap'); void w.offsetWidth; w.classList.add('md-swap'); } } const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
