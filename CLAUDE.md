@@ -222,5 +222,3 @@ Live release: see `VERSION` on line 3 of `sw.js`.
 - When done, report: what changed (short list), choices you made, version number,
   how to test on iPhone. No long essays.
 - Siza is not a developer: plain words, no jargon in reports.
-
-- **Dancing wave (`2026-12-28.2`):** `code/dancewave.js` replaced the BARS music look (a saved `bars` = dance); Liquid stays the default. His own design, drawn on canvas, 30 fps; loudness read once from a song saved on the phone (never from the player itself, so lock-screen play is untouched); streamed songs use a made-up beat. Paused / reduced motion = still.
