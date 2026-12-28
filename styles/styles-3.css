@@ -295,7 +295,7 @@ body.usersopen #app>.subpage{pointer-events:auto}
 .tile.music .mhead{flex-direction:column;align-items:stretch;gap:14px;padding-right:0}
 .tile.music .mhead:not(:has(.mart)){padding-right:44px}
 .tile.music .mart{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
-.tile.music .mart+.mtxt .mname{font-size:34px}
+.tile.music .mdwrap+.mtxt .mname{font-size:34px}
 /* `2026-12-04.14` DELETE ALL SONGS in the Music sheet: a red outline button (deletes = red, CLAUDE.md) */
 .mudelall{display:block;width:100%;margin-top:12px;border-color:var(--danger);color:var(--danger)}
 .mudelall[hidden]{display:none}
@@ -587,7 +587,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `.10` the Music card keeps its size while a cover is looked up; the same cover never fades in twice */
 .tile.music .mart.ph{display:block;background:var(--field)}
 .tile.music .mart.nofade{animation:none}
-.tile.music .mart+.mtxt .mname{min-height:2.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* a one-line or two-line song name: the card keeps one height */
+.tile.music .mdwrap+.mtxt .mname{min-height:2.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* a one-line or two-line song name: the card keeps one height */
 
 /* `2026-12-13.11` PROGRESS CHART on the exercise page: one lime line, recessive base line, best point marked, tap a point for its value */
 .label .pchg{float:right;letter-spacing:.06em;color:var(--soft);text-transform:none;font-family:Inter,sans-serif;font-size:13px}
@@ -748,8 +748,8 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .tcol:has(.tbelow) .tile-body{flex:1;align-items:stretch}
 .ttxt:has(.tbelow){display:flex;flex-direction:column}
 .tcount.tbelow{margin-top:auto;padding-top:10px}
-.tile.music .mart+.mtxt .mname{min-height:0}      /* `2026-12-14.16` (Siza) no empty second line under a one-line song name */
-.tile.music .mart+.mtxt .msub{margin-top:6px}
+.tile.music .mdwrap+.mtxt .mname{min-height:0}      /* `2026-12-14.16` (Siza) no empty second line under a one-line song name */
+.tile.music .mdwrap+.mtxt .msub{margin-top:6px}
 /* `2026-12-14.17` (Siza) Classes card: "07 CLASSES" stays on top, the class (Next: …) and its line go to the BOTTOM of the card */
 #view-home #tiles .tile[data-tile="Classes"]:not(.min){flex-direction:column}
 #view-home #tiles .tile[data-tile="Classes"]:not(.min)>.tile-body,#view-home #tiles .tile[data-tile="Classes"]:not(.min) .tcol>.tile-body{margin-top:auto}
@@ -758,12 +758,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-14.18` (Siza, idea 1 "EDGE") the music cover: a double thin lime rim like the cards (lime line · card-colour gap · faint lime line), a soft
    shadow under it and a little light along its top edge */
 #tiles .tile.music:not(.min) .mart{box-shadow:0 14px 30px rgba(0,0,0,.6)}
-/* `2026-12-14.19` (Siza) the rim is now like every card: a thin lime edge bright at the top, fading away by the middle (one line, no full frame) */
-#tiles .tile.music:not(.min) .mhead:has(.mart)::after{content:"";position:absolute;z-index:2;left:-1px;right:-1px;top:-1px;aspect-ratio:1/1;border-radius:17px;padding:1px;pointer-events:none;
-  background:linear-gradient(180deg,var(--edge-hi),var(--edge-side) 30%,transparent 55%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-#tiles .tile.music:not(.min) .mhead:has(.mart){position:relative}
-#tiles .tile.music:not(.min) .mhead:has(.mart)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;aspect-ratio:1/1;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 22%);pointer-events:none}
 /* `2026-12-14.20` (Siza's mockup) THE WORKOUT, ONE EXERCISE AT A TIME (gym.js renderLog / setFocus / stripHtml). Only the exercise on screen (.cur) shows;
    its clip is big on top (bleeds to the card's edges, fades into it), the name big and italic, the sets under it; a strip at the bottom to jump */
 #gymLog.flog .card.ex:not(.cur){display:none}
@@ -1045,3 +1039,23 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .rsegs[data-c=orange] i{--c:#ff9a1f}
 .rsegs[data-c=red] i{--c:var(--live)}
 #app.resting .view{padding-bottom:calc(var(--tabspace) + 96px)}
+
+/* `2026-12-28.5` (Siza) THE RECORD behind the music cover: black, dim label, a rounded needle (light down the middle, dark sides). The old lime rim of the cover went with it */
+.mdwrap{position:relative;flex:none;width:100%;height:0;padding-top:64%}
+#tiles .tile.music:not(.min) .mdwrap .mart{position:absolute;left:0;top:0;width:64%;z-index:2;box-shadow:12px 0 24px rgba(0,0,0,.7)}
+.mdisc{position:absolute;top:1%;left:20%;height:98%;aspect-ratio:1;border-radius:50%;z-index:1}
+.md-out .mdisc{left:36%;animation:mdout .9s cubic-bezier(.22,1,.36,1) var(--dout) both}
+.mspin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#030303 1.5px 3px);box-shadow:0 0 0 1px #222,0 8px 22px #000;animation:mdspin 1.8s linear var(--dpos) infinite paused}
+.md-on .mspin{animation-play-state:running}
+.mspin img{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;object-fit:cover;filter:brightness(.55) saturate(.8);box-shadow:0 0 0 3px #000}
+.mspin::after{content:'';position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #444}
+.mspin i{position:absolute;left:49.6%;top:4%;width:.8%;height:20%;border-radius:9px;background:linear-gradient(rgba(255,255,255,.14),transparent)}
+.mshine{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.45;background:conic-gradient(from 20deg,transparent,rgba(255,255,255,.16) 35deg,transparent 75deg,transparent 180deg,rgba(255,255,255,.12) 215deg,transparent 255deg)}
+.marm{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;filter:drop-shadow(-3px 6px 4px rgba(0,0,0,.6))}
+.marm .arm{transform-origin:296px 16px;transform:rotate(-29deg);animation:mdlift .8s cubic-bezier(.4,0,.2,1) var(--don) both}
+.md-on .marm .arm{transform:rotate(0);animation-name:mddrop}
+@keyframes mdspin{to{transform:rotate(360deg)}}
+@keyframes mdout{from{left:20%}to{left:36%}}
+@keyframes mddrop{from{transform:rotate(-29deg)}to{transform:rotate(0)}}
+@keyframes mdlift{from{transform:rotate(0)}to{transform:rotate(-29deg)}}
+@media (prefers-reduced-motion:reduce){ .md-out .mdisc,.marm .arm{animation:none} .md-on .mspin{animation-play-state:paused} }
