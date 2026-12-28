@@ -194,7 +194,7 @@
         <div class="wstats">${box('<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',mins,'Minutes')}${box('<svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',nEx,'Exercises today')}</div>`;
     }},
     {title:'Music', cls:'music', html(){       // .112 (both Homes since .113): his own songs; play / pause / next / back / shuffle; the gear lists the songs, adds and deletes them
-      const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
+      const m=Music.state(), gear=`<div class="wtools">${m.ready&&m.count?lookPick():''}<button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
@@ -286,8 +286,15 @@
     for(let x=0;x<=200+P*2;x+=2) d+=(x?'L':'M')+x+' '+(14+A*Math.sin(x/P*2*Math.PI)).toFixed(2);
     return `<g class="wl${r}" style="--p:-${P*2}px;--t:${t}"><path d="${d}" stroke-opacity="${o}" stroke-width="${w}"/></g>`; }).join('');
   // `2026-12-14.5` (Siza) he chooses: LIQUID wave (.18, default) or BARS (.15), in the song sheet; setting `musicLook`
-  const LOOKS=[['liquid','Liquid wave'],['bars','Bars']], musicLook=()=>S.settings.musicLook==='bars'?'bars':'liquid';
-  function musicWave(on,look){ return (look||musicLook())==='bars'?musicBars(on):musicLiquid(on); }
+  const LOOKS=[['liquid','Liquid wave'],['bars','Bars'],['silver','Glitter']], musicLook=()=>LOOKS.some(l=>l[0]===S.settings.musicLook)?S.settings.musicLook:'liquid';
+  // `2026-12-28.9` (Siza, on test: keep or remove) GLITTER (key silver) = his particle-wave clip, tinted lime, sides faded to black, plays only while a song plays; 3 tiny boxes on the card pick the wave
+  const LOOKIC={liquid:'<path d="M2 12q3.5-6 7 0t7 0 6 0"/>',bars:'<path d="M5 10v4M9 6v12M13 8v8M17 5v14M21 10v4"/>',silver:'<path d="M3 9h.01M9 7h.01M15 9h.01M21 7h.01M6 13h.01M12 12h.01M18 13h.01M3 17h.01M9 18h.01M15 17h.01M21 18h.01"/>'};
+  const lookPick=()=>`<div class="mpick" role="group" aria-label="Wave">${LOOKS.map(([k,n])=>`<button type="button" data-music="look" data-look="${k}" aria-label="${n}" aria-pressed="${k===musicLook()}"><svg viewBox="0 0 24 24" aria-hidden="true">${LOOKIC[k]}</svg></button>`).join('')}</div>`;
+  const stillOnly=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function musicSilver(on){ return `<div class="msil${on?' on':''}" aria-hidden="true"><video muted loop playsinline${on&&!stillOnly()?' autoplay':''} preload="auto" poster="assets/app/wave-silver.jpg" src="assets/app/wave-silver.mp4"></video></div>`; }
+  function setLook(k){ if(k===musicLook()) return; S.settings.musicLook=k; RisenDB.setSetting('musicLook',k).catch(()=>{}); redrawMusic(); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!stillOnly()) document.querySelectorAll('.msil.on video').forEach(v=>v.play().catch(()=>{})); });
+  function musicWave(on,look){ const k=look||musicLook(); return k==='bars'?musicBars(on):k==='silver'?musicSilver(on):musicLiquid(on); }
   function musicLiquid(on){ return `<div class="mliq${on?' on':''}" aria-hidden="true"><span><svg viewBox="0 0 200 28" preserveAspectRatio="none">${WAVES}</svg></span></div>`; }
   function musicBars(on){ let b='';
     for(let k=0;k<44;k++){ const x=k/43, env=Math.sin(Math.PI*x)**1.4, h=Math.max(.14,env*(.45+.55*Math.abs(Math.sin(k*1.7)*Math.cos(k*.63))));
