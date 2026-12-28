@@ -475,8 +475,6 @@
 .mbtn.big{width:64px;height:64px;background:var(--volt);border-color:var(--volt);color:var(--bg)}
 .mbtn.big .icon{width:28px;height:28px}
 .mbtn.big:active{background:var(--volt-press)}
-.mbar{height:4px;border-radius:2px;background:var(--off);margin-top:14px;overflow:hidden}
-.mbar i{display:block;height:100%;background:var(--volt);width:0}
 .mtimes{display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--muted);min-height:14px}
 .madd{margin-top:12px}
 #musicSheet{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px}

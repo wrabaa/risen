@@ -223,5 +223,8 @@ Live release: see `VERSION` on line 3 of `sw.js`.
   how to test on iPhone. No long essays.
 - Siza is not a developer: plain words, no jargon in reports.
 
-- **Watch card (`2026-12-28.4`):** `code/stopwatch.js`; the box (`<template id="swTpl">` in index.html) is moved into the WATCH card on Home (no page). Card starts small (setting `watchOpen`): mini clock + running time. Timer · Stopwatch · Interval, time worked out from START (localStorage `risen.stopwatch`), tick each second only with the big card open (mute button), beeps need the app on screen. Ring picture `assets/app/stopwatch-ring.jpg`.
-- **Rest blocks (`2026-12-28.4`):** ten pills under the rest time: lime, orange under 50%, red under 20% (Siza asked for red here).
+- **Watch card (`2026-12-28.4`):** `code/stopwatch.js`; the box (`<template id="swTpl">` in index.html) is moved into the WATCH card on Home (no page). Card starts small (setting `watchOpen`): mini clock + running time. Timer · Stopwatch · Interval, time worked out from START (localStorage `risen.stopwatch`), tick each second only with the big card open (mute button), beeps need the app on screen. Ring picture `assets/app/stopwatch-ring.webp` (see-through). Numbers are white.
+- **Rest timer (`2026-12-28.16`):** raised card with a faded `home-cards/gym-rest-*` picture; ten lamps start dark and light up as the rest goes by (1-5 lime, 6-7 orange, 8-10 red; Siza asked for red here); buttons = raised caps in black slots. No white centre in the lamps, soft glow.
+- **Music card (`2026-12-28.18`):** open card styled like the rest timer; progress = ten lamps (`.mlamps`), no thin line; song name lime; the minimized card is unchanged.
+- **Record + needle (`2026-12-28.14`):** needle rests off the record; on play lands on the outer edge and moves in with the song; new song = out and back (music does not wait). The needle's SVG box must stay bigger than the arm: iPhone cuts what sticks out.
+- **Press light (`2026-12-28.19`):** player and rest-timer buttons flash lime when pressed (`.lit`, `code/app.js`).
