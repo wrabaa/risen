@@ -966,3 +966,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mprow .nm small{display:block;color:var(--muted);font-size:13px}
 .mprow svg{width:76px;height:30px;flex:none;fill:none;stroke:var(--volt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mprow .ch{font:600 14px Oswald,sans-serif;color:var(--volt);white-space:nowrap}
+/* MY PROGRESS on Home: one slim button in the Home cards' look, after the last card */
+.homeprog{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:16px 20px;color:var(--text);text-align:left;font-family:var(--ital);font-style:italic;font-weight:800;font-size:22px;line-height:1;text-transform:uppercase}
+.homeprog .icon{width:22px;height:22px;color:var(--volt)}
+.homeprog:active{background:var(--press)}

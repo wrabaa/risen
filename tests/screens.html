@@ -69,8 +69,8 @@ if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getEleme
     await tap('.sheet-wrap button', /back to home/i);
 
     // next time: the hint, and My progress
-    await tap('.tab[data-view="gym"]');
-    await tap('[data-act="myprogress"]');
+    await tap('.tab[data-view="home"]');
+    await tap('#homeProg');
     check('My progress lists the exercise', !!(await until(() => find('#myBody .mprow'))));
     await tap('#myPage .iconbtn');
 

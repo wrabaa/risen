@@ -21,6 +21,8 @@
     RisenDB.setSetting('restSec',S.settings.restSec).then(()=>savedFlash('setSaved'))};
   $('restMinus').onclick=()=>stepRest(-15);
   $('restPlus').onclick=()=>stepRest(15);
+  $('qiyamBtn').onclick=()=>{ S.settings.showQiyam=S.settings.showQiyam===false; applyQiyam();
+    RisenDB.setSetting('showQiyam',S.settings.showQiyam).then(()=>savedFlash('setSaved')); };
   $('viewIntro').onclick=()=>{
     $('settings').classList.remove('open'); $('settings').setAttribute('aria-hidden','true');
     app.classList.add('hidden'); intro.classList.remove('hidden');

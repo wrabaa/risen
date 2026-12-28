@@ -1,4 +1,4 @@
-// RISEN "My progress" (opened from the Gym week): workouts per week, strength per exercise, body values. Reads only, saves nothing.
+// RISEN "My progress" (opened from Home): workouts per week, strength per exercise, body values. Reads only, saves nothing.
 const spark = vs => {
   const lo = Math.min(...vs), span = Math.max(...vs) - lo || 1;
   return `<svg viewBox="0 0 76 30" aria-hidden="true"><path d="${vs.map((v, i) => `${i ? 'L' : 'M'}${(2 + i * 72 / (vs.length - 1 || 1)).toFixed(1)} ${(27 - (v - lo) / span * 24).toFixed(1)}`).join(' ')}"/></svg>`;

@@ -67,8 +67,17 @@
     else { try{ const w=deenFrame.contentWindow; if(w.rqShuffle) w.rqShuffle(); if(w.rqCheck) w.rqCheck(); }catch(e){} }   // `2026-12-11.1` a new background at every tap; `.3` and a look for a new QIYAM
     show('deen');
   }
-  if(HOME_VARIANT==='me'){ const q=$('tabDeen'); if(q){ q.hidden=false; $('tabbar').style.setProperty('--tabn',6);
-    setTimeout(()=>{ if(deenFrame||updateWaiting||reloading||!$('view-deen').hidden) return; $('view-deen').classList.add('preload'); makeDeen(); },4000); } }
+  // QIYAM on / off (Siza): Settings > Show Qiyam (his Home only). Off = no crescent and the page is not prepared; nothing is deleted.
+  const qiyamOn=()=>HOME_VARIANT==='me'&&S.settings.showQiyam!==false;
+  function applyQiyam(){ const on=qiyamOn(), q=$('tabDeen'); if(!q) return;
+    q.hidden=!on; $('tabbar').style.setProperty('--tabn',on?6:5);
+    const row=$('qiyamBtn'); if(row){ row.hidden=HOME_VARIANT!=='me'; row.setAttribute('aria-checked',on);
+      $('qiyamVal').textContent=on?'On':'Off'; $('qiyamVal').style.color=on?'var(--volt)':'var(--muted)'; }
+    if(!on){ if(deenFrame){ deenFrame.remove(); deenFrame=null; } $('view-deen').classList.remove('preload'); if(!$('view-deen').hidden) show('home'); }
+    const cur=document.querySelector('.view:not([hidden])'); if(cur){ const tabs=[...document.querySelectorAll('.tab')].filter(t=>!t.hidden);
+      $('tabbar').style.setProperty('--i',Math.max(0,tabs.findIndex(t=>'view-'+(t.dataset.view||t.dataset.go)===cur.id))); } }
+  if(HOME_VARIANT==='me'){
+    setTimeout(()=>{ if(!qiyamOn()||deenFrame||updateWaiting||reloading||!$('view-deen').hidden) return; $('view-deen').classList.add('preload'); makeDeen(); },4000); }
   document.querySelector('.tabbar').onclick=e=>{const t=e.target.closest('.tab'); if(!t) return; if(t.dataset.go==='deen'){ openDeen(); return;
     } if(t.dataset.view==='gym') Gym.open(); else if(t.dataset.view==='meds') Meds.open(); else if(t.dataset.view==='classes') Classes.open();
     else if(t.dataset.view==='meals') Meals.open(); else show(t.dataset.view)};
@@ -95,6 +104,7 @@
     for(const ev of ['click','touchend']) document.addEventListener(ev,()=>setTimeout(settle,120),{capture:true,passive:true});
     if(window.visualViewport){ visualViewport.addEventListener('resize',()=>setTimeout(settle,60)); visualViewport.addEventListener('scroll',()=>setTimeout(settle,60)); }
     window.addEventListener('scroll',()=>setTimeout(settle,60),{passive:true}); }
+  $('homeProg').onclick=()=>openProgress();      // MY PROGRESS: the last thing on Home (it was a big card on Gym)
   // ---- Swipe between tabs (.62) ----
   // On a TAB page a clear sideways swipe moves to the neighbour tab, in tab-bar order (swipe left = the tab to the right, swipe right = the
   // tab to the left; not past Home or Classes). It runs the tab's own opener (the same as a tap on the tab bar) and slides the two pages.

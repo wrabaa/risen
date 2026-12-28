@@ -60,10 +60,10 @@ No dot-matrix font. Intro = Siza's photo + logo + "STRONGER EVERY DAY" + no ENTE
 (all text/buttons in code, never baked into images).
 
 ## Structure
-Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · MEALS · SUPPS · CLASSES** (+ on me.html a crescent = the DEEN page `qiyam/`, see `2026-12-04.1`). A round profile button (top right of the shared top bar) opens the profile page: SETTINGS · PERSONAL INFO.
+Intro → Home. Tab bar (a floating glass pill, icons only): **HOME · GYM · MEALS · SUPPS · CLASSES** (+ on me.html a crescent = the DEEN page `qiyam/`, see `2026-12-04.1`; Settings > Show Qiyam turns it off, setting `showQiyam`, `2026-12-28.1`). A round profile button (top right of the shared top bar) opens the profile page: SETTINGS · PERSONAL INFO.
 - **HOME** (`app.js`): greeting (GOOD MORNING + name; on me.html a shuffled B&W portrait), tiles TODAY'S WORKOUT (shortcut to today's gym day),
   WEEKLY PROGRESS, SUPPLEMENTS, WATER, COFFEE, TRY TODAY (a recipe card, `.98`), CLASSES, MUSIC, WEEK SUMMARY (four big rings: workouts · supplements taken/due ·
-  classes attended · water). Every card can be minimized (`.114`). The old STREAK tile is gone (`2026-12-04.7`, code removed `.14`).
+  classes attended · water). Every card can be minimized (`.114`). Under the last card: the MY PROGRESS button (moved from Gym, `2026-12-28.1`). The old STREAK tile is gone (`2026-12-04.7`, code removed `.14`).
 - **GYM** (`gym.js`, `library.js`): Week (Mon–Sun, today lime) → Day (+ ADD EXERCISE,
   list, Copy to…, START WORKOUT on today) → Exercise (photo, sets/kg/reps, notes,
   "Last time"). Logging: pre-filled sets, ✓, auto rest timer, finish. History per exercise ID.

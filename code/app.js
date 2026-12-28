@@ -20,6 +20,7 @@
       S.settings.oldRecipesGone=1; try{ await RisenDB.setSetting('oldRecipesGone',1); }catch(e){}
     }
     S.body=await RisenDB.all('body'); S.water=await RisenDB.all('waterlogs'); S.coffee=await RisenDB.all('coffeelogs');
+    if(typeof applyQiyam==='function') applyQiyam();       // Settings > Show Qiyam (also after an import or a reset)
   }
 
   // ---- Schedule helpers ----

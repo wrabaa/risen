@@ -155,7 +155,7 @@ const Gym = (() => {
     lastDay = dayKey(new Date());
     const el = $('gymWeek'), r = activeRoutine(), tIso = isoDay(new Date()), today = new Date(), wk = weekDays();
     const ids = doneIds(today), sk = skippedIds(today), fm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    let h = weekHero(tIso) + `<button type="button" class="card progcard" data-act="myprogress"><div class="pctxt"><div class="pctag">My progress</div><div class="pcname">See how far you came</div><div class="s">Workouts · strength · body</div></div>${I.chev}</button>` + `<button type="button" class="card progcard" data-act="programs"><div class="pctxt"><div class="pctag">Ready programs</div><div class="pcname">Pick a program</div><div class="s">9 programs · beginner to advanced · 3 to 5 days</div></div>${I.chev}</button>`;      // `2026-12-13.4` (Siza) READY PROGRAMS = the first card, above the week
+    let h = weekHero(tIso) + `<button type="button" class="card progcard" data-act="programs"><div class="pctxt"><div class="pctag">Ready programs</div><div class="pcname">Pick a program</div><div class="s">9 programs · beginner to advanced · 3 to 5 days</div></div>${I.chev}</button>`;      // `2026-12-13.4` (Siza) READY PROGRAMS = the first card, above the week
     h += `<div class="gstack">`;      // `2026-12-06.1` the week's dates sit ON the photo (no line above it), so the card starts higher like the other pages
     let pending = false;
     for (let d = 1; d <= 7; d++) {
@@ -185,7 +185,6 @@ const Gym = (() => {
       case 'skip': return skipSheet();
       case 'rename': return routineSheet('rename');
       case 'programs': return openPrograms();
-      case 'myprogress': return openProgress();
       case 'newprogram': {
         const r = activeRoutine();
         ask({ title: 'Start a new program?', text: `“${r.name}” will be archived (read-only). Your history, including “Last time”, is kept.`, ok: 'CONTINUE' }).then(y => { if (y) routineSheet('new'); });
