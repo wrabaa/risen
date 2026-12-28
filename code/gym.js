@@ -531,9 +531,9 @@ const Gym = (() => {
   // Beat last time: a set beats the best set of "Last time" with more kg at the same or more reps, or more reps at the same kg (nothing to beat the first time)
   const beats = (last, s) => { if (!last) return false; const kg = num(s.kg) ?? 0, reps = num(s.reps) ?? 0, lk = num(last.kg) ?? 0, lr = num(last.reps) ?? 0; return (kg > lk && reps >= lr) || (kg === lk && reps > lr); };
   const prToday = exId => S.sessions.some(x => x.date === dayKey(new Date()) && x.finishedAt && (x.prs || []).includes(exId));
-  async function newEntry(exerciseId, target) {
+  async function newEntry(exerciseId, target, twice) {      // twice = the same machine is in the day two times (warm-up + finish): each keeps its own planned numbers
     if (isCardio(exerciseId)) {                // ONE row (min · speed · incline) in the same shape as a set, so ticking, saving and the finish check work unchanged
-      const lc = cardioLastOf(await RisenDB.historyOf(exerciseId)), src = lc || target || {};
+      const lc = cardioLastOf(await RisenDB.historyOf(exerciseId)), src = (twice ? target || lc : lc || target) || {};
       return { exerciseId, cardio: true, sets: [{ ...cardioPick(src, v => fmtN(pos(v))), done: false }], last: lc ? cardioPick(lc) : null };
     }
     const last = (await RisenDB.historyOf(exerciseId)).find(h => h.sets && h.sets.length);
@@ -551,7 +551,7 @@ const Gym = (() => {
     const w = workoutId ? S.workouts.find(x => x.id === workoutId) : null;
     if (w && !(w.exercises || []).length) return toast('Nothing planned for that day');
     const exercises = [];
-    for (const t of (w ? w.exercises : [])) if (!isRestEx(t.exerciseId)) exercises.push(await newEntry(t.exerciseId, t));
+    for (const t of (w ? w.exercises : [])) if (!isRestEx(t.exerciseId)) exercises.push(await newEntry(t.exerciseId, t, w.exercises.filter(x => x.exerciseId === t.exerciseId).length > 1));
     S.settings.activeSession = { id: RisenDB.uid(), workoutId: w ? w.id : null, routineId: w ? w.routineId : ((activeRoutine() || {}).id || null),
       name: w ? (dayLabel(w) || workoutTitle(w) || w.name || 'Workout') : 'Extra workout', extra, date: dayKey(new Date()), startedAt: new Date().toISOString(), exercises };
     await saveDraft(); open();
