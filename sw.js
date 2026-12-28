@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-28.3';
+const VERSION = '2026-12-28.4';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/progress.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'manifest.json', 'data/gym-classes.json'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/progress.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'code/stopwatch.js', 'manifest.json', 'data/gym-classes.json'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.
@@ -17,6 +17,7 @@ const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiya
 const ASSETS = {
   'assets/app/baking-cover.jpg': 1,   // the Baking card on Meals
   'assets/app/crackers-card.jpg': 1,  // the Crackers card in Seeds, while it has no recipe pictures
+  'assets/app/stopwatch-ring.jpg': 1, // the Stopwatch ring
   'assets/app/seeds-card.jpg': 1,     // the Seeds card on Meals, until a Seeds recipe picture is on the phone
   // `2026-12-21.7` HEADER CLIPS (Siza): meals = cooking, gym = training days, rest = rest days, supps; Home shuffles all of them
   'assets/headers/meals/co1.mp4': 1,

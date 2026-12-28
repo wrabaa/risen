@@ -877,10 +877,16 @@ const Gym = (() => {
     return { prime, play };
   })();
   const Rest = (() => {
-    let end = 0, iv = null, hideT = null;
-    const bar = $('restbar');
+    let end = 0, iv = null, hideT = null, total = 1;
+    const bar = $('restbar'), segs = [...$('restSegs').children];
+    function blocks(left) {                                       // `2026-12-28.4` (Siza's picture) ten lime blocks that go out one by one; the last lit one fades
+      const part = Math.max(0, left) / total, n = part * segs.length;
+      $('restSegs').dataset.c = part > .5 ? '' : part > .2 ? 'orange' : 'red';      // lime, then orange for the second half, red for the last fifth (Siza)
+      segs.forEach((s, i) => { s.style.setProperty('--o', Math.min(1, Math.max(0, n - i)).toFixed(2)); });
+    }
     function paint() {
       const left = end - Date.now();
+      blocks(left);
       if (left > 0) { bar.classList.remove('zero'); $('restCd').textContent = fmtClock(left + 999); return; }
       $('restCd').textContent = '+' + fmtClock(-left);                // `2026-12-06.19` stays on screen and counts the extra rest
       if (-left > 600000) return stop();
@@ -890,8 +896,8 @@ const Gym = (() => {
       }
     }
     function run() { clearTimeout(hideT); bar.classList.add('show'); app.classList.add('resting'); if (!iv) iv = setInterval(paint, 250); paint(); }
-    function start() { Pong.prime(); end = Date.now() + (S.settings.restSec || 90) * 1000; bar.classList.remove('zero'); run(); }
-    function adjust(sec) { Pong.prime(); end = Math.max(Date.now(), end) + sec * 1000; if (sec > 0) bar.classList.remove('zero'); run(); }
+    function start() { Pong.prime(); total = (S.settings.restSec || 90) * 1000; end = Date.now() + total; bar.classList.remove('zero'); run(); }
+    function adjust(sec) { Pong.prime(); end = Math.max(Date.now(), end) + sec * 1000; total = Math.max(total, end - Date.now()); if (sec > 0) bar.classList.remove('zero'); run(); }
     function stop() { clearInterval(iv); iv = null; clearTimeout(hideT); bar.classList.remove('show', 'zero'); app.classList.remove('resting'); }
     bar.onclick = e => { const b = e.target.closest('[data-rest]'); if (!b) return; b.dataset.rest === 'skip' ? stop() : adjust(+b.dataset.rest); };
     return { start, stop };

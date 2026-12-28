@@ -164,6 +164,7 @@
       const n=(w.exercises||[]).length, lb=typeof dayLabel==='function'?dayLabel(w):'';          // `2026-12-04.6` a named day shows its name big ("PUSH A") instead of the weekday
       return bg+`<div>${lb?`<div class="wname">${esc(lb)}</div>`:day}<div class="sub">${esc(wTitle(w))} · ${n} exercise${n===1?'':'s'}</div></div>${go}`;
     }},
+    {title:'Watch', cls:'watch', stack:true, html(){ return '<div class="swslot"></div>'; }},          // `2026-12-28.4` the watch itself, opened in its own place (stopwatch.js)
     {title:'This week', label:'Weekly progress', cls:'weekp', stack:true, html(){          // `2026-12-04.7` (A style): one check circle per day + three real numbers (minutes trained this week, streak, today's exercises)
       const days=weekDays(), today=dayKey(new Date()); let plannedN=0, doneN=0;
       const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
@@ -264,7 +265,8 @@
   const HOME_VARIANT=window.RISEN_HOME||'friends';           // .107: index.html = 'friends', me.html = 'me' (Siza's own Home). A tile with `only:'me'` appears only on me.html
   const shown=t=>(!t.only||t.only===HOME_VARIANT)&&(!t.show||t.show());                   // a tile with a `show()` appears only while it says so (the numbers then close up)
   const tileNo=i=>1+TILES.slice(0,i).filter(shown).length;
-  const collapsed=t=>(S.settings.homeCollapsed||[]).includes(t.title);                     // .114: a card can be made small (only its title line) and back, per phone, remembered
+  const collapsed=t=>t.title==='Watch'?!S.settings.watchOpen:(S.settings.homeCollapsed||[]).includes(t.title);     // (the WATCH card starts small)
+                       // .114: a card can be made small (only its title line) and back, per phone, remembered
   // `2026-12-13.15` THE MUSIC WAVE: thin lime bars, tall in the middle, low at the ends; they move only while a song plays (transform only, still under reduced motion)
 // `2026-12-13.18` (Siza: "more watery, 2027") THE LIQUID WAVE: three soft lime sine lines that flow sideways at different speeds and breathe in height while a song plays;
   // still and almost flat when paused. Only transform moves. (The bar wave of `.15` is kept below as musicBars, to go back to if Siza prefers it.)
@@ -303,6 +305,11 @@
   function tileHtml(t,i){                            // one tile; a picture tile has the image flush left over the tile's full height, the head and the text to its right
     const min=collapsed(t), chev=`<button type="button" class="tchev" data-chev="${t.title}" aria-label="${min?'Show':'Minimize'} ${t.title}" aria-expanded="${!min}">${CHEV}</button>`;
     if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}${pk.center?' center':''}">${pk.html}</span>`;       // .117: one short peek on a minimized card (same font, size and place on every card)
+       if(t.title==='Watch'&&typeof Watch!=='undefined'){ const w=Watch.mini();      // `2026-12-28.4` the small WATCH card = a mini watch, like the mini player: a real little clock, the time keeps running on it
+         const html=`<article class="tile min mclosed mwatch" data-tile="Watch"><div class="mcl">${w.face}
+           <div class="mcltxt"><span class="mnow" data-wl>${w.label}</span><b class="mwtime" data-wt>${w.time}</b></div>
+           <div class="mclctl"><button type="button" class="mbtn s big" data-wgo aria-label="${w.run?'Pause':'Start'}">${w.run?'<svg class="icon" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':ICONS.play}</button>${chev}</div></div></article>`;
+         tileSaid[t.title]=w.label+w.run; return html; }
        if(t.title==='Music'&&typeof Music!=='undefined'){ const m=Music.state(); if(m.count){       // `2026-12-13.15` (Siza, from his mockup) a minimized MUSIC card = a mini player: cover, NOW PLAYING, the song, back / play / next / the song list, and the music wave
          const lab=m.playing?'Now playing':m.active?'Paused':'Music', nm=m.active?m.name:'Your songs';
          const html=`<article class="tile min music mclosed" data-tile="${t.title}"><div class="mcl">${m.art?`<img class="mcov" alt="" src="${esc(m.art)}">`:'<div class="mcov ph" aria-hidden="true"></div>'}
@@ -319,6 +326,7 @@
   }
   function toggleTile(title){                        // the small chevron on every card: minimize / show again
     const i=TILES.findIndex(x=>x.title===title); if(i<0) return;
+    if(title==='Watch'){ S.settings.watchOpen=!S.settings.watchOpen; RisenDB.setSetting('watchOpen',S.settings.watchOpen).catch(()=>{}); renderHome(); return; }
     const set=new Set(S.settings.homeCollapsed||[]); set.has(title)?set.delete(title):set.add(title);
     S.settings.homeCollapsed=[...set]; RisenDB.setSetting('homeCollapsed',S.settings.homeCollapsed).catch(e=>toast('Could not save: '+e.message));
     const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;

@@ -235,6 +235,7 @@
   })();
   $('tiles').onclick=e=>{
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }          // the chevron on a card
+    if(e.target.closest('[data-wgo]')){ Watch.toggle(); renderHome(); return; }          // the play button on a small WATCH card
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
     if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev();
       else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='repeat') Music.setRepeat(!Music.state().repeat);

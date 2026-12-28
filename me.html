@@ -72,6 +72,7 @@
 
     <!-- Rest timer: starts when a set is ticked -->
     <div class="restbar" id="restbar" aria-live="polite">
+      <div class="rsegs" id="restSegs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div><div class="lbl">REST</div></div>
       <div class="cd" id="restCd">1:30</div>
       <button type="button" data-rest="-15">&minus;15</button>
@@ -381,6 +382,25 @@
     </form>
   </div>
 
+  <!-- WATCH (`2026-12-28.4`, Siza's ring picture; stopwatch.js puts this box inside the WATCH card on Home) -->
+  <template id="swTpl"><div class="swbox" id="swBox">
+      <div class="swtabs" role="tablist"><button type="button" data-m="tm">Timer</button><button type="button" data-m="sw" class="on">Stopwatch</button><button type="button" data-m="iv">Interval</button></div>
+      <div class="swstage" id="swStage">
+        <div class="swart"></div><div class="swart swbreath"></div>
+        <div class="swcomet" id="swComet" aria-hidden="true"><i></i></div>
+        <svg class="swnums" viewBox="0 0 100 150" aria-hidden="true"><text x="67.3" y="31.4">1</text><text x="80.0" y="44.0">2</text><text x="80.0" y="78.6">4</text><text x="67.3" y="91.3">5</text><text x="50.0" y="96.0">6</text><text x="32.7" y="91.3">7</text><text x="20.0" y="78.7">8</text><text x="20.0" y="44.1">10</text><text x="32.7" y="31.4">11</text><text x="50.0" y="26.8">12</text></svg>
+        <div class="swin">
+          <div class="swclock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><b id="swNow">00:00</b></div>
+          <div class="swlabel" id="swLabel">Stopwatch</div>
+          <div class="swtime" role="timer"><span id="swBig">00:00:00</span><small id="swCs">.00</small></div>
+          <div class="swwave" aria-hidden="true"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="a"/><path class="b"/><path class="c"/></svg></div>
+        </div>
+        <button type="button" class="swbtn swgo" id="swGo" aria-label="Start"><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button>
+        <button type="button" class="swbtn swreset" id="swReset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100M19 4v4h-4"/></svg></button>
+        <button type="button" class="swbtn swsound" id="swSound" aria-label="Tick sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+      </div>
+      <div class="swset" id="swSet"></div>
+  </div></template>
 <script>window.RISEN_HOME='me';</script>
 <script src="code/db.js"></script>
 <script src="code/shared.js"></script>
@@ -400,5 +420,6 @@
 <script src="code/meals.js"></script>
 <script src="code/profile.js"></script>
 <script src="code/coach.js"></script>
+<script src="code/stopwatch.js"></script>
 </body>
 </html>

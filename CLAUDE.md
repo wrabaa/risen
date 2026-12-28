@@ -222,3 +222,6 @@ Live release: see `VERSION` on line 3 of `sw.js`.
 - When done, report: what changed (short list), choices you made, version number,
   how to test on iPhone. No long essays.
 - Siza is not a developer: plain words, no jargon in reports.
+
+- **Watch card (`2026-12-28.4`):** `code/stopwatch.js`; the box (`<template id="swTpl">` in index.html) is moved into the WATCH card on Home (no page). Card starts small (setting `watchOpen`): mini clock + running time. Timer · Stopwatch · Interval, time worked out from START (localStorage `risen.stopwatch`), tick each second only with the big card open (mute button), beeps need the app on screen. Ring picture `assets/app/stopwatch-ring.jpg`.
+- **Rest blocks (`2026-12-28.4`):** ten pills under the rest time: lime, orange under 50%, red under 20% (Siza asked for red here).

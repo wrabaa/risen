@@ -970,3 +970,78 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .homeprog{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:16px 20px;color:var(--text);text-align:left;font-family:var(--ital);font-style:italic;font-weight:800;font-size:22px;line-height:1;text-transform:uppercase}
 .homeprog .icon{width:22px;height:22px;color:var(--volt)}
 .homeprog:active{background:var(--press)}
+
+/* WATCH (`2026-12-28.4`): its own colours (GPT's orange and purple, Siza's picture), black behind so the picture has no edges */
+.swclock{display:flex;align-items:center;gap:1.8cqw;margin-bottom:5cqw;padding:1.2cqw 3.6cqw;border-radius:999px;border:1px solid #ff9a1f55;background:linear-gradient(100deg,#8a1fff26,transparent 50%,#ff9a1f26);color:#ffe3cc}
+.swclock svg{width:4.4cqw;height:4.4cqw;fill:none;stroke:#ffb347;stroke-width:1.8;stroke-linecap:round}
+.swclock b{font:400 4.8cqw/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+#tiles .tile.watch{background:#000;padding-left:0;padding-right:0;padding-bottom:6px}
+#tiles .tile.watch .tile-head{padding:0 20px}
+#tiles .tile.watch .tile-body{margin-top:8px}
+.swslot{width:100%}
+.swbox{display:flex;flex-direction:column;align-items:center}
+.swstage{position:relative;flex:none;width:100%;aspect-ratio:2/3;container-type:inline-size;margin:4px 0 -6%}
+.swnums{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.swnums text{font:500 3.4px Inter,sans-serif;fill:#b9b4e6;opacity:.75;text-anchor:middle;dominant-baseline:central}
+.swart{pointer-events:none;position:absolute;inset:0;background:url(../assets/app/stopwatch-ring.jpg) center/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
+.swbreath{mix-blend-mode:screen;opacity:0;pointer-events:none}
+.swstage.used .swbreath{animation:swbreath 3.2s ease-in-out infinite alternate paused}
+@keyframes swbreath{from{opacity:0;transform:scale(1)}to{opacity:.6;transform:scale(1.035) rotate(1.2deg)}}
+.swcomet{position:absolute;left:8.6%;top:13.3%;width:82.8%;aspect-ratio:1;pointer-events:none}
+.swcomet::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 270deg,transparent,#8a1fff55 45deg,#ff9a1fcc 85deg,#fff 90deg,transparent 90.5deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+.swcomet i{position:absolute;left:calc(50% - 6px);top:-2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #ffd9a0,0 0 22px 8px #ff9a1f}
+.swin{position:absolute;left:13%;right:13%;top:18.5%;height:43%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.swlabel{font-size:3cqw;letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;color:#b9b4e6}
+.swtime{margin-top:3cqw;display:flex;align-items:baseline;color:#ffe8d6;text-shadow:0 0 16px #ff9a1f66;font-variant-numeric:tabular-nums;white-space:nowrap}
+.swtime span{font:300 12.6cqw/1 Inter,sans-serif;letter-spacing:-.01em}
+.swtime small{font:300 6.4cqw/1 Inter,sans-serif;color:#ffc56b}
+.swwave{width:112%;height:11cqw;margin:4cqw 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.swwave svg{display:block;width:100%;height:100%;overflow:visible}
+.swwave path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.85}
+.swwave .a{stroke:#ff9a1f}.swwave .b{stroke:#8a5cff}.swwave .c{stroke:#ffd9c0;opacity:.45}
+.swwave .a{animation:swslide 2.4s linear infinite paused}
+.swwave .b{animation:swslide 1.7s linear infinite reverse paused}
+.swwave .c{animation:swslide 3.6s linear infinite paused}
+.swstage.run .swwave path,.swstage.run .swbreath{animation-play-state:running}
+@keyframes swslide{to{transform:translateX(-400px)}}
+.swbtn{position:absolute;top:75%;display:grid;place-items:center;width:15cqw;aspect-ratio:1;padding:0;border-radius:50%;border:1.5px solid transparent;background:radial-gradient(#140d1c,#050308) padding-box,linear-gradient(160deg,#ffb347,#4a2a55 55%,#8a1fff) border-box;color:#ffe3cc;transform:translate(-50%,-50%);box-shadow:0 0 16px #8a1fff44}
+.swbtn svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.swbtn:active{transform:translate(-50%,-50%) scale(.93)}
+.swbtn:disabled{opacity:.35}.swreset{left:22%}.swsound{left:78%}
+.swsound .off,.swsound.muted .on{display:none}.swsound.muted .off{display:block}.swsound.muted{opacity:.6}
+.swstage.long .swtime span{font-size:12.6cqw}.swstage:not(.long) .swtime span{font-size:19cqw}
+.swtime small{white-space:pre}
+.swgo{left:50%;width:24cqw;box-shadow:0 0 26px #ff9a1f55,0 8px 30px #8a1fff66}
+.swgo svg{fill:#ffb347;stroke:#ffb347}
+.swgo .s,.run .swgo .p{display:none}.run .swgo .s{display:block}
+@media (prefers-reduced-motion:reduce){.swstage .swbreath,.swstage .swwave path{animation:none!important}}
+.swtabs{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid #ffffff1a;background:#0c0912}
+.swtabs button{border:1px solid transparent;background:none;border-radius:999px;padding:0 12px;height:36px;font:500 13px Inter,sans-serif;color:#b9b4e6}
+.swtabs button.on{color:#ffe3cc;border-color:#ff9a1f88;background:linear-gradient(100deg,#8a1fff33,transparent 50%,#ff9a1f40);box-shadow:0 0 14px #ff9a1f44}
+.swset:empty{display:none}
+.swset{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 12px 14px;flex:none}
+.swchips{display:flex;gap:8px}
+.swchips button,.swstep button{border:1px solid #8a1fff66;background:#0c0912;color:#ffe3cc;border-radius:999px;font:500 15px Inter,sans-serif;height:44px}
+.swchips button{padding:0 16px}.swchips button.on{border-color:#ff9a1f;box-shadow:0 0 14px #ff9a1f55}
+.swstep{display:flex;align-items:center;gap:12px}
+.swstep span{width:70px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9b4e6}
+.swstep button{width:44px;font-size:22px}
+.swstep b{width:64px;text-align:center;font:400 20px Inter,sans-serif;color:#ffe8d6;font-variant-numeric:tabular-nums}
+.mwtime{font:italic 800 30px/1 var(--ital);color:var(--text);font-variant-numeric:tabular-nums}
+.mwatch .mclctl{gap:10px}
+.mwatch .tchev{margin:0 -4px 0 0}
+.mface{background:radial-gradient(#1a1226,#000);border:1px solid #8a1fff66;border-radius:50%}
+.mface .rim{fill:none;stroke:#ff9a1f;stroke-width:3}
+.mface text{font:600 13px Inter,sans-serif;fill:#ffe3cc;text-anchor:middle}
+.mface line{stroke-linecap:round}.mface .hh{stroke:#fff;stroke-width:6}.mface .hm{stroke:#ffc56b;stroke-width:4}.mface .hs{stroke:#b06bff;stroke-width:2}
+.mface .pin{fill:#ffb347}
+
+/* REST BLOCKS (`2026-12-28.4`, Siza's picture): a row of pills UNDER the rest time; lime, then orange, then red (his ask: red here too) */
+.restbar{flex-wrap:wrap}
+.rsegs{order:1;display:flex;gap:4px;width:100%;padding:4px 0 2px}
+.rsegs i{position:relative;flex:1;height:11px;border-radius:999px;background:var(--off);overflow:hidden}
+.rsegs i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--c,#ccff00);opacity:var(--o,1);transition:opacity .25s linear,background-color .4s}
+.rsegs i:nth-child(n+4){--c:#bdee00}.rsegs i:nth-child(n+6){--c:#a6d400}.rsegs i:nth-child(n+8){--c:#8cb400}.rsegs i:nth-child(10){--c:#759600}
+.rsegs[data-c=orange] i{--c:#ff9a1f}
+.rsegs[data-c=red] i{--c:var(--live)}
+#app.resting .view{padding-bottom:calc(var(--tabspace) + 96px)}
