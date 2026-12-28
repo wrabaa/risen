@@ -231,6 +231,7 @@ const Music=(()=>{
   return {
     init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, refreshRepo, save, saveAll, unsave, isSaved, saving:id=>saving.has(id), reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
+    peek:()=>({id:cur()?cur().id:null,t:audio.currentTime,playing:!audio.paused&&!!cur(),src:url||''}),      // for the dancing wave (dancewave.js)
     state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()?(covers.get(cur().id)||null):idleArt()})
   };
 })();
