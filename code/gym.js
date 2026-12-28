@@ -95,7 +95,7 @@ const Gym = (() => {
   }
   function closeSheet() { document.activeElement.blur(); $('gymSheet').hidden = true; $('gymSheetBody').innerHTML = ''; }
   $('gymSheet').addEventListener('click', e => { if (e.target === $('gymSheet') && $('gymSheet').dataset.dismiss) closeSheet(); });
-  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage', 'progPage', 'myPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
+  function closeAll() { closeSheet(); ['libPage', 'exPage', 'gymPage', 'progPage'].forEach(id => $(id).classList.contains('open') && closePage(id)); }
 
   // ================= Plan data: one record per weekday in the active program =================
   function dayRec(d) {

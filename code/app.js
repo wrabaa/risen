@@ -440,6 +440,7 @@
   function renderHome(){
     if(typeof Profile!=='undefined') Profile.avatars();
     drawHome();
+    if(typeof openProgress==='function'&&!$('myBody').hidden) openProgress();
   }
   // The minute timer: only the tiles that depend on the clock (SUPPLEMENTS, CLASSES, WATER) are looked at, and one is redrawn only when what it says has really
   // changed. A new day redraws the greeting and the tiles. It never touches the top bar or the profile photo.

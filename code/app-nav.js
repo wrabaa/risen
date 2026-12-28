@@ -104,7 +104,7 @@
     for(const ev of ['click','touchend']) document.addEventListener(ev,()=>setTimeout(settle,120),{capture:true,passive:true});
     if(window.visualViewport){ visualViewport.addEventListener('resize',()=>setTimeout(settle,60)); visualViewport.addEventListener('scroll',()=>setTimeout(settle,60)); }
     window.addEventListener('scroll',()=>setTimeout(settle,60),{passive:true}); }
-  $('homeProg').onclick=()=>openProgress();      // MY PROGRESS: the last thing on Home (it was a big card on Gym)
+  $('homeProg').onclick=async()=>{ const b=$('myBody'), show=b.hidden; if(show) await openProgress(); b.hidden=!show; $('homeProg').setAttribute('aria-expanded',show); };      // MY PROGRESS: the last card on Home, opens in place
   // ---- Swipe between tabs (.62) ----
   // On a TAB page a clear sideways swipe moves to the neighbour tab, in tab-bar order (swipe left = the tab to the right, swipe right = the
   // tab to the left; not past Home or Classes). It runs the tab's own opener (the same as a tap on the tab bar) and slides the two pages.

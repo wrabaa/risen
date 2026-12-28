@@ -72,7 +72,7 @@ if (!['localhost', '127.0.0.1'].includes(location.hostname)) { document.getEleme
     await tap('.tab[data-view="home"]');
     await tap('#homeProg');
     check('My progress lists the exercise', !!(await until(() => find('#myBody .mprow'))));
-    await tap('#myPage .iconbtn');
+    await tap('#homeProg');
 
     // water and settings
     await tap('.tab[data-view="home"]');

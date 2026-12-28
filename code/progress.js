@@ -1,4 +1,4 @@
-// RISEN "My progress" (opened from Home): workouts per week, strength per exercise, body values. Reads only, saves nothing.
+// RISEN "My progress" (the last card on Home; it opens in place like the other cards): workouts per week, strength per exercise, body values. Reads only, saves nothing.
 const spark = vs => {
   const lo = Math.min(...vs), span = Math.max(...vs) - lo || 1;
   return `<svg viewBox="0 0 76 30" aria-hidden="true"><path d="${vs.map((v, i) => `${i ? 'L' : 'M'}${(2 + i * 72 / (vs.length - 1 || 1)).toFixed(1)} ${(27 - (v - lo) / span * 24).toFixed(1)}`).join(' ')}"/></svg>`;
@@ -36,5 +36,4 @@ async function openProgress() {
   $('myBody').innerHTML = `<div class="label">Workouts per week</div><div class="card weeks">${weeks.map(w => `<div><span>${w.n || ''}</span><i style="height:${w.n / max * 60}%"></i>${w.label}</div>`).join('')}</div>
     <div class="label">Strength · best weight</div>${strength || none('Finish a workout with weights and it shows here.')}
     <div class="label">Body</div>${measures || none('Add your weight in Profile → Personal info.')}`;
-  Pages.open('myPage');
 }

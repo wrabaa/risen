@@ -57,7 +57,7 @@
         <div class="harc" id="harc" hidden></div>
       </div>
       <div class="tiles" id="tiles"></div>
-      <button type="button" class="tile homeprog" id="homeProg">My progress<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <article class="tile homeprog" id="progCard"><button type="button" id="homeProg" aria-expanded="false">My progress<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="myBody" hidden></div></article>
     </div>
 
     <!-- GYM, MEALS, SUPPS (meds.js), CLASSES: each tab draws itself (gym.js, meals.js, meds.js, classes.js) -->
@@ -159,10 +159,6 @@
     <section class="subpage" id="progPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" data-close="progPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Ready programs</h1></div>
       <div id="progBody"></div>
-    </section>
-    <section class="subpage" id="myPage" aria-hidden="true">
-      <div class="subtop"><button class="iconbtn" data-close="myPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>My progress</h1></div>
-      <div id="myBody"></div>
     </section>
     <section class="subpage" id="libPage" aria-hidden="true">
       <div class="subtop"><button class="iconbtn" data-close="libPage" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Add exercise</h1></div>
