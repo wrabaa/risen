@@ -1123,3 +1123,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-28.11` My Progress is a normal Home card */
 #tiles .tile[data-tile="Progress"] .tile-body{display:block}
 .marm{left:-5%;top:calc(9px - 10.1%);width:109.7%;height:110.1%}      /* the top of the arm stays clear of the card arrow; the box is bigger than the arm, iPhone cuts what sticks out of it */
+
+/* `2026-12-28.17` (Siza) the watch numbers are white, not yellowish */
+.swtime,.swtime small{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.swclock b{color:#fff}
