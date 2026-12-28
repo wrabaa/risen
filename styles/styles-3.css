@@ -977,7 +977,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .swstage{position:relative;flex:none;width:100%;aspect-ratio:2/3;container-type:inline-size;margin:4px 0 -6%}
 .swnums{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .swnums text{font:500 3.4px Inter,sans-serif;fill:#b9b4e6;opacity:.75;text-anchor:middle;dominant-baseline:central}
-.swart{pointer-events:none;position:absolute;inset:0;background:url(../assets/app/stopwatch-ring.jpg) center/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
+.swart{pointer-events:none;position:absolute;inset:0;background:url(../assets/app/stopwatch-ring.webp) center/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
 .swbreath{mix-blend-mode:screen;opacity:0;pointer-events:none}
 .swstage.used .swbreath{animation:swbreath 3.2s ease-in-out infinite alternate paused}
 @keyframes swbreath{from{opacity:0;transform:scale(1)}to{opacity:.6;transform:scale(1.035) rotate(1.2deg)}}
@@ -1082,3 +1082,6 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #tiles .tile .tile-head .tchev{position:relative;z-index:3}
 #tiles .tile:not(.min) .tile-head .tchev{color:var(--text);background:radial-gradient(circle closest-side,var(--chip) 68%,transparent 70%)}
 #tiles .tile.weekp:not(.min) .wkcount{right:52px}
+
+/* `2026-12-28.7` (Siza) the open watch is 8% smaller; its ring picture is see-through where it was black, so the glow sits right on the card */
+.swstage{width:92%}
