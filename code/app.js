@@ -153,16 +153,21 @@
     let ps=0,pl=0; for(const it of (w&&w.exercises)||[]){ const m=exerciseInfo(it.exerciseId).muscle; if(/Chest|Shoulders|Triceps/.test(m)) ps++; else if(/Back|Biceps/.test(m)) pl++; } return pl>ps?'pull':'push'; };
   // `2026-12-28.5` (Siza) the record: a black disc behind the cover slides out when a song is loaded, turns while it plays and stops where it is; the needle
   // drops on play and lifts on pause. The card is redrawn often, so every movement is timed from the moment it changed (negative delay), not restarted
-  const discAt={on:false,out:false,tOn:-1e9,tOut:-1e9};
+  const discAt={on:false,out:false,tOn:-1e9,tOut:-1e9,song:'',pos:0,arm:'-18deg',prev:'-27deg',tSwap:-1e9};
   const NEEDLE='<svg class="marm" viewBox="0 0 310 198"><defs><linearGradient id="cy" ><stop offset="0" stop-color="#0a0a0a"/><stop offset="0.5" stop-color="#8d8d8d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient><radialGradient id="dome" cx=".42" cy=".38" r=".65"><stop offset="0" stop-color="#d8d8d8"/><stop offset="0.35" stop-color="#7c7c7c"/><stop offset="0.75" stop-color="#2c2c2c"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient><radialGradient id="base" cx=".42" cy=".38" r=".65"><stop offset="0" stop-color="#4a4a4a"/><stop offset="0.6" stop-color="#1f1f1f"/><stop offset="1" stop-color="#070707"/></radialGradient></defs><circle cx="296" cy="16" r="17" fill="url(#base)" stroke="#333" stroke-width=".8"/><g class="arm"><rect x="289" y="-6" width="14" height="15" rx="5" fill="url(#cy)"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#0c0c0c" stroke-width="8" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#242424" stroke-width="6.8" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#444" stroke-width="5.4" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#6a6a6a" stroke-width="4" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#949494" stroke-width="2.6" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#c4c4c4" stroke-width="1.4" stroke-linecap="round"/><path d="M296 16 L291 82 Q290 92 283 100 L268 116" fill="none" stroke="#eee" stroke-width="0.6" stroke-linecap="round"/><g transform="translate(265 119) rotate(45)"><rect x="-7" y="-11" width="14" height="23" rx="5" fill="url(#cy)" stroke="#000" stroke-width=".8"/><rect x="-7" y="-11" width="14" height="5" rx="2.5" fill="#000" opacity=".35"/><path d="M0 12v6" stroke="#bbb" stroke-width="1.6" stroke-linecap="round"/></g></g><circle cx="296" cy="16" r="9" fill="url(#dome)"/></svg>';
   // `2026-12-28.13` (Siza) the needle follows the song like a real record: it starts at the outer edge and moves in toward the label, whatever the song's length
-  const armDeg=m=>(-11+13*(m.dur?Math.min(1,Math.max(0,(m.pos||0)/m.dur)):0)).toFixed(2)+'deg';
+  const armDeg=m=>(-18+20*(m.dur?Math.min(1,Math.max(0,(m.pos||0)/m.dur)):0)).toFixed(2)+'deg';
+  // a new song (or the same one starting over): the arm goes out, then comes back to the edge. True when that has just begun
+  function armSwap(m){ if(!m.active) return false; const now=performance.now(), again=m.name===discAt.song&&m.dur&&discAt.pos>m.dur-3&&m.pos<3, swap=!!discAt.song&&(m.name!==discAt.song||!!again);
+    if(swap){ discAt.tSwap=now; discAt.prev=!discAt.on&&now-discAt.tOn>1500?'-27deg':discAt.arm; }
+    discAt.song=m.name; discAt.pos=m.pos||0; if(m.playing) discAt.arm=armDeg(m); return swap; }
   function musicDisc(m){
     const now=performance.now();
     if(!!m.playing!==discAt.on){ discAt.on=!!m.playing; discAt.tOn=now; }
     if(!!m.active!==discAt.out){ discAt.out=!!m.active; discAt.tOut=now; }
+    armSwap(m); const sw=now-discAt.tSwap<2000;
     const ago=t=>(-Math.min(60,(now-t)/1000)).toFixed(2)+'s';
-    return `<div class="mdwrap${discAt.out?' md-out':''}${discAt.on?' md-on':''}" style="--arm:${armDeg(m)};--from:${(m.pos||0)<1.5?'-13deg':armDeg(m)};--don:${ago(discAt.tOn)};--dout:${ago(discAt.tOut)};--dpos:-${((m.pos||0)%1.8).toFixed(2)}s">
+    return `<div class="mdwrap${discAt.out?' md-out':''}${discAt.on?' md-on':''}${sw?' md-swap':''}" style="--arm:${armDeg(m)};--prev:${discAt.prev};--dsw:${ago(discAt.tSwap)};--don:${ago(discAt.tOn)};--dout:${ago(discAt.tOut)};--dpos:-${((m.pos||0)%1.8).toFixed(2)}s">
       <div class="mdisc" aria-hidden="true"><div class="mspin">${m.art?`<img alt="" src="${esc(m.art)}">`:''}<i></i></div><div class="mshine"></div></div>${NEEDLE}${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:'<div class="mart ph" aria-hidden="true"></div>'}</div>`;
   }
   const TILES=[
@@ -473,7 +478,7 @@
     const n=document.querySelector('#tiles [data-tile="Music"]'), im=n&&n.querySelector('img.mart'); if(im&&im.src===oldSrc) im.classList.add('nofade');
     if(!$('musicSheet').hidden) paintSongs(); }
   Music.on(redrawMusic);
-  Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const w=document.querySelector('#tiles .tile.music .mdwrap'); if(w) w.style.setProperty('--arm',armDeg(m)); const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
+  Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const w=document.querySelector('#tiles .tile.music .mdwrap'); if(w){ w.style.setProperty('--arm',armDeg(m)); if(armSwap(m)){ w.style.setProperty('--prev',discAt.prev); w.style.setProperty('--dsw','0s'); w.classList.remove('md-swap'); void w.offsetWidth; w.classList.add('md-swap'); } } const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
 
   // TRY TODAY (.98): the recipe of this opening is picked as soon as the data is loaded, and again when recipes arrive later (meals.js sends `risen-try`)
   const tryReady=()=>{ if(!app.classList.contains('hidden')&&!$('view-home').hidden) drawHome(); };       // (also under a pop-up: it only draws the tiles behind it)
