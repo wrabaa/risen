@@ -13,17 +13,18 @@ const Watch=(()=>{
     const c=cur(), ms=gone(c);
     if(st.mode==='sw'){ const t=Math.floor(ms/10), s=Math.floor(t/100); return {big:two(Math.floor(s/3600))+':'+mmss(s%3600), small:'.'+two(t%100), label:'Stopwatch', at:(ms%60000)/60000, phase:'', done:false}; }
     if(ms<0){ const n=Math.ceil(ms/-1000); return {big:String(n), small:'', label:'Get ready', at:0, phase:'r'+n, done:false}; }
-    if(st.mode==='tm'){ const left=Math.max(0,st.dur*1000-ms); return {big:mmss(Math.ceil(left/1000)), small:'', label:left?'Timer':'Time', at:left/(st.dur*1000), phase:left?'go':'end', done:!left}; }
+    if(st.mode==='tm'){ const left=Math.max(0,st.dur*1000-ms); return {big:mmss(Math.ceil(left/1000)), small:'', label:left?'Timer':'Time', at:1-left/(st.dur*1000), phase:left?'go':'end', done:!left}; }
     if(ms>=ivLen()) return {big:'00:00', small:'', label:'Done', at:0, phase:'end', done:true};
     const one=(st.work+st.rest)*1000, i=Math.floor(ms/one), x=ms-i*one, work=x<st.work*1000, len=(work?st.work:st.rest)*1000, left=len-(work?x:x-st.work*1000);
-    return {big:mmss(Math.ceil(left/1000)), small:' '+(i+1)+'/'+st.rounds, label:work?'Work':'Rest', at:left/len, phase:(work?'w':'p')+i, done:false};
+    return {big:mmss(Math.ceil(left/1000)), small:' '+(i+1)+'/'+st.rounds, label:work?'Work':'Rest', at:1-left/len, phase:(work?'w':'p')+i, done:false};
   }
   let raf=0, wake=null, ctx=null, last=null;
-  function prime(){ try{ const AC=window.AudioContext||window.webkitAudioContext; ctx=ctx||new AC(); if(ctx.state!=='running') ctx.resume(); }catch(e){} }
+  function prime(){ try{ if(navigator.audioSession) navigator.audioSession.type=st.tick===false?'auto':'playback'; }catch(e){}
+    try{ const AC=window.AudioContext||window.webkitAudioContext; ctx=ctx||new AC(); if(ctx.state!=='running') ctx.resume(); }catch(e){} }
   function beep(freq,len){ try{ const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime; o.frequency.value=freq; g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(.001,t+len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+len); }catch(e){} }
   // the tick: a tiny dry click each time a new second starts, only while it runs and the page is in front
   let sec=null;
-  function click(){ try{ const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime; o.type='square'; o.frequency.value=1800; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.03); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.03); }catch(e){} }
+  function click(){ try{ const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime; o.type='square'; o.frequency.value=1800; g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.03); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.03); }catch(e){} }
   function signal(p){ if(p[0]==='r') beep(660,.15); else if(p==='end'){ [0,250,500].forEach(d=>setTimeout(()=>beep(1175,.35),d)); } else if(p!=='') beep(p[0]==='p'?520:990,.45); }
   function finish(){ const c=cur(); c.acc=st.mode==='tm'?st.dur*1000:ivLen(); c.start=0; save(); }
   function paint(){
@@ -62,7 +63,8 @@ const Watch=(()=>{
     else{ if(now().done) c.acc=0; if(!c.acc&&st.mode!=='sw'){ c.acc=-READY; last=null; } c.start=Date.now(); if(c.acc===-READY) beep(660,.15); }
     save(); }
   $('swReset').onclick=()=>{ st[st.mode]={start:0,acc:0}; change(); };
-  $('swSound').onclick=()=>{ prime(); st.tick=st.tick===false; save(); draw(); if(st.tick) click(); };
+  $('swSound').onclick=()=>{ st.tick=st.tick===false; save(); prime(); draw(); if(st.tick) click(); };
+  document.addEventListener('pointerup',()=>{ if(cur().start) prime(); },true);
   $('swSet').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     const k=b.dataset.k, d=+b.dataset.d, lim={dur:[15,5940,15],work:[5,600,5],rest:[5,600,5],rounds:[1,30,1]};
     if(k) st[k]=Math.min(lim[k][1],Math.max(lim[k][0],st[k]+d*lim[k][2])); else st.dur=+b.dataset.t;

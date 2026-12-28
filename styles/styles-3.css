@@ -1059,3 +1059,26 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 @keyframes mddrop{from{transform:rotate(-29deg)}to{transform:rotate(0)}}
 @keyframes mdlift{from{transform:rotate(0)}to{transform:rotate(-29deg)}}
 @media (prefers-reduced-motion:reduce){ .md-out .mdisc,.marm .arm{animation:none} .md-on .mspin{animation-play-state:paused} }
+
+/* `2026-12-28.6` (Siza) army digital numbers (DSEG7, free font) over faint unlit segments, and deeper 3D buttons */
+@font-face{font-family:DSEG;font-weight:700;font-display:swap;src:url(../assets/fonts/dseg7-bold.woff2) format("woff2")}
+.swstage:not(.long) .swtime span{font:700 13.5cqw/1.15 DSEG,Inter,sans-serif;letter-spacing:0}
+.swstage.long .swtime span{font:700 9.6cqw/1.15 DSEG,Inter,sans-serif;letter-spacing:0}
+.swtime small{font:700 5.4cqw/1 DSEG,Inter,sans-serif;margin-left:.4cqw}
+.swtime{color:#ffd9a8;text-shadow:0 0 10px #ff9a1f99,0 0 24px #ff9a1f55}
+.swclock b,.mwtime{font-family:DSEG,Inter,sans-serif;font-weight:700;font-style:normal}
+.swclock b{font-size:4.2cqw}.mwtime{font-size:24px}
+.swbtn{border:0;background:radial-gradient(circle at 50% 38%,#66557c,#2a1f3b 45%,#0b0712 78%);box-shadow:inset 0 2px 2px #ffffff55,inset 0 -6px 9px #000d,0 0 0 2px #4a2a55,0 8px 14px #000c}
+.swgo{background:radial-gradient(circle at 50% 38%,#ffd899,#f7931e 42%,#8c3d05 82%);box-shadow:inset 0 3px 3px #fff9,inset 0 -8px 12px #5a2400dd,0 0 0 2px #ffb347,0 9px 16px #000c,0 0 26px #ff9a1f66;color:#2a1000}
+.swgo svg{fill:#2a1000;stroke:#2a1000}
+.swbtn:active{transform:translate(-50%,-50%) scale(.94);box-shadow:inset 0 4px 8px #000a,0 0 0 2px #4a2a55,0 3px 6px #000c}
+.swgo:active{box-shadow:inset 0 5px 10px #5a2400cc,0 0 0 2px #ffb347,0 3px 8px #000c}
+
+/* `2026-12-28.6` (Siza) the minimize arrow sits at the far right of every Home card; the small tools beside it make room */
+#tiles .tile .tile-head .tchev{order:3;margin-left:auto;margin-right:-8px}
+#tiles .tile .tile-head .tpeek:not(.center)~*{margin-left:0}
+#tiles .tile:not(.min)>.tile-body .wtools{right:48px}
+#tiles .tile.music:not(.min)>.tile-body .wtools{top:19px}
+#tiles .tile .tile-head .tchev{position:relative;z-index:3}
+#tiles .tile:not(.min) .tile-head .tchev{color:var(--text);background:radial-gradient(circle closest-side,var(--chip) 68%,transparent 70%)}
+#tiles .tile.weekp:not(.min) .wkcount{right:52px}
