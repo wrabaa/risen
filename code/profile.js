@@ -7,10 +7,10 @@
 const Profile = (() => {
   const MEASURES = [['neck', 'Neck'], ['shoulders', 'Shoulders'], ['wrist', 'Wrist'], ['chest', 'Chest'], ['waist', 'Waist'], ['hips', 'Hips'], ['armL', 'Arm · left'], ['armR', 'Arm · right'],
     ['foreL', 'Forearm · left'], ['foreR', 'Forearm · right'], ['thighL', 'Thigh · left'], ['thighR', 'Thigh · right'], ['calfL', 'Calf · left'], ['calfR', 'Calf · right']];
-  const BODY = [['height', 'Height', 'cm'], ['weight', 'Weight', 'kg']];
+  const BODY = [['age', 'Age', 'years'], ['height', 'Height', 'cm'], ['weight', 'Weight', 'kg']];
   const PERSON = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20v-.6a7.2 7.2 0 0 1 14.4 0v.6"/></svg>';
   const today = () => dayKey(new Date());
-  const unitOf = k => k === 'weight' ? 'kg' : 'cm';
+  const unitOf = k => k === 'weight' ? 'kg' : k === 'age' ? 'years' : 'cm';
   const fmtVal = v => String(Math.round(v * 10) / 10);
   const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -61,13 +61,13 @@ const Profile = (() => {
     const [cur, prev] = entries(kind);
     return `<div class="row meas" data-kind="${esc(kind)}"><button type="button" class="mlabel" data-hist="${esc(kind)}" aria-label="${esc(label)} history">${esc(label)}${ICONS.chev}</button>
       <span class="mprev">${prev ? 'prev ' + fmtVal(prev.value) : ''}</span>
-      <input type="text" inputmode="decimal" autocomplete="off" data-meas="${esc(kind)}" aria-label="${esc(label)} (${unit})" placeholder="–" value="${cur ? fmtVal(cur.value) : ''}"><span class="unit">${unit}</span></div>`;
+      <input type="text" inputmode="decimal" autocomplete="off" data-meas="${esc(kind)}" aria-label="${esc(label)} (${unit})" placeholder=" " value="${cur ? fmtVal(cur.value) : ''}"><span class="unit">${unit}</span></div>`;
   };
   // BODY SCREEN: the green figure with one card per measurement around it. Drawn 390 wide, then scaled to the phone.
   // [kind, words on the card, side, top]
-  const CARDS = [['neck', 'Neck', 'l', 188], ['armR', 'R arm', 'l', 254], ['waist', 'Waist', 'l', 320], ['foreR', 'R forearm', 'l', 386], ['wrist', 'Wrist', 'l', 452], ['thighR', 'R thigh', 'l', 518], ['calfR', 'R calf', 'l', 584],
-    ['shoulders', 'Shoulders', 'r', 188], ['chest', 'Chest', 'r', 254], ['armL', 'L arm', 'r', 320], ['foreL', 'L forearm', 'r', 386], ['hips', 'Hips', 'r', 452], ['thighL', 'L thigh', 'r', 518], ['calfL', 'L calf', 'r', 584],
-    ['weight', 'Weight', 'wl', 88], ['height', 'Height', 'wr', 88]];
+  const CARDS = [['neck', 'Neck', 'l', 302], ['armR', 'R arm', 'l', 368], ['waist', 'Waist', 'l', 434], ['foreR', 'R forearm', 'l', 500], ['wrist', 'Wrist', 'l', 566], ['thighR', 'R thigh', 'l', 632], ['calfR', 'R calf', 'l', 698],
+    ['shoulders', 'Shoulders', 'r', 302], ['chest', 'Chest', 'r', 368], ['armL', 'L arm', 'r', 434], ['foreL', 'L forearm', 'r', 500], ['hips', 'Hips', 'r', 566], ['thighL', 'L thigh', 'r', 632], ['calfL', 'L calf', 'r', 698],
+    ['age', 'Age', 'a', 202], ['weight', 'Weight', 'w', 202], ['height', 'Height', 'h', 202]];
   // where each line ends on the body (in the lines drawing), for the man and for the woman
   const DOTS = { m: {}, f: {} };
   const WOMAN = { neck: [455, 258], shoulders: [590, 325], chest: [500, 385], armR: [345, 470], armL: [596, 470], waist: [397, 530], foreR: [305, 625], foreL: [645, 625],
@@ -78,8 +78,20 @@ const Profile = (() => {
   const sex = () => S.settings.sex === 'f' ? 'f' : 'm';
   const linesHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k, , side, top]) => {
     const [x, y] = DOTS[which][k];
-    return `<path d="M${side === 'l' ? 88 : 302} ${top - 50}H${side === 'l' ? 104 : 286}L${x} ${y}"/><circle class="dots" cx="${x}" cy="${y}" r="2.5"/>`;
+    return `<path data-k="${k}" d="M${side === 'l' ? 88 : 302} ${top - 164}H${side === 'l' ? 104 : 286}L${x} ${y}"/>`;
   }).join('');
+  // the white dots on the body: tap one, type the number. A card and its line show only for a part that has a number (or is being typed)
+  const dotsHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k]) => {
+    const [x, y] = DOTS[which][k];
+    return `<button type="button" class="bm-dot" style="left:${x}px;top:${y + 191}px" data-dot="${k}" aria-label="Add ${esc(labelOf(k))}"><i></i></button>`;
+  }).join('');
+  function paint() {
+    document.querySelectorAll('#bodyMap .bm-dot').forEach(d => {
+      const k = d.dataset.dot, has = !!entries(k).length, input = document.querySelector(`#infoBody [data-meas="${k}"]`);
+      d.classList.toggle('filled', has);
+      const line = document.querySelector(`#bodyMap path[data-k="${k}"]`); if (line) line.classList.toggle('on', has || document.activeElement === input);
+    });
+  }
   const pic = which => `assets/app/body-${which === 'f' ? 'woman' : 'man'}.webp`;
   let scanning = false;
   // MALE / FEMALE: a lime line climbs from the platform; the old figure goes and the new one is built behind it
@@ -105,21 +117,23 @@ const Profile = (() => {
     await Promise.all(anims.map(a => a.finished.catch(() => {})));
     old.remove(); if (beam) beam.remove(); anims[0].cancel();
     lines.innerHTML = linesHtml(which); fade.cancel();
+    stage.querySelectorAll('.bm-dot').forEach(d => d.remove()); stage.insertAdjacentHTML('beforeend', dotsHtml(which)); paint();
     lines.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
     scanning = false;
   }
   // the line under a number: the change since the value before; a tap on it opens the history
   function deltaHtml(kind) {
     const [cur, prev] = entries(kind), unit = unitOf(kind);
-    if (!cur) return `<span>${unit}</span>`;
+    if (!cur) return ['age', 'weight', 'height'].includes(kind) ? `<span>${unit}</span>` : '';
     const d = prev ? Math.round((cur.value - prev.value) * 10) / 10 : 0;
-    const txt = d ? (d > 0 ? '▲ ' : '▼ ') + fmtVal(Math.abs(d)) + ' ' + unit : unit;
+    const top = ['age', 'weight', 'height'].includes(kind);
+    const txt = d ? (d > 0 ? '▲ ' : '▼ ') + fmtVal(Math.abs(d)) + (top ? ' ' + unit : '') : (top ? unit : '');
     return `<button type="button" data-hist="${esc(kind)}" aria-label="${esc(labelOf(kind))} history">${txt}</button>`;
   }
   const cardHtml = ([kind, label, side, top]) => {
     const [cur] = entries(kind);
     return `<label class="bm-card bm-${side}" style="top:${top}px" data-kind="${kind}"><span class="bm-name">${label}</span>
-      <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-meas="${kind}" aria-label="${esc(labelOf(kind))} (${unitOf(kind)})" placeholder="–" value="${cur ? fmtVal(cur.value) : ''}">
+      <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-meas="${kind}" aria-label="${esc(labelOf(kind))} (${unitOf(kind)})" placeholder=" " value="${cur ? fmtVal(cur.value) : ''}">
       <span class="bm-delta">${deltaHtml(kind)}</span></label>`;
   };
   function fit() {
@@ -128,7 +142,7 @@ const Profile = (() => {
     box.style.marginLeft = '-' + cs.paddingLeft; box.style.width = w + 'px';
     const stage = box.firstElementChild, k = Math.min(1.1, w / 390);
     stage.style.transform = `translateX(${(w - 390 * k) / 2}px) scale(${k})`;
-    box.style.height = Math.round(724 * k) + 'px';
+    box.style.height = Math.round(838 * k) + 'px';
   }
   addEventListener('resize', fit);
   function render() {
@@ -138,12 +152,13 @@ const Profile = (() => {
         <img class="bm-man" src="${pic(sex())}" alt="">
         <svg class="bm-lines" viewBox="0 0 390 699" aria-hidden="true">${linesHtml(sex())}</svg>
         <div class="bm-sex" role="group" aria-label="Figure"><button type="button" data-sex="m" aria-pressed="${sex() === 'm'}">Male</button><button type="button" data-sex="f" aria-pressed="${sex() === 'f'}">Female</button></div>
-        <div class="bm-you"><div id="profPhoto"></div><input id="setName" type="text" maxlength="20" placeholder="Your name" aria-label="Your name" autocapitalize="words" enterkeyhint="done" value="${esc(S.settings.name || '')}"></div>
+        <div class="bm-you"><div id="profPhoto"></div><span class="bm-hi">Name</span><input id="setName" type="text" maxlength="20" placeholder="Your name" aria-label="Your name" autocapitalize="words" enterkeyhint="done" value="${esc(S.settings.name || '')}"></div>
         ${CARDS.map(cardHtml).join('')}
+        ${dotsHtml(sex())}
       </div></div>
       ${custom.length ? `<div class="group-label">My measurements</div><div class="group">${custom.map(k => rowHtml(k, labelOf(k), 'cm')).join('')}</div>` : ''}`;
     PhotoSlot.mount($('profPhoto'), 'profile', { editable: true, crop: true, onChange: avatars });
-    fit();
+    fit(); paint();
   }
   function showPane(which) {
     const info = which === 'info';
@@ -157,7 +172,7 @@ const Profile = (() => {
   // The latest value changes: the line under it follows, without redrawing the card (the keyboard stays up).
   function refreshPrev(kind) {
     const row = document.querySelector(`#infoBody [data-kind="${CSS.escape(kind)}"]`); if (!row) return;
-    const d = row.querySelector('.bm-delta'); if (d) { d.innerHTML = deltaHtml(kind); return; }
+    const d = row.querySelector('.bm-delta'); if (d) { d.innerHTML = deltaHtml(kind); paint(); return; }
     const prev = entries(kind)[1]; row.querySelector('.mprev').textContent = prev ? 'prev ' + fmtVal(prev.value) : '';
   }
   const pending = new Map();
@@ -209,15 +224,17 @@ const Profile = (() => {
   });
   // the iPhone keyboard covers the lower half: the page gets room under it and the card being typed in comes up to the middle
   $('infoBody').addEventListener('focusin', e => {
+    paint();
     if (!e.target.matches('input[inputmode]')) return;
     e.target.select(); $('settings').classList.add('kb');
     setTimeout(() => { if (document.activeElement === e.target) e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300);
   });
-  $('infoBody').addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('#infoBody input')) $('settings').classList.remove('kb'); }, 150));
+  $('infoBody').addEventListener('focusout', () => setTimeout(() => { paint(); if (!document.activeElement || !document.activeElement.matches('#infoBody input')) $('settings').classList.remove('kb'); }, 150));
   $('infoBody').addEventListener('focusout', e => { if (e.target.matches('[data-meas]')) commit(e.target); });
   $('infoBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
   $('infoBody').addEventListener('click', e => {
     const sx = e.target.closest('[data-sex]'); if (sx) return setSex(sx.dataset.sex);
+    const dot = e.target.closest('[data-dot]'); if (dot) return document.querySelector(`#infoBody [data-meas="${dot.dataset.dot}"]`).focus({ preventScroll: true });   // straight in the tap, or the iPhone keeps the keyboard shut
     const h = e.target.closest('[data-hist]'); if (h) return openHistory(h.dataset.hist);
   });
   document.querySelectorAll('#settings [data-seg]').forEach(b => b.onclick = () => showPane(b.dataset.seg));

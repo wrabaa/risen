@@ -30,8 +30,8 @@ async function openProgress() {
     .map(([id, l]) => row(exerciseInfo(id).name, l.slice(-12).map(x => x.kg), 'kg')).join('');
   const kinds = new Map();
   for (const r of body.slice().sort((a, b) => (a.date + a.at).localeCompare(b.date + b.at))) { if (!kinds.has(r.kind)) kinds.set(r.kind, []); kinds.get(r.kind).push(r); }
-  const NAMES = { weight: 'Weight', height: 'Height', shoulders: 'Shoulders', wrist: 'Wrist', neck: 'Neck', chest: 'Chest', waist: 'Waist', hips: 'Hips', armL: 'Arm · left', armR: 'Arm · right', foreL: 'Forearm · left', foreR: 'Forearm · right', thighL: 'Thigh · left', thighR: 'Thigh · right', calfL: 'Calf · left', calfR: 'Calf · right' };
-  const measures = [...kinds].filter(([k]) => k !== 'height').map(([k, l]) => row(NAMES[k] || l[0].label || 'Measurement', l.slice(-12).map(r => r.value), k === 'weight' ? 'kg' : 'cm')).join('');
+  const NAMES = { age: 'Age', weight: 'Weight', height: 'Height', shoulders: 'Shoulders', wrist: 'Wrist', neck: 'Neck', chest: 'Chest', waist: 'Waist', hips: 'Hips', armL: 'Arm · left', armR: 'Arm · right', foreL: 'Forearm · left', foreR: 'Forearm · right', thighL: 'Thigh · left', thighR: 'Thigh · right', calfL: 'Calf · left', calfR: 'Calf · right' };
+  const measures = [...kinds].filter(([k]) => k !== 'height' && k !== 'age').map(([k, l]) => row(NAMES[k] || l[0].label || 'Measurement', l.slice(-12).map(r => r.value), k === 'weight' ? 'kg' : 'cm')).join('');
   const none = t => `<p class="note">${t}</p>`;
   if (!$('myBody')) return;
   $('myBody').innerHTML = `<div class="label">Workouts per week</div><div class="card weeks">${weeks.map(w => `<div><span>${w.n || ''}</span><i style="height:${w.n / max * 60}%"></i>${w.label}</div>`).join('')}</div>
