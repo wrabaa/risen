@@ -65,25 +65,30 @@ const Profile = (() => {
   };
   // BODY SCREEN: the green figure with one card per measurement around it. Drawn 390 wide, then scaled to the phone.
   // [kind, words on the card, side, top]
-  const CARDS = [['neck', 'Neck', 'l', 302], ['armR', 'R arm', 'l', 368], ['waist', 'Waist', 'l', 434], ['foreR', 'R forearm', 'l', 500], ['wrist', 'Wrist', 'l', 566], ['thighR', 'R thigh', 'l', 632], ['calfR', 'R calf', 'l', 698],
-    ['shoulders', 'Shoulders', 'r', 302], ['chest', 'Chest', 'r', 368], ['armL', 'L arm', 'r', 434], ['foreL', 'L forearm', 'r', 500], ['hips', 'Hips', 'r', 566], ['thighL', 'L thigh', 'r', 632], ['calfL', 'L calf', 'r', 698],
-    ['age', 'Age', 'a', 202], ['weight', 'Weight', 'w', 202], ['height', 'Height', 'h', 202]];
-  // where each line ends on the body (in the lines drawing), for the man and for the woman
+  const CARDS = [['neck', 'Neck', 'l'], ['armR', 'R arm', 'l'], ['waist', 'Waist', 'l'], ['foreR', 'R forearm', 'l'], ['wrist', 'Wrist', 'l'], ['thighR', 'R thigh', 'l'], ['calfR', 'R calf', 'l']]
+    .map((c, i) => [...c, i])
+    .concat([['shoulders', 'Shoulders', 'r'], ['chest', 'Chest', 'r'], ['armL', 'L arm', 'r'], ['foreL', 'L forearm', 'r'], ['hips', 'Hips', 'r'], ['thighL', 'L thigh', 'r'], ['calfL', 'L calf', 'r']].map((c, i) => [...c, i]))
+    .concat([['age', 'Age', 'a'], ['weight', 'Weight', 'w'], ['height', 'Height', 'h']]);
+  // where each line ends on the body
   const DOTS = { m: {}, f: {} };
-  const WOMAN = { neck: [455, 258], shoulders: [590, 325], chest: [500, 385], armR: [345, 470], armL: [596, 470], waist: [397, 530], foreR: [305, 625], foreL: [645, 625],
-    wrist: [272, 705], hips: [578, 668], thighR: [395, 790], thighL: [548, 790], calfR: [376, 1055], calfL: [585, 1055] };       // pixels of the woman picture (941 wide)
-  const MAN = { neck: [455, 250], shoulders: [612, 325], chest: [515, 350], armR: [335, 470], armL: [620, 470], waist: [400, 540], foreR: [295, 630], foreL: [655, 630],
-    wrist: [268, 700], hips: [565, 645], thighR: [385, 790], thighL: [545, 790], calfR: [378, 1055], calfL: [592, 1055] };       // the man picture
-  [['f', WOMAN], ['m', MAN]].forEach(([w, set]) => Object.entries(set).forEach(([k, [x, y]]) => { DOTS[w][k] = [Math.round(25 + x * 0.3613), Math.round(115 + y * 0.3612)]; }));
+  const BODY_DOTS = { neck: [455, 254], shoulders: [601, 325], chest: [508, 368], armR: [340, 470], armL: [608, 470], waist: [398, 535], foreR: [300, 628], foreL: [650, 628],
+    wrist: [270, 702], hips: [572, 657], thighR: [390, 790], thighL: [546, 790], calfR: [377, 1055], calfL: [588, 1055] };       // pixels of the pictures (941 wide)
+  Object.assign(DOTS.m, BODY_DOTS); Object.assign(DOTS.f, BODY_DOTS);           // same place on the man and the woman (Siza)
+  // the drawing is 390 wide and as tall as the phone leaves (H): the figure and the card rows stretch to fill it
+  let G = {};
+  function geo(H) { const k = Math.min(0.4, (H - 212) / 1397); G = { H, k, T: 207 - 83 * k, L: 195 - 470.5 * k, W: 941 * k, step: (H - 322) / 6 }; }
+  geo(720);
+  const at = (which, kind) => { const [x, y] = DOTS[which][kind]; return [Math.round(G.L + x * G.k), Math.round(G.T + y * G.k)]; };
+  const rowTop = row => Math.round(208 + row * G.step);
   const sex = () => S.settings.sex === 'f' ? 'f' : 'm';
-  const linesHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k, , side, top]) => {
-    const [x, y] = DOTS[which][k];
-    return `<path data-k="${k}" d="M${side === 'l' ? 88 : 302} ${top - 164}H${side === 'l' ? 104 : 286}L${x} ${y}"/>`;
+  const linesHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k, , side, row]) => {
+    const [x, y] = at(which, k), top = rowTop(row);
+    return `<path data-k="${k}" d="M${side === 'l' ? 88 : 302} ${top + 26}H${side === 'l' ? 104 : 286}L${x} ${y}"/>`;
   }).join('');
   // the white dots on the body: tap one, type the number. A card and its line show only for a part that has a number (or is being typed)
   const dotsHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k]) => {
-    const [x, y] = DOTS[which][k];
-    return `<button type="button" class="bm-dot" style="left:${x}px;top:${y + 191}px" data-dot="${k}" aria-label="Add ${esc(labelOf(k))}"><i></i></button>`;
+    const [x, y] = at(which, k);
+    return `<button type="button" class="bm-dot" style="left:${x}px;top:${y}px" data-dot="${k}" aria-label="Add ${esc(labelOf(k))}"><i></i></button>`;
   }).join('');
   function paint() {
     document.querySelectorAll('#bodyMap .bm-dot').forEach(d => {
@@ -109,10 +114,10 @@ const Profile = (() => {
     let beam = null, anims;
     if (still) anims = [img.animate([{ opacity: 0 }, { opacity: 1 }], opt), old.animate([{ opacity: 1 }, { opacity: 0 }], opt)];
     else {
-      beam = document.createElement('div'); beam.className = 'bm-scan'; old.parentNode.insertBefore(beam, lines);
+      beam = document.createElement('div'); beam.className = 'bm-scan'; Object.assign(beam.style, { top: G.T + 'px', left: G.L + G.W * .12 + 'px', width: G.W * .76 + 'px' }); old.parentNode.insertBefore(beam, lines);
       anims = [img.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], opt),
         old.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], opt),
-        beam.animate([{ transform: 'translateY(604px)', opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .92 }, { transform: 'translateY(0px)', opacity: 0 }], opt)];
+        beam.animate([{ transform: `translateY(${G.W * 604 / 340}px)`, opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .92 }, { transform: 'translateY(0px)', opacity: 0 }], opt)];
     }
     await Promise.all(anims.map(a => a.finished.catch(() => {})));
     old.remove(); if (beam) beam.remove(); anims[0].cancel();
@@ -130,19 +135,33 @@ const Profile = (() => {
     const txt = d ? (d > 0 ? '▲ ' : '▼ ') + fmtVal(Math.abs(d)) + (top ? ' ' + unit : '') : (top ? unit : '');
     return `<button type="button" data-hist="${esc(kind)}" aria-label="${esc(labelOf(kind))} history">${txt}</button>`;
   }
-  const cardHtml = ([kind, label, side, top]) => {
+  const cardHtml = ([kind, label, side, row]) => {
     const [cur] = entries(kind);
-    return `<label class="bm-card bm-${side}" style="top:${top}px" data-kind="${kind}"><span class="bm-name">${label}</span>
+    return `<label class="bm-card bm-${side}" ${row == null ? '' : `style="top:${rowTop(row)}px"`} data-kind="${kind}"><span class="bm-name">${label}</span>
       <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-meas="${kind}" aria-label="${esc(labelOf(kind))} (${unitOf(kind)})" placeholder=" " value="${cur ? fmtVal(cur.value) : ''}">
       <span class="bm-delta">${deltaHtml(kind)}</span></label>`;
   };
+  // the whole screen on one page, filled to the bottom: full width, and as tall as what is left under the header
   function fit() {
     const box = $('bodyMap'); if (!box || $('infoPane').hidden) return;
-    const page = $('settings'), cs = getComputedStyle(page), w = page.clientWidth;
+    const page = $('settings'); if (page.classList.contains('kb')) return;        // the keyboard is up: keep the size
+    const cs = getComputedStyle(page), w = page.clientWidth;
     box.style.marginLeft = '-' + cs.paddingLeft; box.style.width = w + 'px';
-    const stage = box.firstElementChild, k = Math.min(1.1, w / 390);
+    const top = box.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop;
+    const room = page.clientHeight - top;
+    const stage = box.firstElementChild, k = Math.min(1.1, w / 390, room / 660);    // 660 = the shortest it can be drawn
+    geo(room / k);
+    stage.style.height = G.H + 'px';
     stage.style.transform = `translateX(${(w - 390 * k) / 2}px) scale(${k})`;
-    box.style.height = Math.round(838 * k) + 'px';
+    box.style.height = Math.floor(room) + 'px';
+    place(stage);
+  }
+  function place(stage) {
+    const which = sex();
+    stage.querySelectorAll('.bm-man').forEach(img => Object.assign(img.style, { left: G.L + 'px', top: G.T + 'px', width: G.W + 'px', height: G.W * 604 / 340 + 'px' }));
+    const svg = stage.querySelector('.bm-lines'); svg.setAttribute('viewBox', `0 0 390 ${G.H}`); svg.style.height = G.H + 'px'; svg.innerHTML = linesHtml(which);
+    CARDS.forEach(([kind, , , row]) => { if (row != null) stage.querySelector(`.bm-card[data-kind="${kind}"]`).style.top = rowTop(row) + 'px'; });
+    stage.querySelectorAll('.bm-dot').forEach(d => { const [x, y] = at(which, d.dataset.dot); d.style.left = x + 'px'; d.style.top = y + 'px'; });
   }
   addEventListener('resize', fit);
   function render() {
@@ -150,7 +169,7 @@ const Profile = (() => {
     $('infoBody').innerHTML = `
       <div id="bodyMap" class="bodymap"><div class="bm-stage">
         <img class="bm-man" src="${pic(sex())}" alt="">
-        <svg class="bm-lines" viewBox="0 0 390 699" aria-hidden="true">${linesHtml(sex())}</svg>
+        <svg class="bm-lines" viewBox="0 0 390 695" aria-hidden="true">${linesHtml(sex())}</svg>
         <div class="bm-sex" role="group" aria-label="Figure"><button type="button" data-sex="m" aria-pressed="${sex() === 'm'}">Male</button><button type="button" data-sex="f" aria-pressed="${sex() === 'f'}">Female</button></div>
         <div class="bm-you"><div id="profPhoto"></div><span class="bm-hi">Name</span><input id="setName" type="text" maxlength="20" placeholder="Your name" aria-label="Your name" autocapitalize="words" enterkeyhint="done" value="${esc(S.settings.name || '')}"></div>
         ${CARDS.map(cardHtml).join('')}

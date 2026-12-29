@@ -1150,15 +1150,15 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 
 /* `2026-12-29.5` BODY SCREEN (Profile > Personal info, Siza's green figure): a 390 x 724 drawing, scaled to the phone by profile.js */
 .bodymap{position:relative;overflow:clip}
-.bm-stage{position:absolute;left:0;top:0;width:390px;height:838px;transform-origin:0 0}
-.bm-man{position:absolute;left:25px;top:306px;width:340px;height:604px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 88%);mask-image:linear-gradient(#000 80%,transparent 88%)}
-.bm-lines{position:absolute;left:0;top:191px;width:390px;height:699px;fill:none;stroke:var(--volt);stroke-opacity:.55;stroke-width:1;pointer-events:none}
+.bm-stage{position:absolute;left:0;top:0;width:390px;height:695px;transform-origin:0 0}
+.bm-man{position:absolute;left:30px;top:183px;width:330px;height:586px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 74%,transparent 88.5%);mask-image:linear-gradient(#000 74%,transparent 88.5%)}
+.bm-lines{position:absolute;left:0;top:0;width:390px;height:695px;fill:none;stroke:var(--volt);stroke-opacity:.55;stroke-width:1;pointer-events:none}
 .bm-lines .dots{fill:var(--text);stroke:none}
 .bm-you,.bm-card{position:absolute;box-sizing:border-box;border:1px solid transparent;background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;box-shadow:var(--plate-depth)}
 .bm-you,.bm-card{background:rgba(255,255,255,.025);border-color:rgba(204,255,0,.2);box-shadow:none}      /* almost see-through (Siza) */
 .bm-you{left:16px;right:16px;top:12px;height:66px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px}
 .bm-you input{flex:1;min-width:0;height:48px;border:0;background:none;outline:none;color:var(--text);font:italic 700 26px Oswald,sans-serif;letter-spacing:.03em}
-.bm-card{width:80px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;cursor:text}
+.bm-card{width:80px;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;cursor:text}
 .bm-l{left:8px}.bm-r{right:8px}.bm-wl,.bm-wr{width:174px}.bm-wl{left:16px}.bm-wr{right:16px}
 .bm-card:focus-within{border:1px solid var(--volt)}
 .bm-name{font:500 11px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
@@ -1174,28 +1174,29 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #profPhoto .pslot-adj span{display:none}
 #profPhoto .pslot-adj .icon{width:20px;height:20px}
 .bm-you:has(.pslot-del) input{padding-right:88px}
+#settings.oninfo{padding-bottom:0}
 #settings.kb{padding-bottom:55vh}
 #settings.oninfo #setSaved{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);z-index:12;margin:0;padding:3px 14px;border-radius:999px;background:var(--volt);color:var(--bg);white-space:nowrap}
-.bm-sex{position:absolute;left:105px;top:261px;width:180px;height:34px;box-sizing:border-box;display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.025);border:1px solid rgba(204,255,0,.2)}
+.bm-sex{position:absolute;left:105px;top:168px;width:180px;height:30px;box-sizing:border-box;display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.025);border:1px solid rgba(204,255,0,.2)}
 .bm-sex button{flex:1;border:0;border-radius:999px;padding:0;background:none;color:var(--muted);font:600 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .bm-sex button[aria-pressed="true"]{background:var(--volt);color:var(--bg)}
-.bm-scan{position:absolute;left:66px;top:306px;width:258px;height:2px;margin-top:-1px;border-radius:2px;background:var(--volt);box-shadow:0 0 14px 4px rgba(204,255,0,.55),0 0 40px 12px rgba(204,255,0,.22);opacity:0;pointer-events:none}
+.bm-scan{position:absolute;left:70px;top:183px;width:250px;height:2px;margin-top:-1px;border-radius:2px;background:var(--volt);box-shadow:0 0 14px 4px rgba(204,255,0,.55),0 0 40px 12px rgba(204,255,0,.22);opacity:0;pointer-events:none}
 /* `2026-12-29.7` the cards: 3D, lit on top and half faded downwards (Siza) */
 .bm-you,.bm-card,.bm-sex{border:0;background:linear-gradient(180deg,rgba(58,58,58,.95) 0%,rgba(30,30,30,.75) 45%,rgba(16,16,16,0) 100%);box-shadow:inset 0 1px 0 rgba(204,255,0,.55),inset 0 2px 0 rgba(255,255,255,.08),0 -1px 0 rgba(0,0,0,.6),0 6px 10px -6px rgba(0,0,0,.8)}
 .bm-card:focus-within{border:0;box-shadow:inset 0 2px 0 var(--volt),0 0 14px rgba(204,255,0,.3)}
 /* the name card looks like a CLASSES card: photo inside a sunken window on the right, name big on the left, age / weight / height underneath (Siza) */
-.bm-you{height:246px;display:block;padding:0;overflow:hidden}
-.bm-you .bm-hi{position:absolute;left:20px;top:88px;font:600 11px Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--volt)}
-.bm-you input,.bm-you:has(.pslot-del) input{position:absolute;left:20px;top:108px;width:165px;height:48px;padding:0;text-align:left;font:italic 700 34px var(--ital);text-transform:uppercase}
-.bm-you::after{content:'';position:absolute;left:0;right:0;top:180px;height:1px;background:linear-gradient(90deg,transparent,rgba(204,255,0,.35),transparent)}
-#profPhoto.pslot{position:absolute;top:12px;right:12px;width:156px;height:156px;margin:0;border-radius:14px;background:#070707;box-shadow:0 1px 0 rgba(255,255,255,.1)}
-#profPhoto .pslot-add{width:156px;height:156px;margin:0;box-sizing:border-box;flex-direction:column;gap:8px;border:0;background:none;color:var(--muted);font-size:13px}
-#profPhoto .pslot-img{width:156px;height:156px;margin:0;border:0;border-radius:14px}
+.bm-you{top:4px;height:158px;display:block;padding:0;overflow:hidden}
+.bm-you .bm-hi{position:absolute;left:20px;top:22px;font:600 11px Oswald,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--volt)}
+.bm-you input,.bm-you:has(.pslot-del) input{position:absolute;left:20px;top:42px;width:175px;height:46px;padding:0;text-align:left;font:italic 700 32px var(--ital);text-transform:uppercase}
+.bm-you::after{content:'';position:absolute;left:0;right:0;top:104px;height:1px;background:linear-gradient(90deg,transparent,rgba(204,255,0,.35),transparent)}
+#profPhoto.pslot{position:absolute;top:8px;right:10px;width:90px;height:90px;margin:0;border-radius:12px;background:#070707;box-shadow:0 1px 0 rgba(255,255,255,.1)}
+#profPhoto .pslot-add{width:90px;height:90px;margin:0;box-sizing:border-box;flex-direction:column;gap:6px;border:0;background:none;color:var(--muted);font-size:11px}
+#profPhoto .pslot-img{width:90px;height:90px;margin:0;border:0;border-radius:12px}
 #profPhoto .pslot-img img{width:100%;height:100%;max-height:none;object-fit:cover;filter:grayscale(1)}
-#profPhoto.pslot::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 6px 12px rgba(0,0,0,.9),inset 0 0 14px rgba(0,0,0,.75),inset 0 -1px 0 rgba(204,255,0,.3)}
-#profPhoto .pslot-del,#profPhoto .pslot-adj{right:auto;left:-174px;top:10px}
-#profPhoto .pslot-adj{left:-130px}
-.bm-card.bm-a,.bm-card.bm-w,.bm-card.bm-h{width:114px;top:198px!important;background:none;border:0;border-radius:0;box-shadow:none}
+#profPhoto.pslot::after{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;box-shadow:inset 0 5px 10px rgba(0,0,0,.9),inset 0 0 10px rgba(0,0,0,.75),inset 0 -1px 0 rgba(204,255,0,.3)}
+#profPhoto .pslot-del,#profPhoto .pslot-adj{right:auto;left:-48px;top:4px}
+#profPhoto .pslot-adj{top:48px}
+.bm-card.bm-a,.bm-card.bm-w,.bm-card.bm-h{width:114px;top:109px!important;background:none;border:0;border-radius:0;box-shadow:none}
 .bm-card.bm-a{left:16px}.bm-card.bm-w{left:138px;border-left:1px solid rgba(255,255,255,.08)}.bm-card.bm-h{left:260px;border-left:1px solid rgba(255,255,255,.08)}
 /* no names on the body cards: a white + dot on the body, and the card + line only for a part with a number (Siza) */
 .bm-card:not(.bm-a):not(.bm-w):not(.bm-h) .bm-name{display:none}
