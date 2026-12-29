@@ -490,8 +490,8 @@ body.tiledrag #view-home{overflow:hidden}
 
 /* `2026-12-08.4` under the floating tab bar: the strip between the pill and the screen bottom is solid background (no content scrolling there),
    fading softly up behind the pill, like the top bar does at the top. The pill still floats; it sits above this (z-index 5 vs 4). */
-#app::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;height:calc(var(--tabb) + var(--tabh) * .6 + 18px);
-  background:linear-gradient(to bottom,rgba(11,11,11,0),var(--bg) calc(100% - var(--tabb)));transition:opacity .2s ease}
+#app::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;height:calc(var(--tabb) + var(--tabh) + 52px);
+  background:linear-gradient(to bottom,rgba(11,11,11,0),rgba(11,11,11,.6) 22%,rgba(11,11,11,.93) 45%,var(--bg) 62%);transition:opacity .2s ease}
 body.typing #app::after,body.usersopen #app::after{opacity:0}
 
 /* `2026-12-13.2` ADD EXERCISE = a 2-column card grid (Mission 01, Stage 2): still on top (4:3), small ▶ plays the clip in the card, name under it.
@@ -999,7 +999,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .swsound .off,.swsound.muted .on{display:none}.swsound.muted .off{display:block}.swsound.muted{opacity:.6}
 .swstage.long .swtime span{font-size:12.6cqw}.swstage:not(.long) .swtime span{font-size:19cqw}
 .swtime small{white-space:pre}
-.swstage:not(.long) .swtime{margin-bottom:12.2cqw}      /* the bigger digits take the same room, so the time of day does not jump */
+.swstage:not(.long) .swtime{margin-bottom:13.6cqw}      /* the bigger digits take the same room, so the time of day does not jump */
 .swgo{left:50%;width:24cqw;border-width:2.5px;box-shadow:0 8px 14px #000d,inset 0 5px 9px #000,inset 0 1px 0 #ffffff33,0 0 18px #ff9a1f44}
 .swgo svg{fill:#ffc56b;stroke:#ffc56b}
 .swgo .s,.run .swgo .p{display:none}.run .swgo .s{display:block}
