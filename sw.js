@@ -1,10 +1,10 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-29.11';
+const VERSION = '2026-12-29.12';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
-const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/loader.js', 'qiyam/player.js', 'qiyam/risen-theme.css', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/progress.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'code/stopwatch.js', 'manifest.json', 'data/gym-classes.json'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
+const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiyam/player.js', 'qiyam/risen-theme.css', 'qiyam/components.css', 'code/qiyam/i18n.js', 'code/qiyam/shared.js', 'code/qiyam/prayer.js', 'code/qiyam/music.js', 'code/qiyam/app.js', 'code/qiyam/qibla.js', 'code/qiyam/fasting.js', 'code/qiyam/asma.js', 'code/qiyam/week.js', 'code/qiyam/dhikr.js', 'code/qiyam/quran.js', 'code/qiyam/ramadan.js', 'manifest-me.json', 'styles/styles.css', 'styles/styles-2.css', 'styles/styles-3.css', 'code/shared.js', 'code/progress.js', 'code/music.js', 'code/app.js', 'code/app-nav.js', 'code/app-settings.js', 'code/db.js', 'code/photo.js', 'code/library.js', 'code/programs.js', 'code/repofolder.js', 'code/media.js', 'baking.html', 'code/baking.js', 'styles/baking.css', 'manifest-baking.json', 'code/gym.js', 'code/meds.js', 'code/classes.js', 'code/meals.js', 'code/profile.js', 'code/coach.js', 'code/stopwatch.js', 'manifest.json', 'data/gym-classes.json'];   // 1-4.html + layouts.css = Home layout TESTS (`2026-12-21.1`), delete when one is picked
 
 // IMAGES AND FONTS: big, change rarely. They live in their own cache that survives releases, so an update only
 // downloads the ones that are new or changed.
@@ -177,22 +177,11 @@ async function syncAssets() {
   await cache.put(INDEX, new Response(JSON.stringify(idx), { headers: { 'content-type': 'application/json' } }));
 }
 
-// DEEN page (qiyam/, `2026-12-04.1`): it runs QIYAM's own files from /noor/ (same site). They live in their OWN cache, kept across RISEN
-// releases: NETWORK FIRST (so every QIYAM release reaches RISEN by itself when online), the cached copy when offline. Filled at install too.
-const NOOR_CACHE = 'risen.noor', NOOR = location.origin + '/noor/';
-async function cacheNoor() {
-  const c = await caches.open(NOOR_CACHE), res = await fetch(NOOR + 'index.html', { cache: 'no-cache' });
-  if (!res.ok) return;
-  const html = await res.clone().text(); await c.put(NOOR + 'index.html', res);
-  const files = [...html.matchAll(/(?:src|href)="([^":]+\.(?:js|css))"/g)].map(m => m[1]).filter(f => !f.includes('/'));
-  await Promise.allSettled(files.map(f => fetch(NOOR + f, { cache: 'no-cache' }).then(r => r.ok && c.put(NOOR + f, r))));
-}
-
 self.addEventListener('install', e => {
   // cache:'reload' skips the browser's HTTP cache, so a new version never stores stale files
-  // `2026-12-21.7` (slow mountain internet) the update waits ONLY for the app files: pictures, clips and QIYAM's files are fetched after it, in the
+  // `2026-12-21.7` (slow mountain internet) the update waits ONLY for the app files: pictures and clips are fetched after it, in the
   // background (here, and again every time the app opens: the 'sync' message), so a new release is never held back by megabytes of video
-  syncAssets().catch(() => {}); cacheNoor().catch(() => {});
+  syncAssets().catch(() => {});
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
@@ -225,18 +214,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (/\/music\//.test(new URL(req.url).pathname)) return;          // `2026-12-11` songs from the GitHub music folders: streamed by the player, saved for offline by music.js itself, never copied here
-  if (req.url.startsWith(NOOR)) {                // QIYAM's files for the Deen page: newest when online, kept copy when offline
-    const key = req.url.split(/[?#]/)[0];
-    const kept = () => caches.open(NOOR_CACHE).then(c => c.match(key));
-    const net = fetch(req, { cache: 'no-cache' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(NOOR_CACHE).then(c => c.put(key, copy)); } return res; });
-    // slow mountain internet: after 3 s use the kept copy (the download still finishes and is kept for next time)
-    e.respondWith(new Promise(done => {
-      let over = false; const finish = r => { if (!over) { over = true; done(r); } };
-      const t = /[?&]fresh=1/.test(req.url) ? 0 : setTimeout(() => kept().then(hit => hit && finish(hit)), 3000);      // `2026-12-11.4` ?fresh=1 (a new QIYAM was just found): wait for the internet, never mix old and new files
-      net.then(r => { clearTimeout(t); finish(r); }).catch(() => { clearTimeout(t); kept().then(hit => finish(hit || Response.error())); });
-    }));
-    return;
-  }
   const rel = req.url.split(/[?#]/)[0].slice(SCOPE.length);
   if (rel.startsWith('assets/exercises/') || rel.startsWith('assets/RISEN-Meals/') || (rel.startsWith('assets/intro/') && ASSETS[rel] == null) || rel.startsWith('assets/baking/')) return;      // exercise pictures / clips and the recipe pack: media.js downloads and keeps them itself (caches `risen.exmedia`, `risen.recipes`), never a second copy here
   if (ASSETS[rel] != null) {

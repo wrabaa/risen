@@ -1,0 +1,187 @@
+/* QIYAM card layout — shared with RISEN's qiyam/ page. NO fixed colours here: use the variables set by the theme
+   (theme-warm.css for QIYAM, RISEN's own theme in risen/qiyam/). */
+  /* NOOR only (styles.css is RISEN's, unchanged) */
+  .tbar .nmark{width:30px;height:44px}
+  .tbar .gear{pointer-events:auto;margin:0 -10px 0 0}
+  .greet h1{font-size:34px}
+  .qseg{margin:18px 0 0;flex:none}
+  /* .6 Arabic: no letter-spacing (it breaks the joined letters), Arabic system font first, a touch larger */
+  html.ar body, html.ar body *{letter-spacing:0 !important}
+  html.ar .tile-head, html.ar .greet .date, html.ar .label, html.ar .segs button, html.ar h1, html.ar h2, html.ar button{font-family:"SF Arabic","Geeza Pro",Oswald,system-ui,sans-serif}
+  html.ar .greet h1{font-size:30px}
+  html.ar .dknum, html.ar .qpct, html.ar .rin, html.ar .dkbig, html.ar .azhead b, html.ar .pnext b{direction:ltr}
+  html.ar .wtools, html.ar .tile.prayer .wtools{right:auto;left:4px}
+  html.ar .prtopdone{right:auto;left:14px}
+  html.ar .dkaz{text-align:right}
+  .langseg{margin-top:8px}
+  .bkbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  /* .28 Settings (and every other sheet) scroll inside when taller than the screen */
+  #backupSheet,#quranSheet,#tasbihSheet,#asmaSheet{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  #backupSheet .sheet,#quranSheet .sheet,#tasbihSheet .sheet,#askSheet .sheet,#asmaSheet .sheet{
+    max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  #askSheet .sheet{max-height:calc(86dvh - env(safe-area-inset-top))}
+  /* .30 sadaqa line in Settings */
+  .sadaqa{margin:22px 0 4px;text-align:center;font:600 17px/1.6 "SF Arabic","Geeza Pro",serif;color:var(--acc2);letter-spacing:0}
+  .appver{margin:6px 0 0;text-align:center;font:500 12px Oswald,sans-serif;letter-spacing:.12em;color:var(--faint2);direction:ltr}
+  /* .27 worldwide prayer settings */
+  .prsel{width:100%;margin-top:8px;-webkit-appearance:none;appearance:none;background:var(--field);color:var(--text);font:500 16px Inter,sans-serif;padding:0 14px;min-height:46px;border-radius:12px;border:1px solid var(--line)}
+  .pwhere{margin-top:6px;font-size:11.5px;color:var(--muted)}
+  html.ar #prPlace{unicode-bidi:plaintext}
+  /* .23 arrange cards */
+  .arrbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--card);border:1px solid rgba(var(--acc2-rgb),.42);color:var(--ink);font-size:13.5px}
+  .arrbar[hidden]{display:none}
+  .arrdone{position:static;flex:none}
+  .tile-head{-webkit-touch-callout:none}
+  .tiles.arranging .tile{touch-action:none;cursor:grab;transition:box-shadow .15s ease}
+  .tiles.arranging .tile::after,.tiles.arranging .tile::before{display:none}
+  .tiles.arranging .tile.drag{z-index:3;cursor:grabbing;box-shadow:0 18px 36px var(--lift);border-color:var(--acc2)}
+  .tile.arr .grip{margin-left:auto;width:22px;height:22px;color:var(--acc2)}
+  html.ar .tile.arr .grip{margin-left:0;margin-right:auto}
+  /* .22 Week card */
+  .wkwrap{width:100%;min-width:0}
+  .wk{display:flex;gap:8px}
+  .wkhead{display:flex;flex-direction:column;flex:none;padding-top:22px}
+  .wkhead span,.wkcol>span{height:28px;display:flex;align-items:center}
+  .wkhead span{font:500 11px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .wkgrid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .wkcol{display:flex;flex-direction:column;align-items:center;border-radius:10px}
+  .wkcol>span{justify-content:center}
+  .wkcol.now{background:rgba(var(--acc-rgb),.1)}
+  .wkcol.later{opacity:.75}
+  .wkcol .wkd{height:22px;font:500 11px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .wkcol.now .wkd{color:var(--acc2)}
+  .wkp{width:24px;font:600 14px Oswald,sans-serif;color:var(--dim2)}
+  .wkp.part{color:var(--ink)}
+  .wkp.full{width:24px;height:24px!important;margin:2px 0;border-radius:50%;background:var(--acc-grad);color:var(--on-acc)}
+  .wka{gap:1px;font-size:11px}.wka i{font-style:normal;color:var(--dim3)}.wka i.on{color:var(--acc2)}
+  .wkq,.wkf{font:600 14px Oswald,sans-serif;color:var(--dim2)}.wkq.on,.wkf.on{color:var(--acc2)}
+  .wktot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .wktot b{font:600 16px Oswald,sans-serif;color:var(--ink)}
+  html.ar .wktot span{direction:rtl}
+  /* .21 Asma al-Husna */
+  .asma{width:100%;min-width:0;text-align:center}
+  .asname{font:700 44px/1.35 "SF Arabic","Geeza Pro","Noto Naskh Arabic",serif;color:var(--acc2);text-shadow:0 0 22px rgba(var(--acc-rgb),.35)}
+  .astr{margin-top:2px;font:600 15px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .asmean{margin-top:4px;font-size:15px;color:var(--muted)}
+  html.ar .asmean{font-size:16px;color:var(--ink)}
+  .asfoot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+  .asnav{font-size:24px;line-height:1}
+  .asno{min-width:96px;font:500 13px Oswald,sans-serif;letter-spacing:.08em;color:var(--muted)}
+  .asall{margin:0}
+  html.ar .asno{direction:rtl}
+  .asmasheet{max-height:86vh;display:flex;flex-direction:column}
+  .aslist{margin-top:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+  .asrow{display:grid;grid-template-columns:30px 1fr 1.3fr;align-items:center;gap:10px;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-align:left;cursor:pointer}
+  .asrow.today{background:rgba(var(--acc-rgb),.12);border-radius:10px}
+  .asi{font:500 12px Oswald,sans-serif;color:var(--muted)}
+  .asrn{font:700 22px/1.3 "SF Arabic","Geeza Pro",serif;color:var(--acc2);text-align:right}
+  .asre{font:600 13px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .asre small{display:block;margin-top:2px;font:400 12.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+  html.ar .asrow{text-align:right}
+  html.ar .asre{font:400 14px/1.35 "SF Arabic","Geeza Pro",sans-serif;text-transform:none;color:var(--ink)}
+  /* .19 Fasting card */
+  .fswrap{width:100%;min-width:0}
+  .fs{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .fsday{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .fslab{font:500 11px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .fsbig{font:600 22px/1.1 Oswald,sans-serif;color:var(--ink)}
+  .fsmid{font:600 17px/1.15 Oswald,sans-serif;color:var(--ink)}
+  .fsday.yes .fsbig,.fsday.yes .fsmid{color:var(--acc2)}
+  .fsday.no .fsbig,.fsday.no .fsmid{color:var(--clock-red)}
+  .fsnext{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .fsrow{display:flex;gap:12px;font-size:13.5px}
+  .fsd{flex:none;width:92px;color:var(--acc2);font-weight:600}
+  .fsr{min-width:0;color:var(--ink)}
+  .fsfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+  .fsbtn{flex:none;padding:0 16px}
+  .fsline{font-size:13px;color:var(--muted)}.fsline b{font:600 15px Oswald,sans-serif;color:var(--ink)}
+  .fssrc{margin:10px 0 0;font-size:11px;color:var(--faint2)}
+  html.ar .fsd{width:158px}
+  /* .18 Ramadan mode */
+  .rmode .rin small{margin:1px 0}
+  .rwhat{font:600 22px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acc2)}
+  .rwhat em{font-style:normal;font-weight:500;font-size:16px;color:var(--muted);margin-left:4px}
+  .rcount{font:700 44px/1 Oswald,sans-serif;color:var(--clock-red)}
+  .rticks{display:flex;gap:10px;margin-top:16px}
+  .rtick{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc2);font:600 13px Oswald,sans-serif;letter-spacing:.1em;cursor:pointer;touch-action:manipulation}
+  .rtick.on{background:var(--acc-grad);border-color:transparent;color:var(--on-acc)}
+  .rstrip i{position:relative}
+  .rstrip i.later{opacity:.55}
+  .rstrip i.odd::after{content:"";position:absolute;left:50%;top:-6px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--acc2)}
+  .rqadr{margin-top:12px;font-size:13px;color:var(--acc2)}
+  html.ar .rcount,html.ar .rin{direction:ltr}
+  html.ar .rin small{direction:rtl;unicode-bidi:isolate}
+  html.ar .rwhat em{margin-left:0;margin-right:4px}
+  /* .13 small AM / PM after the big next-prayer time */
+  .ptime .pampm{margin-left:5px;font:600 15px Oswald,sans-serif;letter-spacing:.06em;color:var(--muted)}
+  html.ar .ptime{direction:ltr;text-align:right}
+  /* .12 Qibla card */
+  .qb{display:flex;align-items:center;gap:18px}
+  .qbwrap{position:relative;flex:none;width:150px;height:150px}
+  .qbrot{position:absolute;inset:0;transition:transform .25s linear;will-change:transform}
+  .qbdial{width:100%;height:100%;display:block}
+  .qbring{fill:var(--well);stroke:var(--acc);stroke-width:1.5}
+  .qbt{stroke:var(--dim2);stroke-width:1}.qbt.big{stroke:var(--acc);stroke-width:2}
+  .qbl{fill:var(--muted);font:600 13px Oswald,sans-serif;text-anchor:middle}.qbl.n{fill:#FF2800}
+  .qbray{stroke:var(--acc);stroke-width:2;stroke-dasharray:3 3}
+  .qbkaaba{fill:var(--well);stroke:var(--acc2);stroke-width:1.5}.qbband{fill:var(--acc2)}
+  .qbhub{fill:var(--acc)}
+  .qbneedle{position:absolute;left:50%;top:-4px;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:14px solid var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .qb.ok .qbring{stroke:var(--acc2);stroke-width:3}
+  .qb.ok .qbwrap{filter:drop-shadow(0 0 14px rgba(var(--acc2-rgb),.75))}
+  .qbtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .qbdeg b{font:700 40px/1 Oswald,sans-serif;color:var(--acc2)}
+  .qbline{font-size:13px;color:var(--muted)}
+  .qbstate{min-height:18px;margin-top:4px;font:600 15px Oswald,sans-serif;color:var(--ink);letter-spacing:.04em}
+  .qb.ok .qbstate{color:var(--acc2)}
+  .qbgo{margin-top:8px;align-self:flex-start;min-height:40px;padding:0 14px;white-space:nowrap;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc2);font:600 13px Oswald,sans-serif;letter-spacing:.1em;cursor:pointer}
+  .qbgo:active{background:rgba(var(--acc-rgb),.15)}
+  html.ar .qbdeg{direction:ltr;text-align:right}
+  /* .11 prayer tracker */
+  button.pcol{border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .pcol{padding:6px 0 4px;min-height:58px}
+  .pcol .pck{display:block;height:14px;margin-top:2px;font-style:normal;font-size:12px;font-weight:700;line-height:14px;color:var(--acc2)}
+  .pcol.done b{color:var(--acc2)}
+  .pcol.next .pck{color:var(--on-acc)}
+  .pcol:active{transform:scale(.94)}
+  .ptrack{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .ptrack b{font:600 15px Oswald,sans-serif;color:var(--ink)}
+  .pweek{display:flex;gap:5px}
+  .pweek i{width:9px;height:9px;border-radius:50%;background:var(--track)}
+  .pweek i.part{background:linear-gradient(90deg,var(--acc) 50%,var(--track) 50%)}
+  .pweek i.full{background:var(--acc);box-shadow:0 0 6px rgba(var(--acc-rgb),.6)}
+  .pweek i.now{outline:1.5px solid var(--acc2);outline-offset:1.5px}
+  .pweek i.later{opacity:.35}
+  html.ar .pweek{flex-direction:row-reverse}
+  html.ar .pcount{direction:ltr;unicode-bidi:isolate}
+
+/* MUSIC card (`2026-12-11.4`, from RISEN styles-2/3): cover, title, the sheet's DELETE ALL; buttons and bar are in styles.css */
+.tile.music .mtxt{min-width:0}
+.mhead{display:flex;align-items:center;gap:14px;padding-right:44px}
+.mart{flex:none;width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--field);box-shadow:var(--shadow)}
+.tile.music .mhead{flex-direction:column;align-items:stretch;gap:14px;padding-right:0}
+.tile.music .mhead:not(:has(.mart)){padding-right:44px}
+.tile.music .mart{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
+.tile.music .mart+.mtxt .mname{font-size:34px}
+.mudelall{display:block;width:100%;margin-top:12px;border-color:var(--danger);color:var(--danger)}
+.mudelall[hidden]{display:none}
+html.ar .mname{text-transform:none}
+html.ar .tile.music .wtools{right:auto;left:4px}
+html.ar .mhead,html.ar .tile.music .mhead:not(:has(.mart)){padding-right:0;padding-left:44px}
+html.ar .tile.music .mhead{padding-left:0}
+.mctl,.mbar,.mtimes{direction:ltr}                                          /* back · play · next always read left to right, like every music app */
+
+/* `2026-12-11.7` the sacred months on the Hijri headline (moved here from styles.css: RISEN's Deen page does not load QIYAM's styles.css, only this file) */
+.greet h1 .sacred{color:var(--clock-red,#FF2800);font-style:italic}
+.greet h1 .sacredstar{color:var(--clock-red,#FF2800);font-size:.55em;vertical-align:.45em;margin-inline-start:.12em}
+
+/* `2026-12-11.9` MUSIC: repeat-one button (lit when on) + the cover swipes sideways (next / previous song) */
+.mbtn.rp{color:var(--muted)}.mbtn.rp.on{color:var(--volt);border-color:var(--volt)}
+.tile.music .mhead{touch-action:pan-y;will-change:transform}
+
+/* `2026-12-11` GitHub songs in the songs sheet: ⬇ save for offline, ✓ saved, SAVE ALL */
+.musave{flex:none;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;font:600 18px Inter,sans-serif}
+.musave .icon{width:20px;height:20px}
+.musave.on{color:var(--volt)}
+.musaveall{width:100%;margin:2px 0 6px}

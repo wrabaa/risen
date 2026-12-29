@@ -16,12 +16,203 @@
 <link rel="stylesheet" href="../styles/styles.css">
 <link rel="stylesheet" href="../styles/styles-2.css">
 <link rel="stylesheet" href="../styles/styles-3.css">
-<link rel="stylesheet" href="/noor/components.css">
+<link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="risen-theme.css">
 </head>
 <body>
-  <div class="rqboot" id="rqBoot">LOADING…</div>
-  <!-- loader.js builds the page from QIYAM's own index.html and code (/noor/), with RISEN's database -->
-  <script src="loader.js"></script>
+  <section id="app" class="screen">
+    <header class="tbar" id="tbar">
+      <svg class="nmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 1 1 15.5 3.5z" fill="currentColor"/></svg>
+      <h1 id="tbTitle">Qiyam</h1>
+      <button class="iconbtn gear" id="gearBtn" type="button" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </header>
+    <div class="view" id="view-home">
+      <div class="greet">
+        <div class="date" id="today"></div>
+        <h1 id="hello">Qiyam</h1>
+      </div>
+      <div class="arrbar" id="arrBar" hidden><span>Drag the cards to change their order</span><button class="prtopdone arrdone" type="button" id="arrDone">DONE</button></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <!-- .144 Home > DHIKR card (Siza's Home): the Azkar page (dhikr.js) -->
+    <section class="subpage" id="azkarPage" aria-hidden="true">
+      <div class="subtop"><button class="iconbtn" id="azkarBack" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Azkar</h1><span class="azcount" id="azkarCount"></span></div>
+      <div class="azbody">
+        <div class="segs azseg" id="azkarSeg" role="tablist"><button type="button" role="tab" data-part="m">MORNING</button><button type="button" role="tab" data-part="e">EVENING</button><button type="button" role="tab" data-part="b">BBT</button><button type="button" role="tab" data-part="c">CUSTOM</button></div>
+        <div class="azbar"><i id="azkarBar"></i></div>
+        <p class="aznote" id="azkarNote">Tap a card each time you say it: it counts down and turns bronze when done. Source: Hisn al-Muslim (Saeed al-Qahtani).</p>
+        <div class="zadd" id="azkarAdd" hidden>
+          <button class="primary" type="button" id="zaOpen">+ ADD DHIKR</button>
+          <form id="zaForm" autocomplete="off">
+            <textarea class="field" id="zaText" rows="3" maxlength="600" dir="auto" placeholder="Write your dhikr"></textarea>
+            <input class="field" id="zaTimes" type="text" inputmode="numeric" maxlength="4" placeholder="How many times (e.g. 3)" enterkeyhint="done">
+            <button class="primary" type="submit" id="zaSubmit">+ ADD</button>
+            <button class="textbtn" type="button" id="zaCancel" hidden>Cancel</button>
+          </form>
+          <p class="aznote">Your own azkar. Tap a card each time you say it; they start full again every day. The pencil edits one, the bin deletes one.</p>
+        </div>
+        <div id="azkarList"></div>
+      </div>
+    </section>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <div class="sheet-wrap" id="askSheet" hidden><div class="sheet" id="askBody"></div></div>
+
+  <!-- Home (me.html only) > PRAYER card: fine-tune every time by any number of minutes -->
+  <div class="sheet-wrap" id="prayerSheet" hidden>
+    <div class="sheet">
+      <h2>Prayer times</h2><span class="saved" id="prSaved" aria-live="polite">✓ Saved</span>
+      <button class="prtopdone" type="button" id="prDone2">DONE</button>
+      <p>Tap &minus; / + to move a time by one minute (hold to go faster). Everything saves by itself.</p>
+      <div id="prList"></div>
+      <div class="label" style="margin-top:14px">Islamic date</div>
+      <div class="prrow"><div class="prname"><b id="prHijriDate"></b><span>move it if your month starts a day off</span></div>
+        <button type="button" class="stepbtn sm" id="prHMinus" aria-label="One day earlier">&minus;</button><div class="prval" id="prHijri">0 days</div><button type="button" class="stepbtn sm" id="prHPlus" aria-label="One day later">+</button></div>
+      <div class="label" style="margin-top:14px">Place</div>
+      <p class="wgl" id="prPlace" style="margin:4px 0 8px"></p>
+      <div class="prbtns"><button class="ghost" type="button" id="prGps">USE MY LOCATION</button><button class="ghost" type="button" id="prBaabda">BAABDA</button></div>
+      <div class="label" style="margin-top:16px">Update location by itself</div>
+      <div class="segs qseg langseg" id="prAutoSeg" role="tablist"><button type="button" role="tab" data-v="on">ON</button><button type="button" role="tab" data-v="off">OFF</button></div>
+      <p class="hint" style="margin-top:6px">When you open the app somewhere new (more than 30 km away), the times, the Qibla and the method follow you.</p>
+      <div class="label" style="margin-top:16px">Calculation method</div>
+      <select class="field prsel" id="prMethod"><option value="auto">Automatic (by region)</option><option value="MWL">Muslim World League</option><option value="ISNA">North America (ISNA)</option><option value="EGYPT">Egypt (General Authority)</option><option value="MAKKAH">Umm al-Qura, Makkah</option><option value="KARACHI">Karachi (Islamic Sciences)</option><option value="TURKEY">Turkey (Diyanet)</option><option value="TEHRAN">Tehran (Geophysics)</option><option value="JAFARI">Shia Ithna-Ashari (Qum)</option><option value="DUBAI">UAE (Dubai)</option><option value="QATAR">Qatar</option><option value="KUWAIT">Kuwait</option><option value="JORDAN">Jordan</option><option value="SINGAPORE">SE Asia (MUIS / JAKIM / Kemenag)</option><option value="RUSSIA">Russia</option><option value="MOROCCO">Morocco</option><option value="ALGERIA">Algeria</option><option value="TUNISIA">Tunisia</option><option value="FRANCE">France (UOIF 12°)</option></select>
+      <p class="hint" id="prMethodNow" style="margin-top:6px"></p>
+      <div class="label" style="margin-top:16px">Asr</div>
+      <div class="segs qseg langseg" id="prAsrSeg" role="tablist"><button type="button" role="tab" data-v="auto">AUTO</button><button type="button" role="tab" data-v="std">STANDARD</button><button type="button" role="tab" data-v="hanafi">HANAFI</button></div>
+      <button class="primary nogl" type="button" id="prDone">DONE</button>
+    </div>
+  </div>
+  <!-- .144 Home > DHIKR card: the tasabih list (the list button on the card) -->
+  <div class="sheet-wrap" id="tasbihSheet" hidden>
+    <div class="sheet" id="tsCard">
+      <h2>Tasbih</h2><span class="saved" id="tsSaved" aria-live="polite">✓ Saved</span>
+      <button class="prtopdone" type="button" id="tsDone">DONE</button>
+      <form id="tsForm" autocomplete="off">
+        <input class="field" id="tsText" type="text" maxlength="80" dir="auto" placeholder="New dhikr" enterkeyhint="next">
+        <input class="field" id="tsTarget" type="text" inputmode="numeric" maxlength="4" placeholder="Target (e.g. 100)" enterkeyhint="done">
+        <button class="primary nogl" type="submit">+ ADD</button>
+      </form>
+      <p class="tshint">Tap one to count it on Home. The number on the right is its target. Swipe right to close.</p>
+      <div class="tslist" id="tsList"></div>
+    </div>
+  </div>
+  <!-- .151 Home > QURAN card: go to a page, daily goal -->
+  <div class="sheet-wrap" id="quranSheet" hidden>
+    <div class="sheet">
+      <h2>Quran</h2>
+      <button class="prtopdone" type="button" id="qDone">DONE</button>
+      <div class="segs qseg" id="qMode" role="tablist"><button type="button" role="tab" data-m="page">BY PAGE</button><button type="button" role="tab" data-m="juz">BY JUZ</button></div>
+      <div class="label" style="margin-top:14px" id="qPlaceL">Page (1–604, Madinah Mushaf)</div>
+      <input class="field" id="qPage" type="text" inputmode="numeric" maxlength="3" enterkeyhint="done">
+      <p class="qwhere" id="qWhere" dir="rtl"></p>
+      <div class="label" style="margin-top:14px" id="qGoalL">Daily goal (pages, empty = none)</div>
+      <input class="field" id="qGoal" type="text" inputmode="numeric" maxlength="2" placeholder="e.g. 5" enterkeyhint="done">
+    </div>
+  </div>
+  <!-- Asma al-Husna: the list of 99 -->
+  <div class="sheet-wrap" id="asmaSheet" hidden>
+    <div class="sheet asmasheet">
+      <h2>Asma al-Husna</h2>
+      <button class="prtopdone" type="button" id="asDone">DONE</button>
+      <p class="hint" style="margin-top:4px">Source: Sunan al-Tirmidhi 3507</p>
+      <div class="aslist" id="asmaList"></div>
+    </div>
+  </div>
+  <!-- Backup: the gear at the top right -->
+  <div class="sheet-wrap" id="backupSheet" hidden>
+    <div class="sheet">
+      <h2>Settings</h2>
+      <button class="prtopdone" type="button" id="bkDone">DONE</button>
+      <div class="label" style="margin-top:18px">Language</div>
+      <div class="segs qseg langseg" id="langSeg" role="tablist"><button type="button" role="tab" data-lang="en">ENGLISH</button><button type="button" role="tab" data-lang="ar" lang="ar">العربية</button></div>
+      <div class="label" style="margin-top:22px">Home cards</div>
+      <button class="ghost" type="button" id="arrBtn" style="margin-top:8px;width:100%">ARRANGE CARDS</button>
+      <p class="hint" style="margin-top:6px">Or hold any card's title for half a second.</p>
+      <div class="label" style="margin-top:22px">Preview Ramadan mode</div>
+      <div class="segs qseg langseg" id="rprevSeg" role="tablist"><button type="button" role="tab" data-p="off">OFF</button><button type="button" role="tab" data-p="on">ON</button></div>
+      <p class="hint" style="margin-top:6px">Shows the Ramadan card as on day 23, to see it before Ramadan. Turn it off after.</p>
+      <div class="label" style="margin-top:22px">Backup</div>
+      <p style="margin-top:6px">QIYAM keeps everything on this phone only. Save a backup file now and then (to Files / iCloud), and use it to restore on a new phone.</p>
+      <div class="bkbtns">
+        <button class="primary nogl" type="button" id="bkExport">SAVE BACKUP FILE</button>
+        <button class="ghost" type="button" id="bkImport">RESTORE FROM FILE</button>
+      </div>
+      <p class="sadaqa" dir="rtl" lang="ar">صدقة جارية عن جميع المسلمين وعن آل ربعة</p>
+      <p class="appver" id="appVer"></p>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+<div class="rqboot" id="rqBoot" hidden>LOADING…</div>
+<script>
+// Must run BEFORE any Qiyam script loads: those scripts try to register their own service worker
+// at the top level the moment they run, and that must never happen inside RISEN.
+(() => {
+  const EMBED = window.top !== window;
+  if (EMBED) document.documentElement.classList.add('rq-embed');
+  window.__RQ_EMBED = EMBED;
+  try { const sw = navigator.serviceWorker; if (sw) { const add = sw.addEventListener.bind(sw); sw.addEventListener = (t, f, o) => { if (t !== 'controllerchange') add(t, f, o); }; sw.register = () => Promise.reject(new Error('RISEN runs QIYAM')); } } catch (_) {}
+})();
+</script>
+<script src="../code/db.js"></script>
+<script src="../code/qiyam/i18n.js"></script>
+<script src="../code/qiyam/shared.js"></script>
+<script src="../code/qiyam/prayer.js"></script>
+<script src="../code/qiyam/music.js"></script>
+<script src="../code/qiyam/app.js"></script>
+<script src="../code/qiyam/qibla.js"></script>
+<script src="../code/qiyam/fasting.js"></script>
+<script src="../code/qiyam/asma.js"></script>
+<script src="../code/qiyam/week.js"></script>
+<script src="../code/qiyam/dhikr.js"></script>
+<script src="../code/qiyam/quran.js"></script>
+<script src="../code/qiyam/ramadan.js"></script>
+<script src="player.js"></script>
+<script>
+(() => {
+  // RISEN's look first (styles.css/-2/-3), then QIYAM's own card layout (components.css + risen-theme.css).
+  // Qiyam's code now lives natively in this repo (code/qiyam/) — no more live fetch from a separate
+  // site/repo, so no more "new QIYAM release reached RISEN by itself": from now on a Qiyam change
+  // ships inside a normal RISEN release, same as everything else.
+  const EMBED = window.__RQ_EMBED;
+  // `2026-12-11.1` (Siza): black & white backgrounds, a different one each time the page opens (and each tap on the crescent, from app-nav.js).
+  const BGS = [1, 2, 3, 4].map(n => `../assets/deen/bg-${n}.jpg`);
+  window.rqShuffle = () => {
+    let last = -1; try { const v = localStorage.getItem('rq.bg'); if (v != null) last = +v; } catch (_) {}
+    let n; do n = Math.floor(Math.random() * BGS.length); while (BGS.length > 1 && n === last);
+    try { localStorage.setItem('rq.bg', n); } catch (_) {}
+    document.documentElement.style.setProperty('--rq-bg', `url("${BGS[n]}")`);
+  };
+  rqShuffle();
+  const tbar = document.getElementById('tbar');
+  if (tbar && !EMBED) tbar.insertAdjacentHTML('afterbegin', '<button class="iconbtn rqback" id="rqBack" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>');
+  const hideWithLabel = el => { if (!el) return; el.classList.add('rq-off'); const p = el.previousElementSibling; if (p && p.classList.contains('label')) p.classList.add('rq-off'); };
+  hideWithLabel(document.getElementById('langSeg'));
+  const bk = document.getElementById('bkExport'); if (bk) { const box = bk.closest('.bkbtns'); hideWithLabel(box); if (box && box.previousElementSibling) { box.previousElementSibling.classList.add('rq-off'); const l = box.previousElementSibling.previousElementSibling; if (l && l.classList.contains('label')) l.classList.add('rq-off'); } }
+  // version line had no replacement once Qiyam's code moved in natively — hide it like the other QIYAM-only rows above
+  const ver = document.getElementById('appVer'); if (ver) ver.classList.add('rq-off');
+  const back = () => { try { sessionStorage.setItem('risen.skipIntro', '1'); } catch (_) {} location.href = '../me.html'; };
+  if (!EMBED) document.getElementById('rqBack').onclick = back;
+  if (EMBED) return;                     // the rest = RISEN's menu for the page opened on its own
+  // RISEN's floating menu on this page too (Siza, 4 Dec): taken from RISEN's own page, crescent active; a tab = me.html on that tab
+  (async () => {
+    try {
+      const r = await fetch('../me.html', { cache: 'no-cache' });
+      const me = new DOMParser().parseFromString(await r.text(), 'text/html'), nav = me.getElementById('tabbar');
+      if (nav) {
+        nav.querySelectorAll('[hidden]').forEach(t => t.hidden = false);
+        nav.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.go === 'deen'));
+        nav.classList.add('rqtabs'); nav.style.setProperty('--tabn', 6); nav.style.setProperty('--i', 5);
+        document.body.appendChild(nav);
+        nav.onclick = e => { const t = e.target.closest('.tab'); if (!t || t.dataset.go === 'deen') return;
+          try { sessionStorage.setItem('risen.skipIntro', '1'); sessionStorage.setItem('risen.toTab', t.dataset.view); } catch (_) {}
+          location.href = '../me.html'; };
+      }
+    } catch (_) {}
+  })();
+})();
+</script>
 </body>
 </html>
