@@ -1,0 +1,73 @@
+name: Shrink new songs
+
+# Runs whenever music/ changes. Re-encodes any song whose audio bitrate is
+# above the target down to 128kbps (mp3 stays mp3/libmp3lame, m4a/aac/mp4
+# stay AAC). Embedded cover art (ID3 APIC / M4A covr, exposed by ffmpeg as an
+# attached-pic video stream) is copied through untouched. Songs already at or
+# under the target, or in a format we don't re-encode (wav/flac), are left
+# alone, so this is safe to run again on its own output without shrinking twice.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'music/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shrink-music
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+
+      - name: Shrink oversized songs
+        id: shrink
+        env:
+          TARGET_BITRATE_BPS: 144000   # skip anything already at/below this
+          OUT_BITRATE: 128k
+        run: |
+          set -e
+          changed=0
+          shopt -s nullglob
+          for f in music/*; do
+            [ -f "$f" ] || continue
+            ext="${f##*.}"; ext_lc=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+            case "$ext_lc" in
+              mp3) acodec=libmp3lame ;;
+              m4a|aac|mp4) acodec=aac ;;
+              *) echo "skipping: $f (format $ext_lc not re-encoded)"; continue ;;
+            esac
+            br=$(ffprobe -v error -select_streams a:0 -show_entries stream=bit_rate \
+                 -of csv=p=0 "$f" 2>/dev/null || true)
+            case "$br" in ''|N/A) br=0 ;; esac
+            if [ "$br" -gt "$TARGET_BITRATE_BPS" ] 2>/dev/null; then
+              echo "shrinking: $f (was ${br}bps, $ext_lc/$acodec)"
+              tmp="$f.shrink.$ext_lc"
+              ffmpeg -y -v error -i "$f" -map 0 -c:v copy -c:a "$acodec" -b:a "$OUT_BITRATE" \
+                     -movflags +faststart "$tmp" || { echo "ffmpeg failed on $f, leaving it alone"; rm -f "$tmp"; continue; }
+              mv "$tmp" "$f"
+              changed=1
+            else
+              echo "skipping: $f (${br}bps, already small)"
+            fi
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Commit shrunk songs
+        if: steps.shrink.outputs.changed == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add music
+          git commit -m "Auto-shrink new songs to 128kbps"
+          git push
