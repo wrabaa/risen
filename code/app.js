@@ -165,7 +165,7 @@
     const now=performance.now();
     if(!!m.playing!==discAt.on){ discAt.on=!!m.playing; discAt.tOn=now; }
     if(!!m.active!==discAt.out){ discAt.out=!!m.active; discAt.tOut=now; }
-    armSwap(m); const sw=now-discAt.tSwap<2000;
+    armSwap(m); const sw=now-discAt.tSwap<1000;
     const ago=t=>(-Math.min(60,(now-t)/1000)).toFixed(2)+'s';
     return `<div class="mdwrap${discAt.out?' md-out':''}${discAt.on?' md-on':''}${sw?' md-swap':''}" style="--arm:${armDeg(m)};--prev:${discAt.prev};--dsw:${ago(discAt.tSwap)};--don:${ago(discAt.tOn)};--dout:${ago(discAt.tOut)};--dpos:-${((m.pos||0)%1.8).toFixed(2)}s">
       <div class="mdisc" aria-hidden="true"><div class="mspin">${m.art?`<img alt="" src="${esc(m.art)}">`:''}<i></i></div><div class="mshine"></div></div>${NEEDLE}${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:'<div class="mart ph" aria-hidden="true"></div>'}</div>`;
