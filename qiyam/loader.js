@@ -51,6 +51,8 @@
       el.textContent = code[i] + (f === '../code/db.js' ? '\n' + SHIM : '') + '\n//# sourceURL=' + f;
       document.body.appendChild(el);
     });
+    // RISEN's look for QIYAM's music card (qiyam/player.js)
+    { const el = document.createElement('script'); el.textContent = await get('player.js'); document.body.appendChild(el); }
     // `2026-12-11.3` NEW QIYAM RELEASES (Siza: the red months and the Music card never showed). This page is made once and kept while RISEN is open
     // (days on an iPhone), and a QIYAM-only release does not change RISEN's own number, so nothing ever reloaded it. Now it looks at /noor/version.js
     // at every tap on the crescent, every return to the app, every pull to refresh in RISEN and every 10 minutes; a newer number = this page reloads
