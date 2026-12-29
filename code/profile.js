@@ -68,7 +68,46 @@ const Profile = (() => {
   const CARDS = [['neck', 'Neck', 'l', 188], ['armR', 'R arm', 'l', 254], ['waist', 'Waist', 'l', 320], ['foreR', 'R forearm', 'l', 386], ['wrist', 'Wrist', 'l', 452], ['thighR', 'R thigh', 'l', 518], ['calfR', 'R calf', 'l', 584],
     ['shoulders', 'Shoulders', 'r', 188], ['chest', 'Chest', 'r', 254], ['armL', 'L arm', 'r', 320], ['foreL', 'L forearm', 'r', 386], ['hips', 'Hips', 'r', 452], ['thighL', 'L thigh', 'r', 518], ['calfL', 'L calf', 'r', 584],
     ['weight', 'Weight', 'wl', 88], ['height', 'Height', 'wr', 88]];
-  const LINES = '<path d="M88 138H104L184 209"/><path d="M88 204H104L146 277"/><path d="M88 270H104L171 312"/><path d="M88 336H104L131 357"/><path d="M88 402H104L122 370"/><path d="M88 468H104L162 427"/><path d="M88 534H104L165 516"/><path d="M302 138H286L239 223"/><path d="M302 204H286L222 242"/><path d="M302 270H286L253 286"/><path d="M302 336H286L264 344"/><path d="M302 402H286L221 362"/><path d="M302 468H286L216 427"/><path d="M302 534H286L233 516"/><g class="dots"><circle cx="184" cy="209" r="2.5"/><circle cx="146" cy="277" r="2.5"/><circle cx="171" cy="312" r="2.5"/><circle cx="131" cy="357" r="2.5"/><circle cx="122" cy="370" r="2.5"/><circle cx="162" cy="427" r="2.5"/><circle cx="165" cy="516" r="2.5"/><circle cx="239" cy="223" r="2.5"/><circle cx="222" cy="242" r="2.5"/><circle cx="253" cy="286" r="2.5"/><circle cx="264" cy="344" r="2.5"/><circle cx="221" cy="362" r="2.5"/><circle cx="216" cy="427" r="2.5"/><circle cx="233" cy="516" r="2.5"/></g>';
+  // where each line ends on the body (in the lines drawing), for the man and for the woman
+  const DOTS = { m: {}, f: {} };
+  const WOMAN = { neck: [455, 258], shoulders: [590, 325], chest: [500, 385], armR: [345, 470], armL: [596, 470], waist: [397, 530], foreR: [305, 625], foreL: [645, 625],
+    wrist: [272, 705], hips: [578, 668], thighR: [395, 790], thighL: [548, 790], calfR: [376, 1055], calfL: [585, 1055] };       // pixels of the woman picture (941 wide)
+  const MAN = { neck: [455, 250], shoulders: [612, 325], chest: [515, 350], armR: [335, 470], armL: [620, 470], waist: [400, 540], foreR: [295, 630], foreL: [655, 630],
+    wrist: [268, 700], hips: [565, 645], thighR: [385, 790], thighL: [545, 790], calfR: [378, 1055], calfL: [592, 1055] };       // the man picture
+  [['f', WOMAN], ['m', MAN]].forEach(([w, set]) => Object.entries(set).forEach(([k, [x, y]]) => { DOTS[w][k] = [Math.round(25 + x * 0.3613), Math.round(115 + y * 0.3612)]; }));
+  const sex = () => S.settings.sex === 'f' ? 'f' : 'm';
+  const linesHtml = which => CARDS.filter(c => DOTS[which][c[0]]).map(([k, , side, top]) => {
+    const [x, y] = DOTS[which][k];
+    return `<path d="M${side === 'l' ? 88 : 302} ${top - 50}H${side === 'l' ? 104 : 286}L${x} ${y}"/><circle class="dots" cx="${x}" cy="${y}" r="2.5"/>`;
+  }).join('');
+  const pic = which => `assets/app/body-${which === 'f' ? 'woman' : 'man'}.webp`;
+  let scanning = false;
+  // MALE / FEMALE: a lime line climbs from the platform; the old figure goes and the new one is built behind it
+  async function setSex(which) {
+    if (which === sex() || scanning) return;
+    scanning = true; S.settings.sex = which;
+    RisenDB.setSetting('sex', which).then(() => savedFlash('setSaved'));
+    document.querySelectorAll('#infoBody [data-sex]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sex === which));
+    const stage = document.querySelector('#bodyMap .bm-stage'), old = stage.querySelector('.bm-man'), lines = stage.querySelector('.bm-lines');
+    const img = old.cloneNode(); img.src = pic(which);
+    try { await img.decode(); } catch (e) {}
+    old.after(img);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, opt = { duration: still ? 500 : 1300, easing: 'ease-in-out', fill: 'both' };
+    const fade = lines.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+    let beam = null, anims;
+    if (still) anims = [img.animate([{ opacity: 0 }, { opacity: 1 }], opt), old.animate([{ opacity: 1 }, { opacity: 0 }], opt)];
+    else {
+      beam = document.createElement('div'); beam.className = 'bm-scan'; old.parentNode.insertBefore(beam, lines);
+      anims = [img.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], opt),
+        old.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], opt),
+        beam.animate([{ transform: 'translateY(604px)', opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .92 }, { transform: 'translateY(0px)', opacity: 0 }], opt)];
+    }
+    await Promise.all(anims.map(a => a.finished.catch(() => {})));
+    old.remove(); if (beam) beam.remove(); anims[0].cancel();
+    lines.innerHTML = linesHtml(which); fade.cancel();
+    lines.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
+    scanning = false;
+  }
   // the line under a number: the change since the value before; a tap on it opens the history
   function deltaHtml(kind) {
     const [cur, prev] = entries(kind), unit = unitOf(kind);
@@ -96,8 +135,9 @@ const Profile = (() => {
     const custom = customKinds();                                   // measurements added by hand before stay listed under the figure
     $('infoBody').innerHTML = `
       <div id="bodyMap" class="bodymap"><div class="bm-stage">
-        <img class="bm-man" src="assets/app/body-man.webp" alt="">
-        <svg class="bm-lines" viewBox="0 0 390 699" aria-hidden="true">${LINES}</svg>
+        <img class="bm-man" src="${pic(sex())}" alt="">
+        <svg class="bm-lines" viewBox="0 0 390 699" aria-hidden="true">${linesHtml(sex())}</svg>
+        <div class="bm-sex" role="group" aria-label="Figure"><button type="button" data-sex="m" aria-pressed="${sex() === 'm'}">Male</button><button type="button" data-sex="f" aria-pressed="${sex() === 'f'}">Female</button></div>
         <div class="bm-you"><div id="profPhoto"></div><input id="setName" type="text" maxlength="20" placeholder="Your name" aria-label="Your name" autocapitalize="words" enterkeyhint="done" value="${esc(S.settings.name || '')}"></div>
         ${CARDS.map(cardHtml).join('')}
       </div></div>
@@ -177,6 +217,7 @@ const Profile = (() => {
   $('infoBody').addEventListener('focusout', e => { if (e.target.matches('[data-meas]')) commit(e.target); });
   $('infoBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
   $('infoBody').addEventListener('click', e => {
+    const sx = e.target.closest('[data-sex]'); if (sx) return setSex(sx.dataset.sex);
     const h = e.target.closest('[data-hist]'); if (h) return openHistory(h.dataset.hist);
   });
   document.querySelectorAll('#settings [data-seg]').forEach(b => b.onclick = () => showPane(b.dataset.seg));

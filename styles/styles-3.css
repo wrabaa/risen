@@ -1155,6 +1155,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .bm-lines{position:absolute;left:0;top:77px;width:390px;height:699px;fill:none;stroke:var(--volt);stroke-opacity:.55;stroke-width:1;pointer-events:none}
 .bm-lines .dots{fill:var(--text);stroke:none}
 .bm-you,.bm-card{position:absolute;box-sizing:border-box;border:1px solid transparent;background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;box-shadow:var(--plate-depth)}
+.bm-you,.bm-card{background:rgba(255,255,255,.025);border-color:rgba(204,255,0,.2);box-shadow:none}      /* almost see-through (Siza) */
 .bm-you{left:16px;right:16px;top:12px;height:66px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px}
 .bm-you input{flex:1;min-width:0;height:48px;border:0;background:none;outline:none;color:var(--text);font:italic 700 26px Oswald,sans-serif;letter-spacing:.03em}
 .bm-card{width:80px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;cursor:text}
@@ -1175,3 +1176,7 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .bm-you:has(.pslot-del) input{padding-right:88px}
 #settings.kb{padding-bottom:55vh}
 #settings.oninfo #setSaved{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);z-index:12;margin:0;padding:3px 14px;border-radius:999px;background:var(--volt);color:var(--bg);white-space:nowrap}
+.bm-sex{position:absolute;left:105px;top:147px;width:180px;height:34px;box-sizing:border-box;display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.025);border:1px solid rgba(204,255,0,.2)}
+.bm-sex button{flex:1;border:0;border-radius:999px;padding:0;background:none;color:var(--muted);font:600 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.bm-sex button[aria-pressed="true"]{background:var(--volt);color:var(--bg)}
+.bm-scan{position:absolute;left:66px;top:192px;width:258px;height:2px;margin-top:-1px;border-radius:2px;background:var(--volt);box-shadow:0 0 14px 4px rgba(204,255,0,.55),0 0 40px 12px rgba(204,255,0,.22);opacity:0;pointer-events:none}
