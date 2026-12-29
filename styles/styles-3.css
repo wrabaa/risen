@@ -1147,3 +1147,31 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* `2026-12-28.19` (Siza) press = a green light comes on behind the button, then fades */
 @keyframes btnlit{0%,55%{border-color:#ccff00;box-shadow:0 0 9px 1px rgba(204,255,0,.65),inset 0 0 10px rgba(204,255,0,.35)}}
 #tiles .tile.music:not(.min) .mctl .mbtn.lit,.restbar button.lit{animation:btnlit .6s ease-out}
+
+/* `2026-12-29.5` BODY SCREEN (Profile > Personal info, Siza's green figure): a 390 x 724 drawing, scaled to the phone by profile.js */
+.bodymap{position:relative;overflow:clip}
+.bm-stage{position:absolute;left:0;top:0;width:390px;height:724px;transform-origin:0 0}
+.bm-man{position:absolute;left:25px;top:192px;width:340px;height:604px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 88%);mask-image:linear-gradient(#000 80%,transparent 88%)}
+.bm-lines{position:absolute;left:0;top:77px;width:390px;height:699px;fill:none;stroke:var(--volt);stroke-opacity:.55;stroke-width:1;pointer-events:none}
+.bm-lines .dots{fill:var(--text);stroke:none}
+.bm-you,.bm-card{position:absolute;box-sizing:border-box;border:1px solid transparent;background:linear-gradient(180deg,var(--plate-top),var(--plate-bot)) padding-box,linear-gradient(180deg,var(--edge-hi),var(--edge-lo) 70%) border-box;box-shadow:var(--plate-depth)}
+.bm-you{left:16px;right:16px;top:12px;height:66px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 14px}
+.bm-you input{flex:1;min-width:0;height:48px;border:0;background:none;outline:none;color:var(--text);font:italic 700 26px Oswald,sans-serif;letter-spacing:.03em}
+.bm-card{width:80px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;cursor:text}
+.bm-l{left:8px}.bm-r{right:8px}.bm-wl,.bm-wr{width:174px}.bm-wl{left:16px}.bm-wr{right:16px}
+.bm-card:focus-within{border:1px solid var(--volt)}
+.bm-name{font:500 11px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.bm-card input{width:70px;height:23px;padding:0;border:0;background:none;outline:none;text-align:center;color:var(--text);caret-color:var(--volt);font:italic 700 20px Oswald,sans-serif}
+.bm-delta{font:600 10px Inter,sans-serif;color:var(--volt);line-height:11px}
+.bm-delta button{border:0;background:none;padding:0 14px;margin:0;color:inherit;font:inherit;line-height:11px;cursor:pointer}
+#profPhoto.pslot{position:static;margin:0;flex:none;width:48px;height:48px}
+#profPhoto .pslot-add{width:48px;height:48px;box-sizing:border-box;border:1px solid var(--volt);border-radius:50%;color:var(--volt);font-size:0;gap:0}
+#profPhoto .pslot-img{width:48px;height:48px;margin:0;border-radius:50%;border:1px solid var(--volt)}
+#profPhoto .pslot-size{display:none}
+#profPhoto .pslot-del{top:12px;right:10px}
+#profPhoto .pslot-adj{position:absolute;top:12px;right:56px;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text)}
+#profPhoto .pslot-adj span{display:none}
+#profPhoto .pslot-adj .icon{width:20px;height:20px}
+.bm-you:has(.pslot-del) input{padding-right:88px}
+#settings.kb{padding-bottom:55vh}
+#settings.oninfo #setSaved{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);z-index:12;margin:0;padding:3px 14px;border-radius:999px;background:var(--volt);color:var(--bg);white-space:nowrap}

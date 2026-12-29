@@ -1,6 +1,6 @@
 // RELEASE: change VERSION every time you push a change (e.g. 2026-11-11.2).
 // A new version makes the phone download a fresh copy of the APP files (pages, code, data) and delete the old one.
-const VERSION = '2026-12-29.4';
+const VERSION = '2026-12-29.5';
 const CACHE = 'risen-' + VERSION;
 
 // APP FILES: small, change often. All of them are downloaded again on every release, all or nothing.
@@ -15,6 +15,7 @@ const CORE = ['./', 'index.html', 'me.html', 'qiyam/', 'qiyam/index.html', 'qiya
 // One image that fails to download never blocks an update: it is fetched the first time it is shown, and tried again
 // at the next release.
 const ASSETS = {
+  'assets/app/body-man.webp': 1,      // the green figure on Profile > Personal info
   'assets/app/baking-cover.jpg': 1,   // the Baking card on Meals
   'assets/app/crackers-card.jpg': 1,  // the Crackers card in Seeds, while it has no recipe pictures
   'assets/app/stopwatch-ring.webp': 1, // the Stopwatch ring
