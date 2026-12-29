@@ -1062,15 +1062,15 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 .mshine{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.45;background:conic-gradient(from 20deg,transparent,rgba(255,255,255,.16) 35deg,transparent 75deg,transparent 180deg,rgba(255,255,255,.12) 215deg,transparent 255deg)}
 .marm{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;filter:drop-shadow(-3px 6px 4px rgba(0,0,0,.6))}
 /* the arm: off or paused = out, off the record · playing = down, moving in with the song (--arm) */
-.marm .arm{transform-origin:296px 16px;transform:rotate(-27deg)}      /* resting: out, just off the record, still inside the card */
-.md-out .marm .arm{transform:translateY(0) rotate(-27deg);animation:mdlift .25s cubic-bezier(.4,0,.2,1) var(--don) backwards}
-.md-on .marm .arm{transform:translateY(0) rotate(var(--arm));animation:mddrop .45s cubic-bezier(.4,0,.2,1) var(--don) backwards}
+.marm .arm{transform-origin:309px 16px;transform:rotate(-26.38deg) scale(.9541)}      /* resting: out, just off the record, still inside the card */
+.md-out .marm .arm{transform:translateY(0) rotate(-26.38deg) scale(.9541);animation:mdlift .25s cubic-bezier(.4,0,.2,1) var(--don) backwards}
+.md-on .marm .arm{transform:translateY(0) var(--arm);animation:mddrop .45s cubic-bezier(.4,0,.2,1) var(--don) backwards}
 .mdwrap.md-swap .marm .arm{animation:mdswap 1s cubic-bezier(.4,0,.2,1) var(--dsw) backwards}      /* next song: out, then back to the edge */
-@keyframes mdswap{from{transform:translateY(0) rotate(var(--prev))}35%,65%{transform:translateY(-5px) rotate(-27deg)}}
+@keyframes mdswap{from{transform:translateY(0) var(--prev)}35%,65%{transform:translateY(-5px) rotate(-26.38deg) scale(.9541)}}
 @keyframes mdspin{to{transform:rotate(360deg)}}
 @keyframes mdout{from{left:20%}to{left:calc(31% + 3px)}}
-@keyframes mddrop{from{transform:translateY(-5px) rotate(-27deg)}}
-@keyframes mdlift{from{transform:translateY(0) rotate(var(--arm))}}
+@keyframes mddrop{from{transform:translateY(-5px) rotate(-26.38deg) scale(.9541)}}
+@keyframes mdlift{from{transform:translateY(0) var(--arm)}}
 @media (prefers-reduced-motion:reduce){ .md-out .mdisc,.marm .arm,.mdwrap.md-swap .marm .arm{animation:none} .md-on .mspin{animation-play-state:paused} }
 
 /* `2026-12-28.6` (Siza) army digital numbers (DSEG7, free font) over faint unlit segments, and deeper 3D buttons */
