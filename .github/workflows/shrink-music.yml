@@ -1,6 +1,6 @@
 name: Shrink new songs
 
-# Runs whenever music/ changes. Re-encodes any song whose audio bitrate is
+# Runs whenever music/ or qiyam/music/ changes. Re-encodes any song whose audio bitrate is
 # above the target down to 128kbps (mp3 stays mp3/libmp3lame, m4a/aac/mp4
 # stay AAC). Embedded cover art (ID3 APIC / M4A covr, exposed by ffmpeg as an
 # attached-pic video stream) is copied through untouched. Songs already at or
@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'music/**'
+      - 'qiyam/music/**'
 
 permissions:
   contents: write
@@ -39,7 +40,7 @@ jobs:
           set -e
           changed=0
           shopt -s nullglob
-          for f in music/*; do
+          for f in music/* qiyam/music/*; do
             [ -f "$f" ] || continue
             ext="${f##*.}"; ext_lc=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
             case "$ext_lc" in
@@ -68,6 +69,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add music
+          git add music qiyam/music
           git commit -m "Auto-shrink new songs to 128kbps"
           git push

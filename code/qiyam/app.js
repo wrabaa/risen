@@ -134,7 +134,7 @@
   function fmtT(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); },
     repeat:()=>S.settings.qiyamRepeat===true,setRepeat:v=>{ S.settings.qiyamRepeat=v; RisenDB.setSetting('qiyamRepeat',v).catch(()=>{}); },
-    repo:{api:'https://api.github.com/repos/wrabaa/noor/contents/music',base:'/noor/music/',cache:'qiyam.music',key:'qiyam.musicRepo'}}); // `2026-12-11` GitHub songs: the repo's music/ folder;      // `2026-12-11.9` repeat one
+    repo:{api:'https://api.github.com/repos/wrabaa/risen/contents/qiyam/music',base:'music/',cache:'risen.qiyam.music',key:'risen.qiyamMusicRepo'}}); // this repo's qiyam/music/ folder, not noor's — different cache name so it never touches the standalone app's saved songs (same origin, shared Cache Storage)      // `2026-12-11.9` repeat one
   if(Mu.swipe) Mu.swipe($('tiles'));                                        // `2026-12-11.9` swipe the cover = next / previous song
   // `2026-12-11.6` the 'My songs' sheet is made HERE (not in index.html): an older index.html kept by the phone next to this newer app.js can never
   // break the Home again (Siza: the cards stopped answering after the Music release)
