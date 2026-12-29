@@ -11,12 +11,12 @@ const Watch=(()=>{
   // what the screen shows now: big / small numbers, the word above, where the dot is (0-1), the phase (for beeps), finished
   function now(){
     const c=cur(), ms=gone(c);
-    if(st.mode==='sw'){ const t=Math.floor(ms/10), s=Math.floor(t/100); return {big:two(Math.floor(s/3600))+':'+mmss(s%3600), small:'.'+two(t%100), label:'Stopwatch', at:(ms%60000)/60000, phase:'', done:false}; }
-    if(ms<0){ const n=Math.ceil(ms/-1000); return {big:String(n), small:'', label:'Get ready', at:0, phase:'r'+n, done:false}; }
-    if(st.mode==='tm'){ const left=Math.max(0,st.dur*1000-ms); return {big:mmss(Math.ceil(left/1000)), small:'', label:left?'Timer':'Time', at:1-left/(st.dur*1000), phase:left?'go':'end', done:!left}; }
-    if(ms>=ivLen()) return {big:'00:00', small:'', label:'Done', at:0, phase:'end', done:true};
+    if(st.mode==='sw'){ const t=Math.floor(ms/10), s=Math.floor(t/100); return {secs:s, big:two(Math.floor(s/3600))+':'+mmss(s%3600), small:'.'+two(t%100), label:'Stopwatch', at:(ms%60000)/60000, phase:'', done:false}; }
+    if(ms<0){ const n=Math.ceil(ms/-1000); return {secs:0, big:String(n), small:'', label:'Get ready', at:0, phase:'r'+n, done:false}; }
+    if(st.mode==='tm'){ const left=Math.max(0,st.dur*1000-ms); return {secs:Math.ceil(left/1000), big:mmss(Math.ceil(left/1000)), small:'', label:left?'Timer':'Time', at:1-left/(st.dur*1000), phase:left?'go':'end', done:!left}; }
+    if(ms>=ivLen()) return {secs:0, big:'00:00', small:'', label:'Done', at:0, phase:'end', done:true};
     const one=(st.work+st.rest)*1000, i=Math.floor(ms/one), x=ms-i*one, work=x<st.work*1000, len=(work?st.work:st.rest)*1000, left=len-(work?x:x-st.work*1000);
-    return {big:mmss(Math.ceil(left/1000)), small:' '+(i+1)+'/'+st.rounds, label:work?'Work':'Rest', at:1-left/len, phase:(work?'w':'p')+i, done:false};
+    return {secs:Math.ceil(left/1000), big:mmss(Math.ceil(left/1000)), small:' '+(i+1)+'/'+st.rounds, label:work?'Work':'Rest', at:1-left/len, phase:(work?'w':'p')+i, done:false};
   }
   let raf=0, wake=null, ctx=null, last=null;
   function prime(){ try{ if(navigator.audioSession) navigator.audioSession.type=st.tick===false?'auto':'playback'; }catch(e){}
@@ -31,12 +31,13 @@ const Watch=(()=>{
     const s=Math.floor(gone(cur())/1000); if(sec!==null&&s!==sec&&s>0&&cur().start&&st.tick!==false) click(); sec=s;
     const v=now(); $('swBig').textContent=v.big; $('swCs').textContent=v.small; $('swLabel').textContent=v.label;
     $('swStage').classList.toggle('long',v.big.length>5); $('swComet').style.transform='rotate('+v.at*360+'deg)';
+    turn('swHand',v.at*360,50,61.3); turn('swMin',Math.floor(v.secs/60)%60*6,39.5,76); turn('swHour',Math.floor(v.secs/60)%720/2,60.5,76);
     if(last!==null&&v.phase!==last&&cur().start) signal(v.phase);
     last=v.phase;
     if(v.done&&cur().start){ finish(); draw(); }
   }
   function frame(){ raf=0; if(!open()||!cur().start||document.hidden) return; paint(); if(cur().start&&!raf) raf=requestAnimationFrame(frame); }
-  function clock(){ const d=new Date(); $('swNow').textContent=two(d.getHours())+':'+two(d.getMinutes()); }
+  function clock(){ const d=new Date(), h=d.getHours(); $('swNow').textContent=(h%12||12)+':'+two(d.getMinutes()); $('swAp').textContent=h<12?'AM':'PM'; }
   async function awake(){ const want=open()&&!!cur().start&&!document.hidden;
     try{ if(want&&!wake&&navigator.wakeLock){ wake=await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{ wake=null; }); } else if(!want&&wake){ const w=wake; wake=null; await w.release(); } }catch(e){} }
   function settings(){
@@ -70,9 +71,37 @@ const Watch=(()=>{
     if(k) st[k]=Math.min(lim[k][1],Math.max(lim[k][0],st[k]+d*lim[k][2])); else st.dur=+b.dataset.t;
     st[st.mode]={start:0,acc:0}; change(); };
   document.addEventListener('visibilitychange',()=>{ if(open()&&!document.hidden){ last=null; sec=null; clock(); draw(); } });
-  // the wave under the numbers: three threads, each with its own length; twice the width, slid by CSS (paused = stays where it is)
-  [...page.querySelectorAll('.swwave path')].forEach((p,i)=>{ const L=[200,100,133.333][i], A=[13,9,17][i]; let d='';
-    for(let x=0;x<=800;x+=5) d+=(x?'L':'M')+x+' '+(30+A*Math.sin((x/L+i*.33)*2*Math.PI)).toFixed(1); p.setAttribute('d',d); });
+  // THE DIAL (`2026-12-29.10`, Siza's cockpit picture): metal rim, 60 ticks, second needle, MIN and HOUR gauges, glass shine.
+  // Shadows are drawn shapes: iPhone Safari ignores CSS shadows on parts of an SVG.
+  const turn=(id,a,x,y)=>$(id).setAttribute('transform','rotate('+a.toFixed(2)+' '+x+' '+y+')');
+  function dial(){
+    const pt=(x,y,r,a)=>[(x+r*Math.sin(a*Math.PI/180)).toFixed(2),(y-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+    const line=(x,y,r1,r2,a,col,w)=>{ const p=pt(x,y,r1,a), q=pt(x,y,r2,a); return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+w+'"/>'; };
+    const circle=(x,y,r,fill,extra)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"'+(extra||'')+'/>';
+    const ring=(x,y,r,col,w)=>circle(x,y,r,'none',' stroke="'+col+'" stroke-width="'+w+'"');
+    const stops=list=>list.map(s=>'<stop offset="'+s[0]+'" stop-color="'+s[1]+'"'+(s[2]===undefined?'':' stop-opacity="'+s[2]+'"')+'/>').join('');
+    const lin=(id,x1,y1,x2,y2,list)=>'<linearGradient id="'+id+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'">'+stops(list)+'</linearGradient>';
+    const rad=(id,cx,cy,r,list)=>'<radialGradient id="'+id+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'">'+stops(list)+'</radialGradient>';
+    let o='<defs>'+rad('swFace','50%','38%','68%',[[0,'#242428'],[.62,'#101012'],[.88,'#08080a'],[1,'#000']])
+      +rad('swShade','50%','50%','50%',[[.86,'#000',.9],[1,'#000',0]])
+      +rad('swAmber','50%','65%','70%',[[0,'#4a2c08'],[.65,'#1c1105'],[1,'#000']])
+      +lin('swRim',0,0,.35,1,[[0,'#d9d9e0'],[.28,'#55555d'],[.6,'#111114'],[1,'#7a7a84']])
+      +lin('swRimIn',0,1,.35,0,[[0,'#55555d'],[.5,'#08080a'],[1,'#000']])
+      +lin('swShine',0,0,0,1,[[0,'#fff',.13],[1,'#fff',0]])+'</defs>';
+    o+=circle(50,62.6,40.6,'url(#swShade)')+circle(50,61.3,38.5,'url(#swFace)')+ring(50,61.3,38.5,'url(#swRim)',.65)+ring(50,61.3,37.9,'url(#swRimIn)',.7);
+    for(let i=0;i<60;i++){ const big=i%5===0; o+=line(50,61.3,big?(i===15||i===45?36:34.2):36,37.8,i*6,big?'#f2f2f2':'#8d8d92',big?.9:.28); }
+    for(let i=1;i<=12;i++){ if(i===3||i===9) continue; const p=pt(50,61.3,30.6,i*30); o+='<text class="swn" x="'+p[0]+'" y="'+p[1]+'">'+i*5+'</text>'; }
+    const needle=(dx,dy,fill,more)=>'<path d="M'+(49.73+dx)+' '+(40.3+dy)+'L'+(50+dx)+' '+(24.5+dy)+'L'+(50.27+dx)+' '+(40.3+dy)+'Z" fill="'+fill+'"'+(more||'')+'/>';
+    o+='<g id="swHand">'+needle(.5,.5,'#000',' opacity=".7"')+needle(0,0,'#ff9a1f')+'</g>';
+    [[39.5,'MIN','swMin'],[60.5,'HOUR','swHour']].forEach(([x,name,id])=>{ const y=76;
+      o+=circle(x,y+.9,7.9,'url(#swShade)')+circle(x,y,7.3,'url(#swAmber)')+ring(x,y,7.3,'url(#swRim)',.55)+ring(x,y,6.7,'url(#swRimIn)',.7);
+      for(let i=0;i<12;i++) o+=line(x,y,i%3?5:4.4,6.1,i*30,i%3?'#ffb34738':'#ffb3476b',.38);
+      o+='<text class="swg" x="'+x+'" y="'+(y+3.1)+'">'+name+'</text><g id="'+id+'">'+line(x,y,-1.4,5.4,0,'#ffe0b0',.38)+'</g>'+circle(x,y,.75,'url(#swRim)')
+        +'<path d="M'+(x-6)+' '+(y-1.6)+'A6.2 6.2 0 0 1 '+(x+6)+' '+(y-1.6)+'Q'+x+' '+(y-3.6)+' '+(x-6)+' '+(y-1.6)+'Z" fill="url(#swShine)"/>'; });
+    o+='<path d="M17 47A35.8 35.8 0 0 1 83 47Q50 36 17 47Z" fill="url(#swShine)"/>';
+    $('swDial').innerHTML=o;
+  }
+  dial();
   // the small card on Home: the running watch (whatever tab it is on), with live time; its beeps sound there too, the tick does not
   function pick(){ if(!cur().start){ const m=['tm','iv','sw'].find(k=>st[k].start); if(m){ st.mode=m; last=null; sec=null; save(); } } }
   const mini=()=>{ pick(); const v=now(); return { label:v.label, time:v.big, run:!!cur().start, face:face() }; };

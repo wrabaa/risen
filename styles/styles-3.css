@@ -963,49 +963,47 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 /* MY PROGRESS on Home: one slim button in the Home cards' look, after the last card */
 
 /* WATCH (`2026-12-28.4`): its own colours (GPT's orange and purple, Siza's picture), black behind so the picture has no edges */
-.swclock{display:flex;align-items:center;gap:1.8cqw;margin-bottom:5cqw;padding:1.2cqw 3.6cqw;border-radius:999px;border:1px solid #ff9a1f55;background:linear-gradient(100deg,#8a1fff26,transparent 50%,#ff9a1f26);color:#ffe3cc}
-.swclock svg{width:4.4cqw;height:4.4cqw;fill:none;stroke:#ffb347;stroke-width:1.8;stroke-linecap:round}
-.swclock b{font:400 4.8cqw/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.swclock{display:flex;align-items:center;justify-content:center;min-width:34cqw;height:8cqw;margin-bottom:5cqw;border-radius:999px;border:1.5px solid transparent;
+  background:radial-gradient(120% 140% at 50% 75%,#4a2c08,#1c1105 55%,#050302) padding-box,linear-gradient(170deg,#e6e6ec,#55555d 30%,#111114 62%,#8a8a94) border-box;box-shadow:0 3px 5px #000d,inset 0 3px 5px #000,inset 0 1px 0 #ffffff22}
+.swclock span{position:relative;top:.3cqw;display:block}
+.swclock b{display:block;font:700 4.2cqw/1.15 DSEG,Inter,sans-serif;color:#ffe0b0;text-shadow:0 0 8px #ff9a1f99}
+.swclock small{position:absolute;left:100%;bottom:.2cqw;margin-left:1cqw;font:600 2.1cqw/1 Inter,sans-serif;letter-spacing:.04em;color:#ffd9a8}
 #tiles .tile.watch{background:#000;padding-left:0;padding-right:0;padding-bottom:6px}
 #tiles .tile.watch .tile-head{padding:0 20px}
 #tiles .tile.watch .tile-body{margin-top:8px}
 .swslot{width:100%}
 .swbox{display:flex;flex-direction:column;align-items:center}
 .swstage{position:relative;flex:none;width:100%;aspect-ratio:2/3;container-type:inline-size;margin:4px 0 -6%}
-.swnums{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.swnums text{font:500 3.4px Inter,sans-serif;fill:#b9b4e6;opacity:.75;text-anchor:middle;dominant-baseline:central}
+.swdial{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.swdial text{font:700 3.4px Inter,sans-serif;fill:#f2f2f2;text-anchor:middle;dominant-baseline:central}
+.swdial text.swg{font-size:1.6px;fill:#ffb347}
 .swart{pointer-events:none;position:absolute;inset:0;background:url(../assets/app/stopwatch-ring.webp) center/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
 .swbreath{mix-blend-mode:screen;opacity:0;pointer-events:none}
 .swstage.used .swbreath{animation:swbreath 3.2s ease-in-out infinite alternate paused}
 @keyframes swbreath{from{opacity:0;transform:scale(1)}to{opacity:.6;transform:scale(1.035) rotate(1.2deg)}}
 .swcomet{position:absolute;left:8.6%;top:13.3%;width:82.8%;aspect-ratio:1;pointer-events:none}
 .swcomet::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 270deg,transparent,#8a1fff55 45deg,#ff9a1fcc 85deg,#fff 90deg,transparent 90.5deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
-.swcomet i{position:absolute;left:calc(50% - 6px);top:-2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #ffd9a0,0 0 22px 8px #ff9a1f}
-.swin{position:absolute;left:13%;right:13%;top:18.5%;height:43%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.swcomet i{position:absolute;left:calc(50% - 4px);top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #ffd9a0,0 0 22px 8px #ff9a1f}
+.swin{z-index:1;position:absolute;left:13%;right:13%;top:18.5%;height:43%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .swlabel{font-size:3cqw;letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;color:#b9b4e6}
-.swtime{margin-top:3cqw;display:flex;align-items:baseline;color:#ffe8d6;text-shadow:0 0 16px #ff9a1f66;font-variant-numeric:tabular-nums;white-space:nowrap}
+.swtime{margin:3cqw 0 15cqw;display:flex;align-items:baseline;color:#ffe8d6;text-shadow:0 0 16px #ff9a1f66;font-variant-numeric:tabular-nums;white-space:nowrap}
 .swtime span{font:300 12.6cqw/1 Inter,sans-serif;letter-spacing:-.01em}
 .swtime small{font:300 6.4cqw/1 Inter,sans-serif;color:#ffc56b}
-.swwave{width:112%;height:11cqw;margin:4cqw 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
-.swwave svg{display:block;width:100%;height:100%;overflow:visible}
-.swwave path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.85}
-.swwave .a{stroke:#ff9a1f}.swwave .b{stroke:#8a5cff}.swwave .c{stroke:#ffd9c0;opacity:.45}
-.swwave .a{animation:swslide 2.4s linear infinite paused}
-.swwave .b{animation:swslide 1.7s linear infinite reverse paused}
-.swwave .c{animation:swslide 3.6s linear infinite paused}
-.swstage.run .swwave path,.swstage.run .swbreath{animation-play-state:running}
-@keyframes swslide{to{transform:translateX(-400px)}}
-.swbtn{position:absolute;top:75%;display:grid;place-items:center;width:15cqw;aspect-ratio:1;padding:0;border-radius:50%;border:1.5px solid transparent;background:radial-gradient(#140d1c,#050308) padding-box,linear-gradient(160deg,#ffb347,#4a2a55 55%,#8a1fff) border-box;color:#ffe3cc;transform:translate(-50%,-50%);box-shadow:0 0 16px #8a1fff44}
-.swbtn svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.swbtn:active{transform:translate(-50%,-50%) scale(.93)}
+.swstage.run .swbreath{animation-play-state:running}
+.swbtn{position:absolute;top:75%;display:grid;place-items:center;width:15cqw;aspect-ratio:1;padding:0;border-radius:50%;border:2px solid transparent;
+  background:radial-gradient(circle at 50% 70%,#8a5410,#3a2206 45%,#0c0803 80%) padding-box,linear-gradient(170deg,#e6e6ec,#55555d 30%,#111114 62%,#8a8a94) border-box;color:#ffc56b;transform:translate(-50%,-50%);box-shadow:0 8px 14px #000d,inset 0 4px 7px #000,inset 0 1px 0 #ffffff33,0 0 12px #ff9a1f33}
+.swbtn::after{content:'';position:absolute;left:14%;right:14%;top:6%;height:34%;border-radius:50%;background:linear-gradient(#ffffff2e,#fff0);pointer-events:none}
+.swbtn svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff9a1f)}
+.swbtn:active{transform:translate(-50%,-50%) scale(.94)}
 .swbtn:disabled{opacity:.35}.swreset{left:22%}.swsound{left:78%}
 .swsound .off,.swsound.muted .on{display:none}.swsound.muted .off{display:block}.swsound.muted{opacity:.6}
 .swstage.long .swtime span{font-size:12.6cqw}.swstage:not(.long) .swtime span{font-size:19cqw}
 .swtime small{white-space:pre}
-.swgo{left:50%;width:24cqw;box-shadow:0 0 26px #ff9a1f55,0 8px 30px #8a1fff66}
-.swgo svg{fill:#ffb347;stroke:#ffb347}
+.swstage:not(.long) .swtime{margin-bottom:12.2cqw}      /* the bigger digits take the same room, so the time of day does not jump */
+.swgo{left:50%;width:24cqw;border-width:2.5px;box-shadow:0 8px 14px #000d,inset 0 5px 9px #000,inset 0 1px 0 #ffffff33,0 0 18px #ff9a1f44}
+.swgo svg{fill:#ffc56b;stroke:#ffc56b}
 .swgo .s,.run .swgo .p{display:none}.run .swgo .s{display:block}
-@media (prefers-reduced-motion:reduce){.swstage .swbreath,.swstage .swwave path{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.swstage .swbreath{animation:none!important}}
 .swtabs{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid #ffffff1a;background:#0c0912}
 .swtabs button{border:1px solid transparent;background:none;border-radius:999px;padding:0 12px;height:36px;font:500 13px Inter,sans-serif;color:#b9b4e6}
 .swtabs button.on{color:#ffe3cc;border-color:#ff9a1f88;background:linear-gradient(100deg,#8a1fff33,transparent 50%,#ff9a1f40);box-shadow:0 0 14px #ff9a1f44}
@@ -1075,17 +1073,12 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 
 /* `2026-12-28.6` (Siza) army digital numbers (DSEG7, free font) over faint unlit segments, and deeper 3D buttons */
 @font-face{font-family:DSEG;font-weight:700;font-display:swap;src:url(../assets/fonts/dseg7-bold.woff2) format("woff2")}
-.swstage:not(.long) .swtime span{font:700 13.5cqw/1.15 DSEG,Inter,sans-serif;letter-spacing:0}
+.swstage:not(.long) .swtime span{font:700 12cqw/1.15 DSEG,Inter,sans-serif;letter-spacing:0}
 .swstage.long .swtime span{font:700 9.6cqw/1.15 DSEG,Inter,sans-serif;letter-spacing:0}
 .swtime small{font:700 5.4cqw/1 DSEG,Inter,sans-serif;margin-left:.4cqw}
 .swtime{color:#ffd9a8;text-shadow:0 0 10px #ff9a1f99,0 0 24px #ff9a1f55}
-.swclock b,.mwtime{font-family:DSEG,Inter,sans-serif;font-weight:700;font-style:normal}
-.swclock b{font-size:4.2cqw}.mwtime{font-size:24px}
-.swbtn{border:0;background:radial-gradient(circle at 50% 38%,#66557c,#2a1f3b 45%,#0b0712 78%);box-shadow:inset 0 2px 2px #ffffff55,inset 0 -6px 9px #000d,0 0 0 2px #4a2a55,0 8px 14px #000c}
-.swgo{background:radial-gradient(circle at 50% 38%,#ffd899,#f7931e 42%,#8c3d05 82%);box-shadow:inset 0 3px 3px #fff9,inset 0 -8px 12px #5a2400dd,0 0 0 2px #ffb347,0 9px 16px #000c,0 0 26px #ff9a1f66;color:#2a1000}
-.swgo svg{fill:#2a1000;stroke:#2a1000}
-.swbtn:active{transform:translate(-50%,-50%) scale(.94);box-shadow:inset 0 4px 8px #000a,0 0 0 2px #4a2a55,0 3px 6px #000c}
-.swgo:active{box-shadow:inset 0 5px 10px #5a2400cc,0 0 0 2px #ffb347,0 3px 8px #000c}
+.mwtime{font-family:DSEG,Inter,sans-serif;font-weight:700;font-style:normal;font-size:24px}
+.swbtn:active{box-shadow:inset 0 6px 10px #000,0 3px 6px #000c}
 
 /* `2026-12-28.6` (Siza) the minimize arrow sits at the far right of every Home card; the small tools beside it make room */
 #tiles .tile .tile-head .tchev{order:3;margin-left:auto;margin-right:-8px}
@@ -1125,9 +1118,8 @@ body.typing #app::after,body.usersopen #app::after{opacity:0}
 #tiles .tile[data-tile="Progress"] .tile-body{display:block}
 .marm{left:calc(-5% + 3px);top:calc(9px - 10.1%);width:109.7%;height:110.1%}      /* the top of the arm stays clear of the card arrow; the box is bigger than the arm, iPhone cuts what sticks out of it */
 
-/* `2026-12-28.17` (Siza) the watch numbers are white, not yellowish */
+/* `2026-12-28.17` (Siza) the big watch numbers are white, not yellowish */
 .swtime,.swtime small{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
-.swclock b{color:#fff}
 
 /* `2026-12-28.18` (Siza) the open music card looks like the rest timer: raised, the cover faded behind, buttons sunk in black slots, the wave in a dark screen, lamps for progress */
 #tiles .tile.music:not(.min){overflow:hidden;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015) 30%),#161616;border-color:rgba(255,255,255,.14);
