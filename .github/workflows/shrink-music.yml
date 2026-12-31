@@ -1,7 +1,8 @@
 name: Shrink new songs
 
 # Runs whenever music/ or qiyam/music/ changes. Re-encodes any song whose audio bitrate is
-# above the target down to 128kbps (mp3 stays mp3/libmp3lame, m4a/aac/mp4
+# above the target down to 128kbps, or 64kbps for qiyam/music (voice; its cover
+# picture is also made 600px wide) (mp3 stays mp3/libmp3lame, m4a/aac/mp4
 # stay AAC). Embedded cover art (ID3 APIC / M4A covr, exposed by ffmpeg as an
 # attached-pic video stream) is copied through untouched. Songs already at or
 # under the target, or in a format we don't re-encode (wav/flac), are left
@@ -48,13 +49,18 @@ jobs:
               m4a|aac|mp4) acodec=aac ;;
               *) echo "skipping: $f (format $ext_lc not re-encoded)"; continue ;;
             esac
+            limit=$TARGET_BITRATE_BPS; out=$OUT_BITRATE; pic=(-c:v copy)
+            case "$f" in qiyam/music/*)
+              limit=80000; out=64k
+              pic=(-c:v mjpeg -q:v 4 -vf "scale='min(600,iw)':-2,format=yuvj420p" -disposition:v:0 attached_pic) ;;
+            esac
             br=$(ffprobe -v error -select_streams a:0 -show_entries stream=bit_rate \
                  -of csv=p=0 "$f" 2>/dev/null || true)
             case "$br" in ''|N/A) br=0 ;; esac
-            if [ "$br" -gt "$TARGET_BITRATE_BPS" ] 2>/dev/null; then
+            if [ "$br" -gt "$limit" ] 2>/dev/null; then
               echo "shrinking: $f (was ${br}bps, $ext_lc/$acodec)"
               tmp="$f.shrink.$ext_lc"
-              ffmpeg -y -v error -i "$f" -map 0 -c:v copy -c:a "$acodec" -b:a "$OUT_BITRATE" \
+              ffmpeg -y -v error -i "$f" -map 0:a -map '0:v?' "${pic[@]}" -c:a "$acodec" -b:a "$out" \
                      -movflags +faststart "$tmp" || { echo "ffmpeg failed on $f, leaving it alone"; rm -f "$tmp"; continue; }
               mv "$tmp" "$f"
               changed=1
@@ -70,5 +76,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add music qiyam/music
-          git commit -m "Auto-shrink new songs to 128kbps"
+          git commit -m "Auto-shrink new songs"
           git push
