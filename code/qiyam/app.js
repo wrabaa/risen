@@ -134,48 +134,13 @@
   function fmtT(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); },
     repeat:()=>S.settings.qiyamRepeat===true,setRepeat:v=>{ S.settings.qiyamRepeat=v; RisenDB.setSetting('qiyamRepeat',v).catch(()=>{}); },
+    auto:()=>{ try{ return window.top.RISEN_HOME==='me'; }catch(e){ return false; } },      // new dhikr download by themselves (his Home only)
     repo:{api:'https://api.github.com/repos/wrabaa/risen/contents/qiyam/music',base:'music/',cache:'risen.qiyam.music',key:'risen.qiyamMusicRepo'}}); // this repo's qiyam/music/ folder, not noor's — different cache name so it never touches the standalone app's saved songs (same origin, shared Cache Storage)      // `2026-12-11.9` repeat one
   if(Mu.swipe) Mu.swipe($('tiles'));                                        // `2026-12-11.9` swipe the cover = next / previous song
   // `2026-12-11.6` the 'My songs' sheet is made HERE (not in index.html): an older index.html kept by the phone next to this newer app.js can never
   // break the Home again (Siza: the cards stopped answering after the Music release)
   if(!$('musicSheet')) document.body.insertAdjacentHTML('beforeend',`<div class="sheet-wrap" id="musicSheet" hidden> <div class="sheet"> <h2>My songs</h2> <button class="prtopdone" type="button" id="muDone">DONE</button> <p>Songs added here stay on this phone (not in the backup, up to 30 MB each). ☁ songs come from the music folder on GitHub: they play over the internet, ⬇ keeps one for offline.</p> <div class="mulist" id="muList"></div> <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button> <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden> <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button> <button class="ghost mudone2" type="button" id="muDone2">DONE</button> </div> </div>`);
-  function paintSongs(){                                       // `2026-12-11` phone songs (🗑) + GitHub songs (☁: ⬇ save for offline / ✓ saved)
-    const st=Mu.state(), l=st.list;
-    $('muDelAll').hidden=st.phoneCount<2;          // only worth it with two phone songs or more (GitHub songs are deleted on GitHub)
-    const ICON={save:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',done:'<svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',del:'<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'};
-    const row=s=>{ const mb=(s.size/1048576).toFixed(1)+' MB';
-      if(!s.repo) return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${mb}</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}">${ICON.del}</button></div>`;
-      const sv=Mu.isSaved(s), busy=Mu.saving(s.id);
-      return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`; };
-    const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
-    $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
-  }
-  const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
-  const closeSongs=()=>{ $('musicSheet').hidden=true; };
-  $('muDone').onclick=closeSongs; $('muDone2').onclick=closeSongs;
-  $('musicSheet').addEventListener('click',e=>{ if(e.target===$('musicSheet')) closeSongs(); });
-  $('muAdd').onclick=()=>$('musicFile').click();
-  $('musicFile').onchange=async e=>{
-    const files=[...e.target.files]; e.target.value=''; if(!files.length) return;
-    toast('Adding '+files.length+' song'+(files.length===1?'':'s')+'…');
-    const r=await Mu.add(files); paintSongs();
-    toast(r.added+' added'+(r.skipped?' · '+r.skipped+' skipped (audio files under 30 MB only)':'')+(r.failed?' · '+r.failed+' could not be saved (is the phone storage full?)':''));
-  };
-  $('muDelAll').onclick=async()=>{
-    const n=Mu.state().phoneCount; if(!n) return;
-    if(!(await ask({title:'Delete all '+n+' songs?',text:'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.',ok:'DELETE ALL',danger:true}))) return;
-    await Mu.removeAll(); paintSongs(); toast('All songs deleted');
-  };
-  $('muList').onclick=async e=>{
-    if(e.target.closest('[data-msaveall]')){ toast('Saving for offline…'); const n=await Mu.saveAll(); toast(n+' saved for offline'); return; }
-    const sv=e.target.closest('[data-msave]'); if(sv){ if(!(await Mu.save(sv.dataset.msave))) toast('Could not save (no internet?)'); return; }
-    const us=e.target.closest('[data-munsave]'); if(us){ const s=Mu.state().list.find(x=>x.id===us.dataset.munsave); if(!s) return;
-      if(!(await ask({title:'Remove the offline copy?',text:s.name+'\nIt stays on GitHub and still plays when there is internet.',ok:'REMOVE'}))) return;
-      await Mu.unsave(s.id); paintSongs(); return; }
-    const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Mu.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;
-    if(!(await ask({title:'Delete this song?',text:s.name+'\nIt is deleted from this phone only.',ok:'DELETE',danger:true}))) return;
-    await Mu.remove(s.id); paintSongs();
-  };
+  const songs=SongSheet({M:Mu,toast}), paintSongs=songs.paint, openSongs=songs.open;
   function redrawMusic(){
     if(!$('musicSheet').hidden) paintSongs();
     if(arranging) return;
@@ -322,7 +287,7 @@
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
-    if(mu){ const c=mu.dataset.music; if(c==='play') Mu.toggle(); else if(c==='next') Mu.next(); else if(c==='prev') Mu.prev(); else if(c==='shuffle') Mu.setShuffle(!Mu.state().shuffle); else if(c==='repeat') Mu.setRepeat(!Mu.state().repeat); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
+    if(mu){ const c=mu.dataset.music; if(c==='play') Mu.toggle(); else if(c==='next') Mu.next(); else if(c==='prev') Mu.prev(); else if(c==='shuffle') Mu.setShuffle(!Mu.state().shuffle); else if(c==='repeat') Mu.setRepeat(!Mu.state().repeat); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); if(Mu.state().at!=='git') $('musicFile').click(); } return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
     const as=e.target.closest('[data-asma]'); if(as){ Asma.click(as); return; }

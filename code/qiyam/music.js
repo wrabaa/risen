@@ -22,9 +22,48 @@ const Music=(()=>{
   const toSongs=files=>files.filter(f=>f&&AUD.test(f.name||'')).map(f=>({id:'gh:'+f.name,name:nice(f.name),size:Number(f.size)||0,sha:String(f.sha||'p'+f.size),url:R().base+encodeURIComponent(f.name),repo:true,added:'~'+f.name}));
   function keptList(){ try{ const j=JSON.parse(localStorage.getItem(R().key)||'null'); if(j&&Array.isArray(j.files)){ repoAt=j.at||0; return j.files; } }catch(e){} return []; }
   async function readSaved(){ saved=new Set(); if(!R()||typeof caches==='undefined') return; try{ const c=await caches.open(R().cache); for(const k of await c.keys()) saved.add(k.url); }catch(e){} }
+  // PLAYLISTS (`2026-12-31`, Siza, as in his Tape player): "git" = the music folder, the others hold songs added from the phone; lists never mix.
+  // Phone songs added before there were lists show under MY MUSIC (only while there are any). A deleted / stopped folder song stays in its list but never plays by itself.
+  const K={lists:'qiyam.musicLists',at:'qiyam.musicAt',seen:'qiyam.musicSeen'};
+  const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+  const readJSON=k=>{ try{ const j=JSON.parse(get(k)); return Array.isArray(j)?j:[]; }catch(e){ return []; } };
+  let mine=readJSON(K.lists), at=get(K.at)||'git';
+  const listOf=x=>mine.some(l=>l.id===x.list)?x.list:'phone';
+  const loose=()=>phone.some(x=>listOf(x)==='phone');
+  const unsee=sha=>put(K.seen,JSON.stringify(readJSON(K.seen).filter(x=>x!==sha)));
+  const see=sha=>{ unsee(sha); put(K.seen,JSON.stringify(readJSON(K.seen).concat(sha))); };
+  const gone=()=>{ const g=readJSON(K.seen); return s=>s.repo&&!isSaved(s)&&g.includes(s.sha); };
+  const tried=new Set(); let getting=null, halt=false;
+  async function autoGet(){                                   // new folder songs download by themselves (only where cfg.auto says so)
+    if(getting||halt||!cfg.auto||!cfg.auto()||!online()) return;
+    const g=readJSON(K.seen), want=repo.filter(x=>!isSaved(x)&&!g.includes(x.sha)&&!tried.has(x.sha)); if(!want.length) return;
+    for(let i=0;i<want.length&&!halt&&online();i++){ getting={i:i+1,n:want.length}; tried.add(want[i].sha); emit(); await save(want[i].id); }
+    getting=null; emit(); autoGet();
+  }
+  function stopGet(){ halt=true; getting=null; emit(); }
+  function quiet(){ startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; } }
+  function choose(id){
+    if(id===at||(id!=='git'&&!(id==='phone'&&loose())&&!mine.some(l=>l.id===id))) return;
+    quiet(); at=id; put(K.at,id); order=[]; idx=-1; merge(); emit();
+  }
+  function newList(name){ const id='l-'+Date.now().toString(36); mine.push({id,name:String(name).slice(0,18)}); put(K.lists,JSON.stringify(mine)); choose(id); }
+  async function deleteList(){                                  // a list he made, with the songs in it
+    const id=at; if(!mine.some(l=>l.id===id)) return; quiet();
+    for(const x of phone.filter(p=>p.list===id)){ try{ await RisenDB.deleteSong(x.id); }catch(e){} }
+    mine=mine.filter(l=>l.id!==id); put(K.lists,JSON.stringify(mine)); phone=phone.filter(p=>p.list!==id); choose('git');
+  }
+  function pick(id){ if(!list.some(s=>s.id===id)) return; build(id); return start(); }
+  function drop(id){                                           // take a song out of the play order; if it was on the player, move on
+    const i=order.indexOf(id); if(i<0) return; const was=i===idx, playing=!audio.paused;
+    order.splice(i,1); if(i<idx) idx--; if(idx>=order.length) idx=order.length?0:-1;
+    dropPre(); if(!was) return;
+    quiet(); if(playing&&order.length) start(); else emit();
+  }
   function merge(){                                            // the list = phone songs + GitHub songs (offline: only the saved ones)
     const c=cur(), was=list.map(s=>s.id).join();
-    list=phone.concat(online()?repo:repo.filter(isSaved));
+    if(at!=='git'&&at!=='phone'&&!mine.some(l=>l.id===at)) at='git';
+    if(at==='phone'&&!loose()) at='git';
+    list=at==='git'?(online()?repo:repo.filter(isSaved)):phone.filter(x=>listOf(x)===at);
     if(list.map(s=>s.id).join()!==was){ if(c&&list.some(s=>s.id===c.id)) build(c.id); else if(!c||!list.length){ order=[]; idx=-1; } else build(); dropPre(); }
   }
   async function refreshRepo(force){
@@ -37,7 +76,7 @@ const Music=(()=>{
       repoAt=Date.now(); try{ localStorage.setItem(R().key,JSON.stringify({at:repoAt,files})); }catch(e){}
       repo=toSongs(files);
       try{ const keep=new Set(repo.map(rKey)), c=await caches.open(R().cache); for(const k of await c.keys()) if(!keep.has(k.url)){ await c.delete(k); saved.delete(k.url); } }catch(e){}      // gone or replaced on GitHub: drop the old copy
-      merge(); emit();
+      merge(); emit(); autoGet();
     })().finally(()=>{ repoBusy=null; });
     return repoBusy;
   }
@@ -45,22 +84,23 @@ const Music=(()=>{
   async function save(id){
     const s=repo.find(x=>x.id===id); if(!s||isSaved(s)||saving.has(id)||!online()) return false;
     saving.add(id); emit(); let ok=false;
-    try{ const r=await fetch(s.url,{cache:'no-store'}); if(r.ok){ await (await caches.open(R().cache)).put(rKey(s),new Response(await r.blob(),{headers:{'content-type':r.headers.get('content-type')||'audio/mpeg'}})); saved.add(rKey(s)); ok=true; } }catch(e){}
+    try{ const r=await fetch(s.url,{cache:'no-store'}); if(r.ok){ await (await caches.open(R().cache)).put(rKey(s),new Response(await r.blob(),{headers:{'content-type':r.headers.get('content-type')||'audio/mpeg'}})); saved.add(rKey(s)); ok=true; unsee(s.sha); if(list.some(x=>x.id===s.id)&&!order.includes(s.id)){ order.push(s.id); if(idx<0) idx=0; } } }catch(e){}
     saving.delete(id); emit(); return ok;
   }
   async function saveAll(){ let n=0; for(const s of repo.slice()) if(!isSaved(s)&&await save(s.id)) n++; return n; }
-  async function unsave(id){ const s=repo.find(x=>x.id===id); if(!s) return; try{ await (await caches.open(R().cache)).delete(rKey(s)); }catch(e){} saved.delete(rKey(s)); merge(); emit(); }
+  async function unsave(id){ const s=repo.find(x=>x.id===id); if(!s) return; try{ await (await caches.open(R().cache)).delete(rKey(s)); }catch(e){} saved.delete(rKey(s)); see(s.sha); merge(); drop(id); emit(); }
   addEventListener('online',()=>{ merge(); emit(); refreshRepo(); }); addEventListener('offline',()=>{ merge(); emit(); });
   function build(firstId){                                    // the play order; the current song (or the one asked for) goes first
-    const ids=list.map(s=>s.id), rest=ids.filter(i=>i!==firstId);
+    const off=gone(), ids=list.filter(s=>s.id===firstId||!off(s)).map(s=>s.id), rest=ids.filter(i=>i!==firstId);
     order=firstId?[firstId].concat(cfg.shuffle()?shuffled(rest):rest):(cfg.shuffle()?shuffled(ids):ids); idx=order.length?0:-1;
   }
   async function load(){
     if(loading) return; loading=true;
     try{ phone=(await RisenDB.songs()).filter(s=>s.kind==='qiyam').sort((a,b)=>String(a.added).localeCompare(String(b.added))); }catch(e){ phone=[]; }
     if(R()){ repo=toSongs(keptList()); await readSaved(); }
+    mine=readJSON(K.lists); at=get(K.at)||(!repo.length&&loose()?'phone':'git');
     list=[]; merge(); ready=true; loading=false; if(!cur()){ order=[]; idx=-1; } emit();
-    refreshRepo();
+    refreshRepo(); autoGet();
   }
   async function start(){                                      // load the song at `idx` into the player and play it
     const s=cur(); if(!s) return;
@@ -136,7 +176,8 @@ const Music=(()=>{
   }
   async function reset(){                                      // after "Reset all data": stop, forget the songs, read the (now empty) list
     startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
-    phone=[]; list=[]; order=[]; idx=-1; ready=false; await load();
+    try{ for(const k of Object.values(K)) localStorage.removeItem(k); }catch(e){}
+    tried.clear(); halt=false; phone=[]; list=[]; order=[]; idx=-1; ready=false; await load();
   }
   function media(s){                                           // the lock-screen / control-centre card (where the phone allows it)
     if(!('mediaSession' in navigator)) return;
@@ -158,7 +199,7 @@ const Music=(()=>{
   }
   function prev(){ if(!list.length) return; if(audio.currentTime>3&&cur()){ audio.currentTime=0; return; } if(!order.length||idx<0) build(); else idx=(idx-1+order.length)%order.length; return start(); }
   // `2026-12-11` (Siza) REPEAT ONE: the same song again and again until it is turned off; off = the whole list plays on (shuffled or in order)
-  function setRepeat(on){ cfg.setRepeat(on); emit(); }
+  function setRepeat(on){ cfg.setRepeat(on); if(on&&cfg.shuffle()) setShuffle(false); else emit(); }      // shuffle OR repeat one, never both
   function back(){ if(!list.length) return; if(!order.length||idx<0) build(); else idx=(idx-1+order.length)%order.length; return start(); }      // always the song before (the ⏮ button restarts a song first)
   // SWIPE THE COVER (Siza): on the open Music card, drag the cover / song name left = next song, right = the song before. The card's buttons stay as they are.
   function swipe(root){
@@ -174,13 +215,15 @@ const Music=(()=>{
       if(e.type==='pointerup'&&Math.abs(dx)>60) (dx<0?next:back)(); };
     root.addEventListener('pointerup',end); root.addEventListener('pointercancel',end);
   }
-  function setShuffle(on){ cfg.setShuffle(on); const c=cur(); if(c){ build(c.id); dropPre(); prefetch(); } emit(); }
+  function setShuffle(on){ cfg.setShuffle(on); if(on&&cfg.repeat()) cfg.setRepeat(false); const c=cur(); if(c){ build(c.id); dropPre(); prefetch(); } emit(); }
   async function add(files){
+    if(at==='git') return {added:0,skipped:files.length,failed:0};      // phone songs go into a playlist
+    const into=at==='phone'?undefined:at;
     let added=0, skipped=0, failed=0;
     for(const f of files){
       if(!(f.type&&f.type.startsWith('audio/'))&&!EXT.test(f.name)){ skipped++; continue; }
       if(f.size>MAX){ skipped++; continue; }
-      try{ await RisenDB.addSong({id:'s-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||'Song',size:f.size,added:new Date().toISOString(),kind:'qiyam'},f); added++; }catch(e){ failed++; }
+      try{ await RisenDB.addSong({id:'s-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||'Song',size:f.size,added:new Date().toISOString(),list:into,kind:'qiyam'},f); added++; }catch(e){ failed++; }
     }
     await load(); const c=cur(); build(c?c.id:undefined); if(!c) idx=-1; emit(); return {added,skipped,failed};
   }
@@ -194,11 +237,13 @@ const Music=(()=>{
   }
   async function removeAll(){                                  // `2026-12-04.14` DELETE ALL SONGS (the Music sheet): stop, delete every song from this phone
     startSeq++; dropPre(); audio.pause(); audio.removeAttribute('src'); audio.load(); if(url){ URL.revokeObjectURL(url); url=null; }
-    for(const s of phone.slice()){ try{ await RisenDB.deleteSong(s.id); }catch(e){} }
+    for(const s of list.filter(x=>!x.repo)){ try{ await RisenDB.deleteSong(s.id); }catch(e){} }
     for(const u of covers.values()) if(u) URL.revokeObjectURL(u); covers.clear();
     order=[]; idx=-1; await load(); emit();
   }
   audio.addEventListener('play',emit); audio.addEventListener('pause',emit);
+  const announce=()=>{ const s=cur(); if(!s||!('mediaSession' in navigator)) return; media(s); try{ navigator.mediaSession.playbackState=audio.paused?'paused':'playing'; }catch(e){} };
+  audio.addEventListener('playing',announce); audio.addEventListener('pause',announce);      // tell the lock screen again once sound really runs
   // QIYAM: never two songs at once. Inside RISEN (a frame on me.html) a QIYAM song pauses RISEN's gym music; RISEN's player calls musicPause() here the same way.
   window.musicPause=()=>{ if(!audio.paused) audio.pause(); };
   window.musicPlaying=()=>!audio.paused;                      // RISEN asks this before it reloads for a new release (never cut a QIYAM song)
@@ -207,8 +252,9 @@ const Music=(()=>{
   audio.addEventListener('timeupdate',()=>tickSubs.forEach(f=>{ try{f();}catch(e){} }));
   return {
     init(c){ cfg=Object.assign({repeat:()=>false,setRepeat:()=>{}},c); }, load, refreshRepo, save, saveAll, unsave, isSaved, saving:id=>saving.has(id), reset, toggle, next, prev, back, setShuffle, setRepeat, swipe, add, remove, removeAll,
+    pick, choose, newList, deleteList, stopGet,
     on:f=>subs.push(f), onTick:f=>tickSubs.push(f),
-    state:()=>({ready,count:list.length,list,phoneCount:phone.length,repoCount:repo.length,unsaved:repo.filter(x=>!isSaved(x)).length,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
+    state:()=>({lists:[{id:'git',name:'QIYAM'}].concat(loose()?[{id:'phone',name:'MY MUSIC'}]:[],mine),at,getting,ready,count:list.length,list,phoneCount:list.filter(x=>!x.repo).length,repoCount:repo.length,unsaved:at==='git'?repo.filter(x=>!isSaved(x)).length:0,online:online(),playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),repeat:!!cfg.repeat(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
 })();
 window.QMusic = Music;                                       // QIYAM: app.js reads the player from here (a stand-in when this file is missing)

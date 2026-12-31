@@ -70,51 +70,14 @@
   const fmtT=s=>{ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
   Music.init({shuffle:()=>S.settings.musicShuffle!==false,setShuffle:v=>{ S.settings.musicShuffle=v; RisenDB.setSetting('musicShuffle',v).catch(()=>{}); },
     repeat:()=>S.settings.musicRepeat===true,setRepeat:v=>{ S.settings.musicRepeat=v; RisenDB.setSetting('musicRepeat',v).catch(()=>{}); },
+    auto:()=>window.RISEN_HOME==='me',
     repo:{api:'https://api.github.com/repos/wrabaa/risen/contents/music',base:'music/',cache:'risen.music',key:'risen.musicRepo'}}); // `2026-12-11` GitHub songs: the repo's music/ folder;      // `2026-12-11.6` repeat one
   Music.swipe($('tiles'));                                                  // `2026-12-11.6` swipe the cover = next / previous song
-  function paintSongs(){                                       // `2026-12-11` phone songs (🗑) + GitHub songs (☁: ⬇ save for offline / ✓ saved)
-    const st=Music.state(), l=st.list;
-    $('muDelAll').hidden=st.phoneCount<2;          // only worth it with two phone songs or more (GitHub songs are deleted on GitHub)
-    const ICON={save:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',done:'<svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',del:'<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'};
-    const row=s=>{ const mb=(s.size/1048576).toFixed(1)+' MB';
-      if(!s.repo) return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${mb}</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}">${ICON.del}</button></div>`;
-      const sv=Music.isSaved(s), busy=Music.saving(s.id);
-      return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`;
-        };
-    const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
-    $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
-    paintLooks();
-  }
   // `2026-12-14.5` the WAVE choice at the top of the song sheet: two live previews, tap one = the card shows it at once
   function paintLooks(){ const cur=musicLook(); $('muLook').innerHTML=LOOKS.map(([k,n])=>`<button type="button" class="mulk${k===cur?' on':''}" data-look="${k}" aria-pressed="${k===cur}">${musicWave(true,k)}<span>${n}</span></button>`).join(''); }
   $('muLook').addEventListener('click',e=>{ const b=e.target.closest('[data-look]'); if(!b||b.dataset.look===musicLook()) return;
     S.settings.musicLook=b.dataset.look; RisenDB.setSetting('musicLook',b.dataset.look).catch(()=>{}); paintLooks(); redrawMusic(); });
-  const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
-  const closeSongs=()=>{ $('musicSheet').hidden=true; };
-  $('muDone').onclick=closeSongs; $('muDone2').onclick=closeSongs;
-  $('musicSheet').addEventListener('click',e=>{ if(e.target===$('musicSheet')) closeSongs(); });
-  $('muAdd').onclick=()=>$('musicFile').click();
-  $('musicFile').onchange=async e=>{
-    const files=[...e.target.files]; e.target.value=''; if(!files.length) return;
-    toast('Adding '+files.length+' song'+(files.length===1?'':'s')+'…');
-    const r=await Music.add(files); paintSongs();
-    toast(r.added+' added'+(r.skipped?' · '+r.skipped+' skipped (audio files under 30 MB only)':'')+(r.failed?' · '+r.failed+' could not be saved (is the phone storage full?)':''));
-  };
-  $('muDelAll').onclick=async()=>{
-    const n=Music.state().phoneCount; if(!n) return;
-    if(!(await ask({title:'Delete all '+n+' songs?',text:'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.',ok:'DELETE ALL',danger:true}))) return;
-    await Music.removeAll(); paintSongs(); toast('All songs deleted');
-  };
-  $('muList').onclick=async e=>{
-    if(e.target.closest('[data-msaveall]')){ toast('Saving for offline…'); const n=await Music.saveAll(); toast(n+' saved for offline'); return; }
-    const sv=e.target.closest('[data-msave]'); if(sv){ if(!(await Music.save(sv.dataset.msave))) toast('Could not save (no internet?)'); return; }
-    const us=e.target.closest('[data-munsave]'); if(us){ const s=Music.state().list.find(x=>x.id===us.dataset.munsave); if(!s) return;
-      if(!(await ask({title:'Remove the offline copy?',text:s.name+'\nIt stays on GitHub and still plays when there is internet.',ok:'REMOVE'}))) return;
-      await Music.unsave(s.id); paintSongs(); return; }
-    const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Music.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;
-    if(!(await ask({title:'Delete this song?',text:s.name+'\nIt is deleted from this phone only.',ok:'DELETE',danger:true}))) return;
-    await Music.remove(s.id); paintSongs();
-  };
+  const songs=SongSheet({M:Music,toast:m=>toast(m),after:()=>paintLooks()}), paintSongs=songs.paint, openSongs=songs.open;
 
   // ONE layout for every tile with a picture (SUPPLEMENTS, CLASSES, COFFEE): a square image flush with the tile's left, top and bottom edges (the tile's corners round it), the head and the text to its right
   const picRow=(pic,text,extra='',tools='',tag='')=>({__pic:true,pic,text,extra,tools,tag});      // (a picture tile: drawn by tileHtml(); the picture is a square flush with the tile's left edge, filling its full height)
